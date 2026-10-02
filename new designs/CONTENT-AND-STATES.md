@@ -7,7 +7,7 @@ The PNGs show a coherent **example session**: one permission merits review, devi
 | Not assessed | `لم يُفحص بعد` | Quiet neutral/information | Offer scan or explain required access |
 | Permission blocked | `نحتاج إذناً لإكمال هذا الجزء` | Blue/neutral note | Explain permission and link to system request/settings |
 | No finding in covered checks | `لا توجد ملاحظات فيما فُحص` | Green and coverage text | Show what was checked |
-| Needs review | `هناك ما يستحق المراجعة` | Lime priority / amber or coral detail | Show evidence and next step |
+| Needs review | `هناك ما يستحق المراجعة` | Gold priority / amber or coral detail | Show evidence and next step |
 | Uncertain | `النتيجة غير حاسمة` | Amber note | Describe missing evidence and safe next step |
 | Assessment error | `تعذر إكمال الفحص` | Neutral error card | Retry without changing previous result silently |
 

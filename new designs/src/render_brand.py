@@ -19,14 +19,16 @@ MARK_POLYGONS = BRAND_POLYGONS
 def mark_svg(color):
     return ''.join(f'<polygon points="{" ".join(f"{x},{y}" for x,y in poly)}" fill="{color}"/>' for poly in MARK_POLYGONS)
 
-save(LOGO/'app-icon.svg', '<rect width="1024" height="1024" rx="224" fill="#205B54"/>' + mark_svg(COLORS['lime']),title='SecureX approved app icon')
-for variant,color in [('lime',COLORS['lime']),('deep',COLORS['deep']),('one-color','#000000')]:
+save(LOGO/'app-icon.svg', f'<rect width="1024" height="1024" rx="224" fill="{COLORS["icon_bg"]}"/>' + mark_svg(COLORS['gold']),title='SecureX black and gold app icon')
+for variant,color in [('gold',COLORS['gold']),('black',COLORS['icon_bg']),('one-color','#000000')]:
     save(LOGO/f'mark-{variant}.svg',mark_svg(color),title=f'SecureX {variant} mark')
+for legacy in ('mark-lime.svg','mark-deep.svg'):
+    (LOGO/legacy).unlink(missing_ok=True)
 
 scale=3
 im=Image.new('RGBA',(1024*scale,1024*scale),(0,0,0,0));d=ImageDraw.Draw(im)
-d.rounded_rectangle((0,0,1024*scale-1,1024*scale-1),radius=224*scale,fill='#205B54')
-for poly in MARK_POLYGONS:d.polygon([(x*scale,y*scale) for x,y in poly],fill=COLORS['lime'])
+d.rounded_rectangle((0,0,1024*scale-1,1024*scale-1),radius=224*scale,fill=COLORS['icon_bg'])
+for poly in MARK_POLYGONS:d.polygon([(x*scale,y*scale) for x,y in poly],fill=COLORS['gold'])
 im.resize((1024,1024),Image.Resampling.LANCZOS).save(LOGO/'app-icon-1024.png')
 
 def render_wordmark(variant, background, ink, accent):
@@ -50,17 +52,18 @@ def render_wordmark(variant, background, ink, accent):
         p.polygon([(round(mark_x+(vx-288)*.52*scale),round(68*scale+(vy-300)*.52*scale)) for vx,vy in poly],fill=accent)
     panel.resize((w,h),Image.Resampling.LANCZOS).save(LOGO/f'wordmark-{variant}.png')
 
-render_wordmark('on-dark',COLORS['deep'],'#FFFFFF',COLORS['lime'])
-render_wordmark('on-light','#FFFFFF',COLORS['ink'],COLORS['brand'])
+render_wordmark('on-dark',COLORS['deep'],'#FFFFFF',COLORS['gold'])
+render_wordmark('on-light','#FFFFFF',COLORS['ink'],COLORS['garnet'])
 
 roles = {
   'background': 'canvas', 'surface': 'paper', 'text-primary': 'ink', 'header': 'deep',
-  'primary-action': 'brand', 'hero-accent': 'lime', 'success': 'green',
-  'information': 'cobalt', 'caution': 'amber', 'review': 'coral',
+  'primary-action': 'brand', 'hero-accent': 'gold', 'logo-background': 'icon_bg',
+  'feature-accent': 'garnet', 'success': 'green', 'information': 'blue',
+  'caution': 'amber', 'review': 'coral', 'navigation-active': 'nav_active',
   'secondary-text': 'muted', 'border': 'line'
 }
 tokens = {
-  'name':'SecureX', 'direction':'rtl', 'base_frame':{'width':390,'height':844,'export_scale':3},
+  'name':'SecureX', 'palette':'Black Gold + Garnet', 'direction':'rtl', 'base_frame':{'width':390,'height':844,'export_scale':3},
   'colors':COLORS, 'semantic_roles':{key:COLORS[value] for key,value in roles.items()},
   'typography':{'family':'IBM Plex Sans Arabic','weights':{'regular':400,'semibold':600},'sizes_sp':{'hero':27,'page_title':22,'section':17,'body':13,'supporting':11,'label':10},'line_height':{'body':1.55,'heading':1.25}},
   'spacing_dp':[4,8,12,16,22,28,36,48],
@@ -116,21 +119,23 @@ board.paste(tile,(90,100),tile)
 board.paste(Image.open(LOGO/'wordmark-on-dark.png').resize((700,180),Image.Resampling.LANCZOS),(315,80))
 font_med=ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',32)
 font_small=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',22)
-bd.text((325,275),'Arabic-first security, made understandable.',font=font_med,fill=COLORS['lime'])
+bd.text((325,275),'Arabic-first security, made understandable.',font=font_med,fill=COLORS['gold'])
 bd.text((80,420),'DESIGN SYSTEM / 01',font=font_med,fill=COLORS['ink'])
-swatches=[('Deep',COLORS['deep']),('Lime',COLORS['lime']),('Green',COLORS['green']),('Cobalt',COLORS['cobalt']),('Coral',COLORS['coral']),('Paper',COLORS['paper'])]
+swatches=[('Black',COLORS['icon_bg']),('Gold',COLORS['gold']),('Garnet',COLORS['garnet']),
+          ('Graphite',COLORS['brand']),('Healthy',COLORS['green']),('Canvas',COLORS['canvas'])]
 for i,(name,color) in enumerate(swatches):
-    x=80+i*175;bd.rounded_rectangle((x,485,x+145,580),radius=16,fill=color,outline=COLORS['line'])
-    bd.text((x,594),name,font=font_small,fill=COLORS['ink'])
-    bd.text((x,624),color,font=font_small,fill=COLORS['muted'])
+    x=80+(i%3)*235;y=485+(i//3)*185
+    bd.rounded_rectangle((x,y,x+190,y+76),radius=16,fill=color,outline=COLORS['line'])
+    bd.text((x,y+87),name,font=font_small,fill=COLORS['ink'])
+    bd.text((x,y+117),color,font=font_small,fill=COLORS['muted'])
 for i,name in enumerate(('home','analyze','settings')):
     screen=Image.open(ROOT/'screens'/f'{name}.png').convert('RGB')
     screen.thumbnail((212,458))
     x=900+i*215
     board.paste(screen,(x,410))
     bd.text((x,900),name.upper(),font=font_small,fill=COLORS['ink'])
-bd.text((80,725),'IBM Plex Sans Arabic',font=font_med,fill=COLORS['ink'])
-bd.text((80,780),'400 Regular   /   600 SemiBold',font=font_small,fill=COLORS['muted'])
-bd.text((80,875),'390 x 844 dp   ·   RTL   ·   48 dp touch target',font=font_small,fill=COLORS['ink'])
+bd.text((80,880),'IBM Plex Sans Arabic',font=font_med,fill=COLORS['ink'])
+bd.text((80,930),'400 Regular   /   600 SemiBold',font=font_small,fill=COLORS['muted'])
+bd.text((80,982),'390 x 844 dp   ·   RTL   ·   48 dp touch target',font=font_small,fill=COLORS['ink'])
 board.save(BRAND/'brand-board.png',optimize=True)
 print(f'Generated {len(paths)} icons and brand assets')

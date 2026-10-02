@@ -7,17 +7,18 @@ import com.securex.core.designsystem.theme.SecureXTheme
 /** Semantic color pairs. Every tone is always shown together with text, never color alone. */
 enum class Tone { POSITIVE, CAUTION, REVIEW, INFO, NEUTRAL, BRAND }
 
+/** [accent] is used for icons and text on [container], so it always meets WCAG contrast (≥ 4.5:1). */
 data class ToneColors(val container: Color, val accent: Color)
 
 @Composable
 fun Tone.colors(): ToneColors {
     val c = SecureXTheme.colors
     return when (this) {
-        Tone.POSITIVE -> ToneColors(c.mint, c.green)
-        Tone.CAUTION -> ToneColors(c.amberSoft, Color(0xFFB7791F))
-        Tone.REVIEW -> ToneColors(c.coralSoft, Color(0xFFC4513F))
-        Tone.INFO -> ToneColors(c.cobaltSoft, c.cobalt)
+        Tone.POSITIVE -> ToneColors(c.mint, c.greenText)
+        Tone.CAUTION -> ToneColors(c.amberSoft, c.amberText)
+        Tone.REVIEW -> ToneColors(c.coralSoft, c.coralText)
+        Tone.INFO -> ToneColors(c.sky, c.blueText)
         Tone.NEUTRAL -> ToneColors(c.canvas, c.muted)
-        Tone.BRAND -> ToneColors(c.mint, c.brand)
+        Tone.BRAND -> ToneColors(c.garnetSoft, c.garnet)
     }
 }

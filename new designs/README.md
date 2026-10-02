@@ -1,6 +1,6 @@
 # SecureX · Arabic first app design
 
-This is the complete design proposal based on the accepted dark teal, lime, white and cobalt home screen in `../old designs/review-v2-ar/01-home-ar.png`. It extends that visual language through **36 connected screens**, rather than presenting unrelated concepts.
+This is the complete design proposal based on the accepted Arabic home composition in `../old designs/review-v2-ar/01-home-ar.png`. The approved **Black Gold + Garnet** palette now runs through **36 connected screens**, the logo, and the brand assets.
 
 ## Start here
 

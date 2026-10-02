@@ -5,6 +5,30 @@
 
 ---
 
+## ⏳ Your open homework (carried into Phase 2)
+
+You chose to do these together with the Phase 2 exercises. Answer them in your own words, in
+writing or aloud, and send them to Claude for review.
+
+**Question 1: The URL flow (teach-back).**
+Without looking at section 2, explain step by step what happens from the moment you tap
+**"Analyze link"** until the result appears on screen. Your answer should mention:
+1. Where the text you typed is kept, and why the screen itself makes no decision.
+2. What the ViewModel does first, and why it uses `viewModelScope`.
+3. What the use case checks, and what happens to an invalid link.
+4. Why the use case talks to an *interface* (`UrlThreatDetector`) instead of a class.
+5. How Hilt decides which detector to use, and in which file that decision lives.
+6. What the fake detector returns, and why its default answer is "uncertain".
+7. What `RiskVerdictPolicy` adds, and why the model is not allowed to decide alone.
+8. How the result becomes a `UiState`, and what the two possible outcomes are.
+9. How the screen shows it, and how the same result appears in Arabic or English.
+
+Then compare your answer with section 2.
+
+**Question 2: The five exercises in section 6.** Do all five; exercise 4 (breaking the rule on purpose) is the most important one.
+
+---
+
 ## 1. The big picture in one sentence
 
 **Screens show state, ViewModels hold state, use cases decide, detectors judge, and Hilt connects them.**
@@ -153,7 +177,7 @@ Arabic strings are the default resources and English is in `values-en`. Compose 
 
 ## 6. Exercises (do them yourself; Claude reviews)
 
-1. **Design-system power.** In [Color.kt](../../core/designsystem/src/main/kotlin/com/securex/core/designsystem/theme/Color.kt), change `lime` to another color and run the app. Every lead card changes. Revert it.
+1. **Design-system power.** In [Color.kt](../../core/designsystem/src/main/kotlin/com/securex/core/designsystem/theme/Color.kt), change `gold` to another color and run the app. Every lead card changes. Revert it.
 2. **New evidence type, end to end.**
    - Add `SUSPICIOUS_KEYWORD` to `EvidenceType`.
    - Make `FakeDetection` add it when the input contains `test-suspicious`.

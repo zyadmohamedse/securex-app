@@ -89,21 +89,21 @@ internal fun HomeScreen(
 
             SecureXSectionTitle(stringResource(R.string.home_domains_title))
             SecureXListGroup {
-                SecureXNavRow(SecureXIcons.Shield, stringResource(R.string.home_domain_device), supporting = notChecked, tone = Tone.POSITIVE, onClick = onOpenSecurityScore)
+                SecureXNavRow(SecureXIcons.Shield, stringResource(R.string.home_domain_device), supporting = notChecked, tone = Tone.NEUTRAL, onClick = onOpenSecurityScore)
                 SecureXListDivider()
-                SecureXNavRow(SecureXIcons.Lock, stringResource(R.string.home_domain_privacy), supporting = notChecked, tone = Tone.REVIEW, onClick = onOpenPermissions)
+                SecureXNavRow(SecureXIcons.Lock, stringResource(R.string.home_domain_privacy), supporting = notChecked, tone = Tone.NEUTRAL, onClick = onOpenPermissions)
                 SecureXListDivider()
-                SecureXNavRow(SecureXIcons.Wifi, stringResource(R.string.home_domain_network), supporting = notChecked, tone = Tone.INFO, onClick = onOpenNetwork)
+                SecureXNavRow(SecureXIcons.Wifi, stringResource(R.string.home_domain_network), supporting = notChecked, tone = Tone.NEUTRAL, onClick = onOpenNetwork)
                 SecureXListDivider()
                 SecureXNavRow(SecureXIcons.Apps, stringResource(R.string.home_domain_apps), supporting = notChecked, tone = Tone.NEUTRAL, onClick = onOpenPermissions)
             }
 
-            // Cobalt card: the fastest path to URL analysis (Phase 0, D-09).
+            // Garnet feature card: the fastest path to URL analysis (Phase 0, D-09).
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(SecureXShapes.hero)
-                    .background(colors.cobalt)
+                    .background(colors.garnet)
                     .padding(SecureXSpacing.page),
                 verticalArrangement = Arrangement.spacedBy(SecureXSpacing.xs),
             ) {

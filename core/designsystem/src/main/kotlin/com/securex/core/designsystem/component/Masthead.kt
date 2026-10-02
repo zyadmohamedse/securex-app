@@ -66,7 +66,7 @@ fun SecureXMasthead(
             )
         }
         if (eyebrow != null) {
-            Text(text = eyebrow, style = MaterialTheme.typography.labelMedium, color = colors.lime)
+            Text(text = eyebrow, style = MaterialTheme.typography.labelMedium, color = colors.gold)
         }
         Text(
             text = title,

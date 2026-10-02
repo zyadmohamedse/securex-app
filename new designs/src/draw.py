@@ -8,29 +8,62 @@ WIDTH, HEIGHT = 390, 844
 ROOT = Path(__file__).resolve().parents[1]
 
 COLORS = {
-    "canvas": "#F5F7F3",
+    "canvas": "#F5F4F1",
     "paper": "#FFFFFF",
-    "ink": "#112F36",
-    "deep": "#0F3038",
-    "brand": "#145A47",
-    "brand_soft": "#205B54",
-    "lime": "#D4FA67",
-    "mint": "#D9F4E8",
-    "green": "#1EA580",
-    "cobalt": "#4166DD",
-    "cobalt_soft": "#E5EBFF",
-    "amber": "#F3B64E",
-    "amber_soft": "#FFF0D0",
-    "coral": "#F47762",
-    "coral_soft": "#FFE4DC",
-    "lilac": "#E9E4FA",
-    "violet": "#7564BD",
-    "sky": "#DCF1F7",
-    "blue": "#388EAE",
-    "muted": "#6C8388",
-    "faint": "#91A6A8",
-    "line": "#E0E8E5",
+    "ink": "#262A2E",
+    "deep": "#17191C",
+    "brand": "#2B3034",
+    "brand_soft": "#34383B",
+    "icon_bg": "#080A0D",
+    "gold": "#FFC629",
+    "lime": "#FFC629",  # compatibility alias in older screen compositions
+    "mint": "#E2F0E8",
+    "green": "#2D8D72",
+    "garnet": "#A83C58",
+    "cobalt": "#A83C58",  # compatibility alias for the feature surface
+    "garnet_soft": "#F5E3E9",
+    "cobalt_soft": "#F5E3E9",
+    "amber": "#D69A29",
+    "amber_soft": "#FFF0D3",
+    "coral": "#D97569",
+    "coral_soft": "#FBE4DE",
+    "lilac": "#EAE7EE",
+    "violet": "#786D89",
+    "sky": "#DEECEE",
+    "blue": "#4C8290",
+    "muted": "#646B70",
+    "faint": "#676E73",
+    "line": "#E0E4E2",
+    "nav_active": "#9B680A",
+    "action_text": "#94620A",
 }
+
+# Earlier artwork used fixed color literals. Map those to the approved
+# black/gold system so every regenerated screen uses the same palette.
+LEGACY_REMAP = {
+    "#F8FBF6":"#FFFFFF",
+    "#BAD4CD":"#C9CCCF", "#BFD7D0":"#C9CCCF", "#BED5CF":"#C9CCCF",
+    "#BED8D0":"#C9CCCF", "#B9D4CB":"#C9CCCF", "#BFD5CE":"#C9CCCF",
+    "#BAD5CA":"#C9CCCF",
+    "#3F7468":"#675329", "#477D70":"#675329", "#77B99C":"#675329",
+    "#37645B":"#675329",
+    "#3B6450":"#655023", "#426264":"#655023", "#4C6F61":"#655023",
+    "#4D6E61":"#655023", "#48695B":"#655023", "#50705F":"#655023",
+    "#4B6D5E":"#655023", "#53705F":"#655023", "#56705E":"#655023",
+    "#55715C":"#655023", "#57735F":"#655023", "#4D6F5E":"#655023",
+    "#54715C":"#655023",
+    "#90A5F5":"#D3869B", "#DDE5FF":"#F8E8ED",
+    "#B98525":"#94671C", "#B17A22":"#94671C", "#B37C22":"#94671C",
+    "#A87221":"#94671C", "#A97420":"#94671C", "#B17B22":"#94671C",
+    "#9B6F2A":"#94671C", "#94712F":"#94671C", "#B77D21":"#94671C",
+    "#9C7027":"#94671C",
+    "#BD6A57":"#A45156", "#A96A60":"#A45156", "#806B4C":"#665B43",
+    "#132A30":"#0D0F12", "#1B3539":"#25282B", "#B4E4D1":"#FFDC77",
+    "#8C9DA0":"#676E73",
+}
+
+def recolor(value):
+    return LEGACY_REMAP.get(value.upper(), value) if isinstance(value,str) else value
 
 # Approved interrupted-X master, in a 1024 unit square.
 BRAND_POLYGONS = (
@@ -61,15 +94,15 @@ class Canvas:
 
     def box(self, xy, fill, radius=0, outline=None, width=1):
         rect = tuple(round(v*SCALE) for v in xy)
-        self.d.rounded_rectangle(rect, round(radius*SCALE), fill=fill,
-                                 outline=outline, width=round(width*SCALE))
+        self.d.rounded_rectangle(rect, round(radius*SCALE), fill=recolor(fill),
+                                 outline=recolor(outline), width=round(width*SCALE))
 
     def line(self, points, fill, width=1):
         pts = [(round(x*SCALE), round(y*SCALE)) for x,y in points]
-        self.d.line(pts, fill=fill, width=max(1,round(width*SCALE)), joint="curve")
+        self.d.line(pts, fill=recolor(fill), width=max(1,round(width*SCALE)), joint="curve")
 
     def polygon(self, points, fill):
-        self.d.polygon([(round(x*SCALE),round(y*SCALE)) for x,y in points],fill=fill)
+        self.d.polygon([(round(x*SCALE),round(y*SCALE)) for x,y in points],fill=recolor(fill))
 
     def brand_mark(self, x, y, size, color=None, *, compact=False):
         if compact:
@@ -77,19 +110,19 @@ class Canvas:
         else:
             convert=lambda vx,vy:(x+vx/1024*size,y+vy/1024*size)
         for poly in BRAND_POLYGONS:
-            self.polygon([convert(vx,vy) for vx,vy in poly],color or COLORS["lime"])
+            self.polygon([convert(vx,vy) for vx,vy in poly],color or COLORS["gold"])
 
     def brand_wordmark(self, x, y, size=18, *, ink="#FFFFFF", accent=None):
         font=ImageFont.truetype(str(FONT_PATH/"bahnschrift.ttf"),round(size*SCALE))
         font.set_variation_by_name("SemiBold")
         word="Secure"
-        self.d.text((round(x*SCALE),round(y*SCALE)),word,font=font,fill=ink)
+        self.d.text((round(x*SCALE),round(y*SCALE)),word,font=font,fill=recolor(ink))
         width=self.d.textlength(word,font=font)/SCALE
-        self.brand_mark(x+width+2,y+2,size*.92,accent or COLORS["lime"],compact=True)
+        self.brand_mark(x+width+2,y+2,size*.92,accent or COLORS["gold"],compact=True)
 
     def ellipse(self, xy, fill=None, outline=None, width=1):
-        self.d.ellipse(tuple(round(v*SCALE) for v in xy), fill=fill,
-                       outline=outline, width=max(1,round(width*SCALE)))
+        self.d.ellipse(tuple(round(v*SCALE) for v in xy), fill=recolor(fill),
+                       outline=recolor(outline), width=max(1,round(width*SCALE)))
 
     def clipped_circles(self, rect, radius, circles):
         x0,y0,x1,y1 = [round(v*SCALE) for v in rect]
@@ -97,7 +130,7 @@ class Canvas:
         d = ImageDraw.Draw(layer)
         for box,fill,outline,width in circles:
             coords=tuple(round(v*SCALE)-(x0 if i%2==0 else y0) for i,v in enumerate(box))
-            d.ellipse(coords,fill=fill,outline=outline,width=max(1,round(width*SCALE)))
+            d.ellipse(coords,fill=recolor(fill),outline=recolor(outline),width=max(1,round(width*SCALE)))
         mask=Image.new("L",layer.size,0)
         ImageDraw.Draw(mask).rounded_rectangle((0,0,layer.width-1,layer.height-1),round(radius*SCALE),fill=255)
         layer.putalpha(ImageChops.multiply(layer.getchannel("A"),mask))
@@ -106,12 +139,12 @@ class Canvas:
 
     def ar(self, x, y, value, size=13, color=None, bold=False, anchor="rt"):
         self.text_commands.append({"x":x,"y":y,"value":value,"size":size,
-                                   "color":color or COLORS["ink"],
+                                   "color":recolor(color or COLORS["ink"]),
                                    "bold":bool(bold),"anchor":anchor})
 
     def latin(self, x, y, value, size=13, color=None, bold=False, anchor=None):
         self.d.text((round(x*SCALE),round(y*SCALE)),value,font=latin_font(size,bold),
-                    fill=color or COLORS["ink"],anchor=anchor)
+                    fill=recolor(color or COLORS["ink"]),anchor=anchor)
 
     def hotspot(self, target, rect, label):
         self.hotspots.append({"target":target,"rect":list(rect),"label":label})
@@ -133,7 +166,7 @@ class Canvas:
         self.line([(x+15*q,y+5*q),(x+8*q,y+12*q),(x+15*q,y+19*q)],color,2)
 
     def spark(self,x,y,color=None,size=17):
-        color=color or COLORS["lime"]
+        color=color or COLORS["gold"]
         for angle in range(0,360,45):
             a=math.radians(angle)
             self.line([(x+math.cos(a)*size*.22,y+math.sin(a)*size*.22),

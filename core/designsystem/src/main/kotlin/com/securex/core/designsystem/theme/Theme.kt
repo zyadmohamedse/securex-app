@@ -24,7 +24,7 @@ fun SecureXTheme(content: @Composable () -> Unit) {
         onPrimary = colors.paper,
         secondary = colors.deep,
         onSecondary = colors.onDeep,
-        tertiary = colors.cobalt,
+        tertiary = colors.garnet,
         background = colors.canvas,
         onBackground = colors.ink,
         surface = colors.paper,
@@ -33,7 +33,7 @@ fun SecureXTheme(content: @Composable () -> Unit) {
         onSurfaceVariant = colors.muted,
         outline = colors.line,
         outlineVariant = colors.line,
-        error = colors.coral,
+        error = colors.coralText,
     )
     CompositionLocalProvider(LocalSecureXColors provides colors) {
         MaterialTheme(colorScheme = scheme, typography = SecureXTypography, content = content)

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Only colors the Android system needs before Compose starts. UI colors live in core:designsystem. -->
-    <color name="sx_canvas">#F5F7F3</color>
-    <color name="ic_launcher_background">#205B54</color>
-    <color name="ic_launcher_mark">#D4FA67</color>
+    <color name="sx_canvas">#F5F4F1</color>
+    <color name="ic_launcher_background">#080A0D</color>
+    <color name="ic_launcher_mark">#FFC629</color>
 </resources>

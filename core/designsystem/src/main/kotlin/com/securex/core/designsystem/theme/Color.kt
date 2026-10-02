@@ -4,36 +4,57 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
 /**
- * SecureX color tokens, copied from "new designs/assets/tokens/tokens.json".
+ * SecureX color tokens: the "Black Gold + Garnet" palette from
+ * "new designs/assets/tokens/tokens.json".
  *
- * Status meaning is carried by green / amber / coral / blue *with text and icons*, never by
- * color alone. Lime is reserved for brand highlights, not for status (BRAND-KIT.md).
+ * Roles (BRAND-KIT.md):
+ * - gold:   identity and the current-priority surface (lead card, eyebrow labels). Never a status.
+ * - garnet: feature actions and selected accents (e.g. the link-check card). Never a risk verdict.
+ * - green / amber / coral / blue: security status, always shown together with text.
+ *
+ * Accessibility addition (not in the palette file): each status color has a darker `…Text`
+ * shade for text and icons on its soft background. The palette values fail WCAG contrast
+ * there (amber 2.2:1, coral 2.6:1); the shades keep the hue and reach at least 4.5:1.
+ * Use the bright palette value for fills, strokes and progress, and the `…Text` shade for words and icons.
  */
 @Immutable
 data class SecureXColors(
-    val canvas: Color = Color(0xFFF5F7F3),
+    // Surfaces and text
+    val canvas: Color = Color(0xFFF5F4F1),
     val paper: Color = Color(0xFFFFFFFF),
-    val ink: Color = Color(0xFF112F36),
-    val deep: Color = Color(0xFF0F3038),
-    val brand: Color = Color(0xFF145A47),
-    val brandSoft: Color = Color(0xFF205B54),
-    val lime: Color = Color(0xFFD4FA67),
-    val mint: Color = Color(0xFFD9F4E8),
-    val green: Color = Color(0xFF1EA580),
-    val cobalt: Color = Color(0xFF4166DD),
-    val cobaltSoft: Color = Color(0xFFE5EBFF),
-    val amber: Color = Color(0xFFF3B64E),
-    val amberSoft: Color = Color(0xFFFFF0D0),
-    val coral: Color = Color(0xFFF47762),
-    val coralSoft: Color = Color(0xFFFFE4DC),
-    val lilac: Color = Color(0xFFE9E4FA),
-    val violet: Color = Color(0xFF7564BD),
-    val sky: Color = Color(0xFFDCF1F7),
-    val blue: Color = Color(0xFF388EAE),
-    val muted: Color = Color(0xFF6C8388),
-    val faint: Color = Color(0xFF91A6A8),
-    val line: Color = Color(0xFFE0E8E5),
-    /** Text on the dark masthead. */
+    val ink: Color = Color(0xFF262A2E),
+    val muted: Color = Color(0xFF646B70),
+    val faint: Color = Color(0xFF676E73),
+    val line: Color = Color(0xFFE0E4E2),
+
+    // Identity
+    val deep: Color = Color(0xFF17191C), // masthead
+    val brand: Color = Color(0xFF2B3034), // primary buttons
+    val brandSoft: Color = Color(0xFF34383B),
+    val iconBackground: Color = Color(0xFF080A0D),
+    val gold: Color = Color(0xFFFFC629),
+    val goldText: Color = Color(0xFF94620A), // "action_text": gold-family text on light surfaces
+    val navActive: Color = Color(0xFF9B680A),
+    val garnet: Color = Color(0xFFA83C58),
+    val garnetSoft: Color = Color(0xFFF5E3E9),
+
+    // Status (fill value + accessible text/icon shade + soft background)
+    val green: Color = Color(0xFF2D8D72),
+    val greenText: Color = Color(0xFF23755E),
+    val mint: Color = Color(0xFFE2F0E8),
+    val amber: Color = Color(0xFFD69A29),
+    val amberText: Color = Color(0xFF8A5E10),
+    val amberSoft: Color = Color(0xFFFFF0D3),
+    val coral: Color = Color(0xFFD97569),
+    val coralText: Color = Color(0xFFA8463B),
+    val coralSoft: Color = Color(0xFFFBE4DE),
+    val blue: Color = Color(0xFF4C8290),
+    val blueText: Color = Color(0xFF3A6672),
+    val sky: Color = Color(0xFFDEECEE),
+    val lilac: Color = Color(0xFFEAE7EE),
+    val violet: Color = Color(0xFF786D89),
+
+    // Text on the dark masthead
     val onDeep: Color = Color(0xFFFFFFFF),
-    val onDeepMuted: Color = Color(0xFFA9C0C1),
+    val onDeepMuted: Color = Color(0xFFA0A6AB),
 )

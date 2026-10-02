@@ -29,7 +29,7 @@ import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXSpacing
 import com.securex.core.designsystem.theme.SecureXTheme
 
-/** The lime "lead card": the one current priority on a screen. */
+/** The gold "lead card": the one current priority on a screen. */
 @Composable
 fun SecureXLeadCard(
     modifier: Modifier = Modifier,
@@ -39,7 +39,7 @@ fun SecureXLeadCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(SecureXShapes.hero)
-            .background(SecureXTheme.colors.lime)
+            .background(SecureXTheme.colors.gold)
             .padding(SecureXSpacing.page),
         verticalArrangement = Arrangement.spacedBy(SecureXSpacing.xs),
         content = content,

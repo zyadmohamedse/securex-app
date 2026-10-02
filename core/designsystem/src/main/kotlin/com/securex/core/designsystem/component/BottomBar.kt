@@ -33,7 +33,7 @@ import com.securex.core.designsystem.theme.SecureXTheme
 
 /**
  * The three-tab bottom bar. In Arabic (RTL) the first tab automatically sits on the right.
- * The selected tab shows a green top stroke plus darker text (brand kit "RTL bottom tabs").
+ * The selected tab shows a dark-gold top stroke plus darker text (brand kit "RTL bottom tabs").
  */
 @Composable
 fun SecureXBottomBar(content: @Composable RowScope.() -> Unit) {
@@ -68,7 +68,7 @@ fun RowScope.SecureXBottomBarItem(
             modifier = Modifier
                 .width(56.dp)
                 .height(3.dp)
-                .background(if (selected) colors.green else Color.Transparent),
+                .background(if (selected) colors.navActive else Color.Transparent),
         )
         Icon(
             painterResource(icon),

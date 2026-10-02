@@ -51,4 +51,21 @@ for name in needed:
     assert (root / name).is_file(), name
 assert len(list((root / 'assets/icons').glob('*.svg'))) == 25
 assert (root / 'prototype/screens.js').read_text(encoding='utf-8').startswith('window.SECUREX_SCREENS = ')
+
+colors = json.loads((root / 'assets/tokens/tokens.json').read_text(encoding='utf-8'))['colors']
+def luminance(hex_color):
+    channels = [int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+    return sum(weight * channel for weight, channel in zip((0.2126, 0.7152, 0.0722), linear))
+
+def contrast(foreground, background):
+    light, dark = sorted((luminance(colors[foreground]), luminance(colors[background])), reverse=True)
+    return (light + 0.05) / (dark + 0.05)
+
+for foreground, background in (
+    ('ink', 'paper'), ('deep', 'paper'), ('gold', 'icon_bg'),
+    ('garnet', 'paper'), ('muted', 'paper'), ('muted', 'canvas'),
+    ('faint', 'paper'), ('faint', 'canvas'), ('nav_active', 'paper'),
+):
+    assert contrast(foreground, background) >= 4.5, (foreground, background)
 print(f"Validated {len(pages)} screens, all routes, dimensions and brand assets")

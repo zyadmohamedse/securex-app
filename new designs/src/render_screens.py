@@ -20,9 +20,9 @@ def status_and_brand(c, dark=True, back=None):
     c.box((352,11,370,20),None,2,outline=fg,width=1.2)
     c.box((355,13,367,18),fg,1)
     c.box((371,14,373,17),fg)
-    c.box((333,42,367,76),C["brand_soft"],10)
+    c.box((333,42,367,76),C["icon_bg"],10)
     c.brand_mark(333,42,34,C["lime"])
-    c.brand_wordmark(249,47,18,ink="#FFFFFF" if dark else C["ink"],accent=C["lime"] if dark else C["brand"])
+    c.brand_wordmark(249,47,18,ink="#FFFFFF" if dark else C["ink"],accent=C["gold"] if dark else C["garnet"])
     c.ellipse((23,53,30,60),fill=C["lime"] if dark else C["green"])
     c.ar(103,45,"على الجهاز",10,"#BAD4CD" if dark else C["muted"])
     if back:
@@ -37,7 +37,7 @@ def nav(c, active):
     for key,icon,label,x in tabs:
         is_on=active==key
         col=C["brand"] if is_on else "#8C9DA0"
-        if is_on:c.box((x+21,755,x+98,759),C["green"],2)
+        if is_on:c.box((x+21,755,x+98,759),C.get("nav_active",C["green"]),2)
         c.icon(icon,x+47,771,21,col,2)
         c.ar(x+82,797,label,12,col,is_on)
         c.hotspot(key,(x,749,x+120,825),label)
@@ -60,7 +60,7 @@ def masthead(c, kicker, title, subtitle, *, bottom=205, back=None, active="home"
 def section(c, y, title, action=None, target=None):
     c.ar(367,y,title,17,C["ink"],True)
     if action:
-        c.ar(23,y+5,action,10,C["green"],True,anchor="lt")
+        c.ar(23,y+5,action,10,C.get("action_text",C["green"]),True,anchor="lt")
         if target:c.hotspot(target,(20,y-5,118,y+31),action)
 
 
@@ -130,13 +130,13 @@ def home():
     for y,icon,title,detail,bg,color,target in [
         (458,"shield","حماية الجهاز","لا توجد ملاحظات",C["mint"],C["green"],"device_protection"),
         (509,"lock","الخصوصية","إذن يحتاج مراجعة",C["coral_soft"],C["coral"],"privacy"),
-        (560,"wifi","الشبكة","لم تفحص بعد",C["cobalt_soft"],C["cobalt"],"network")]:
+        (560,"wifi","الشبكة","لم تفحص بعد",C["sky"],C["blue"],"network")]:
         icon_tile(c,314,y+6,icon,bg,color,35)
         c.ar(299,y+4,title,13,C["ink"],True)
         c.ar(299,y+28,detail,11,C["muted"])
         if y<560:c.line([(40,y+49),(350,y+49)],C["line"],1)
         c.hotspot(target,(22,y,368,y+51),title)
-    c.box((22,625,368,721),C["cobalt"],18)
+    c.box((22,625,368,721),C["garnet"],18)
     c.clipped_circles((22,625,368,721),18,[
         ((25,576,176,727),None,"#90A5F5",.8),
         ((50,601,150,701),None,"#90A5F5",.8),
@@ -144,7 +144,7 @@ def home():
     c.ar(344,640,"قبل أن تفتح رابطا",15,"#FFFFFF",True)
     c.ar(344,670,"افحصه هنا أولا.",12,"#DDE5FF")
     c.box((225,689,349,713),"#FFFFFF",8)
-    c.ar(337,691,"افحص الرابط",11,C["cobalt"],True)
+    c.ar(337,691,"افحص الرابط",11,C["garnet"],True)
     c.arrow(45,674,23,"#FFFFFF")
     c.hotspot("url_input",(22,625,368,721),"افحص الرابط")
     nav(c,"home")
@@ -155,10 +155,10 @@ def welcome():
     c=Canvas("welcome","أهلا بك","onboarding",tab="home")
     c.box((0,0,390,844),C["deep"])
     c.latin(25,12,"9:41",12,"#FFFFFF",True)
-    c.box((63,139,327,403),C["brand_soft"],62)
+    c.box((63,139,327,403),C["icon_bg"],62)
     c.clipped_circles((63,139,327,403),62,[((42,118,348,424),None,"#77B99C",1),((93,169,297,373),None,"#77B99C",1)])
-    c.latin(102,186,"›   ‹",103,C["lime"],True)
-    c.latin(104,449,"SecureX",42,"#FFFFFF",True)
+    c.brand_mark(63,139,264,C["gold"])
+    c.brand_wordmark(101,447,42,ink="#FFFFFF",accent=C["gold"])
     c.ar(345,523,"افهم هاتفك. وتصرّف بثقة.",24,"#FFFFFF",True)
     c.ar(345,572,"فحوص واضحة لروابطك ورسائلك وأمان جهازك.",12,"#BED8D0")
     button(c,676,"ابدأ الآن","setup",fill=C["lime"],fg=C["ink"],h=50)
