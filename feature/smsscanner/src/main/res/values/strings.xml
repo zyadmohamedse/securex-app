@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ar">
+    <string name="smsscanner_eyebrow">نص مريب</string>
+    <string name="smsscanner_title">افهم الرسالة قبل الرد</string>
+    <string name="smsscanner_subtitle">الصق نص الرسالة أو شاركه مع SecureX.</string>
+    <string name="smsscanner_planned">تحليل الرسائل المريبة بالعربية والإنجليزية: كشف الضغط الزمني وطلب البيانات والروابط المضمّنة، دون قراءة صندوق رسائلك.</string>
+</resources>

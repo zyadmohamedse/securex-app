@@ -1,0 +1,167 @@
+package com.securex.core.designsystem.component
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.theme.MinTouchTarget
+import com.securex.core.designsystem.theme.SecureXShapes
+import com.securex.core.designsystem.theme.SecureXSpacing
+import com.securex.core.designsystem.theme.SecureXTheme
+
+/** The lime "lead card": the one current priority on a screen. */
+@Composable
+fun SecureXLeadCard(
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(SecureXShapes.hero)
+            .background(SecureXTheme.colors.lime)
+            .padding(SecureXSpacing.page),
+        verticalArrangement = Arrangement.spacedBy(SecureXSpacing.xs),
+        content = content,
+    )
+}
+
+/** A white rounded surface that groups rows, separated by thin dividers. */
+@Composable
+fun SecureXListGroup(
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(SecureXShapes.card)
+            .background(SecureXTheme.colors.paper)
+            .border(1.dp, SecureXTheme.colors.line, SecureXShapes.card),
+        content = content,
+    )
+}
+
+@Composable
+fun SecureXListDivider() {
+    HorizontalDivider(
+        modifier = Modifier.padding(horizontal = SecureXSpacing.md),
+        color = SecureXTheme.colors.line,
+    )
+}
+
+/**
+ * A full-width row: tinted icon chip, title, optional supporting text, and a forward chevron
+ * when it is clickable. In Arabic the whole row mirrors automatically.
+ */
+@Composable
+fun SecureXNavRow(
+    icon: Int,
+    title: String,
+    modifier: Modifier = Modifier,
+    supporting: String? = null,
+    tone: Tone = Tone.BRAND,
+    onClick: (() -> Unit)? = null,
+) {
+    val tones = tone.colors()
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = MinTouchTarget)
+            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
+            .padding(horizontal = SecureXSpacing.md, vertical = SecureXSpacing.sm),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(SecureXSpacing.sm),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(36.dp)
+                .clip(SecureXShapes.control)
+                .background(tones.container),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(painterResource(icon), contentDescription = null, tint = tones.accent, modifier = Modifier.size(20.dp))
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, color = SecureXTheme.colors.ink)
+            if (supporting != null) {
+                Text(supporting, style = MaterialTheme.typography.bodySmall, color = SecureXTheme.colors.muted)
+            }
+        }
+        if (onClick != null) {
+            Icon(
+                painterResource(SecureXIcons.ChevronForward),
+                contentDescription = null,
+                tint = SecureXTheme.colors.faint,
+                modifier = Modifier.size(18.dp),
+            )
+        }
+    }
+}
+
+/** A tinted information note: coverage limits, uncertainty, privacy explanations. */
+@Composable
+fun SecureXNote(
+    icon: Int,
+    title: String,
+    modifier: Modifier = Modifier,
+    body: String? = null,
+    tone: Tone = Tone.INFO,
+) {
+    val tones = tone.colors()
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(SecureXShapes.card)
+            .background(tones.container)
+            .padding(SecureXSpacing.md),
+        horizontalArrangement = Arrangement.spacedBy(SecureXSpacing.sm),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(32.dp)
+                .clip(SecureXShapes.control)
+                .background(SecureXTheme.colors.paper),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(painterResource(icon), contentDescription = null, tint = tones.accent, modifier = Modifier.size(18.dp))
+        }
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, color = SecureXTheme.colors.ink)
+            if (body != null) {
+                Text(body, style = MaterialTheme.typography.bodySmall, color = SecureXTheme.colors.muted)
+            }
+        }
+    }
+}
+
+/** Small uppercase-style section label above a group, e.g. "Other ways to check". */
+@Composable
+fun SecureXSectionTitle(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.titleMedium,
+        color = SecureXTheme.colors.ink,
+        modifier = modifier.padding(top = SecureXSpacing.md, bottom = SecureXSpacing.xs),
+    )
+}

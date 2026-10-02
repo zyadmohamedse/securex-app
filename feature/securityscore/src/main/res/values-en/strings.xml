@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="securityscore_eyebrow">Security health</string>
+    <string name="securityscore_title">Understand your phone’s result</string>
+    <string name="securityscore_subtitle">The result only reflects what was actually checked.</string>
+    <string name="securityscore_planned">Combines device protection, privacy, network and app trust findings. No score appears before the first check, and unchecked areas never count as safe.</string>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Placeholder screens -->
+    <string name="ui_placeholder_title">This feature is being built</string>
+    <string name="ui_placeholder_phase">Planned for phase %1$d of the roadmap.</string>
+    <string name="ui_placeholder_planned">What will it do?</string>
+
+    <!-- Verdicts. SecureX never promises absolute safety. -->
+    <string name="ui_verdict_no_significant_risk_title">No significant risk detected</string>
+    <string name="ui_verdict_no_significant_risk_body">No clear risk signals in what was checked. This is not a guarantee.</string>
+    <string name="ui_verdict_suspicious_title">Worth reviewing</string>
+    <string name="ui_verdict_suspicious_body">Some signals call for caution before you continue.</string>
+    <string name="ui_verdict_phishing_title">High-risk signal</string>
+    <string name="ui_verdict_phishing_body">Strong signs of phishing. Do not open the link or enter your details.</string>
+    <string name="ui_verdict_uncertain_title">Inconclusive result</string>
+    <string name="ui_verdict_uncertain_body">There is not enough evidence for a reliable conclusion.</string>
+
+    <string name="ui_confidence_label">Confidence: %1$s</string>
+    <string name="ui_confidence_low">low</string>
+    <string name="ui_confidence_medium">medium</string>
+    <string name="ui_confidence_high">high</string>
+
+    <string name="ui_section_why">Why this result?</string>
+    <string name="ui_section_next_step">Best next step</string>
+
+    <!-- Evidence -->
+    <string name="ui_evidence_development_placeholder_title">Development signal</string>
+    <string name="ui_evidence_development_placeholder_body">Produced by a development stub. The content was not actually analyzed.</string>
+
+    <!-- Recommended actions -->
+    <string name="ui_action_do_not_open">Do not open the link or enter any details.</string>
+    <string name="ui_action_verify_official">Open the service from its official app or known address instead of the link.</string>
+    <string name="ui_action_proceed_with_care">If you continue, do not enter passwords or payment details.</string>
+    <string name="ui_action_no_action_needed">No action needed beyond usual care.</string>
+
+    <!-- Honesty labels -->
+    <string name="ui_development_result_title">Development result — no real analysis</string>
+    <string name="ui_development_result_body">Detection models are not integrated yet. This result only tests the app.</string>
+    <string name="ui_analyzed_on_device">Analyzed on your device</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ar">
+    <string name="settings_tab">الإعدادات</string>
+    <string name="settings_eyebrow">التحكم والخصوصية</string>
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_subtitle">ما يبقى على جهازك، وكيف يعمل SecureX.</string>
+
+    <string name="settings_section_general">عام</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_appearance">المظهر</string>
+    <string name="settings_history">السجل المحلي</string>
+    <string name="settings_coming_phase_2">يتوفر في المرحلة 2</string>
+
+    <string name="settings_section_detection">عن الكشف</string>
+    <string name="settings_engine_title">محرك الكشف: تجريبي</string>
+    <string name="settings_engine_body">نماذج الذكاء الاصطناعي لم تُدمج بعد. النتائج الحالية للاختبار فقط وتظهر عليها علامة واضحة.</string>
+    <string name="settings_offline_title">يعمل دون اتصال</string>
+    <string name="settings_offline_body">لا يطلب التطبيق إذن الوصول إلى الإنترنت، فلا يمكنه إرسال بياناتك إلى أي مكان.</string>
+</resources>

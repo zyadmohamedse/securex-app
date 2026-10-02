@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ar">
+    <string name="wifianalyzer_eyebrow">الشبكة</string>
+    <string name="wifianalyzer_title">أمان الشبكة الحالية</string>
+    <string name="wifianalyzer_subtitle">افهم ما يمكن ملاحظته عن اتصالك.</string>
+    <string name="wifianalyzer_planned">يفحص نوع تشفير الشبكة المتصلة، ووجود بوابة دخول، وحالة الاتصال، ويوضح حدود ما يستطيع Android إظهاره.</string>
+</resources>

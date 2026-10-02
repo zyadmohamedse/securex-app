@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ar">
+    <string name="urlscanner_eyebrow">رابط أو عنوان</string>
+    <string name="urlscanner_title">افحص رابطاً قبل فتحه</string>
+    <string name="urlscanner_subtitle">الصقه هنا. لن نزوره أثناء التحليل.</string>
+    <string name="urlscanner_input_label">الرابط</string>
+    <string name="urlscanner_privacy_title">لن نفتح الرابط نيابة عنك.</string>
+    <string name="urlscanner_privacy_body">يُفحص الرابط على جهازك ولا يُرسل إلى أي خادم.</string>
+    <string name="urlscanner_analyze">حلّل الرابط</string>
+
+    <string name="urlscanner_error_empty">الصق رابطاً أولاً.</string>
+    <string name="urlscanner_error_not_a_url">هذا لا يبدو رابطاً صالحاً.</string>
+    <string name="urlscanner_error_unsupported_scheme">نفحص روابط الويب فقط (http و https).</string>
+    <string name="urlscanner_error_too_long">الرابط أطول من الحد المسموح.</string>
+    <string name="urlscanner_error_analysis_failed">تعذّر إكمال التحليل. حاول مرة أخرى.</string>
+</resources>

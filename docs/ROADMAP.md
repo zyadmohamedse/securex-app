@@ -4,8 +4,10 @@
 > **Phase 0.5 (Detection & Threat Specification)**. It turns those decisions into an ordered
 > build plan and pairs each build step with what you need to learn to defend it.
 >
-> Status: **Decisions D1–D7 approved (2026-10-02, all recommendations accepted). Waiting for Step 0
-> (Android Studio install) before Phase 1 implementation.**
+> Status: **Phase 1 implemented (2026-10-02): builds, 15/15 unit tests pass, lint clean. Waiting for
+> your review and teach-back (`docs/learning/phase-1-foundation.md`) before Phase 2.**
+> Decisions D1–D7 approved. The brand kit in `new designs/` makes Arabic the default language and
+> defines no dark palette yet, so Phase 1 is light-only (dark theme moves to Phase 2).
 >
 > Repository layout: this folder is the **app repo**. `SecureX-ML/` (inside this folder) is a
 > **separate git repo** for the Python model work and is ignored by the app repo's `.gitignore`.

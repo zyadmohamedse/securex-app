@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ar">
+    <string name="home_tab">الرئيسية</string>
+    <string name="home_eyebrow">مساحة الأمان</string>
+    <string name="home_title">أمان هاتفك، بصورة أوضح.</string>
+    <string name="home_subtitle">نشرح ما يحتاج انتباهك أولاً.</string>
+
+    <string name="home_status_label">الحالة الحالية</string>
+    <string name="home_status_title">لم يُفحص بعد</string>
+    <string name="home_status_body">ستظهر نتيجة هاتفك بعد أول فحص شامل. لن نعرض درجة قبل ذلك.</string>
+    <string name="home_status_action">عرض تفاصيل الأمان</string>
+
+    <string name="home_domains_title">نظرة على هاتفك</string>
+    <string name="home_domain_device">حماية الجهاز</string>
+    <string name="home_domain_privacy">الخصوصية</string>
+    <string name="home_domain_network">الشبكة</string>
+    <string name="home_domain_apps">ثقة التطبيقات</string>
+    <string name="home_not_checked">لم يُفحص بعد</string>
+
+    <string name="home_link_title">قبل أن تفتح رابطاً</string>
+    <string name="home_link_body">افحصه هنا أولاً.</string>
+    <string name="home_link_action">افحص الرابط</string>
+
+    <string name="home_guide_title">دليل الأمان</string>
+    <string name="home_guide_body">نصائح قصيرة تعمل دون إنترنت.</string>
+</resources>

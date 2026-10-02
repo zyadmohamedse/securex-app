@@ -1,0 +1,31 @@
+package com.securex.core.designsystem.icon
+
+import com.securex.core.designsystem.R
+
+/**
+ * The SecureX icon set: vector drawables generated from "new designs/assets/icons" by
+ * tools/svg_to_vector.py. Use with `Icon(painterResource(SecureXIcons.Link), ...)`.
+ */
+object SecureXIcons {
+    val Home = R.drawable.sx_ic_home
+    val Scan = R.drawable.sx_ic_scan
+    val Settings = R.drawable.sx_ic_settings
+    val Link = R.drawable.sx_ic_link
+    val Message = R.drawable.sx_ic_message
+    val Wifi = R.drawable.sx_ic_wifi
+    val Shield = R.drawable.sx_ic_shield
+    val Lock = R.drawable.sx_ic_lock
+    val Apps = R.drawable.sx_ic_apps
+    val Book = R.drawable.sx_ic_book
+    val Alert = R.drawable.sx_ic_alert
+    val Info = R.drawable.sx_ic_info
+    val Qr = R.drawable.sx_ic_qr
+    val Check = R.drawable.sx_ic_check
+    val Clock = R.drawable.sx_ic_clock
+    val Eye = R.drawable.sx_ic_eye
+
+    // Direction-aware: these flip automatically in Arabic (right-to-left).
+    val ChevronForward = R.drawable.sx_ic_chevron_forward
+    val ArrowBack = R.drawable.sx_ic_arrow_back
+    val ArrowForward = R.drawable.sx_ic_arrow_forward
+}

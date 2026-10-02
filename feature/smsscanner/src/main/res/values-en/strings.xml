@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smsscanner_eyebrow">Suspicious text</string>
+    <string name="smsscanner_title">Understand a message before replying</string>
+    <string name="smsscanner_subtitle">Paste the message text or share it with SecureX.</string>
+    <string name="smsscanner_planned">Analyzes suspicious messages in Arabic and English: urgency, data requests and embedded links, without reading your inbox.</string>
+</resources>

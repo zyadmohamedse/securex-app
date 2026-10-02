@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="analyze_tab">Analyze</string>
+    <string name="analyze_eyebrow">Checks</string>
+    <string name="analyze_title">Check before you open.</string>
+    <string name="analyze_subtitle">Choose the type of content. We never open it for you.</string>
+
+    <string name="analyze_link_title">Check a link</string>
+    <string name="analyze_link_body">Paste the link and see its signals.</string>
+    <string name="analyze_link_action">Check the link</string>
+
+    <string name="analyze_other_title">Other ways to check</string>
+    <string name="analyze_qr_title">QR code</string>
+    <string name="analyze_qr_soon">Coming soon, through the same link check</string>
+    <string name="analyze_sms_title">Suspicious message</string>
+    <string name="analyze_sms_body">Paste the text to analyze</string>
+    <string name="analyze_wifi_title">Wi-Fi network</string>
+    <string name="analyze_wifi_body">Understand your current connection</string>
+    <string name="analyze_apps_title">App permissions</string>
+    <string name="analyze_apps_body">Review app indicators</string>
+
+    <string name="analyze_privacy_title">Your privacy first</string>
+    <string name="analyze_privacy_body">These checks run on your device. Nothing is sent to the internet.</string>
+</resources>

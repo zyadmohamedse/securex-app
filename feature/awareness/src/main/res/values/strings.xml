@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ar">
+    <string name="awareness_eyebrow">تعلّم بخطوات صغيرة</string>
+    <string name="awareness_title">وعي يحمي قراراتك</string>
+    <string name="awareness_subtitle">نصائح قصيرة تعمل دون اتصال.</string>
+    <string name="awareness_planned">محتوى توعوي مدمج داخل التطبيق بالعربية والإنجليزية، يعمل دون إنترنت ولا يدّعي أنه أخبار مباشرة.</string>
+</resources>

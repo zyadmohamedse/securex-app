@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ar">
+    <string name="securityscore_eyebrow">تقييم الأمان</string>
+    <string name="securityscore_title">افهم نتيجة هاتفك</string>
+    <string name="securityscore_subtitle">النتيجة تعتمد على التغطية الفعلية فقط.</string>
+    <string name="securityscore_planned">يجمع نتائج حماية الجهاز والخصوصية والشبكة وثقة التطبيقات. لا تظهر أي درجة قبل أول فحص، ولا يُحتسب ما لم يُفحص كأنه آمن.</string>
+</resources>

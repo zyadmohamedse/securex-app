@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_tab">Home</string>
+    <string name="home_eyebrow">Security space</string>
+    <string name="home_title">Your phone\'s security, made clearer.</string>
+    <string name="home_subtitle">We explain what needs your attention first.</string>
+
+    <string name="home_status_label">Current status</string>
+    <string name="home_status_title">Not checked yet</string>
+    <string name="home_status_body">Your phone\'s result appears after the first full check. No score is shown before that.</string>
+    <string name="home_status_action">Show security details</string>
+
+    <string name="home_domains_title">Your phone at a glance</string>
+    <string name="home_domain_device">Device protection</string>
+    <string name="home_domain_privacy">Privacy</string>
+    <string name="home_domain_network">Network</string>
+    <string name="home_domain_apps">App trust</string>
+    <string name="home_not_checked">Not checked yet</string>
+
+    <string name="home_link_title">Before you open a link</string>
+    <string name="home_link_body">Check it here first.</string>
+    <string name="home_link_action">Check the link</string>
+
+    <string name="home_guide_title">Security guide</string>
+    <string name="home_guide_body">Short tips that work offline.</string>
+</resources>

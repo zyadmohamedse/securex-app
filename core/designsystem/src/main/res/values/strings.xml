@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Default language is Arabic (brand kit). English lives in values-en. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ar">
+    <string name="designsystem_back">رجوع</string>
+    <string name="designsystem_brand_name" translatable="false">SecureX</string>
+</resources>

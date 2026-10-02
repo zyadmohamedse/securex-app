@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Default language is Arabic (brand kit). English lives in values-en. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ar">
+    <!-- Placeholder screens -->
+    <string name="ui_placeholder_title">هذه الميزة قيد البناء</string>
+    <string name="ui_placeholder_phase">مخطط لها في المرحلة %1$d من خطة التطوير.</string>
+    <string name="ui_placeholder_planned">ما الذي ستفعله؟</string>
+
+    <!-- Verdicts. SecureX never promises absolute safety. -->
+    <string name="ui_verdict_no_significant_risk_title">لم نرصد خطراً واضحاً</string>
+    <string name="ui_verdict_no_significant_risk_body">لا توجد مؤشرات خطر واضحة فيما فُحص. هذا ليس ضماناً كاملاً.</string>
+    <string name="ui_verdict_suspicious_title">يستحق المراجعة</string>
+    <string name="ui_verdict_suspicious_body">ظهرت مؤشرات تستدعي الحذر قبل المتابعة.</string>
+    <string name="ui_verdict_phishing_title">إشارة خطر مرتفع</string>
+    <string name="ui_verdict_phishing_body">تظهر مؤشرات قوية على التصيّد. لا تفتح الرابط ولا تُدخل بياناتك.</string>
+    <string name="ui_verdict_uncertain_title">النتيجة غير حاسمة</string>
+    <string name="ui_verdict_uncertain_body">لا تتوفر أدلة كافية لترجيح نتيجة موثوقة.</string>
+
+    <string name="ui_confidence_label">درجة الثقة: %1$s</string>
+    <string name="ui_confidence_low">منخفضة</string>
+    <string name="ui_confidence_medium">متوسطة</string>
+    <string name="ui_confidence_high">مرتفعة</string>
+
+    <string name="ui_section_why">لماذا هذه النتيجة؟</string>
+    <string name="ui_section_next_step">الخطوة الأنسب</string>
+
+    <!-- Evidence -->
+    <string name="ui_evidence_development_placeholder_title">إشارة تجريبية</string>
+    <string name="ui_evidence_development_placeholder_body">أنتجها كاشف تجريبي، ولم يُحلَّل المحتوى فعلياً.</string>
+
+    <!-- Recommended actions -->
+    <string name="ui_action_do_not_open">لا تفتح الرابط ولا تُدخل أي بيانات.</string>
+    <string name="ui_action_verify_official">افتح الخدمة من تطبيقها الرسمي أو عنوانها المعروف بدلاً من الرابط.</string>
+    <string name="ui_action_proceed_with_care">إن تابعت، فلا تُدخل كلمات مرور أو بيانات دفع.</string>
+    <string name="ui_action_no_action_needed">لا يلزم إجراء، مع الحذر المعتاد.</string>
+
+    <!-- Honesty labels -->
+    <string name="ui_development_result_title">نتيجة تجريبية — لم يُجرَ تحليل حقيقي</string>
+    <string name="ui_development_result_body">نماذج الكشف لم تُدمج بعد. هذه النتيجة لاختبار التطبيق فقط.</string>
+    <string name="ui_analyzed_on_device">حُلِّل على جهازك</string>
+</resources>

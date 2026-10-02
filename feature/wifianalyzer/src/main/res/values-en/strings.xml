@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wifianalyzer_eyebrow">Network</string>
+    <string name="wifianalyzer_title">Current network security</string>
+    <string name="wifianalyzer_subtitle">Understand what can be observed about your connection.</string>
+    <string name="wifianalyzer_planned">Checks the connected network’s security type, captive portal and connection state, and explains what Android cannot show.</string>
+</resources>

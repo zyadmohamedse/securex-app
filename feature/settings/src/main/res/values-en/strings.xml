@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_tab">Settings</string>
+    <string name="settings_eyebrow">Control and privacy</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">What stays on your device, and how SecureX works.</string>
+
+    <string name="settings_section_general">General</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_history">Local history</string>
+    <string name="settings_coming_phase_2">Available in phase 2</string>
+
+    <string name="settings_section_detection">About detection</string>
+    <string name="settings_engine_title">Detection engine: development</string>
+    <string name="settings_engine_body">The AI models are not integrated yet. Current results are for testing only and are clearly labeled.</string>
+    <string name="settings_offline_title">Works offline</string>
+    <string name="settings_offline_body">The app does not request internet access, so it cannot send your data anywhere.</string>
+</resources>

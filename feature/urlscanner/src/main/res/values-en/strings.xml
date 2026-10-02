@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="urlscanner_eyebrow">Link or address</string>
+    <string name="urlscanner_title">Check a link before opening it</string>
+    <string name="urlscanner_subtitle">Paste it here. We do not visit it during analysis.</string>
+    <string name="urlscanner_input_label">Link</string>
+    <string name="urlscanner_privacy_title">We will not open the link for you.</string>
+    <string name="urlscanner_privacy_body">The link is checked on your device and never sent to a server.</string>
+    <string name="urlscanner_analyze">Analyze link</string>
+
+    <string name="urlscanner_error_empty">Paste a link first.</string>
+    <string name="urlscanner_error_not_a_url">This does not look like a valid link.</string>
+    <string name="urlscanner_error_unsupported_scheme">Only web links (http and https) can be checked.</string>
+    <string name="urlscanner_error_too_long">The link is longer than the allowed limit.</string>
+    <string name="urlscanner_error_analysis_failed">The analysis could not be completed. Try again.</string>
+</resources>
