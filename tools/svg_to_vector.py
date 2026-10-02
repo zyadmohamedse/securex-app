@@ -1,7 +1,7 @@
 import re, sys, pathlib
 SRC = pathlib.Path("new designs/assets/icons")
 OUT = pathlib.Path("core/designsystem/src/main/res/drawable")
-ICONS = ["home","scan","settings","link","message","wifi","shield","lock","apps","book","alert","info","qr","check","clock","eye"]
+ICONS = ["home","scan","settings","link","message","wifi","shield","lock","apps","book","alert","info","qr","check","clock","eye","globe","trash","help","camera","list"]
 
 def circle(cx, cy, r):
     return f"M{cx-r:g},{cy}a{r:g},{r:g} 0 1,0 {2*r:g},0a{r:g},{r:g} 0 1,0 {-2*r:g},0"

@@ -14,11 +14,14 @@ Source of truth: Phase 0 / Phase 0.5 planning PDFs, `docs/ROADMAP.md`, `docs/adr
 ```
 app ──► feature:* ──► core:ui ──► core:designsystem
  │          └──► core:domain ──► core:model        (pure Kotlin, no Android)
- └──► core:ml ──► core:domain                      (detector implementations; only module allowed an ML runtime)
+ ├──► core:ml ──► core:domain                      (detector implementations; only module allowed an ML runtime)
+ └──► core:data ──► core:domain                    (DataStore preferences, per-app language adapter)
+core:testing: shared fakes + MainDispatcherRule (testImplementation only)
 ```
 - `core:model`: shared vocabulary (RiskVerdict, Evidence, Verdict, Severity, Confidence, SecurityIssue …). Pure Kotlin.
 - `core:domain`: ports (`UrlThreatDetector`, `SmsThreatDetector`), use cases, policies. Pure Kotlin, no `android.*`.
 - `core:ml`: detector implementations + `di/DetectorModule` (the single swap point fake → real model).
+- `core:data`: storage/platform adapters implementing domain ports (`UserPreferencesRepository`, `AppLanguageController`).
 - `feature:*`: presentation only (Screen, ViewModel, UiState, navigation). Features never depend on each other
   or on `core:ml`; cross-feature navigation goes through callbacks wired in `app/.../SecureXNavHost.kt`.
 - New modules use the convention plugins in `build-logic/` (`securex.android.feature`, `securex.jvm.library`, …).
@@ -39,13 +42,20 @@ app ──► feature:* ──► core:ui ──► core:designsystem
 
 ## UI rules
 - Arabic is the default language (`values/`), English in `values-en/`. No hard-coded UI text. RTL must work.
+  Language switching uses AppCompat per-app locales (MainActivity is an AppCompatActivity).
+- Light and dark palettes (`LightSecureXColors` / `DarkSecureXColors`) share token names; use `on…` tokens for text on
+  colored surfaces and `…Text` status shades for text/icons (WCAG 4.5:1). Never hard-code colors in screens.
 - Use `core:designsystem` tokens and components (SecureXMasthead, SecureXLeadCard, SecureXNavRow, SecureXNote …).
 - No business or security logic in composables. Screens are stateless functions of a `UiState`.
+
+## Testing
+- ViewModel tests use `MainDispatcherRule` and fakes from `core:testing`; create the ViewModel inside the test (`by lazy`), after the rule.
+- CI (`.github/workflows/android.yml`) runs build, unit tests and lint on every push.
 
 ## Commands (Windows, Git Bash)
 ```bash
 export JAVA_HOME="/e/Android/Android Studio/jbr" GRADLE_USER_HOME="E:/Android/gradle-home"
 ./gradlew assembleDebug                 # build
-./gradlew testDebugUnitTest :core:domain:test   # unit tests
+./gradlew testDebugUnitTest :core:domain:test :core:model:test :core:testing:test   # unit tests
 ./gradlew lintDebug                     # Android lint
 ```

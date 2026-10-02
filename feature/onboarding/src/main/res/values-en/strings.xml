@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_title">Understand your phone. Act with confidence.</string>
+    <string name="welcome_body">Clear checks for your links, messages and device security.</string>
+    <string name="welcome_start">Get started</string>
+    <string name="welcome_footer">Runs on your device, and your data stays with you.</string>
+
+    <string name="setup_eyebrow">First step</string>
+    <string name="setup_title">Choose what to check</string>
+    <string name="setup_subtitle">You can change these choices later.</string>
+    <string name="setup_checks">Available checks</string>
+    <string name="setup_device">Device protection</string>
+    <string name="setup_device_body">Screen lock and updates. No permission needed.</string>
+    <string name="setup_network">Network</string>
+    <string name="setup_network_body">We may ask for a permission only when checking the network.</string>
+    <string name="setup_qr">QR code</string>
+    <string name="setup_qr_body">We ask for the camera only when scanning.</string>
+    <string name="setup_no_account_title">No account needed</string>
+    <string name="setup_no_account_body">Core checks run on your device without a connection.</string>
+    <string name="setup_continue">Continue to home</string>
+</resources>

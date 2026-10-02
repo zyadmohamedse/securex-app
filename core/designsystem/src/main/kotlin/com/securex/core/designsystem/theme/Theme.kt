@@ -1,43 +1,54 @@
 package com.securex.core.designsystem.theme
 
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 
-private val LocalSecureXColors = staticCompositionLocalOf { SecureXColors() }
+private val LocalSecureXColors = staticCompositionLocalOf { LightSecureXColors }
 
 /**
  * Wraps every screen. Provides Material 3 (mapped to SecureX tokens) plus the full SecureX
  * palette through [SecureXTheme.colors].
  *
- * Light only for now: the brand kit defines no dark palette yet (planned for Phase 2).
+ * [darkTheme] is decided by the app from the user's Appearance choice (device / light / dark).
  * Dynamic "Material You" color is intentionally off so the brand stays consistent.
  */
 @Composable
-fun SecureXTheme(content: @Composable () -> Unit) {
-    val colors = SecureXColors()
-    val scheme = lightColorScheme(
-        primary = colors.brand,
-        onPrimary = colors.paper,
-        secondary = colors.deep,
-        onSecondary = colors.onDeep,
-        tertiary = colors.garnet,
-        background = colors.canvas,
-        onBackground = colors.ink,
-        surface = colors.paper,
-        onSurface = colors.ink,
-        surfaceVariant = colors.canvas,
-        onSurfaceVariant = colors.muted,
-        outline = colors.line,
-        outlineVariant = colors.line,
-        error = colors.coralText,
-    )
+fun SecureXTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -> Unit,
+) {
+    val colors = if (darkTheme) DarkSecureXColors else LightSecureXColors
     CompositionLocalProvider(LocalSecureXColors provides colors) {
-        MaterialTheme(colorScheme = scheme, typography = SecureXTypography, content = content)
+        MaterialTheme(colorScheme = colors.toMaterial(), typography = SecureXTypography, content = content)
     }
+}
+
+private fun SecureXColors.toMaterial(): ColorScheme {
+    val base = if (isDark) darkColorScheme() else lightColorScheme()
+    return base.copy(
+        primary = brand,
+        onPrimary = onBrand,
+        secondary = deep,
+        onSecondary = onDeep,
+        tertiary = garnet,
+        onTertiary = onGarnet,
+        background = canvas,
+        onBackground = ink,
+        surface = paper,
+        onSurface = ink,
+        surfaceVariant = canvas,
+        onSurfaceVariant = muted,
+        outline = line,
+        outlineVariant = line,
+        error = coralText,
+    )
 }
 
 object SecureXTheme {

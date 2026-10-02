@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The SecureX "interrupted X" mark from "new designs/assets/logo/app-icon.svg" (gold). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="452"
+    android:viewportHeight="424">
+    <group android:translateX="-288" android:translateY="-300">
+        <path android:fillColor="#FFFFC629" android:pathData="M607,300L740,300L566,522L492,420Z" />
+        <path android:fillColor="#FFFFC629" android:pathData="M430,514L504,614L420,724L288,724Z" />
+        <path android:fillColor="#FFFFC629" android:pathData="M300,300L414,300L724,724L610,724Z" />
+    </group>
+</vector>

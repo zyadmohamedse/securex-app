@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ar">
+    <string name="onboarding_brand" translatable="false">SecureX</string>
+    <string name="welcome_title">افهم هاتفك. وتصرّف بثقة.</string>
+    <string name="welcome_body">فحوص واضحة لروابطك ورسائلك وأمان جهازك.</string>
+    <string name="welcome_start">ابدأ الآن</string>
+    <string name="welcome_footer">يعمل على جهازك، وبياناتك تبقى معك.</string>
+
+    <string name="setup_eyebrow">الخطوة الأولى</string>
+    <string name="setup_title">اختر ما تريد فحصه</string>
+    <string name="setup_subtitle">يمكنك تغيير هذه الخيارات لاحقاً.</string>
+    <string name="setup_checks">الفحوص المتاحة</string>
+    <string name="setup_device">حماية الجهاز</string>
+    <string name="setup_device_body">قفل الشاشة والتحديثات. لا تحتاج إذناً.</string>
+    <string name="setup_network">الشبكة</string>
+    <string name="setup_network_body">قد نطلب إذناً عند فحص الشبكة فقط.</string>
+    <string name="setup_qr">رمز الاستجابة السريعة</string>
+    <string name="setup_qr_body">نطلب الكاميرا عند المسح فقط.</string>
+    <string name="setup_no_account_title">لا حساب مطلوب</string>
+    <string name="setup_no_account_body">الفحوص الأساسية تعمل على جهازك دون اتصال.</string>
+    <string name="setup_continue">متابعة إلى الرئيسية</string>
+</resources>

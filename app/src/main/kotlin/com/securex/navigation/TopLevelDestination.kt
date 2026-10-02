@@ -3,11 +3,10 @@ package com.securex.navigation
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.navigation.NavController
-import androidx.navigation.NavGraph.Companion.findStartDestination
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.feature.analyze.AnalyzeDestination
 import com.securex.feature.home.HomeDestination
-import com.securex.feature.settings.SettingsDestination
+import com.securex.feature.settings.navigation.SettingsDestination
 import com.securex.feature.analyze.R as AnalyzeR
 import com.securex.feature.home.R as HomeR
 import com.securex.feature.settings.R as SettingsR
@@ -29,7 +28,8 @@ enum class TopLevelDestination(
  */
 fun NavController.navigateToTopLevel(destination: TopLevelDestination) {
     navigate(destination.route) {
-        popUpTo(graph.findStartDestination().id) { saveState = true }
+        // Home is the root of the app once onboarding is done.
+        popUpTo<HomeDestination> { saveState = true }
         launchSingleTop = true
         restoreState = true
     }

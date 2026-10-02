@@ -69,9 +69,9 @@ internal fun AnalyzeScreen(
             verticalArrangement = Arrangement.spacedBy(SecureXSpacing.sm),
         ) {
             SecureXLeadCard {
-                Text(stringResource(R.string.analyze_link_title), style = MaterialTheme.typography.headlineSmall, color = colors.ink)
-                Text(stringResource(R.string.analyze_link_body), style = MaterialTheme.typography.bodyMedium, color = colors.ink)
-                SecureXPrimaryButton(stringResource(R.string.analyze_link_action), onClick = onOpenUrlScanner, containerColor = colors.deep)
+                Text(stringResource(R.string.analyze_link_title), style = MaterialTheme.typography.headlineSmall, color = colors.onGold)
+                Text(stringResource(R.string.analyze_link_body), style = MaterialTheme.typography.bodyMedium, color = colors.onGold)
+                SecureXPrimaryButton(stringResource(R.string.analyze_link_action), onClick = onOpenUrlScanner, containerColor = colors.deep, contentColor = colors.onDeep)
             }
 
             SecureXSectionTitle(stringResource(R.string.analyze_other_title))

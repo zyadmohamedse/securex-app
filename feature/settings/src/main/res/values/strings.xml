@@ -1,19 +1,113 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ar">
+    <!-- Settings tab -->
     <string name="settings_tab">الإعدادات</string>
-    <string name="settings_eyebrow">التحكم والخصوصية</string>
-    <string name="settings_title">الإعدادات</string>
-    <string name="settings_subtitle">ما يبقى على جهازك، وكيف يعمل SecureX.</string>
-
-    <string name="settings_section_general">عام</string>
+    <string name="settings_eyebrow">تفضيلاتك</string>
+    <string name="settings_title">إعداداتك، بوضوح.</string>
+    <string name="settings_subtitle">اللغة والمظهر والبيانات والحماية تحت سيطرتك.</string>
+    <string name="settings_section_appearance">اللغة والمظهر</string>
     <string name="settings_language">اللغة</string>
     <string name="settings_appearance">المظهر</string>
+    <string name="settings_section_privacy">الخصوصية والبيانات</string>
     <string name="settings_history">السجل المحلي</string>
-    <string name="settings_coming_phase_2">يتوفر في المرحلة 2</string>
-
-    <string name="settings_section_detection">عن الكشف</string>
+    <string name="settings_history_body">نتائج محفوظة على جهازك فقط</string>
+    <string name="settings_data_controls">التحكم في البيانات</string>
+    <string name="settings_data_controls_body">ما نحفظه وما لا نحفظه أبداً</string>
+    <string name="settings_section_about">عن الحماية</string>
+    <string name="settings_capabilities">الأذونات والقدرات</string>
+    <string name="settings_capabilities_body">ما الذي يستطيع SecureX فحصه؟</string>
+    <string name="settings_about">كيف يعمل SecureX</string>
+    <string name="settings_about_body">النتائج وحدودها</string>
     <string name="settings_engine_title">محرك الكشف: تجريبي</string>
     <string name="settings_engine_body">نماذج الذكاء الاصطناعي لم تُدمج بعد. النتائج الحالية للاختبار فقط وتظهر عليها علامة واضحة.</string>
     <string name="settings_offline_title">يعمل دون اتصال</string>
     <string name="settings_offline_body">لا يطلب التطبيق إذن الوصول إلى الإنترنت، فلا يمكنه إرسال بياناتك إلى أي مكان.</string>
+    <!-- Language names are shown in their own script in every locale. -->
+    <string name="settings_language_arabic" translatable="false">العربية</string>
+    <string name="settings_language_english" translatable="false">English</string>
+    <string name="settings_theme_system">حسب الجهاز</string>
+    <string name="settings_theme_light">فاتح</string>
+    <string name="settings_theme_dark">داكن</string>
+    <string name="settings_back_to_settings">العودة إلى الإعدادات</string>
+
+    <!-- Language -->
+    <string name="language_eyebrow">لغة التطبيق</string>
+    <string name="language_title">اختر لغتك</string>
+    <string name="language_subtitle">العربية هي اللغة الافتراضية.</string>
+    <string name="language_available">اللغات المتاحة</string>
+    <string name="language_arabic_body">اتجاه من اليمين إلى اليسار</string>
+    <string name="language_english_body">اتجاه من اليسار إلى اليمين</string>
+    <string name="language_note_title">تصميم بلغتين</string>
+    <string name="language_note_body">النصوص والأيقونات والاتجاهات تتكيّف مع اللغة. يمكنك أيضاً تغييرها من إعدادات أندرويد.</string>
+
+    <!-- Appearance -->
+    <string name="appearance_eyebrow">شكل التطبيق</string>
+    <string name="appearance_title">المظهر المريح لك</string>
+    <string name="appearance_subtitle">الألوان واضحة في الوضعين.</string>
+    <string name="appearance_choose">اختر المظهر</string>
+    <string name="appearance_system_body">يتبع إعدادات أندرويد</string>
+    <string name="appearance_light_body">خلفيات هادئة ونص داكن</string>
+    <string name="appearance_dark_body">سطوح داكنة وتباين واضح</string>
+    <string name="appearance_accessibility_title">إمكانية الوصول</string>
+    <string name="appearance_accessibility_body">راجع التباين وحجم الخط من إعدادات جهازك؛ يتبعها التطبيق تلقائياً.</string>
+
+    <!-- Capabilities -->
+    <string name="capabilities_eyebrow">بشفافية</string>
+    <string name="capabilities_title">ما الذي يستطيع فحصه؟</string>
+    <string name="capabilities_subtitle">تختلف الرؤية حسب إصدار أندرويد وأذوناته.</string>
+    <string name="capabilities_when_needed">الأذونات عند الحاجة فقط</string>
+    <string name="capabilities_camera">الكاميرا</string>
+    <string name="capabilities_camera_body">لمسح رمز الاستجابة السريعة فقط. لم تُطلب بعد.</string>
+    <string name="capabilities_network">الشبكة</string>
+    <string name="capabilities_network_body">قد نحتاج إذناً لقراءة تفاصيل الشبكة الحالية. لم يُطلب بعد.</string>
+    <string name="capabilities_apps">التطبيقات الظاهرة</string>
+    <string name="capabilities_apps_body">قد يحدّ أندرويد مما يمكن رؤيته من تطبيقات. لم يُطلب بعد.</string>
+    <string name="capabilities_never">ما لا نطلبه</string>
+    <string name="capabilities_never_sms">قراءة رسائلك تلقائياً</string>
+    <string name="capabilities_never_sms_body">نحلل فقط النص الذي تلصقه أو تشاركه معنا.</string>
+    <string name="capabilities_never_internet">الإنترنت للفحص الأساسي</string>
+    <string name="capabilities_never_internet_body">فحوص SecureX الأساسية تعمل على جهازك دون اتصال.</string>
+
+    <!-- About -->
+    <string name="about_eyebrow">شرح مبسّط</string>
+    <string name="about_title">النتيجة ومعناها</string>
+    <string name="about_subtitle">نعرض الأدلة والحدود والخطوة التالية.</string>
+    <string name="about_rule_label">القاعدة الأساسية</string>
+    <string name="about_rule">لا يوجد فحص يضمن الأمان المطلق.</string>
+    <string name="about_sources">من أين تأتي النتيجة؟</string>
+    <string name="about_source_link">إشارات الرابط</string>
+    <string name="about_source_link_body">بنية الرابط ومؤشرات منفصلة</string>
+    <string name="about_source_message">إشارات الرسالة</string>
+    <string name="about_source_message_body">أساليب ضغط وروابط مضمّنة</string>
+    <string name="about_source_device">حالة الجهاز</string>
+    <string name="about_source_device_body">حقائق يكشفها أندرويد</string>
+    <string name="about_uncertain_title">متى نتوقف عن الجزم؟</string>
+    <string name="about_uncertain_body">عند نقص الأدلة نعرض نتيجة غير حاسمة بدلاً من التخمين.</string>
+
+    <!-- History -->
+    <string name="history_eyebrow">محفوظ على جهازك</string>
+    <string name="history_title">سجلّك المحلي</string>
+    <string name="history_subtitle">ملخصات فقط، دون محتوى الرسائل.</string>
+    <string name="history_empty_title">لا يوجد سجل بعد</string>
+    <string name="history_empty_body">لا يحفظ التطبيق أي نتائج حالياً. سيظهر هنا ملخص لكل فحص بعد إضافة السجل في المرحلة 3.</string>
+    <string name="history_minimal_title">نحفظ أقل قدر ممكن</string>
+    <string name="history_minimal_body">لن نحفظ نصوص الرسائل أو الروابط كاملة.</string>
+
+    <!-- Data controls -->
+    <string name="data_eyebrow">خصوصيتك</string>
+    <string name="data_title">بياناتك ملكك</string>
+    <string name="data_subtitle">اختر ما تريد الاحتفاظ به محلياً.</string>
+    <string name="data_on_device_title">على جهازك فقط</string>
+    <string name="data_on_device_body">لا يحتاج الفحص الأساسي إلى حساب، ولا تُنسخ بيانات التطبيق احتياطياً.</string>
+    <string name="data_stored">البيانات المحفوظة</string>
+    <string name="data_results">سجل النتائج</string>
+    <string name="data_results_body">لا شيء محفوظ حالياً</string>
+    <string name="data_messages">نصوص الرسائل</string>
+    <string name="data_messages_body">لا تُحفظ أبداً</string>
+    <string name="data_links">الروابط الحساسة</string>
+    <string name="data_links_body">لا تُحفظ كاملة أبداً</string>
+    <string name="data_preferences">التفضيلات</string>
+    <string name="data_preferences_body">اللغة والمظهر فقط</string>
+    <string name="data_delete_title">حذف السجل</string>
+    <string name="data_delete_body">سيتوفر زر الحذف مع تأكيد واضح عندما يبدأ التطبيق في حفظ السجل.</string>
 </resources>

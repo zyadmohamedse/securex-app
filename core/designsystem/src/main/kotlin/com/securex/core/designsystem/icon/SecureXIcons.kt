@@ -23,6 +23,16 @@ object SecureXIcons {
     val Check = R.drawable.sx_ic_check
     val Clock = R.drawable.sx_ic_clock
     val Eye = R.drawable.sx_ic_eye
+    val Globe = R.drawable.sx_ic_globe
+    val Trash = R.drawable.sx_ic_trash
+    val Help = R.drawable.sx_ic_help
+    val Camera = R.drawable.sx_ic_camera
+    val List = R.drawable.sx_ic_list
+    val Sun = R.drawable.sx_ic_sun
+    val Moon = R.drawable.sx_ic_moon
+
+    /** The gold brand mark (not tinted). */
+    val BrandMark = R.drawable.sx_brand_mark
 
     // Direction-aware: these flip automatically in Arabic (right-to-left).
     val ChevronForward = R.drawable.sx_ic_chevron_forward

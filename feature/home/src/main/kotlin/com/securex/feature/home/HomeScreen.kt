@@ -77,13 +77,14 @@ internal fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(SecureXSpacing.sm),
         ) {
             SecureXLeadCard {
-                Text(stringResource(R.string.home_status_label), style = MaterialTheme.typography.labelMedium, color = colors.brand)
-                Text(stringResource(R.string.home_status_title), style = MaterialTheme.typography.headlineSmall, color = colors.ink)
-                Text(stringResource(R.string.home_status_body), style = MaterialTheme.typography.bodyMedium, color = colors.ink)
+                Text(stringResource(R.string.home_status_label), style = MaterialTheme.typography.labelMedium, color = colors.onGold)
+                Text(stringResource(R.string.home_status_title), style = MaterialTheme.typography.headlineSmall, color = colors.onGold)
+                Text(stringResource(R.string.home_status_body), style = MaterialTheme.typography.bodyMedium, color = colors.onGold)
                 SecureXPrimaryButton(
                     text = stringResource(R.string.home_status_action),
                     onClick = onOpenSecurityScore,
                     containerColor = colors.deep,
+                    contentColor = colors.onDeep,
                 )
             }
 
@@ -107,9 +108,9 @@ internal fun HomeScreen(
                     .padding(SecureXSpacing.page),
                 verticalArrangement = Arrangement.spacedBy(SecureXSpacing.xs),
             ) {
-                Text(stringResource(R.string.home_link_title), style = MaterialTheme.typography.titleMedium, color = colors.paper)
-                Text(stringResource(R.string.home_link_body), style = MaterialTheme.typography.bodyMedium, color = colors.paper)
-                SecureXPrimaryButton(stringResource(R.string.home_link_action), onClick = onOpenUrlScanner, containerColor = colors.deep)
+                Text(stringResource(R.string.home_link_title), style = MaterialTheme.typography.titleMedium, color = colors.onGarnet)
+                Text(stringResource(R.string.home_link_body), style = MaterialTheme.typography.bodyMedium, color = colors.onGarnet)
+                SecureXPrimaryButton(stringResource(R.string.home_link_action), onClick = onOpenUrlScanner, containerColor = colors.deep, contentColor = colors.onDeep)
             }
 
             SecureXListGroup {

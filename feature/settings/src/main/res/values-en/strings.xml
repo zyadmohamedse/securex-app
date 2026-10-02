@@ -1,19 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Settings tab -->
     <string name="settings_tab">Settings</string>
-    <string name="settings_eyebrow">Control and privacy</string>
-    <string name="settings_title">Settings</string>
-    <string name="settings_subtitle">What stays on your device, and how SecureX works.</string>
-
-    <string name="settings_section_general">General</string>
+    <string name="settings_eyebrow">Your preferences</string>
+    <string name="settings_title">Your settings, clearly.</string>
+    <string name="settings_subtitle">Language, appearance, data and protection under your control.</string>
+    <string name="settings_section_appearance">Language and appearance</string>
     <string name="settings_language">Language</string>
     <string name="settings_appearance">Appearance</string>
+    <string name="settings_section_privacy">Privacy and data</string>
     <string name="settings_history">Local history</string>
-    <string name="settings_coming_phase_2">Available in phase 2</string>
-
-    <string name="settings_section_detection">About detection</string>
+    <string name="settings_history_body">Results kept on your device only</string>
+    <string name="settings_data_controls">Data controls</string>
+    <string name="settings_data_controls_body">What we keep, and what we never keep</string>
+    <string name="settings_section_about">About protection</string>
+    <string name="settings_capabilities">Permissions and capabilities</string>
+    <string name="settings_capabilities_body">What can SecureX check?</string>
+    <string name="settings_about">How SecureX works</string>
+    <string name="settings_about_body">Results and their limits</string>
     <string name="settings_engine_title">Detection engine: development</string>
     <string name="settings_engine_body">The AI models are not integrated yet. Current results are for testing only and are clearly labeled.</string>
     <string name="settings_offline_title">Works offline</string>
     <string name="settings_offline_body">The app does not request internet access, so it cannot send your data anywhere.</string>
+    <string name="settings_theme_system">Follow device</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_back_to_settings">Back to settings</string>
+
+    <!-- Language -->
+    <string name="language_eyebrow">App language</string>
+    <string name="language_title">Choose your language</string>
+    <string name="language_subtitle">Arabic is the default language.</string>
+    <string name="language_available">Available languages</string>
+    <string name="language_arabic_body">Right-to-left layout</string>
+    <string name="language_english_body">Left-to-right layout</string>
+    <string name="language_note_title">Designed in two languages</string>
+    <string name="language_note_body">Text, icons and direction adapt to the language. You can also change it in Android settings.</string>
+
+    <!-- Appearance -->
+    <string name="appearance_eyebrow">App appearance</string>
+    <string name="appearance_title">The look that suits you</string>
+    <string name="appearance_subtitle">Colors stay clear in both modes.</string>
+    <string name="appearance_choose">Choose an appearance</string>
+    <string name="appearance_system_body">Follows your Android setting</string>
+    <string name="appearance_light_body">Calm backgrounds and dark text</string>
+    <string name="appearance_dark_body">Dark surfaces with clear contrast</string>
+    <string name="appearance_accessibility_title">Accessibility</string>
+    <string name="appearance_accessibility_body">Contrast and font size follow your device settings automatically.</string>
+
+    <!-- Capabilities -->
+    <string name="capabilities_eyebrow">Transparency</string>
+    <string name="capabilities_title">What can it check?</string>
+    <string name="capabilities_subtitle">What is visible depends on your Android version and permissions.</string>
+    <string name="capabilities_when_needed">Permissions only when needed</string>
+    <string name="capabilities_camera">Camera</string>
+    <string name="capabilities_camera_body">Only to scan QR codes. Not requested yet.</string>
+    <string name="capabilities_network">Network</string>
+    <string name="capabilities_network_body">May be needed to read details of the current network. Not requested yet.</string>
+    <string name="capabilities_apps">Visible apps</string>
+    <string name="capabilities_apps_body">Android may limit which apps are visible. Not requested yet.</string>
+    <string name="capabilities_never">What we never request</string>
+    <string name="capabilities_never_sms">Reading your messages automatically</string>
+    <string name="capabilities_never_sms_body">We only analyze text you paste or share with us.</string>
+    <string name="capabilities_never_internet">Internet for core checks</string>
+    <string name="capabilities_never_internet_body">SecureX core checks run on your device without a connection.</string>
+
+    <!-- About -->
+    <string name="about_eyebrow">In plain words</string>
+    <string name="about_title">Results and what they mean</string>
+    <string name="about_subtitle">We show the evidence, the limits and the next step.</string>
+    <string name="about_rule_label">The basic rule</string>
+    <string name="about_rule">No check can guarantee absolute safety.</string>
+    <string name="about_sources">Where does a result come from?</string>
+    <string name="about_source_link">Link signals</string>
+    <string name="about_source_link_body">Link structure and separate indicators</string>
+    <string name="about_source_message">Message signals</string>
+    <string name="about_source_message_body">Pressure tactics and embedded links</string>
+    <string name="about_source_device">Device state</string>
+    <string name="about_source_device_body">Facts Android reveals</string>
+    <string name="about_uncertain_title">When do we stop short of a verdict?</string>
+    <string name="about_uncertain_body">When evidence is missing, we show an inconclusive result instead of guessing.</string>
+
+    <!-- History -->
+    <string name="history_eyebrow">Stored on your device</string>
+    <string name="history_title">Your local history</string>
+    <string name="history_subtitle">Summaries only, never message content.</string>
+    <string name="history_empty_title">No history yet</string>
+    <string name="history_empty_body">The app does not save any results yet. A summary of each check will appear here once history is added in phase 3.</string>
+    <string name="history_minimal_title">We keep as little as possible</string>
+    <string name="history_minimal_body">Message texts and full links are never saved.</string>
+
+    <!-- Data controls -->
+    <string name="data_eyebrow">Your privacy</string>
+    <string name="data_title">Your data is yours</string>
+    <string name="data_subtitle">Choose what to keep locally.</string>
+    <string name="data_on_device_title">On your device only</string>
+    <string name="data_on_device_body">Core checks need no account, and app data is never backed up.</string>
+    <string name="data_stored">Stored data</string>
+    <string name="data_results">Result history</string>
+    <string name="data_results_body">Nothing stored yet</string>
+    <string name="data_messages">Message texts</string>
+    <string name="data_messages_body">Never stored</string>
+    <string name="data_links">Sensitive links</string>
+    <string name="data_links_body">Never stored in full</string>
+    <string name="data_preferences">Preferences</string>
+    <string name="data_preferences_body">Language and appearance only</string>
+    <string name="data_delete_title">Deleting history</string>
+    <string name="data_delete_body">A delete button with a clear confirmation will appear once the app starts saving history.</string>
 </resources>

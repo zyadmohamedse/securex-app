@@ -4,8 +4,8 @@
 > **Phase 0.5 (Detection & Threat Specification)**. It turns those decisions into an ordered
 > build plan and pairs each build step with what you need to learn to defend it.
 >
-> Status: **Phase 1 implemented (2026-10-02): builds, 15/15 unit tests pass, lint clean. Waiting for
-> your review and teach-back (`docs/learning/phase-1-foundation.md`) before Phase 2.**
+> Status: **Phase 2 implemented (2026-10-02).** Phase 1 and Phase 2 homework (teach-back + exercises)
+> are open in `docs/learning/`. Palette updated to "Black Gold + Garnet" with accessible text shades.
 > Decisions D1–D7 approved. The brand kit in `new designs/` makes Arabic the default language and
 > defines no dark palette yet, so Phase 1 is light-only (dark theme moves to Phase 2).
 >
@@ -86,10 +86,10 @@ fake today, a LiteRT model tomorrow. Screens only talk to the brain.
 
 | Module | Arrives in | Purpose |
 |---|---|---|
-| `core:data` | Phase 2 (DataStore) / Phase 3 (Room) | Persistence. |
-| `core:security` | Phase 2 | Redaction and the logging policy. |
+| `core:data` | Phase 2 ✅ (DataStore) / Phase 3 (Room) | Persistence. |
+| `core:security` | Phase 3 (moved from 2) | Redaction and the logging policy. |
 | `core:common` | Phase 3 | Dispatchers, shared utilities. |
-| `core:testing` | Phase 3 | Shared fakes and fixtures. |
+| `core:testing` | Phase 2 ✅ | Shared fakes and fixtures. |
 
 **Dependency graph** (the compiler enforces it):
 
@@ -186,7 +186,11 @@ Each phase lists what gets built, which Phase 0/0.5 decisions it implements, wha
 * **Done when:** `assembleDebug`, `test` and `lint` all pass, the app runs on your phone, and you can
   explain the URL flow end to end.
 
-### Phase 2: Platform foundation (design, language, settings)
+### Phase 2: Platform foundation (design, language, settings) ✅ done 2026-10-02
+
+> **As built:** onboarding, Settings with six sub-screens, DataStore, per-app language, light/dark
+> theme, splash, CI. **Moved:** `core:security` → Phase 3 (nothing sensitive stored yet);
+> ktlint/detekt → Phase 9. See ADR-0004.
 
 * **Build:**
   * A design-system pass based on the concepts: type scale, bundled fonts with Arabic support, signal colors and components.
@@ -220,6 +224,8 @@ Each phase lists what gets built, which Phase 0/0.5 decisions it implements, wha
   * The QR decoder choice gets its own ADR: ZXing or ML Kit bundled, a privacy and size trade-off.
   * Non-URL QR content reported honestly (U-13).
   * Optional redacted history in Room that respects U-12 (no raw query strings or tokens).
+  * `core:security` (redaction, logging policy), moved here from Phase 2.
+  * History, Data controls and "Clear history" (with confirmation) become real.
 * **You learn:** URL anatomy and phishing techniques, homoglyph attacks, intents and exported
   components, CameraX, Room basics, and testing a policy.
 

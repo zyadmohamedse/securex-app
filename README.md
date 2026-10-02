@@ -8,7 +8,7 @@ Privacy-first, offline-first Android security-health companion (graduation proje
 
 | | |
 |---|---|
-| Status | Phase 1 (foundation) complete. ML models are integrated later behind detector interfaces. |
+| Status | Phase 2 (platform: onboarding, settings, language, dark mode, CI) complete. ML models are integrated later behind detector interfaces. |
 | Stack | Kotlin · Jetpack Compose · Material 3 · MVVM · Clean Architecture · Hilt · Navigation Compose · Coroutines/Flow |
 | Plan | [docs/ROADMAP.md](docs/ROADMAP.md) |
 | Architecture decisions | [docs/adr/](docs/adr/) |

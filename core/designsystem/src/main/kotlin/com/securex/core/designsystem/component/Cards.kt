@@ -3,6 +3,7 @@ package com.securex.core.designsystem.component
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -164,4 +165,62 @@ fun SecureXSectionTitle(text: String, modifier: Modifier = Modifier) {
         color = SecureXTheme.colors.ink,
         modifier = modifier.padding(top = SecureXSpacing.md, bottom = SecureXSpacing.xs),
     )
+}
+
+/**
+ * One option in a single-choice list (Language, Appearance). The selected card gets a colored
+ * border and a check mark; screen readers announce it as a selected radio button.
+ */
+@Composable
+fun SecureXChoiceCard(
+    icon: Int,
+    title: String,
+    selected: Boolean,
+    onSelect: () -> Unit,
+    modifier: Modifier = Modifier,
+    supporting: String? = null,
+    tone: Tone = Tone.NEUTRAL,
+) {
+    val colors = SecureXTheme.colors
+    val tones = tone.colors()
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(SecureXShapes.card)
+            .background(colors.paper)
+            .border(
+                width = if (selected) 2.dp else 1.dp,
+                color = if (selected) colors.greenText else colors.line,
+                shape = SecureXShapes.card,
+            )
+            .selectable(selected = selected, onClick = onSelect, role = Role.RadioButton)
+            .heightIn(min = MinTouchTarget)
+            .padding(SecureXSpacing.md),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(SecureXSpacing.sm),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .clip(SecureXShapes.control)
+                .background(tones.container),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(painterResource(icon), contentDescription = null, tint = tones.accent, modifier = Modifier.size(20.dp))
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, color = colors.ink)
+            if (supporting != null) {
+                Text(supporting, style = MaterialTheme.typography.bodySmall, color = colors.muted)
+            }
+        }
+        if (selected) {
+            Icon(
+                painterResource(SecureXIcons.Check),
+                contentDescription = null,
+                tint = colors.greenText,
+                modifier = Modifier.size(22.dp),
+            )
+        }
+    }
 }

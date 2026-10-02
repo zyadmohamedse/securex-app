@@ -22,7 +22,10 @@ import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXSpacing
 import com.securex.core.designsystem.theme.SecureXTheme
 
-/** The main "next step" button: dark, full width, label plus a direction-aware arrow. */
+/**
+ * The main "next step" button: full width, label plus a direction-aware arrow.
+ * Pass a matching pair: e.g. `containerColor = deep, contentColor = onDeep`.
+ */
 @Composable
 fun SecureXPrimaryButton(
     text: String,
@@ -30,6 +33,7 @@ fun SecureXPrimaryButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     containerColor: Color = SecureXTheme.colors.brand,
+    contentColor: Color = SecureXTheme.colors.onBrand,
 ) {
     Button(
         onClick = onClick,
@@ -37,7 +41,7 @@ fun SecureXPrimaryButton(
         shape = SecureXShapes.control,
         colors = ButtonDefaults.buttonColors(
             containerColor = containerColor,
-            contentColor = SecureXTheme.colors.paper,
+            contentColor = contentColor,
             disabledContainerColor = SecureXTheme.colors.line,
             disabledContentColor = SecureXTheme.colors.muted,
         ),
