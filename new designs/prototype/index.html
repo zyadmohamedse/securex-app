@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F3038">
+  <title>SecureX · النموذج التفاعلي</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <header class="brand"><span class="brand-word">Secure<span>X</span></span><img class="brand-mark" src="../assets/logo/app-icon-1024.png" alt="SecureX"></header>
+      <p class="eyebrow">النموذج التفاعلي · ٣٦ شاشة</p>
+      <h1>استكشف التطبيق كاملاً</h1>
+      <p class="intro">اضغط داخل شاشة الهاتف للتنقل كما لو كان التطبيق يعمل. يمكنك أيضاً اختيار صفحة من القائمة.</p>
+      <label class="search-label" for="screen-search">ابحث عن شاشة</label>
+      <input id="screen-search" type="search" placeholder="مثلاً: الأذونات أو الفحص" autocomplete="off">
+      <nav id="screen-list" aria-label="فهرس الشاشات"></nav>
+      <p class="prototype-note">البيانات في هذه الشاشات أمثلة للتصميم. حالة الأمان الفعلية تعتمد على فحص الجهاز وإذن المستخدم.</p>
+    </aside>
+    <main class="stage">
+      <div class="toolbar">
+        <div><span class="eyebrow" id="screen-category"></span><h2 id="screen-title"></h2></div>
+        <div class="toolbar-actions">
+          <button id="back-button" type="button" title="العودة إلى الشاشة السابقة">عودة <span aria-hidden="true">←</span></button>
+          <label class="toggle"><input id="show-hotspots" type="checkbox"><span>إظهار مناطق الضغط</span></label>
+        </div>
+      </div>
+      <div class="phone-wrap"><div class="phone" id="phone"><img id="screen-image" alt=""><div id="hotspot-layer" class="hotspot-layer"></div></div></div>
+      <div class="routes"><span>انتقل من هنا:</span><div id="route-links"></div></div>
+    </main>
+  </div>
+  <script src="screens.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

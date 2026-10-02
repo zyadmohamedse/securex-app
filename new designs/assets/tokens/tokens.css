@@ -1,0 +1,28 @@
+:root {
+  --sx-canvas: #F5F7F3;
+  --sx-paper: #FFFFFF;
+  --sx-ink: #112F36;
+  --sx-deep: #0F3038;
+  --sx-brand: #145A47;
+  --sx-brand-soft: #205B54;
+  --sx-lime: #D4FA67;
+  --sx-mint: #D9F4E8;
+  --sx-green: #1EA580;
+  --sx-cobalt: #4166DD;
+  --sx-cobalt-soft: #E5EBFF;
+  --sx-amber: #F3B64E;
+  --sx-amber-soft: #FFF0D0;
+  --sx-coral: #F47762;
+  --sx-coral-soft: #FFE4DC;
+  --sx-lilac: #E9E4FA;
+  --sx-violet: #7564BD;
+  --sx-sky: #DCF1F7;
+  --sx-blue: #388EAE;
+  --sx-muted: #6C8388;
+  --sx-faint: #91A6A8;
+  --sx-line: #E0E8E5;
+  --sx-font-ar: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --sx-radius-card: 17px;
+  --sx-radius-control: 11px;
+  --sx-touch-target: 48px;
+}

@@ -1,0 +1,3022 @@
+[
+  {
+    "id": "welcome",
+    "title": "أهلا بك",
+    "category": "onboarding",
+    "parent": null,
+    "tab": "home",
+    "image": "../screens/welcome.png",
+    "hotspots": [
+      {
+        "target": "setup",
+        "rect": [
+          22,
+          676,
+          368,
+          726
+        ],
+        "label": "ابدأ الآن"
+      }
+    ]
+  },
+  {
+    "id": "setup",
+    "title": "إعداد البداية",
+    "category": "onboarding",
+    "parent": "welcome",
+    "tab": "home",
+    "image": "../screens/setup.png",
+    "hotspots": [
+      {
+        "target": "welcome",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "full_scan",
+        "rect": [
+          22,
+          255,
+          368,
+          321
+        ],
+        "label": "حماية الجهاز"
+      },
+      {
+        "target": "wifi_permission",
+        "rect": [
+          22,
+          321,
+          368,
+          387
+        ],
+        "label": "الشبكة"
+      },
+      {
+        "target": "qr_scan",
+        "rect": [
+          22,
+          387,
+          368,
+          453
+        ],
+        "label": "رمز الاستجابة"
+      },
+      {
+        "target": "home",
+        "rect": [
+          22,
+          676,
+          368,
+          725
+        ],
+        "label": "متابعة إلى الرئيسية"
+      }
+    ]
+  },
+  {
+    "id": "home",
+    "title": "الرئيسية",
+    "category": "main",
+    "parent": null,
+    "tab": "home",
+    "image": "../screens/home.png",
+    "hotspots": [
+      {
+        "target": "issue_detail",
+        "rect": [
+          41,
+          341,
+          349,
+          374
+        ],
+        "label": "اعرض التفاصيل"
+      },
+      {
+        "target": "health_overview",
+        "rect": [
+          20,
+          409,
+          118,
+          445
+        ],
+        "label": "كل المجالات"
+      },
+      {
+        "target": "device_protection",
+        "rect": [
+          22,
+          458,
+          368,
+          509
+        ],
+        "label": "حماية الجهاز"
+      },
+      {
+        "target": "privacy",
+        "rect": [
+          22,
+          509,
+          368,
+          560
+        ],
+        "label": "الخصوصية"
+      },
+      {
+        "target": "network",
+        "rect": [
+          22,
+          560,
+          368,
+          611
+        ],
+        "label": "الشبكة"
+      },
+      {
+        "target": "url_input",
+        "rect": [
+          22,
+          625,
+          368,
+          721
+        ],
+        "label": "افحص الرابط"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      }
+    ]
+  },
+  {
+    "id": "full_scan",
+    "title": "الفحص الشامل",
+    "category": "health",
+    "parent": "home",
+    "tab": "home",
+    "image": "../screens/full_scan.png",
+    "hotspots": [
+      {
+        "target": "home",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "device_protection",
+        "rect": [
+          22,
+          428,
+          368,
+          485
+        ],
+        "label": "حماية الجهاز"
+      },
+      {
+        "target": "privacy",
+        "rect": [
+          22,
+          485,
+          368,
+          542
+        ],
+        "label": "الخصوصية"
+      },
+      {
+        "target": "wifi_permission",
+        "rect": [
+          22,
+          542,
+          368,
+          599
+        ],
+        "label": "الشبكة"
+      },
+      {
+        "target": "app_trust",
+        "rect": [
+          22,
+          599,
+          368,
+          656
+        ],
+        "label": "ثقة التطبيقات"
+      },
+      {
+        "target": "scan_complete",
+        "rect": [
+          22,
+          676,
+          368,
+          721
+        ],
+        "label": "عرض ملخص الفحص"
+      }
+    ]
+  },
+  {
+    "id": "scan_complete",
+    "title": "ملخص الفحص",
+    "category": "health",
+    "parent": "full_scan",
+    "tab": "home",
+    "image": "../screens/scan_complete.png",
+    "hotspots": [
+      {
+        "target": "full_scan",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "device_protection",
+        "rect": [
+          22,
+          390,
+          368,
+          448
+        ],
+        "label": "حماية الجهاز"
+      },
+      {
+        "target": "privacy",
+        "rect": [
+          22,
+          448,
+          368,
+          506
+        ],
+        "label": "الخصوصية"
+      },
+      {
+        "target": "network",
+        "rect": [
+          22,
+          506,
+          368,
+          564
+        ],
+        "label": "الشبكة"
+      },
+      {
+        "target": "app_trust",
+        "rect": [
+          22,
+          564,
+          368,
+          622
+        ],
+        "label": "ثقة التطبيقات"
+      },
+      {
+        "target": "health_overview",
+        "rect": [
+          22,
+          650,
+          368,
+          700
+        ],
+        "label": "افتح تفاصيل الأمان"
+      }
+    ]
+  },
+  {
+    "id": "health_overview",
+    "title": "تفاصيل الأمان",
+    "category": "health",
+    "parent": "home",
+    "tab": "home",
+    "image": "../screens/health_overview.png",
+    "hotspots": [
+      {
+        "target": "home",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "security_score",
+        "rect": [
+          22,
+          204,
+          145,
+          251
+        ],
+        "label": "كيف نحسب درجة الأمان"
+      },
+      {
+        "target": "full_scan",
+        "rect": [
+          20,
+          311,
+          118,
+          347
+        ],
+        "label": "فحص شامل"
+      },
+      {
+        "target": "device_protection",
+        "rect": [
+          22,
+          349,
+          368,
+          404
+        ],
+        "label": "حماية الجهاز"
+      },
+      {
+        "target": "privacy",
+        "rect": [
+          22,
+          404,
+          368,
+          459
+        ],
+        "label": "الخصوصية"
+      },
+      {
+        "target": "network",
+        "rect": [
+          22,
+          459,
+          368,
+          514
+        ],
+        "label": "الشبكة"
+      },
+      {
+        "target": "app_trust",
+        "rect": [
+          22,
+          514,
+          368,
+          569
+        ],
+        "label": "ثقة التطبيقات"
+      },
+      {
+        "target": "timeline",
+        "rect": [
+          22,
+          585,
+          368,
+          645
+        ],
+        "label": "التغييرات الأخيرة"
+      },
+      {
+        "target": "feed",
+        "rect": [
+          22,
+          655,
+          368,
+          715
+        ],
+        "label": "دليل الأمان"
+      }
+    ]
+  },
+  {
+    "id": "security_score",
+    "title": "درجة الأمان",
+    "category": "health",
+    "parent": "health_overview",
+    "tab": "home",
+    "image": "../screens/security_score.png",
+    "hotspots": [
+      {
+        "target": "health_overview",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "device_protection",
+        "rect": [
+          22,
+          384,
+          368,
+          439
+        ],
+        "label": "حماية الجهاز"
+      },
+      {
+        "target": "privacy",
+        "rect": [
+          22,
+          439,
+          368,
+          494
+        ],
+        "label": "الخصوصية"
+      },
+      {
+        "target": "wifi_permission",
+        "rect": [
+          22,
+          494,
+          368,
+          549
+        ],
+        "label": "الشبكة"
+      },
+      {
+        "target": "app_trust",
+        "rect": [
+          22,
+          549,
+          368,
+          604
+        ],
+        "label": "ثقة التطبيقات"
+      }
+    ]
+  },
+  {
+    "id": "issue_detail",
+    "title": "تفاصيل الملاحظة",
+    "category": "health",
+    "parent": "home",
+    "tab": "home",
+    "image": "../screens/issue_detail.png",
+    "hotspots": [
+      {
+        "target": "home",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "permission_detail",
+        "rect": [
+          22,
+          656,
+          368,
+          705
+        ],
+        "label": "عرض الأذونات"
+      }
+    ]
+  },
+  {
+    "id": "device_protection",
+    "title": "حماية الجهاز",
+    "category": "health",
+    "parent": "health_overview",
+    "tab": "home",
+    "image": "../screens/device_protection.png",
+    "hotspots": [
+      {
+        "target": "health_overview",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "capabilities",
+        "rect": [
+          22,
+          348,
+          368,
+          414
+        ],
+        "label": "قفل الشاشة"
+      },
+      {
+        "target": "about",
+        "rect": [
+          22,
+          414,
+          368,
+          480
+        ],
+        "label": "تحديثات الأمان"
+      },
+      {
+        "target": "about",
+        "rect": [
+          22,
+          480,
+          368,
+          546
+        ],
+        "label": "خيارات المطور"
+      },
+      {
+        "target": "full_scan",
+        "rect": [
+          22,
+          674,
+          368,
+          723
+        ],
+        "label": "أعد فحص الهاتف"
+      }
+    ]
+  },
+  {
+    "id": "privacy",
+    "title": "الخصوصية",
+    "category": "health",
+    "parent": "health_overview",
+    "tab": "home",
+    "image": "../screens/privacy.png",
+    "hotspots": [
+      {
+        "target": "health_overview",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "permissions",
+        "rect": [
+          22,
+          350,
+          368,
+          425
+        ],
+        "label": "فاحص الأذونات"
+      },
+      {
+        "target": "app_trust",
+        "rect": [
+          22,
+          435,
+          368,
+          510
+        ],
+        "label": "ثقة التطبيقات"
+      },
+      {
+        "target": "behavior_scan",
+        "rect": [
+          22,
+          520,
+          368,
+          595
+        ],
+        "label": "مؤشرات السلوك"
+      }
+    ]
+  },
+  {
+    "id": "permissions",
+    "title": "فاحص الأذونات",
+    "category": "privacy",
+    "parent": "privacy",
+    "tab": "home",
+    "image": "../screens/permissions.png",
+    "hotspots": [
+      {
+        "target": "privacy",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "permission_detail",
+        "rect": [
+          22,
+          338,
+          368,
+          397
+        ],
+        "label": "الكاميرا والميكروفون"
+      },
+      {
+        "target": "permission_detail",
+        "rect": [
+          22,
+          397,
+          368,
+          456
+        ],
+        "label": "الموقع"
+      },
+      {
+        "target": "permission_detail",
+        "rect": [
+          22,
+          456,
+          368,
+          515
+        ],
+        "label": "الملفات والوسائط"
+      },
+      {
+        "target": "permission_detail",
+        "rect": [
+          22,
+          515,
+          368,
+          574
+        ],
+        "label": "الإشعارات"
+      },
+      {
+        "target": "capabilities",
+        "rect": [
+          22,
+          699,
+          368,
+          740
+        ],
+        "label": "كيف نستخدم هذه الأذونات؟"
+      }
+    ]
+  },
+  {
+    "id": "permission_detail",
+    "title": "تفاصيل الأذونات",
+    "category": "privacy",
+    "parent": "permissions",
+    "tab": "home",
+    "image": "../screens/permission_detail.png",
+    "hotspots": [
+      {
+        "target": "permissions",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "capabilities",
+        "rect": [
+          22,
+          362,
+          368,
+          422
+        ],
+        "label": "الكاميرا"
+      },
+      {
+        "target": "capabilities",
+        "rect": [
+          22,
+          422,
+          368,
+          482
+        ],
+        "label": "الموقع"
+      },
+      {
+        "target": "capabilities",
+        "rect": [
+          22,
+          482,
+          368,
+          542
+        ],
+        "label": "الميكروفون"
+      },
+      {
+        "target": "capabilities",
+        "rect": [
+          22,
+          674,
+          368,
+          723
+        ],
+        "label": "إرشادات التغيير"
+      }
+    ]
+  },
+  {
+    "id": "app_trust",
+    "title": "ثقة التطبيقات",
+    "category": "privacy",
+    "parent": "privacy",
+    "tab": "home",
+    "image": "../screens/app_trust.png",
+    "hotspots": [
+      {
+        "target": "privacy",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "app_detail",
+        "rect": [
+          22,
+          205,
+          368,
+          296
+        ],
+        "label": "تفاصيل التطبيق"
+      },
+      {
+        "target": "app_detail",
+        "rect": [
+          22,
+          349,
+          368,
+          417
+        ],
+        "label": "قارئ PDF"
+      },
+      {
+        "target": "app_detail",
+        "rect": [
+          22,
+          417,
+          368,
+          485
+        ],
+        "label": "الخرائط"
+      },
+      {
+        "target": "app_detail",
+        "rect": [
+          22,
+          485,
+          368,
+          553
+        ],
+        "label": "المتصفح"
+      },
+      {
+        "target": "behavior_scan",
+        "rect": [
+          22,
+          571,
+          368,
+          646
+        ],
+        "label": "مراجعة سلوك التطبيقات"
+      }
+    ]
+  },
+  {
+    "id": "app_detail",
+    "title": "تفاصيل التطبيق",
+    "category": "privacy",
+    "parent": "app_trust",
+    "tab": "home",
+    "image": "../screens/app_detail.png",
+    "hotspots": [
+      {
+        "target": "app_trust",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "permission_detail",
+        "rect": [
+          22,
+          358,
+          368,
+          421
+        ],
+        "label": "أذونات التطبيق"
+      },
+      {
+        "target": "timeline",
+        "rect": [
+          22,
+          421,
+          368,
+          484
+        ],
+        "label": "تاريخ التثبيت"
+      },
+      {
+        "target": "capabilities",
+        "rect": [
+          22,
+          484,
+          368,
+          547
+        ],
+        "label": "مصدر التثبيت"
+      },
+      {
+        "target": "permission_detail",
+        "rect": [
+          22,
+          678,
+          368,
+          723
+        ],
+        "label": "راجع الأذونات"
+      }
+    ]
+  },
+  {
+    "id": "behavior_scan",
+    "title": "مؤشرات السلوك",
+    "category": "privacy",
+    "parent": "privacy",
+    "tab": "home",
+    "image": "../screens/behavior_scan.png",
+    "hotspots": [
+      {
+        "target": "privacy",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "capabilities",
+        "rect": [
+          22,
+          364,
+          368,
+          429
+        ],
+        "label": "صلاحيات خاصة"
+      },
+      {
+        "target": "timeline",
+        "rect": [
+          22,
+          429,
+          368,
+          494
+        ],
+        "label": "تغييرات حديثة"
+      },
+      {
+        "target": "permissions",
+        "rect": [
+          22,
+          494,
+          368,
+          559
+        ],
+        "label": "مجموعات الأذونات"
+      },
+      {
+        "target": "behavior_result",
+        "rect": [
+          22,
+          671,
+          368,
+          721
+        ],
+        "label": "اعرض نتائج المراجعة"
+      }
+    ]
+  },
+  {
+    "id": "behavior_result",
+    "title": "نتائج المؤشرات",
+    "category": "privacy",
+    "parent": "behavior_scan",
+    "tab": "home",
+    "image": "../screens/behavior_result.png",
+    "hotspots": [
+      {
+        "target": "behavior_scan",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "app_detail",
+        "rect": [
+          22,
+          356,
+          368,
+          420
+        ],
+        "label": "قارئ PDF"
+      },
+      {
+        "target": "timeline",
+        "rect": [
+          22,
+          420,
+          368,
+          484
+        ],
+        "label": "تثبيت حديث"
+      },
+      {
+        "target": "about",
+        "rect": [
+          22,
+          484,
+          368,
+          548
+        ],
+        "label": "لا مراقبة خفية"
+      },
+      {
+        "target": "app_detail",
+        "rect": [
+          22,
+          676,
+          368,
+          725
+        ],
+        "label": "افتح تفاصيل التطبيق"
+      }
+    ]
+  },
+  {
+    "id": "network",
+    "title": "الشبكة",
+    "category": "health",
+    "parent": "health_overview",
+    "tab": "home",
+    "image": "../screens/network.png",
+    "hotspots": [
+      {
+        "target": "health_overview",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "wifi_permission",
+        "rect": [
+          22,
+          353,
+          368,
+          417
+        ],
+        "label": "نوع حماية Wi-Fi"
+      },
+      {
+        "target": "wifi_permission",
+        "rect": [
+          22,
+          417,
+          368,
+          481
+        ],
+        "label": "حالة الاتصال"
+      },
+      {
+        "target": "wifi_permission",
+        "rect": [
+          22,
+          481,
+          368,
+          545
+        ],
+        "label": "VPN و DNS خاص"
+      },
+      {
+        "target": "wifi_permission",
+        "rect": [
+          22,
+          674,
+          368,
+          723
+        ],
+        "label": "إتاحة فحص الشبكة"
+      }
+    ]
+  },
+  {
+    "id": "wifi_permission",
+    "title": "إذن الشبكة",
+    "category": "health",
+    "parent": "network",
+    "tab": "home",
+    "image": "../screens/wifi_permission.png",
+    "hotspots": [
+      {
+        "target": "network",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "network",
+        "rect": [
+          22,
+          358,
+          368,
+          436
+        ],
+        "label": "السماح عند الحاجة"
+      },
+      {
+        "target": "network",
+        "rect": [
+          22,
+          448,
+          368,
+          526
+        ],
+        "label": "المتابعة بدون إذن"
+      },
+      {
+        "target": "network",
+        "rect": [
+          22,
+          671,
+          368,
+          721
+        ],
+        "label": "رجوع إلى الشبكة"
+      }
+    ]
+  },
+  {
+    "id": "analyze",
+    "title": "الفحص",
+    "category": "main",
+    "parent": null,
+    "tab": "analyze",
+    "image": "../screens/analyze.png",
+    "hotspots": [
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "url_input",
+        "rect": [
+          40,
+          286,
+          349,
+          320
+        ],
+        "label": "افحص الرابط"
+      },
+      {
+        "target": "qr_scan",
+        "rect": [
+          22,
+          386,
+          368,
+          445
+        ],
+        "label": "رمز الاستجابة"
+      },
+      {
+        "target": "sms_input",
+        "rect": [
+          22,
+          445,
+          368,
+          504
+        ],
+        "label": "رسالة مشبوهة"
+      },
+      {
+        "target": "network",
+        "rect": [
+          22,
+          504,
+          368,
+          563
+        ],
+        "label": "الشبكة اللاسلكية"
+      },
+      {
+        "target": "behavior_scan",
+        "rect": [
+          22,
+          563,
+          368,
+          622
+        ],
+        "label": "سلوك التطبيقات"
+      }
+    ]
+  },
+  {
+    "id": "url_input",
+    "title": "فحص الرابط",
+    "category": "analyze",
+    "parent": "analyze",
+    "tab": "analyze",
+    "image": "../screens/url_input.png",
+    "hotspots": [
+      {
+        "target": "analyze",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "url_result",
+        "rect": [
+          22,
+          395,
+          368,
+          447
+        ],
+        "label": "حلل الرابط"
+      },
+      {
+        "target": "url_result",
+        "rect": [
+          22,
+          510,
+          368,
+          575
+        ],
+        "label": "لصق من الحافظة"
+      },
+      {
+        "target": "qr_scan",
+        "rect": [
+          22,
+          586,
+          368,
+          651
+        ],
+        "label": "امسح رمز استجابة"
+      }
+    ]
+  },
+  {
+    "id": "qr_scan",
+    "title": "مسح الرمز",
+    "category": "analyze",
+    "parent": "analyze",
+    "tab": "analyze",
+    "image": "../screens/qr_scan.png",
+    "hotspots": [
+      {
+        "target": "analyze",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "url_result",
+        "rect": [
+          22,
+          689,
+          368,
+          734
+        ],
+        "label": "افحص الوجهة"
+      }
+    ]
+  },
+  {
+    "id": "url_result",
+    "title": "نتيجة الرابط",
+    "category": "analyze",
+    "parent": "url_input",
+    "tab": "analyze",
+    "image": "../screens/url_result.png",
+    "hotspots": [
+      {
+        "target": "url_input",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "about",
+        "rect": [
+          22,
+          376,
+          368,
+          440
+        ],
+        "label": "اسم النطاق"
+      },
+      {
+        "target": "about",
+        "rect": [
+          22,
+          440,
+          368,
+          504
+        ],
+        "label": "بنية الرابط"
+      },
+      {
+        "target": "uncertain_result",
+        "rect": [
+          22,
+          504,
+          368,
+          568
+        ],
+        "label": "حدود الفحص"
+      },
+      {
+        "target": "url_input",
+        "rect": [
+          22,
+          686,
+          368,
+          728
+        ],
+        "label": "افحص رابطا آخر"
+      }
+    ]
+  },
+  {
+    "id": "sms_input",
+    "title": "فحص الرسالة",
+    "category": "analyze",
+    "parent": "analyze",
+    "tab": "analyze",
+    "image": "../screens/sms_input.png",
+    "hotspots": [
+      {
+        "target": "analyze",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "sms_result",
+        "rect": [
+          22,
+          418,
+          368,
+          468
+        ],
+        "label": "حلل الرسالة"
+      },
+      {
+        "target": "about",
+        "rect": [
+          22,
+          528,
+          368,
+          596
+        ],
+        "label": "لا نقرأ رسائلك تلقائيا"
+      },
+      {
+        "target": "url_input",
+        "rect": [
+          22,
+          596,
+          368,
+          664
+        ],
+        "label": "الروابط داخل النص"
+      }
+    ]
+  },
+  {
+    "id": "sms_result",
+    "title": "نتيجة الرسالة",
+    "category": "analyze",
+    "parent": "sms_input",
+    "tab": "analyze",
+    "image": "../screens/sms_result.png",
+    "hotspots": [
+      {
+        "target": "sms_input",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "about",
+        "rect": [
+          22,
+          366,
+          368,
+          429
+        ],
+        "label": "ضغط زمني"
+      },
+      {
+        "target": "about",
+        "rect": [
+          22,
+          429,
+          368,
+          492
+        ],
+        "label": "طلب بيانات"
+      },
+      {
+        "target": "url_input",
+        "rect": [
+          22,
+          492,
+          368,
+          555
+        ],
+        "label": "رابط مضمن"
+      },
+      {
+        "target": "sms_input",
+        "rect": [
+          22,
+          680,
+          368,
+          726
+        ],
+        "label": "افحص رسالة أخرى"
+      }
+    ]
+  },
+  {
+    "id": "uncertain_result",
+    "title": "نتيجة غير حاسمة",
+    "category": "analyze",
+    "parent": "url_result",
+    "tab": "analyze",
+    "image": "../screens/uncertain_result.png",
+    "hotspots": [
+      {
+        "target": "url_result",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "about",
+        "rect": [
+          22,
+          371,
+          368,
+          438
+        ],
+        "label": "معلومات محدودة"
+      },
+      {
+        "target": "about",
+        "rect": [
+          22,
+          438,
+          368,
+          505
+        ],
+        "label": "لا وعد بالسلامة"
+      },
+      {
+        "target": "url_input",
+        "rect": [
+          22,
+          681,
+          368,
+          726
+        ],
+        "label": "جرّب فحص رابط آخر"
+      }
+    ]
+  },
+  {
+    "id": "timeline",
+    "title": "التغييرات الأخيرة",
+    "category": "health",
+    "parent": "health_overview",
+    "tab": "home",
+    "image": "../screens/timeline.png",
+    "hotspots": [
+      {
+        "target": "health_overview",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "app_detail",
+        "rect": [
+          22,
+          253,
+          368,
+          325
+        ],
+        "label": "تطبيق جديد"
+      },
+      {
+        "target": "issue_detail",
+        "rect": [
+          22,
+          325,
+          368,
+          397
+        ],
+        "label": "مراجعة أذونات"
+      },
+      {
+        "target": "network",
+        "rect": [
+          22,
+          453,
+          368,
+          525
+        ],
+        "label": "تغيّر الاتصال"
+      },
+      {
+        "target": "device_protection",
+        "rect": [
+          22,
+          525,
+          368,
+          597
+        ],
+        "label": "فحص الجهاز"
+      }
+    ]
+  },
+  {
+    "id": "feed",
+    "title": "دليل الأمان",
+    "category": "awareness",
+    "parent": "health_overview",
+    "tab": "home",
+    "image": "../screens/feed.png",
+    "hotspots": [
+      {
+        "target": "health_overview",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "article",
+        "rect": [
+          22,
+          204,
+          368,
+          328
+        ],
+        "label": "اقرأ موضوع اليوم"
+      },
+      {
+        "target": "article",
+        "rect": [
+          22,
+          382,
+          368,
+          450
+        ],
+        "label": "الرسالة المستعجلة"
+      },
+      {
+        "target": "article",
+        "rect": [
+          22,
+          450,
+          368,
+          518
+        ],
+        "label": "شبكة عامة"
+      },
+      {
+        "target": "article",
+        "rect": [
+          22,
+          518,
+          368,
+          586
+        ],
+        "label": "أذونات التطبيقات"
+      }
+    ]
+  },
+  {
+    "id": "article",
+    "title": "مقالة توعوية",
+    "category": "awareness",
+    "parent": "feed",
+    "tab": "home",
+    "image": "../screens/article.png",
+    "hotspots": [
+      {
+        "target": "feed",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "url_input",
+        "rect": [
+          22,
+          668,
+          368,
+          717
+        ],
+        "label": "انتقل إلى فحص الرابط"
+      }
+    ]
+  },
+  {
+    "id": "settings",
+    "title": "الإعدادات",
+    "category": "main",
+    "parent": null,
+    "tab": "settings",
+    "image": "../screens/settings.png",
+    "hotspots": [
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "language",
+        "rect": [
+          22,
+          251,
+          368,
+          308
+        ],
+        "label": "اللغة"
+      },
+      {
+        "target": "appearance",
+        "rect": [
+          22,
+          308,
+          368,
+          365
+        ],
+        "label": "المظهر"
+      },
+      {
+        "target": "history",
+        "rect": [
+          22,
+          411,
+          368,
+          468
+        ],
+        "label": "السجل المحلي"
+      },
+      {
+        "target": "data_controls",
+        "rect": [
+          22,
+          468,
+          368,
+          525
+        ],
+        "label": "التحكم في البيانات"
+      },
+      {
+        "target": "capabilities",
+        "rect": [
+          22,
+          572,
+          368,
+          629
+        ],
+        "label": "الأذونات والقدرات"
+      },
+      {
+        "target": "about",
+        "rect": [
+          22,
+          629,
+          368,
+          686
+        ],
+        "label": "كيف يعمل SecureX"
+      }
+    ]
+  },
+  {
+    "id": "history",
+    "title": "سجل الفحوصات",
+    "category": "settings",
+    "parent": "settings",
+    "tab": "settings",
+    "image": "../screens/history.png",
+    "hotspots": [
+      {
+        "target": "settings",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "url_result",
+        "rect": [
+          22,
+          255,
+          368,
+          327
+        ],
+        "label": "رابط فحصته"
+      },
+      {
+        "target": "network",
+        "rect": [
+          22,
+          327,
+          368,
+          399
+        ],
+        "label": "فحص شبكة"
+      },
+      {
+        "target": "scan_complete",
+        "rect": [
+          22,
+          399,
+          368,
+          471
+        ],
+        "label": "فحص الجهاز"
+      },
+      {
+        "target": "data_controls",
+        "rect": [
+          22,
+          528,
+          368,
+          604
+        ],
+        "label": "حذف السجل المحلي"
+      }
+    ]
+  },
+  {
+    "id": "data_controls",
+    "title": "التحكم في البيانات",
+    "category": "settings",
+    "parent": "settings",
+    "tab": "settings",
+    "image": "../screens/data_controls.png",
+    "hotspots": [
+      {
+        "target": "settings",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "history",
+        "rect": [
+          22,
+          345,
+          368,
+          406
+        ],
+        "label": "سجل النتائج"
+      },
+      {
+        "target": "about",
+        "rect": [
+          22,
+          406,
+          368,
+          467
+        ],
+        "label": "نصوص الرسائل"
+      },
+      {
+        "target": "about",
+        "rect": [
+          22,
+          467,
+          368,
+          528
+        ],
+        "label": "الروابط الحساسة"
+      },
+      {
+        "target": "clear_confirm",
+        "rect": [
+          22,
+          677,
+          368,
+          724
+        ],
+        "label": "حذف السجل المحلي"
+      }
+    ]
+  },
+  {
+    "id": "clear_confirm",
+    "title": "تأكيد الحذف",
+    "category": "settings",
+    "parent": "data_controls",
+    "tab": "settings",
+    "image": "../screens/clear_confirm.png",
+    "hotspots": [
+      {
+        "target": "data_controls",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "data_controls",
+        "rect": [
+          22,
+          607,
+          368,
+          654
+        ],
+        "label": "العودة دون حذف"
+      },
+      {
+        "target": "history",
+        "rect": [
+          22,
+          666,
+          368,
+          713
+        ],
+        "label": "تأكيد حذف السجل"
+      }
+    ]
+  },
+  {
+    "id": "language",
+    "title": "اللغة",
+    "category": "settings",
+    "parent": "settings",
+    "tab": "settings",
+    "image": "../screens/language.png",
+    "hotspots": [
+      {
+        "target": "settings",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          22,
+          350,
+          368,
+          426
+        ],
+        "label": "اختيار الإنجليزية"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          22,
+          672,
+          368,
+          720
+        ],
+        "label": "العودة إلى الإعدادات"
+      }
+    ]
+  },
+  {
+    "id": "appearance",
+    "title": "المظهر",
+    "category": "settings",
+    "parent": "settings",
+    "tab": "settings",
+    "image": "../screens/appearance.png",
+    "hotspots": [
+      {
+        "target": "settings",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          22,
+          259,
+          368,
+          332
+        ],
+        "label": "حسب الجهاز"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          22,
+          345,
+          368,
+          418
+        ],
+        "label": "فاتح"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          22,
+          431,
+          368,
+          504
+        ],
+        "label": "داكن"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          22,
+          673,
+          368,
+          720
+        ],
+        "label": "العودة إلى الإعدادات"
+      }
+    ]
+  },
+  {
+    "id": "capabilities",
+    "title": "الأذونات والقدرات",
+    "category": "settings",
+    "parent": "settings",
+    "tab": "settings",
+    "image": "../screens/capabilities.png",
+    "hotspots": [
+      {
+        "target": "settings",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "qr_scan",
+        "rect": [
+          22,
+          255,
+          368,
+          325
+        ],
+        "label": "الكاميرا"
+      },
+      {
+        "target": "wifi_permission",
+        "rect": [
+          22,
+          325,
+          368,
+          395
+        ],
+        "label": "الشبكة"
+      },
+      {
+        "target": "app_trust",
+        "rect": [
+          22,
+          395,
+          368,
+          465
+        ],
+        "label": "التطبيقات الظاهرة"
+      }
+    ]
+  },
+  {
+    "id": "about",
+    "title": "كيف يعمل SecureX",
+    "category": "settings",
+    "parent": "settings",
+    "tab": "settings",
+    "image": "../screens/about.png",
+    "hotspots": [
+      {
+        "target": "settings",
+        "rect": [
+          12,
+          37,
+          68,
+          83
+        ],
+        "label": "رجوع"
+      },
+      {
+        "target": "settings",
+        "rect": [
+          18,
+          749,
+          138,
+          825
+        ],
+        "label": "الإعدادات"
+      },
+      {
+        "target": "analyze",
+        "rect": [
+          144,
+          749,
+          264,
+          825
+        ],
+        "label": "الفحص"
+      },
+      {
+        "target": "home",
+        "rect": [
+          270,
+          749,
+          390,
+          825
+        ],
+        "label": "الرئيسية"
+      },
+      {
+        "target": "url_result",
+        "rect": [
+          22,
+          362,
+          368,
+          423
+        ],
+        "label": "إشارات الرابط"
+      },
+      {
+        "target": "sms_result",
+        "rect": [
+          22,
+          423,
+          368,
+          484
+        ],
+        "label": "إشارات الرسالة"
+      },
+      {
+        "target": "device_protection",
+        "rect": [
+          22,
+          484,
+          368,
+          545
+        ],
+        "label": "حالة الجهاز"
+      },
+      {
+        "target": "uncertain_result",
+        "rect": [
+          22,
+          674,
+          368,
+          722
+        ],
+        "label": "مثال لنتيجة غير حاسمة"
+      }
+    ]
+  }
+]
