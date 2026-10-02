@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 180" role="img" aria-labelledby="title desc">
+  <title id="title">SecureX logo for light backgrounds</title>
+  <desc id="desc">The word Secure followed by a custom woven X.</desc>
+  <text x="14" y="134" fill="#202C29" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="132" font-weight="650" letter-spacing="-5">Secure</text>
+  <g fill="none" stroke="#145A47" stroke-width="22" stroke-linecap="square">
+    <path d="M425 52 501 132"/>
+    <path d="M501 52 473 82"/>
+    <path d="M453 103 425 132"/>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+# Gradle / Android Studio
+.gradle/
+.kotlin/
+build/
+/local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Build outputs
+*.apk
+*.aab
+
+# Signing keys must never be committed
+*.jks
+*.keystore
+
+# Python helpers in design/
+__pycache__/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# The ML workspace is a separate git repository with its own history
+/SecureX-ML/

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureX · Three-page design study</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2.5 13.8 9l6.7 2-6.7 2L12 19.5 10.2 13l-6.7-2 6.7-2L12 2.5Z"/><path d="m19 17 .5 1.5L21 19l-1.5.5L19 21l-.5-1.5L17 19l1.5-.5L19 17Z"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Z"/><path d="M9 21v-7h6v7"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><path d="M8 12h8"/></symbol>
+    <symbol id="settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m10 13 4-4M8 16H6a4 4 0 0 1 0-8h4m4 0h4a4 4 0 0 1 0 8h-4"/></symbol>
+    <symbol id="message" viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4V5Z"/><path d="M8 10h8m-8 4h5"/></symbol>
+    <symbol id="qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3m4 0v3m-7 4h7m-4-4v4"/></symbol>
+    <symbol id="wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.1 8.2-8 11-4.9-2.8-8-6-8-11V5l8-3Z"/><path d="m8.5 12 2.3 2.3 4.7-4.7"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 15.5A9 9 0 0 1 8.5 3.5 9 9 0 1 0 20.5 15.5Z"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.2"/></symbol>
+  </svg>
+
+  <main class="phone" aria-label="SecureX app design preview">
+    <div class="statusbar"><span>9:41</span><span class="status-icons"><i class="signal"></i><i class="battery"></i></span></div>
+
+    <section class="page health" data-page="health">
+      <header class="topbar"><div class="brand"><span class="brand-icon"><b>›</b><b>‹</b></span><span>Secure<span class="brand-x">X</span></span></div><span class="top-pill"><span class="live-dot"></span> ON DEVICE</span></header>
+      <div class="page-scroll">
+        <div class="eyebrow">GOOD TO SEE YOU</div>
+        <h1>Your digital life,<br><em>in good hands.</em></h1>
+        <p class="lead">A calmer way to understand what needs your attention.</p>
+
+        <div class="hero-card">
+          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-orbit orbit-three"></div>
+          <div class="hero-top"><span class="mini-star">✳</span><span>HEALTH OVERVIEW</span></div>
+          <div class="hero-number">02<span> / 04</span></div>
+          <div class="hero-title">Areas look good</div>
+          <div class="hero-note">Two areas are worth a closer look.</div>
+          <a class="hero-action" href="#analyze">Explore what to check <svg><use href="#arrow"/></svg></a>
+        </div>
+
+        <div class="section-heading"><h2>At a glance</h2><span>UPDATED JUST NOW</span></div>
+        <div class="status-grid">
+          <div class="status-card mint"><div class="round-icon"><svg><use href="#shield"/></svg></div><div class="status-title">Device</div><div class="status-sub">Looking good</div><div class="status-line"><span></span></div></div>
+          <div class="status-card lavender"><div class="round-icon"><svg><use href="#lock"/></svg></div><div class="status-title">Privacy</div><div class="status-sub">Review 1 item</div><div class="status-line"><span></span></div></div>
+        </div>
+        <div class="quick-row"><div class="quick-symbol"><svg><use href="#link"/></svg></div><div><strong>Have a link to check?</strong><small>Take a closer look before opening.</small></div><a href="#analyze" aria-label="Open Analyze"><svg><use href="#chevron"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="page analyze" data-page="analyze">
+      <header class="topbar"><div class="brand"><span class="brand-icon"><b>›</b><b>‹</b></span><span>Secure<span class="brand-x">X</span></span></div><span class="top-pill"><span class="live-dot"></span> ON DEVICE</span></header>
+      <div class="page-scroll">
+        <div class="eyebrow">YOUR CHECKPOINT</div>
+        <h1>Pause. Check.<br><em>Move with confidence.</em></h1>
+        <p class="lead">Choose what you want to understand. Every check stays on your device.</p>
+        <div class="analyze-feature">
+          <div class="feature-glow"></div><div class="feature-icon"><svg><use href="#link"/></svg></div>
+          <div class="feature-kicker">MOST USED</div><div class="feature-title">Check a link</div><div class="feature-text">Paste a URL and see the signals before you open it.</div>
+          <div class="feature-footer"><span>PASTE · SHARE · SCAN</span><span class="feature-arrow"><svg><use href="#arrow"/></svg></span></div>
+        </div>
+        <div class="section-heading"><h2>More ways to check</h2><span>ALL PRIVATE</span></div>
+        <div class="action-list">
+          <div class="action-card"><div class="action-icon peach"><svg><use href="#message"/></svg></div><div><strong>Suspicious message</strong><small>Understand a text that feels off</small></div><svg class="end-chevron"><use href="#chevron"/></svg></div>
+          <div class="action-card"><div class="action-icon lilac"><svg><use href="#qr"/></svg></div><div><strong>QR code</strong><small>See where a code takes you</small></div><svg class="end-chevron"><use href="#chevron"/></svg></div>
+          <div class="action-card"><div class="action-icon sky"><svg><use href="#wifi"/></svg></div><div><strong>Wi-Fi network</strong><small>Understand this connection</small></div><svg class="end-chevron"><use href="#chevron"/></svg></div>
+        </div>
+        <div class="privacy-note"><svg><use href="#lock"/></svg><span>Built for clarity. Your checks stay local.</span></div>
+      </div>
+    </section>
+
+    <section class="page settings" data-page="settings">
+      <header class="topbar"><div class="brand"><span class="brand-icon"><b>›</b><b>‹</b></span><span>Secure<span class="brand-x">X</span></span></div><span class="top-pill"><span class="live-dot"></span> ON DEVICE</span></header>
+      <div class="page-scroll">
+        <div class="eyebrow">MAKE IT YOURS</div>
+        <h1>Your space.<br><em>Your rules.</em></h1>
+        <p class="lead">The small choices that make SecureX feel right for you.</p>
+        <div class="settings-hero"><div class="settings-hero-mark">✳</div><div class="settings-hero-copy"><strong>Private by design.</strong><span>Checks happen on your device.<br>You're in control of your data.</span></div><div class="hero-decor"></div></div>
+        <div class="settings-label">PREFERENCES</div>
+        <div class="settings-group">
+          <div class="setting-row"><span class="setting-icon mint"><svg><use href="#globe"/></svg></span><div><strong>Language</strong><small>Choose how you read SecureX</small></div><span class="setting-value">English</span><svg class="end-chevron"><use href="#chevron"/></svg></div>
+          <div class="setting-row"><span class="setting-icon lilac"><svg><use href="#moon"/></svg></span><div><strong>Appearance</strong><small>Find your preferred look</small></div><span class="setting-value">System</span><svg class="end-chevron"><use href="#chevron"/></svg></div>
+        </div>
+        <div class="settings-label second">PRIVACY & DATA</div>
+        <div class="settings-group">
+          <div class="setting-row"><span class="setting-icon peach"><svg><use href="#clock"/></svg></span><div><strong>Recent activity</strong><small>Manage your local history</small></div><svg class="end-chevron"><use href="#chevron"/></svg></div>
+          <div class="setting-row"><span class="setting-icon sky"><svg><use href="#lock"/></svg></span><div><strong>Data controls</strong><small>Clear or manage saved data</small></div><svg class="end-chevron"><use href="#chevron"/></svg></div>
+        </div>
+        <div class="settings-footer"><svg><use href="#info"/></svg> Your protection, explained simply.</div>
+      </div>
+    </section>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <a href="#health" data-tab="health"><svg><use href="#home"/></svg><span>Health</span></a>
+      <a href="#analyze" data-tab="analyze"><svg><use href="#scan"/></svg><span>Analyze</span></a>
+      <a href="#settings" data-tab="settings"><svg><use href="#settings"/></svg><span>Settings</span></a>
+    </nav>
+    <div class="gesture"></div>
+  </main>
+  <script src="preview.js"></script>
+</body>
+</html>

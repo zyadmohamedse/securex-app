@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 180" role="img" aria-labelledby="title desc">
+  <title id="title">SecureX signal mark logo for dark backgrounds</title>
+  <desc id="desc">The word Secure followed by two inward facing strokes.</desc>
+  <text x="14" y="134" fill="#F5F1E8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="132" font-weight="650" letter-spacing="-5">Secure</text>
+  <g fill="none" stroke="#79D0AF" stroke-width="16" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M428 55 458 92 428 129"/>
+    <path d="M510 55 480 92 510 129"/>
+  </g>
+</svg>
