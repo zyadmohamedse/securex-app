@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timeline_policy">Recorded assessment policy: %1$s</string>
+    <string name="actions_title">Actions</string>
+    <string name="actions_all">All</string>
+    <string name="actions_device">Device</string>
+    <string name="actions_network">Network</string>
+    <string name="actions_verify">Opening settings does not fix a finding. Verify manually, then run an explicit health assessment.</string>
+    <string name="actions_empty">No recorded open findings in this view. Incomplete coverage is not a guarantee of device safety.</string>
+    <string name="actions_reconfirmed">Observed again in the latest recorded assessment.</string>
+    <string name="actions_previous">Previously observed; not reconfirmed in the latest assessment.</string>
+    <string name="actions_network_history">Historical network observation: it cannot identify or describe your current network. Refresh after network changes.</string>
+    <string name="actions_details">Review details and a safe next step</string>
+    <string name="actions_severity">Severity: %1$s</string>
+    <string name="actions_severity_none">None</string>
+    <string name="actions_severity_low">Low</string>
+    <string name="actions_severity_medium">Medium</string>
+    <string name="actions_severity_high">High</string>
+    <string name="actions_severity_critical">Critical</string>
+    <string name="actions_missing">Assessment opportunities</string>
+    <string name="actions_unassessed">Unassessed within current coverage; this is not a new threat finding.</string>
+    <string name="actions_assessment">Open assessment and refresh controls</string>
+    <string name="actions_content_title">Temporary content guidance</string>
+    <string name="actions_content_body">Link, QR and message advice stays with its tool result. Re-enter content to get current guidance; it never changes device health. Content is not restored here from URL history.</string>
+    <string name="actions_content_open">Open links, QR and messages</string>
+    <string name="timeline_title">Recent health changes</string>
+    <string name="timeline_limits">Latest 100 coded changes between successful explicit assessments, stored locally. The first assessment is a baseline; unknown reads cannot clear findings. Times describe assessments, not the exact time a setting changed. Clear these in Settings → Data Controls.</string>
+    <string name="timeline_loading">Loading local health changes…</string>
+    <string name="timeline_empty">No recorded changes. A first assessment establishes a baseline; unchanged refreshes add no events.</string>
+    <string name="timeline_opened">Finding first observed since the previous assessment</string>
+    <string name="timeline_cleared">Earlier finding cleared by a confirming assessment</string>
+    <string name="timeline_changed">Assessed check changed between recorded assessments</string>
+</resources>

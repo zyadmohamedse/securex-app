@@ -8,7 +8,7 @@ data class RiskVerdict(
     val evidence: List<Evidence>,
     val recommendedActions: List<RecommendedAction>,
     val engine: EngineInfo,
-    val policyVersion: String,
+    val policyVersion: String
 ) {
     /** True while a development stub, not a real detector, produced this result. */
     val isDevelopmentResult: Boolean

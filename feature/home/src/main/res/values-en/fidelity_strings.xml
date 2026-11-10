@@ -1,0 +1,19 @@
+<resources>
+    <string name="home_fidelity_tools">Check before you act</string>
+    <string name="home_fidelity_link_caption">Paste &amp; check</string>
+    <string name="home_fidelity_qr_caption">See destination</string>
+    <string name="home_fidelity_message_caption">Review text</string>
+    <string name="home_fidelity_areas">On your phone</string>
+    <string name="home_fidelity_coverage">Status within assessed coverage</string>
+    <string name="home_fidelity_partial">Partial coverage · visible apps and default network</string>
+    <string name="home_fidelity_local">Local coded summary when you request a check</string>
+    <string name="home_fidelity_device">Device protection</string>
+    <string name="home_fidelity_connection">Connection</string>
+    <string name="home_fidelity_default_network">Default-network facts</string>
+    <string name="home_fidelity_start_device">Start a device check</string>
+    <string name="home_fidelity_not_checked">Not checked yet</string>
+    <string name="home_fidelity_recorded">Latest recorded check</string>
+    <string name="home_fidelity_ready">Start when you are ready</string>
+<string name="home_fidelity_review_device">Review the recorded observation in Device</string>
+<string name="home_fidelity_review_network">Review the recorded observation in Connection</string>
+</resources>

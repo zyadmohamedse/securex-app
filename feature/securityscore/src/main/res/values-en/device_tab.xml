@@ -1,0 +1,14 @@
+<resources>
+    <string name="device_assessment_review">Settings to review</string>
+    <string name="device_assessment_clear">No action needed</string>
+    <string name="device_assessment_partial">Limited scan result</string>
+    <string name="device_assessment_clear_scope">The basic device checks found no issues.</string>
+    <string name="device_assessment_repeat">Scan again</string>
+    <string name="device_assessment_details">Scan details</string>
+    <string name="device_access_review_title">App permissions and access</string>
+    <string name="device_access_review_caption">Review sensitive permissions and access observed by the scan.</string>
+    <string name="device_usb_advice">Turn off USB debugging after you finish using developer tools.</string>
+    <string name="device_usb_open">Open Developer options.</string>
+    <string name="device_usb_disable">Turn off USB debugging.</string>
+    <string name="device_usb_recheck">Return and scan again to confirm the change.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_quick">Quick checks</string>
+    <string name="home_refresh_scope">Checks the device, visible apps and default network; saves a coded summary locally.</string>
+</resources>

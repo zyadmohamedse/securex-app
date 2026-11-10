@@ -8,6 +8,7 @@ import com.securex.core.designsystem.R
  */
 object SecureXIcons {
     val Home = R.drawable.sx_ic_home
+    val DevicePhone = R.drawable.sx_ic_device_phone
     val Scan = R.drawable.sx_ic_scan
     val Settings = R.drawable.sx_ic_settings
     val Link = R.drawable.sx_ic_link
@@ -21,11 +22,19 @@ object SecureXIcons {
     val Info = R.drawable.sx_ic_info
     val Qr = R.drawable.sx_ic_qr
     val Check = R.drawable.sx_ic_check
+    val Database = R.drawable.sx_ic_database
+    val Fingerprint = R.drawable.sx_ic_fingerprint
     val Clock = R.drawable.sx_ic_clock
     val Eye = R.drawable.sx_ic_eye
     val Globe = R.drawable.sx_ic_globe
     val Trash = R.drawable.sx_ic_trash
     val Help = R.drawable.sx_ic_help
+    val Microphone = R.drawable.sx_ic_microphone
+    val Location = R.drawable.sx_ic_location
+    val Contacts = R.drawable.sx_ic_contacts
+    val Calendar = R.drawable.sx_ic_calendar
+    val Phone = R.drawable.sx_ic_phone
+    val Media = R.drawable.sx_ic_media
     val Camera = R.drawable.sx_ic_camera
     val List = R.drawable.sx_ic_list
     val Sun = R.drawable.sx_ic_sun

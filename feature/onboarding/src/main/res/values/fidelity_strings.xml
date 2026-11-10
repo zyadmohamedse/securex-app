@@ -1,0 +1,22 @@
+<resources>
+<string name="onboarding_fidelity_welcome_title">أمانك يبدأ\nبقرار واضح</string>
+<string name="onboarding_fidelity_welcome_body">روابط، رسائل، ووصول التطبيقات.\nافهمها بخطوة أبسط.</string>
+<string name="onboarding_fidelity_jobs">ماذا يمكنك أن تفعل؟</string>
+<string name="onboarding_fidelity_link">افحص رابطًا</string>
+<string name="onboarding_fidelity_link_hint">اعرف الوجهة قبل فتحها</string>
+<string name="onboarding_fidelity_message">راجع رسالة</string>
+<string name="onboarding_fidelity_message_hint">الصق ما تريد فحصه فقط</string>
+<string name="onboarding_fidelity_qr">اقرأ رمز QR</string>
+<string name="onboarding_fidelity_qr_hint">اعرف إلى أين يأخذك</string>
+<string name="onboarding_fidelity_access">اختر مَن يصل\nإلى ما يخصك</string>
+<string name="onboarding_fidelity_access_hint">راجع الأذونات حسب نوع الوصول، ثم اختر التطبيق.</string>
+<string name="onboarding_fidelity_grant">وجود إذن لا يعني أن التطبيق يسيء استخدامه.</string>
+<string name="onboarding_fidelity_privacy">بياناتك تبقى معك</string>
+<string name="onboarding_fidelity_privacy_hint">لا حساب مطلوب. لا إرسال من داخل التطبيق.</string>
+<string name="onboarding_fidelity_memory">النصوص والروابط</string>
+<string name="onboarding_fidelity_memory_hint">في الذاكرة أثناء الاستخدام</string>
+<string name="onboarding_fidelity_summary">ملخص الجهاز</string>
+<string name="onboarding_fidelity_summary_hint">رموز ونتائج محدودة عند طلب الفحص</string>
+<string name="onboarding_fidelity_history">سجل الروابط اختياري</string>
+<string name="onboarding_fidelity_history_hint">متوقف افتراضيًا · دون الرابط الكامل</string>
+</resources>

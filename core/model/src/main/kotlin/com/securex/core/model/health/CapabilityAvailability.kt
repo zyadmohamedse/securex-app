@@ -6,5 +6,5 @@ enum class CapabilityAvailability {
     LIMITED,
     PERMISSION_REQUIRED,
     UNAVAILABLE,
-    UNSUPPORTED,
+    UNSUPPORTED
 }

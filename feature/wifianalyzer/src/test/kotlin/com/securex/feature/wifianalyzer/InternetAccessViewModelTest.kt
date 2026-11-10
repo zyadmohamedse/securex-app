@@ -1,0 +1,141 @@
+package com.securex.feature.wifianalyzer
+
+import com.securex.core.domain.network.FirewallApp
+import com.securex.core.domain.network.FirewallMode
+import com.securex.core.domain.network.FirewallStatus
+import com.securex.core.testing.FakeInternetFirewall
+import com.securex.core.testing.MainDispatcherRule
+import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+
+class InternetAccessViewModelTest {
+    @get:Rule val dispatcher = MainDispatcherRule()
+
+    @Test fun modeSwitchClearsDraftAndRequiresAnExplicitBlockedApp() = runTest {
+        val fake = FakeInternetFirewall().apply {
+            apps = listOf(FirewallApp("test.game", "Game"))
+        }
+        val model = InternetAccessViewModel(fake)
+        model.load()
+        advanceUntilIdle()
+        model.select("test.game", true)
+        model.changeMode()
+        assertTrue(model.ui.value.selection.isEmpty())
+        model.start()
+        assertEquals(0, fake.starts)
+        model.select("test.game", true)
+        model.start()
+        assertEquals(FirewallMode.BLOCK_SELECTED, fake.state.value.mode)
+        assertEquals(setOf("test.game"), fake.state.value.selectedPackages)
+    }
+
+    @Test fun filtersShowDraftRulesAndResetPagingWithoutApplyingThem() = runTest {
+        val fake = FakeInternetFirewall().apply {
+            apps = listOf(FirewallApp("a", "Alpha"), FirewallApp("b", "Beta"))
+        }
+        val model = InternetAccessViewModel(fake)
+        model.load()
+        advanceUntilIdle()
+        model.select("a", true)
+        model.filter(InternetAppFilter.ALLOWED)
+        assertEquals(listOf("a"), model.ui.value.matching.map { it.packageName })
+        model.filter(InternetAppFilter.BLOCKED)
+        assertEquals(listOf("b"), model.ui.value.matching.map { it.packageName })
+        assertEquals(20, model.ui.value.limit)
+        assertEquals(0, fake.starts)
+        model.filter(InternetAppFilter.ALL)
+        assertEquals(2, model.ui.value.matching.size)
+    }
+
+    @Test fun pagesStartAt20AndExpandBy10WithoutChangingSelection() = runTest {
+        val fake = FakeInternetFirewall().apply {
+            apps = (1..45).map { FirewallApp("test.$it", "App $it") }
+        }
+        val model = InternetAccessViewModel(fake)
+        model.load()
+        advanceUntilIdle()
+        assertEquals(20, model.ui.value.limit)
+        model.select("test.40", true)
+        model.more()
+        assertEquals(30, model.ui.value.limit)
+        model.more()
+        assertEquals(40, model.ui.value.limit)
+        model.more()
+        assertEquals(45, model.ui.value.limit)
+        assertEquals(setOf("test.40"), model.ui.value.selection)
+        model.search("App 4")
+        assertEquals(20, model.ui.value.limit)
+        assertEquals(setOf("test.40"), model.ui.value.selection)
+        model.select("not.loaded", true)
+        assertEquals(setOf("test.40"), model.ui.value.selection)
+    }
+
+    @Test fun loadingFailureAndDeniedConsentDoNotStartFirewall() = runTest {
+        val fake = FakeInternetFirewall().apply { failure = IllegalStateException() }
+        val model = InternetAccessViewModel(fake)
+        model.load()
+        advanceUntilIdle()
+        assertTrue(model.ui.value.failed)
+        model.start()
+        model.consentDenied()
+        assertEquals(0, fake.starts)
+        assertTrue(model.ui.value.consentFailed)
+        fake.failure = null
+        model.load()
+        advanceUntilIdle()
+        assertFalse(model.ui.value.failed)
+        model.start()
+        assertEquals(emptySet<String>(), fake.state.value.selectedPackages)
+        assertEquals(FirewallStatus.STARTING, fake.state.value.status)
+    }
+
+    @Test fun startupGuardsEditsAndActiveChangesApplyWithoutStopping() = runTest {
+        val fake = FakeInternetFirewall().apply { apps = listOf(FirewallApp("a", "A")) }
+        val model = InternetAccessViewModel(fake)
+        model.load()
+        advanceUntilIdle()
+        model.select("a", true)
+        model.start()
+        model.select("a", false)
+        assertEquals(setOf("a"), model.ui.value.selection)
+        fake.state.value = fake.state.value.copy(status = FirewallStatus.ACTIVE)
+        advanceUntilIdle()
+        model.select("a", false)
+        assertEquals(emptySet<String>(), model.ui.value.selection)
+        assertEquals(2, fake.starts)
+        assertEquals(0, fake.stops)
+        model.stop()
+        assertEquals(1, fake.stops)
+    }
+
+    @Test fun searchUsesBothLocalizedLabelsAndPackageFallback() = runTest {
+        val fake = FakeInternetFirewall().apply {
+            apps =
+                listOf(FirewallApp("com.facebook.katana", "فيسبوك", listOf("Facebook", "فيسبوك")))
+        }
+        val model = InternetAccessViewModel(fake)
+        model.load()
+        advanceUntilIdle()
+        for (query in listOf("facebook", "فيسبوك", "FACEBOOK", "katana")) {
+            model.search(query)
+            assertEquals(1, model.ui.value.matching.size)
+        }
+        model.search("absent")
+        assertTrue(model.ui.value.matching.isEmpty())
+    }
+
+    @Test fun cancellationIsNotReportedAsLoadFailure() = runTest {
+        val fake = FakeInternetFirewall().apply { failure = CancellationException() }
+        val model = InternetAccessViewModel(fake)
+        model.load()
+        advanceUntilIdle()
+        assertFalse(model.ui.value.failed)
+        assertEquals(0, fake.starts)
+    }
+}

@@ -5,10 +5,7 @@ package com.securex.core.model
  *
  * [version] is an opaque label such as "fake-url-0.1". It is never a model file name.
  */
-data class EngineInfo(
-    val kind: EngineKind,
-    val version: String,
-)
+data class EngineInfo(val kind: EngineKind, val version: String)
 
 enum class EngineKind {
     /** Temporary development implementation. Results must be labeled as not real. */
@@ -16,4 +13,6 @@ enum class EngineKind {
 
     /** A real on-device model behind the detector interface. */
     ON_DEVICE_MODEL,
+    LOCAL_RULES,
+    UNAVAILABLE
 }

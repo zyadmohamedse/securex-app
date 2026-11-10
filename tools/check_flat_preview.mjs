@@ -1,0 +1,5 @@
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);const {chromium}=require('C:/Users/zyadm/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const b=await chromium.launch({headless:true,executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});const p=await b.newPage({viewport:{width:1400,height:1100}});
+p.on('pageerror',e=>console.log(e.message));await p.goto('file:///E:/Projects/SecureX/new%20designs/consumer-journey-full-2026-10-20/index.html');
+console.log(await p.evaluate(()=>{stopPhases();showScreen('settings');const phone=document.querySelector('#stage .phone');return {roots,nav:[...phone.querySelectorAll('.nav-item')].map(e=>e.textContent),rect:phone.getBoundingClientRect().toJSON(),header:phone.querySelector('.masthead').getBoundingClientRect().toJSON(),wordmark:phone.querySelector('.wordmark').getBoundingClientRect().toJSON(),body:phone.innerHTML.slice(-2500)};}));await b.close();

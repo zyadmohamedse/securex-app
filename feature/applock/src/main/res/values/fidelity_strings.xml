@@ -1,0 +1,14 @@
+<resources>
+    <string name="lock_fidelity_only_you">خاص بك فقط</string>
+    <string name="lock_fidelity_privacy">خصوصية إضافية لتطبيقاتك</string>
+    <string name="lock_fidelity_confirm">أكد اختيارك</string>
+    <string name="lock_fidelity_choices">اختيارات القفل</string>
+    <string name="lock_fidelity_six_digits">رمز من 6 أرقام</string>
+    <string name="lock_fidelity_your_pattern">نمطك الخاص</string>
+    <string name="lock_fidelity_reset_verify">1 · أكّد رمز الهاتف</string>
+    <string name="lock_fidelity_in_android">داخل Android</string>
+    <string name="lock_fidelity_reset_clear">2 · حذف رمز SecureX واختياراته</string>
+    <string name="lock_fidelity_stops">تتوقف الحماية</string>
+    <string name="lock_fidelity_reset_setup">3 · إعداد رمز جديد</string>
+    <string name="lock_fidelity_reselect">اختَر التطبيقات مجددًا</string>
+</resources>

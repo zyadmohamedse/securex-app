@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">SecureX</string>
+    <string name="startup_error_title">تعذر قراءة الإعدادات</string>
+    <string name="startup_error_body">لم تتغير بياناتك أو تفضيلاتك. أعد المحاولة. إذا استمرت المشكلة، أغلق التطبيق وافتحه مجدداً أو حرّر مساحة على الجهاز.</string>
+    <string name="startup_retry">إعادة المحاولة</string>
 </resources>

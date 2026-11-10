@@ -1,0 +1,22 @@
+<resources>
+<string name="onboarding_fidelity_welcome_title">Security starts\nwith a clear choice</string>
+<string name="onboarding_fidelity_welcome_body">Links, messages and app access.\nUnderstand them one step at a time.</string>
+<string name="onboarding_fidelity_jobs">What can you do?</string>
+<string name="onboarding_fidelity_link">Check a link</string>
+<string name="onboarding_fidelity_link_hint">See the destination before opening</string>
+<string name="onboarding_fidelity_message">Review a message</string>
+<string name="onboarding_fidelity_message_hint">Paste only what you choose</string>
+<string name="onboarding_fidelity_qr">Read a QR code</string>
+<string name="onboarding_fidelity_qr_hint">See where it leads</string>
+<string name="onboarding_fidelity_access">Choose who can\naccess your data</string>
+<string name="onboarding_fidelity_access_hint">Start with an access type, then choose an app.</string>
+<string name="onboarding_fidelity_grant">A permission grant is not proof of misuse.</string>
+<string name="onboarding_fidelity_privacy">Your data stays with you</string>
+<string name="onboarding_fidelity_privacy_hint">No account. No app-owned transmission.</string>
+<string name="onboarding_fidelity_memory">Texts and links</string>
+<string name="onboarding_fidelity_memory_hint">In memory during the session</string>
+<string name="onboarding_fidelity_summary">Device summary</string>
+<string name="onboarding_fidelity_summary_hint">Bounded coded facts when you request a check</string>
+<string name="onboarding_fidelity_history">Link history is optional</string>
+<string name="onboarding_fidelity_history_hint">Off by default · no full URL</string>
+</resources>

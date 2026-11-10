@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.Flow
  * on the Appearance screen updates the whole app immediately.
  */
 interface UserPreferencesRepository {
+    /** Read failures propagate to a recoverable UI state; never reset consent on corruption. */
     val preferences: Flow<UserPreferences>
 
     suspend fun setThemeMode(mode: ThemeMode)

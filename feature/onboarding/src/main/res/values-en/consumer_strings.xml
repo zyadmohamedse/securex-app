@@ -1,0 +1,15 @@
+<resources>
+<string name="consumer_skip">Skip</string>
+<string name="consumer_step">Step %1$d of %2$d</string>
+<string name="consumer_privacy_title">Your choices. Your phone.</string>
+<string name="consumer_privacy_body">Limited local checks. Review settings and access for visible apps.</string>
+<string name="consumer_camera_title">See the destination first</string>
+<string name="consumer_camera_body">Camera reads QR codes when you choose. You can paste a link instead.</string>
+<string name="consumer_ready_title">Start with one clear check</string>
+<string name="consumer_ready_body">Device, connection or content you choose. No account or automatic scan.</string>
+<string name="consumer_next">Next</string>
+<string name="consumer_previous">Previous</string>
+<string name="consumer_context">Access is requested only when a feature needs it.</string>
+<string name="consumer_saving">Saving your choice…</string>
+<string name="consumer_save_failed">Could not save your choice. Try again.</string>
+</resources>

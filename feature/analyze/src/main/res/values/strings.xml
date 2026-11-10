@@ -2,8 +2,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ar">
     <string name="analyze_tab">الفحص</string>
     <string name="analyze_eyebrow">مساحة الفحص</string>
-    <string name="analyze_title">افحص قبل أن تفتح.</string>
-    <string name="analyze_subtitle">اختر نوع المحتوى. لن نفتحه نيابة عنك.</string>
+    <string name="analyze_title">المحتوى</string>
+    <string name="analyze_subtitle">افحص المحتوى الملصق أو المشارَك محلياً. النتائج منفصلة عن صحة الجهاز.</string>
 
     <string name="analyze_link_title">فحص رابط</string>
     <string name="analyze_link_body">الصق الرابط وتعرّف على إشاراته.</string>
@@ -11,7 +11,6 @@
 
     <string name="analyze_other_title">طرق أخرى للفحص</string>
     <string name="analyze_qr_title">رمز الاستجابة السريعة</string>
-    <string name="analyze_qr_soon">قريباً — يمر عبر فحص الروابط نفسه</string>
     <string name="analyze_sms_title">رسالة مريبة</string>
     <string name="analyze_sms_body">الصق النص للتحليل</string>
     <string name="analyze_wifi_title">الشبكة اللاسلكية</string>
@@ -21,4 +20,6 @@
 
     <string name="analyze_privacy_title">خصوصيتك أولاً</string>
     <string name="analyze_privacy_body">تجري هذه الفحوص على جهازك، ولا يُرسل شيء إلى الإنترنت.</string>
+    <string name="analyze_qr_body">مسح محلي بالكاميرا دون فتح الرابط</string>
 </resources>
+

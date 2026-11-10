@@ -23,7 +23,7 @@ The identity retains the user-approved `review-v2-ar` home composition: a dark u
 
 Use the rounded black app tile at small sizes and the wordmark where there is room. Preserve the X's broken upper-right to lower-left stroke. Keep clear space at least one quarter of the tile's width around the mark. Gold belongs to the identity and current-priority surfaces; garnet belongs to feature actions and selected accents. Security findings retain their own green, amber, coral, and blue meanings with text.
 
-The approved wordmark pairs a compact Bahnschrift SemiBold `Secure` with a custom geometric X. Use the provided PNG for pixel-identical reproduction; the SVG keeps the text editable and requires Bahnschrift for the same letterforms. UI typography remains IBM Plex Sans Arabic. On light backgrounds, use the garnet X variant for legibility.
+The approved wordmark pairs a compact Bahnschrift SemiBold `Secure` with a custom geometric X. Use the provided PNG for pixel-identical reproduction; the SVG keeps the text editable and requires Bahnschrift for the same letterforms. UI typography remains IBM Plex Sans Arabic. Owner refinement, 14 October 2026: the X is always gold `#FFC629` in both themes. Only the `Secure` foreground changes for the surface; never tint the whole logo. Earlier garnet-X captures are historical references.
 
 ## Color roles
 

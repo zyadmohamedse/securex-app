@@ -1,0 +1,367 @@
+package com.securex.feature.wifianalyzer
+
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
+import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.domain.health.RouterService
+import com.securex.core.domain.health.RouterServiceCheck
+import com.securex.core.domain.health.RouterServiceResult
+import com.securex.core.domain.health.SecureConnectionResult
+import com.securex.core.model.health.WifiSecurityType
+import com.securex.core.ui.health.HealthUiState
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [28], qualifiers = "en", application = android.app.Application::class)
+class NetworkScreenTest {
+    @get:Rule val compose = createComposeRule()
+
+    @Test fun privateDnsGuideKeepsSettingsExplicitAndOffersFallbackOnFailure() {
+        var settingsOpens = 0
+        compose.setContent {
+            SecureXTheme {
+                NetworkAdditionalScreen(
+                    onOpenPrivateDns = { ++settingsOpens > 1 },
+                    onBack = {}
+                )
+            }
+        }
+        compose.onNodeWithText("dns.google").assertDoesNotExist()
+        compose.onNodeWithText("Set up Private DNS").performScrollTo().performClick()
+        compose.onNodeWithText("Copy example hostname").performScrollTo().performClick()
+        compose.runOnIdle {
+            assertEquals(0, settingsOpens)
+            val clipboard = androidx.test.core.app.ApplicationProvider
+                .getApplicationContext<android.app.Application>()
+                .getSystemService(android.content.ClipboardManager::class.java)
+            assertEquals("dns.google", clipboard?.primaryClip?.getItemAt(0)?.text)
+        }
+        val open = "Open network settings"
+        compose.onNodeWithText(open).performScrollTo().performClick()
+        val failure = "Could not open settings. Open the device Settings app manually."
+        compose.onNodeWithText(failure).performScrollTo().assertExists()
+        compose.onNodeWithText(open).performScrollTo().performClick()
+        compose.onNodeWithText(failure).assertDoesNotExist()
+        compose.runOnIdle { assertEquals(2, settingsOpens) }
+    }
+
+    @Test fun offSelectionIsClearlyADraftAndDoesNotStartBlocking() {
+        var starts = 0
+        var selections = 0
+        compose.setContent {
+            SecureXTheme {
+                InternetAccessScreen(
+                    ui = InternetAccessState(
+                        loaded = true,
+                        apps = listOf(
+                            com.securex.core.domain.network.FirewallApp("synthetic.a", "Alpha")
+                        ),
+                        selection = setOf("synthetic.a")
+                    ),
+                    firewall = com.securex.core.domain.network.FirewallState(),
+                    onBack = {}, onSelect = { _, _ -> selections++ }, onQuery = {}, onMore = {},
+                    onReload = {}, onStart = { starts++ }, onStop = {}
+                )
+            }
+        }
+        compose.onNodeWithText("Blocking is off · SecureX is not blocking any app").assertExists()
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Alpha"))
+        compose.onNodeWithText("Alpha").assert(
+            SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "In your list")
+        ).performClick()
+        compose.onNodeWithText("Start blocking with this list").assertIsEnabled()
+        compose.runOnIdle {
+            assertEquals(1, selections)
+            assertEquals(0, starts)
+        }
+    }
+
+    @Test fun activeFirewallMustBeStoppedBeforeDirectNetworkTests() {
+        var stopped = 0
+        var scans = 0
+        compose.setContent {
+            SecureXTheme {
+                WifiAnalyzerScreen(
+                    HealthUiState(loading = false), false, null, {}, {}, {}, {},
+                    onScan = { scans++ },
+                    firewallStatus = com.securex.core.domain.network.FirewallStatus.ACTIVE,
+                    onStopFirewall = { stopped++ }
+                )
+            }
+        }
+        compose.onNodeWithContentDescription("Scan network").assertIsNotEnabled()
+        compose.onNodeWithText("Stop blocking").performScrollTo().performClick()
+        compose.runOnIdle {
+            assertEquals(1, stopped)
+            assertEquals(0, scans)
+        }
+    }
+
+    @Test fun routerProgressComesFromTheActiveSession() {
+        show(
+            networkFixture(),
+            NetworkTestSession(
+                work = NetworkWork.ROUTER,
+                routerAuthorized = true,
+                routerActive = RouterService.FTP
+            )
+        )
+        compose.onNodeWithText("Router services").assertExists()
+        compose.onNodeWithText("FTP service").assertExists()
+        compose.onNodeWithText("Router HTTP response").assertDoesNotExist()
+    }
+
+    @Test fun sharedLocalRefreshNeverPretendsToRunOptionalTests() {
+        show(
+            networkFixture().copy(busy = true),
+            NetworkTestSession(consented = true, routerAuthorized = true)
+        )
+        compose.onNodeWithText("Read protection settings").assertExists()
+        compose.onNodeWithText("FTP service").assertDoesNotExist()
+        compose.onNodeWithText("Verified HTTPS connection").assertDoesNotExist()
+    }
+
+    @Test fun resultsAreVisualAndReadingGuideIsAbsent() {
+        show(networkFixture())
+        compose.onNodeWithText("All good").assertExists()
+        compose.onNodeWithText("Confirmed").assertDoesNotExist()
+        compose.onNodeWithText("Strengthen router protection").assertDoesNotExist()
+        compose.onNodeWithText("VPN connection").assertDoesNotExist()
+        compose.onNodeWithText("Expected response", substring = true).assertDoesNotExist()
+    }
+
+    @Test fun optionalPortSilenceDoesNotOverrideBasicResult() {
+        show(
+            networkFixture(),
+            NetworkTestSession(
+                routerResults = listOf(
+                    RouterServiceCheck(RouterService.FTP, RouterServiceResult.UNCONFIRMED)
+                )
+            )
+        )
+        compose.onNodeWithText("All good").assertExists()
+        compose.onNodeWithText("FTP service").assertDoesNotExist()
+    }
+
+    @Test fun explicitCertificateRejectionIsVisibleInsteadOfAnAllGoodResult() {
+        show(
+            networkFixture(),
+            NetworkTestSession(result = SecureConnectionResult.CERTIFICATE_REJECTED)
+        )
+        compose.onNodeWithText("Connection certificate needs review").assertExists()
+        compose.onNodeWithText("All good").assertDoesNotExist()
+    }
+
+    @Test fun openWifiHasDirectSettingsActionOutsideAnyFold() {
+        var settings = 0
+        show(networkFixture(WifiSecurityType.OPEN), onSettings = { settings++ })
+        compose.onNodeWithText("No network encryption").assertExists()
+        compose.onNodeWithText("Choose another connection").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(1, settings) }
+    }
+
+    @Test fun encryptionStrengthIsNeverInventedForPskAndMissingEvidence() {
+        val rows = networkTestRows(networkFixture(WifiSecurityType.PERSONAL), NetworkTestSession())
+        assertEquals(TestStatus.CONFIRMED, rows.first().status)
+        assertEquals(R.string.network_repair_encrypted_link, rows.first().detail)
+        assertEquals(TestStatus.CONFIRMED, rows[1].status)
+        val missing =
+            networkTestRows(networkFixture(WifiSecurityType.UNKNOWN), NetworkTestSession())
+        assertEquals(TestStatus.UNKNOWN, missing.first().status)
+    }
+
+    @Test fun routerServicesAndProxyAreReviewItemsNotCompromiseClaims() {
+        show(
+            networkFixture(proxyConfigured = true),
+            NetworkTestSession(
+                routerResults = listOf(
+                    RouterServiceCheck(RouterService.TELNET, RouterServiceResult.SERVICE_RESPONDED)
+                )
+            )
+        )
+        compose.onNodeWithText("Telnet service").assertExists()
+        compose.onNodeWithText("Proxy configured.", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Choose another connection").assertExists()
+    }
+
+    @Test fun localScanNeverEnablesHttpsOrRouterTestsImplicitly() {
+        var online: Boolean? = null
+        var authorized = false
+        compose.setContent {
+            SecureXTheme {
+                WifiAnalyzerScreen(HealthUiState(loading = false), false, null, {
+                }, {}, {}, {}, onScan = {
+                    online =
+                        it
+                }, onRouterChange = { authorized = it })
+            }
+        }
+        compose.onNodeWithContentDescription("Scan network").performClick()
+        compose.runOnIdle {
+            assertEquals(false, online)
+            assertFalse(authorized)
+        }
+    }
+
+    @Test fun httpsOptInRequiresDisclosureAndCanBeDisabled() {
+        var allowed = false
+        compose.setContent {
+            SecureXTheme {
+                WifiAnalyzerScreen(HealthUiState(loading = false), false, null, {
+                }, {}, {}, {}, onOnlineChange = {
+                    allowed =
+                        it
+                })
+            }
+        }
+        compose.onNodeWithText("Test options").performScrollTo().performClick()
+        compose.onNodeWithText("Include HTTPS test").performScrollTo().performClick()
+        compose.onNodeWithText("Google", substring = true).assertExists()
+        compose.runOnIdle { assertFalse(allowed) }
+        compose.onNodeWithText("Enable for this session").performClick()
+        compose.runOnIdle { assertEquals(true, allowed) }
+        compose.onNodeWithText("Include HTTPS test").performScrollTo().performClick()
+        compose.runOnIdle { assertFalse(allowed) }
+    }
+
+    @Test fun routerOwnershipIsRequiredBeforeEnablingTests() {
+        var allowed = false
+        compose.setContent {
+            SecureXTheme {
+                WifiAnalyzerScreen(HealthUiState(loading = false), false, null, {
+                }, {}, {}, {}, onRouterChange = {
+                    allowed =
+                        it
+                })
+            }
+        }
+        compose.onNodeWithText("Test options").performScrollTo().performClick()
+        compose.onNodeWithText("Include router tests").performScrollTo().performClick()
+        compose.onNodeWithText(
+            "Do you own this network or have permission to test it?"
+        ).assertExists()
+        compose.runOnIdle { assertFalse(allowed) }
+        compose.onNodeWithText("Allow for this session").performClick()
+        compose.runOnIdle { assertEquals(true, allowed) }
+    }
+
+    @Test fun realWorkDisablesRepeatedTapsAndOffersCancellation() {
+        var cancelled = 0
+        compose.setContent {
+            SecureXTheme {
+                WifiAnalyzerScreen(
+                    networkFixture(), false, null, {
+                    }, {
+                    }, {
+                    }, {
+                    },
+                    session = NetworkTestSession(
+                        work = NetworkWork.HTTPS,
+                        consented = true
+                    ),
+                    onCancel = {
+                        cancelled++
+                    }
+                )
+            }
+        }
+        compose.onNodeWithContentDescription("Testing…").assertIsNotEnabled()
+        compose.onNodeWithText("Verified HTTPS connection").assertExists()
+        compose.onNodeWithText("Cancel test").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(1, cancelled) }
+    }
+
+    @Test fun historicalAlertsRemainVisibleDuringAndAfterFailedWork() {
+        show(networkFixture(WifiSecurityType.OPEN).copy(writeFailed = true))
+        compose.onNodeWithText("Earlier unresolved alert", substring = true).assertExists()
+        compose.onNodeWithText("Retry").performScrollTo().assertIsEnabled()
+        compose.onNodeWithText("Confirmed").assertDoesNotExist()
+    }
+
+    @Test fun httpsFailureCannotBecomeVerifiedOrGreen() {
+        val state = networkFixture()
+        for (result in SecureConnectionResult.entries.filter {
+            it != SecureConnectionResult.VERIFIED
+        }) {
+            val row = networkTestRows(state, NetworkTestSession(result = result))
+                .firstOrNull { it.title == R.string.network_action_https }
+            if (result == SecureConnectionResult.NOT_REQUESTED) {
+                assertEquals(null, row)
+            } else {
+                assertFalse(requireNotNull(row).status == TestStatus.CONFIRMED)
+            }
+        }
+    }
+
+    @Test fun themeChangePreservesResultAndControlGeometry() {
+        val dark = mutableStateOf(false)
+        compose.setContent {
+            SecureXTheme(darkTheme = dark.value) {
+                WifiAnalyzerScreen(networkFixture(), false, null, {}, {}, {}, {})
+            }
+        }
+        val before = compose.onNodeWithText(
+            "Scan again"
+        ).fetchSemanticsNode().boundsInRoot
+        compose.runOnIdle { dark.value = true }
+        assertEquals(
+            before,
+            compose.onNodeWithText("Scan again").fetchSemanticsNode().boundsInRoot
+        )
+    }
+
+    @Test
+    @Config(qualifiers = "ar-w320dp-h640dp-mdpi")
+    fun arabicLargeTextControlsAndDisclosureRemainReachable() {
+        compose.setContent {
+            CompositionLocalProvider(
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalDensity provides Density(1f, 2f)
+            ) {
+                SecureXTheme(darkTheme = true) {
+                    WifiAnalyzerScreen(networkFixture(), false, null, {}, {}, {}, {})
+                }
+            }
+        }
+        compose.onNodeWithText("نتائج الاختبارات").performScrollTo().performClick()
+        compose.onAllNodesWithText("لم يُختبر · اختبارات الراوتر متوقفة").assertCountEquals(0)
+        compose.onNodeWithText("خيارات الفحص").performScrollTo().performClick()
+        compose.onNodeWithText("إضافة اختبار HTTPS").performScrollTo().assertIsEnabled()
+    }
+
+    private fun show(
+        state: HealthUiState,
+        session: NetworkTestSession = NetworkTestSession(),
+        onSettings: () -> Unit = {
+        }
+    ) {
+        compose.setContent {
+            SecureXTheme { WifiAnalyzerScreen(state, false, null, {}, {}, {}, onSettings, session) }
+        }
+    }
+}

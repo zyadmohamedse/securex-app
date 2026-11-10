@@ -1,11 +1,56 @@
 # SecureX — Build & Learning Roadmap
 
+**9 November Network experience follow-up (Phase 9):** the [implementation and usage guide](learning/phase-9-network-simplified-2026-11-09.md) describes the basic result, optional diagnostics, selected-app blocking and scope of firewall activity. Suspicious-activity detection remains a separately reviewed capability.
+
+**9 November Network-only Phase 9 closeout:** The [checkup inventory and validation record](learning/phase-9-network-closeout-2026-11-09.md) separates implemented scans, deferred research and remaining physical tests. Returning from the scan panel now cancels active work.
+
+**7 November URL phishing scope amendment:** [ADR-0016](adr/0016-server-backed-url-phishing-detection.md) allows an explicit server-backed link scan. Backend capture and a measured detection benchmark precede Android integration.
+
+**3 November Network-only Phase 9 repair:** [field-test repair guide](learning/phase-9-network-repair-2026-11-03.md)
+and amended [ADR-0015](adr/0015-local-app-internet-firewall.md) cover explicit TUN stop,
+live rule edits, minimal private saved configuration and normal-boot restoration, plus
+the owner-selected top scan layout and inactive-draft distinction. Scoped Samsung API 34
+observations exist; reboot, full enforcement, OEM/TalkBack and store gates remain open.
+This does not start Phase 10 or extend packet inspection/monitoring capabilities.
+
+**29 October Network-only Phase 9 amendment:** [ADR-0014](adr/0014-explicit-network-security-test.md) supersedes the older no-INTERNET/passive-only assumption for explicit, optional gateway and fixed-endpoint HTTPS tests. No score or background monitoring. See [the repair guide](learning/phase-9-network-actions.md). Other page work and Phase 10 remain unstarted.
+
+**22 October fidelity recheck:** correcting presentation gaps in the first port remains
+in Phase 9. See [the correction and comparison guide](learning/phase-9-consumer-fidelity-correction.md).
+Host evidence does not establish universal pixel equality or physical-device acceptance.
+
+**21 October consumer UI port:** owner-authorized application of the achieved consumer design
+remains in Phase 9. Settings replaces the Actions tab; findings/data/appearance are composed
+inline without changing policies. See [the implementation guide](learning/phase-9-consumer-native-port.md).
+Device, accessibility, camera and App Lock acceptance remain explicit gaps.
+
+**Owner-requested extension, 21 October 2026:** implement App Lock under Device (explicit native implementation authorization), alongside icon/polish fixes. This bounded extension does not start another roadmap phase automatically. See [ADR-0013](adr/0013-app-lock-capability-proposal.md) and the [learning/acceptance guide](learning/phase-9-app-lock-extension.md). Device enforcement, biometric/OEM behavior and Play release acceptance remain separate gates; no claim of OS-level confidentiality or model evaluation is added.
+
 > Living document. First written 2026-10-01 after reading **Phase 0 (Master Planning)** and
 > **Phase 0.5 (Detection & Threat Specification)**. It turns those decisions into an ordered
 > build plan and pairs each build step with what you need to learn to defend it.
 >
-> Status: **Phase 2 implemented (2026-10-02).** Phase 1 and Phase 2 homework (teach-back + exercises)
-> are open in `docs/learning/`. Palette updated to "Black Gold + Garnet" with accessible text shades.
+> Status: **Phases 1–8 implemented with documented scope limits; real models, device validation and study review pending.** Phase 1 and Phase 2 exercises plus the nine-step
+> URL-flow teach-back are deferred to the Phase 3 study review, at the owner's request.
+> Palette updated to "Black Gold + Garnet" with accessible text shades.
+> Remaining-phase plan updated 2026-10-08: Device / Network / Content navigation and a unified
+> Action Center are implemented in Phase 8 (ADR-0011). Phase 9 host hardening is implemented and checked;
+> physical-device checks resumed on 2026-10-11 and release acceptance remains open;
+> see `docs/learning/phase-9.md` and `docs/release/phase-9-gates.md`. Phase 10 has not started.
+> Overall health scores/grades are deferred beyond this plan by owner decision. See `docs/learning/phase-8.md` for verification and evidence gaps.
+> Phases 1–4 audit repairs (2026-10-08): see `docs/learning/audit-repairs.md` and
+> `docs/audits/2026-10-08-repair-review.md`. Device and participant validation remain explicit gates.
+> Device/permission/network repair follow-up (2026-10-16): see the
+> [audit walkthrough](learning/platform-scan-audit-and-repairs.md) and
+> [finding register](audits/2026-10-16-platform-scan-audit.md). Repairs stay in existing Phases 5–9;
+> no new scan capability, permission, health score or model integration. Device acceptance remains open.
+> The [deeper second-cycle guide](learning/platform-scan-audit-cycle-2.md) records five additional
+> repairs in those same phases, regression evidence and the latest host/device validation limits.
+> [Cycle 3](audits/2026-10-16-engineering-audit-cycle-3.md) assesses software engineering quality
+> and provides a [repair plan](learning/engineering-audit-cycle-3.md). The subsequent
+> [repair review](audits/2026-10-17-engineering-repair-review.md) and
+> [implementation guide](learning/engineering-repairs-cycle-3.md) record all nine findings,
+> host evidence and the revised 8.4/10 judgment. Device/runtime evidence stays pending; no new phase starts.
 > Decisions D1–D7 approved. The brand kit in `new designs/` makes Arabic the default language and
 > defines no dark palette yet, so Phase 1 is light-only (dark theme moves to Phase 2).
 >
@@ -26,9 +71,12 @@ on its own. When a new instruction conflicts with Phase 0/0.5, Claude flags it a
 1. **Propose:** Claude inspects the repo, shows the exact changes, and lists assumptions and conflicts.
 2. **Decide:** you approve or change the decisions.
 3. **Build:** Claude implements in small commits. Build, tests and lint must pass, and failures are reported, never hidden.
-4. **Learn:** Claude writes `docs/learning/phase-N.md`, which contains a code tour, the concepts used, defense Q&A and 2–4 exercises for you to do yourself.
-5. **Teach-back:** you explain the main flow back in your own words, and Claude corrects any gaps.
-6. **Close:** the phase ends there. The next phase never starts automatically. (This follows Phase 0's "understand before merge" rule.)
+4. **Learn:** the implementation engineer writes `docs/learning/phase-N.md`, with a code tour,
+   concepts, defense Q&A and exercises for you to do yourself.
+5. **Teach-back:** you explain the main flow in your own words and the engineer corrects gaps.
+   At your request, the Phase 1 and 2 exercises and URL-flow teach-back are deferred to the
+   Phase 3 study review; the implementation work is still complete.
+6. **Close:** the next implementation phase starts only when you request it.
 
 ---
 
@@ -37,8 +85,8 @@ on its own. When a new instruction conflicts with Phase 0/0.5, Claude flags it a
 | Item | State |
 |---|---|
 | Phase 0 / 0.5 planning | Complete (the two PDFs). These are the source of truth. |
-| Repository | Only `design/` exists: branding (v3 "signal mark" icon + wordmark) and 18 UI concept boards. No Android project and no git yet. |
-| Machine | No JDK, no Android SDK, no Android Studio. **C: has 0.2 GB free and E: has 5.7 GB free**, so the app cannot be built yet. See Step 0. |
+| Repository | Phases 1–8: local URL/QR/SMS rules, opt-in redacted URL history, coverage-first health, scoped app inspection, five destinations, Actions, bounded coded health changes and offline awareness. Real models, physical-device review and participant studies remain pending. |
+| Machine | Android Studio, JDK and Gradle cache are available on E:. See Step 0 for setup details. |
 | ML models | You are building them in parallel. The app is built against interfaces, and the models plug in later (section 5). |
 
 ---
@@ -52,7 +100,7 @@ PRESENTATION   Compose screens · ViewModels · UiState            feature:*
       │  depends on ↓
 DOMAIN         models · use cases · ports (interfaces)           core:model, core:domain   (pure Kotlin, no Android)
       ▲  implemented by
-ADAPTERS       ML runtime · Android APIs · Room · DataStore      core:ml (later: core:data …)
+ADAPTERS       ML runtime · Android APIs · DataStore · Room later  core:ml, core:data
 ```
 
 **The rule:** dependencies point *inward*. The domain never knows about Android, databases or
@@ -60,7 +108,7 @@ TensorFlow Lite. Each adapter *implements* an interface that the domain defines.
 
 **Plain-language version:** the domain is the brain and the rulebook. It says "I need someone
 who can judge a URL" (an interface) without caring who does it. Adapters are the suppliers: a
-fake today, a LiteRT model tomorrow. Screens only talk to the brain.
+an explicitly unavailable detector today, a LiteRT adapter after model handoff. Screens only talk to the brain.
 
 ### 2.2 Modules created in Phase 1
 
@@ -69,17 +117,17 @@ fake today, a LiteRT model tomorrow. Screens only talk to the brain.
 | `app` | Android app | App shell: Hilt application, `MainActivity`, root navigation, bottom bar. |
 | `core:model` | pure Kotlin | Shared security vocabulary: `Verdict`, `Severity`, `Confidence`, `Evidence`, `RiskVerdict`, `SecurityDomain`, `SecurityIssue`, `CapabilityAvailability`, `CheckOutcome` … |
 | `core:domain` | pure Kotlin | **Ports** (`UrlThreatDetector`, `SmsThreatDetector`), **use cases** (`AnalyzeUrlUseCase`) and **policy** (`RiskVerdictPolicy`). |
-| `core:ml` | Android lib | **The ML slot.** Phase 1 holds the fake detectors plus the Hilt binding. Later it holds the LiteRT adapters, preprocessors and model files. It is the *only* module that will ever depend on an ML runtime. |
+| `core:ml` | Android lib | **The ML slot.** Production currently reports unavailable models; fakes are test-only. Later it holds owner-delivered LiteRT adapters, preprocessors and model files. It is the *only* module that may depend on an ML runtime. |
 | `core:designsystem` | Android lib | SecureX theme: colors from the brand, signal colors (safe/caution/risk/info/neutral), type, spacing, shapes, base components. |
 | `core:ui` | Android lib | Shared composables that understand domain models, for example the verdict card and the feature placeholder. |
 | `feature:home` | feature | **Health** tab (dashboard). Placeholder in Phase 1. |
 | `feature:analyze` | feature | **Analyze** tab hub that launches URL, SMS and Wi-Fi. |
 | `feature:settings` | feature | **Settings** tab. Placeholder. |
 | `feature:urlscanner` | feature | URL analyzer. **The full demo flow is built in Phase 1.** QR joins it in Phase 3. |
-| `feature:smsscanner` | feature | SMS analyzer. Placeholder. |
+| `feature:smsscanner` | feature | SMS analyzer implemented in Phase 4, except the real model. |
 | `feature:wifianalyzer` | feature | Wi-Fi / network posture. Placeholder. |
 | `feature:permissioninspector` | feature | Privacy + application trust. Placeholder. |
-| `feature:securityscore` | feature | Security health breakdown. Placeholder. |
+| `feature:securityscore` | feature | Implemented coverage-first health breakdown and issue details; legacy module name does not imply a numeric score. |
 | `feature:awareness` | feature | Security tips. Placeholder (see decision D3). |
 
 **Deferred until they have real content** (avoids empty modules):
@@ -176,15 +224,15 @@ Each phase lists what gets built, which Phase 0/0.5 decisions it implements, wha
   * Unit tests.
   * `CLAUDE.md` (architecture rules that every future AI session must follow).
   * ADR-0001 (architecture and modules), ADR-0002 (minSdk), ADR-0003 (ML boundary).
-  * `docs/learning/phase-1.md`.
-* **Privacy from day one:** the app declares **no INTERNET permission** (so it is provably offline),
+  * `docs/learning/phase-1-foundation.md`.
+* **Privacy from day one:** core analysis remains local; optional network tests use INTERNET only after explicit session consent (ADR-0014),
   backups are disabled, and debug logging is stripped from release builds.
 * **Implements:** D-10, D-11, D-15, U-05, C-01…C-15 (vocabulary), D-08/D-09 (navigation), D-02 (Arabic).
 * **You learn:** how to read Kotlin, Gradle modules and the version catalog, Compose basics
   (composables, state, recomposition), ViewModel + StateFlow + UiState, coroutines (`suspend`,
   `viewModelScope`), dependency injection with Hilt, navigation, and the dependency rule.
-* **Done when:** `assembleDebug`, `test` and `lint` all pass, the app runs on your phone, and you can
-  explain the URL flow end to end.
+* **Implementation complete:** `assembleDebug`, unit tests and `lintDebug` pass. The URL-flow
+  teach-back and exercises are intentionally deferred to the Phase 3 study review.
 
 ### Phase 2: Platform foundation (design, language, settings) ✅ done 2026-10-02
 
@@ -195,14 +243,24 @@ Each phase lists what gets built, which Phase 0/0.5 decisions it implements, wha
 * **Build:**
   * A design-system pass based on the concepts: type scale, bundled fonts with Arabic support, signal colors and components.
   * Arabic localization, RTL, and an in-app language switch.
-  * DataStore for theme, language, onboarding and consent.
+  * DataStore for theme and onboarding; Android/AppCompat stores the language choice. Consent
+    storage is deferred until a feature actually needs it.
   * The Settings screen (concept 17) and the first-run setup (concepts 02 and 06).
-  * `core:security` (redaction and the logging policy).
-  * Static analysis with ktlint/detekt, and optionally a GitHub Actions build.
+  * `core:security` (redaction and the logging policy) is deferred to Phase 3.
+  * Android lint and a GitHub Actions build; ktlint/detekt are deferred to Phase 9.
 * **Implements:** D-02, Phase 0 §10 (visual direction), §23 (privacy).
 * **You learn:** design tokens, localization and RTL, DataStore + Flow, Android resources, and privacy engineering basics.
 
 ### Phase 3: URL + QR analyzer (complete except the model)
+
+> **Implementation added 2026-10-05:** offline URI/IDN parsing, evidence rules, conservative
+> policy v1, layered results, explicit clipboard paste, share intake through the launcher,
+> CameraX + ZXing QR scanning, core:security host-only redaction, and opt-in Room history
+> (latest 100 summaries) with consent and confirmed deletion. See ADR-0005 and
+> [the detailed learning guide](learning/phase-3.md). Build and all 36 unit tests pass;
+> lint passes with zero errors and three CameraX dependency-version notifications.
+> live-camera, permission, share-lifecycle and RTL checks require a connected phone.
+> The URL detector explicitly reports an unavailable model; current results use local rules.
 
 * **Build:**
   * URL parse, validate and normalize, keeping the original and analytical forms distinct (U-06).
@@ -231,6 +289,17 @@ Each phase lists what gets built, which Phase 0/0.5 decisions it implements, wha
 
 ### Phase 4: SMS analyzer (complete except the model)
 
+> **Implementation added 2026-10-05:** multiline input, explicit clipboard paste, app-level
+> URL/SMS share routing, conservative NFC/search normalization, limited bilingual phrase evidence,
+> up to five distinct reused URL checks with omitted/failed coverage, layered results and clear/edit.
+> No inbox permission, raw-text persistence, SMS link history or simulated inference.
+> SMS uses an explicit unavailable detector and policy 1.1; rules alone abstain or request review.
+> See ADR-0006 and [the file-by-file learning guide](learning/phase-4.md), with a matching PDF.
+> Build and all 52 unit tests pass. Lint has zero errors; SMS has no issues. Remaining warnings:
+> three CameraX version notifications and one existing URL-module KTX style suggestion.
+> Device share/clipboard/lifecycle, RTL, large-text and TalkBack validation plus study remain pending.
+> Phases 5–6 were subsequently requested together; they are implemented and verified sequentially.
+
 * **Build:**
   * Paste and Share-in input with **no READ_SMS** (S-20…S-22), and conservative normalization.
   * URLs found in a message reuse `AnalyzeUrlUseCase` (S-06).
@@ -242,6 +311,12 @@ Each phase lists what gets built, which Phase 0/0.5 decisions it implements, wha
   pitfalls), Play's SMS policy, and the trade-off between rules and ML.
 
 ### Phase 5: Security Health engine + Device Protection + Dashboard
+
+> **Implementation added 2026-10-08:** bounded Room health snapshots, device observations,
+> coverage counts, refresh/retry, dashboard, issue details and confirmed health-only deletion.
+> Coverage-first policy explicitly approved by the owner; numeric grade deferred beyond the remaining plan (ADR-0011).
+> Debug build, 98 unit tests and lint passed before Phase 6 began. See ADR-0008 and
+> [Phase 5 learning guide](learning/phase-5.md). Physical-device checks remain pending.
 
 * **Build:**
   * `CapabilityAvailability` kept separate from `CheckOutcome` (C-12, C-13).
@@ -255,9 +330,19 @@ Each phase lists what gets built, which Phase 0/0.5 decisions it implements, wha
 
 ### Phase 6: Network / Wi-Fi posture
 
+> **Implementation added 2026-10-08:** passive default-network facts integrated with the shared
+> health engine, network coverage, issue actions and a capability matrix. ADR-0009 records the
+> least-permission adjustment: the chosen APIs need normal ACCESS_NETWORK_STATE, so no unnecessary
+> location/NEARBY_WIFI_DEVICES runtime prompts are introduced. Such a flow remains deferred until
+> a justified capability requires it. See [Phase 6 learning guide](learning/phase-6.md).
+> Device/OEM/network scenario checks and participant studies remain pending.
+> Debug build, all 119 unit tests and lint passed with zero errors (four dependency freshness notices).
+> Full release build and R8 also passed after generated-file cleanup resolved a disk-space failure.
+
 * **Build:**
   * A capability matrix by API level.
-  * A runtime-permission flow (location / `NEARBY_WIFI_DEVICES`) that degrades gracefully.
+  * A permission strategy that degrades gracefully. Location / `NEARBY_WIFI_DEVICES` prompts are
+    deferred for the selected passive APIs (ADR-0009); denial/unknown/unsupported reads stay unassessed.
   * Checks for:
     * open or weak security type
     * captive portal
@@ -270,6 +355,16 @@ Each phase lists what gets built, which Phase 0/0.5 decisions it implements, wha
 
 ### Phase 7: Permission Inspector / Application Trust
 
+Implemented with scoped capabilities (ADR-0010): visible launcher-app permission grants,
+declared special capabilities, positive reported accessibility/admin/notification access,
+and manual Settings review of all five special-access categories;
+API 30+ reported installer and first-install timestamp; session-only newly-visible comparison.
+Comprehensive enabled-access detection and durable/background new-install monitoring are deferred.
+No QUERY_ALL_PACKAGES, stored inventory or WorkManager. Aggregate Privacy/App Trust findings join
+health-coverage-3; zero observations never pass. See `docs/learning/phase-7.md` for validation.
+Local gates passed: 144 regression tests, debug assembly, release R8/resource verification and
+lint with zero errors. Device/OEM, TalkBack and participant-study checks remain pending.
+
 * **Build:**
   * A package-visibility ADR: `<queries>` versus `QUERY_ALL_PACKAGES`, which is a release gate (A-11).
   * Permission clusters.
@@ -281,13 +376,55 @@ Each phase lists what gets built, which Phase 0/0.5 decisions it implements, wha
 * **You learn:** the Android permission model, PackageManager, special app access, background
   limits and WorkManager.
 
-### Phase 8: Timeline, score presentation, awareness
+### Phase 8: Security navigation, Action Center, timeline and awareness
 
-* **Build:**
-  * A redacted `TimelineEvent` and "Recent changes" on the dashboard (concept 16).
-  * Score presentation (grade, phrase or number), decided by testing with real users rather than guessing.
-  * Awareness content if D3 keeps it.
-* **You learn:** event modeling, data retention, and UX validation.
+**Implemented 2026-10-10; device/participant acceptance pending.** Read the
+[Phase 8 code and learning guide](learning/phase-8.md) for changes, verification and gaps.
+Owner-authorized planning update, 2026-10-08. Read
+[ADR-0011](adr/0011-security-navigation-and-action-center.md), the
+[validation protocol](testing/navigation-action-center-study.md) and the
+[planning learning guide](learning/remaining-phase-design-plan.md).
+This explicitly replaces the former score-presentation task; overall scores/grades remain deferred.
+No new online analysis, traffic inspection, discovery, background app monitoring or permissions.
+
+* **8A — Categorize and navigate:**
+  * Five labeled destinations: Home, Device, Network, Content, Actions. Settings is an accessible
+    toolbar action on each primary screen plus a visible Home row; retain History/Data Controls routes.
+    Validate Arabic label space/RTL, large text and Settings discovery before accepting the shell.
+    Evaluate the same destinations in a wider-window rail without an automatic library migration.
+  * Device presents DEVICE_PROTECTION / PRIVACY / APPLICATION_TRUST separately inside its category;
+    Network retains NETWORK; Content hosts existing URL, QR and SMS tools. Keep Home quick analysis
+    shortcuts and direct share intake so this adds no mandatory step to frequent tasks.
+  * Preserve all existing security policies, check ownership, coverage, timestamps, stored codes and
+    consent. Test mapping parity, old snapshots and correct tab/back/share ownership. Reuse existing
+    modules, shared components and app-wired callbacks; no feature-to-feature dependency or rewrite.
+* **8B — Unified Action Center:**
+  * Project existing recorded health findings with category filters, stable deduplication and
+    severity/time/ID ordering. Show reasons, observation time, current unknown state and safe actions.
+    Missing coverage is an assessment opportunity, not a fabricated threat. No finding is a safety guarantee.
+  * Reuse validated settings/detail actions with recoverable launch failure. Opening/returning from
+    Settings cannot resolve a finding; a confirming explicit assessment is required. Retained network
+    findings cannot claim to identify the current network. No new dismiss/mark-fixed state or auto-scan.
+  * Keep content guidance separate and session-only, sourced from available existing results; never
+    save raw content or infer actions from host-only history. Original results retain critical advice.
+    Individual content verdicts do not change device health. Distinguish initial/loading/error/empty states.
+* **8C — Bounded timeline and existing optional awareness:**
+  * Redacted health `TimelineEvent` / Recent changes (concept 16), latest 100 coded events only,
+    produced by successful explicit health refreshes. First assessment establishes a baseline;
+    identical refreshes create no duplicate changes and unknown observations cannot resolve findings.
+  * Define fields and real Room migration before coding; commit snapshot/events atomically, share
+    refresh/deletion serialization and clear health events with confirmed health deletion. Preserve
+    URL-history consent. No raw URLs/SMS, app inventory, network identity or background monitoring.
+    Describe changes between assessments, not the exact time system settings changed.
+  * Bundled offline awareness content if D3 keeps it; lower priority than navigation and safe actions.
+* **Acceptance:** mapping/policy parity, state/interaction/navigation tests, build, unit tests, lint,
+  release shrinking, migration/deletion checks where timeline storage changes, and the protocol's
+  applicable bilingual/accessibility/device checks. Carry unavailable device/participant evidence
+  explicitly into Phase 9; do not call the design user-validated or invent a winner/rating.
+* **You learn:** information architecture versus module architecture, projections, navigation state
+  and privacy, event modeling, migrations, retention and comprehension testing. Write `learning/phase-8.md`
+  after implementation with a code tour, exercises, test results and pending evidence. Complete steps
+  within Phase 8 sequentially; Phase 9 still starts only on the owner's request.
 
 ### ML track (in parallel; you lead, Claude integrates)
 
@@ -304,6 +441,39 @@ The earliest useful point is after Phase 3 (URL) and Phase 4 (SMS). A raw adapte
 
 ### Phase 9: Quality, hardening, release preparation
 
+Owner-authorized UI refinement, 14–15 October 2026: implement the final v3 shared geometry,
+fixed-left gold-X wordmark, focused/adaptive navigation, Settings utility, concise result/coverage
+cards, transient app review/search/details and connected QR/URL/SMS flows. This supersedes the
+earlier Phase 8 toolbar placement through the explicit ADR-0011 amendment. Keep all domain/privacy
+policies and existing phases. Record code explanations and host/device gaps in
+[the UI implementation guide](learning/phase-9-ui-redesign.md); real-device and novice UX acceptance
+remain required. This does not begin the graduation package in Phase 10.
+
+12 October follow-up: seven final real-app tests, external camera denial/recovery, URL/SMS real
+process death and twenty synthetic UI-capture runs passed. The UI audit records broad usability
+findings and Arabic large-text tab crowding for the owner's later manual redesign. Read the
+[follow-up learning guide](learning/phase-9-ui-audit.md). The owner separately completed TalkBack
+and reports it works in SecureX. Captures do not replace spoken feedback; broader accessibility,
+participant/OEM/delivered-release gates remain open, and Phase 10 remains unstarted.
+
+Implementation/evidence: [Phase 9 guide](learning/phase-9.md), [ADR-0012](adr/0012-release-hardening-and-device-tests.md),
+[release gate ledger](release/phase-9-gates.md). Hardening implementation does not close unobserved
+physical/OEM/accessibility/participant or owner-controlled signing/hosting/Play gates.
+
+Read ADR-0011 and execute [navigation/Action Center validation](testing/navigation-action-center-study.md)
+alongside existing result, health and app-inspection protocols. Keep numerical scoring deferred.
+
+* Close pending Phase 1–8 device/OEM/lifecycle checks or record explicit release limitations/blockers.
+* Validate five-destination findability, Settings/Data Controls discovery, correct back/tab/share
+  ownership and process recreation without saving sensitive inputs. Test action launch failures,
+  retained findings, no automatic resolution and clear health/timeline deletion without consent changes.
+* Run Arabic/English, light/dark, large-font, narrow/landscape and wider-window accessibility checks.
+  Use the same destination structure across window sizes; assess real TalkBack focus and selected states.
+* Run formative tree/prototype tests and separate navigation/action comparisons using synthetic tasks,
+  counterbalanced assignment and predefined comprehension/safety measures. Report actual observations
+  and limitations; only a separately designed confirmatory study can support a stronger comparison claim.
+* Measure startup, tab switching and list rendering against a recorded physical low-end-device baseline.
+  No implicit assessment/read on navigation; no claimed speed/battery gain without measurements.
 * Instrumented and UI tests.
 * An OWASP MASVS review and an audit of exported components.
 * R8 configuration.
@@ -314,6 +484,7 @@ The earliest useful point is after Phase 3 (URL) and Phase 4 (SMS). A raw adapte
 * The Play **Data Safety** answers.
 * App signing.
 * Internal and then closed testing tracks.
+* Write `docs/learning/phase-9.md` with evidence, regression coverage and remaining release gates.
 
 ### Phase 10: Graduation package
 
@@ -322,8 +493,14 @@ The earliest useful point is after Phase 3 (URL) and Phase 4 (SMS). A raw adapte
 * ML experiment logs and metrics.
 * A demo script with prepared inputs.
 * Defense rehearsal using the question bank (section 7).
+* Explain the three UI categories versus the four internal health domains, app-wired navigation,
+  shared finding projections and separate content verdicts. Document ADR-0011's alternatives/trade-offs.
+* Include actual navigation/comprehension/accessibility/performance evidence and unresolved gaps;
+  no invented A/B winner, overall score, model metric or whole-device protection claim.
+* Update screenshots/route maps to match the implemented shell; identify legacy illustrative prototype
+  assets. Write `docs/learning/phase-10.md` and a repeatable demo including unknown/error/expired states.
 
-> **Deadline:** if your defense date is close, the cut order is: Phase 8 extras → Phase 7 scope
+> **Deadline:** if your defense date is close, the cut order is: Phase 8 timeline/awareness extras → Phase 7 scope
 > (reduce to permission clusters) → Wi-Fi extras. URL, SMS, Health and the ML integration are the
 > academic core (D-03: quality over feature count).
 
@@ -394,10 +571,10 @@ Each one is explained with examples taken from *our* code in `docs/learning/phas
 5. Walk us through everything that happens after the user taps **Analyze**.
 6. Where is the ML model? What happens if it fails or is unsure?
 7. Why doesn't the model decide the verdict directly?
-8. How do you guarantee privacy? *(Show the manifest: no INTERNET permission.)*
+8. How do you guarantee privacy? *(Show bounded network scope, explicit consent and absence of content uploads; ADR-0014.)*
 9. Why don't you read the SMS inbox automatically?
 10. Why can't SecureX scan all files like an antivirus?
-11. How is the security score calculated, and why is there no score before the first check?
+11. Why does SecureX show assessed/pass/review/unassessed coverage, and why is an overall score deferred?
 12. How did you evaluate your models? Why do false positives matter so much in security?
 13. How does Arabic support work technically, in the UI and in the model evaluation?
 14. How do you test the app?
@@ -413,7 +590,7 @@ Each learning doc adds answers written in plain language.
 - A developer account (one-time fee).
 - **New personal accounts must run a closed test with a minimum number of testers (currently 12) for 14 days** before production. Re-check the current rule.
 - A privacy policy URL. A GitHub Pages page is enough.
-- The Data Safety form. If we stay offline, we can honestly declare that no data is collected or shared.
+- The Data Safety form. Review the actual artifact and optional endpoint metadata before any collection/sharing declaration.
 - Target API 36.
 - Declarations for restricted permissions (`QUERY_ALL_PACKAGES`).
 - Play App Signing.
@@ -440,8 +617,47 @@ public launch, check trademark and store-name conflicts, and consider a distinct
 | Risk | Mitigation |
 |---|---|
 | Machine cannot build (disk, toolchain) | Step 0 before any code. |
-| ML timeline slips | The app works with labeled fakes, so the demo never blocks. The defense still needs real metrics, so start export tests early. |
+| ML timeline slips | Production reports unavailable models and limited local-rule coverage; no simulated ML. The defense still needs real model metrics, so start owner-led export tests early. |
 | SMS tokenizer parity (Python vs Kotlin) | Golden-vector parity tests. Choose a tokenizer strategy early. |
 | Play policy (package visibility, SMS) | Already designed around it (share/paste, release gates). Revalidate before release. |
 | Scope creep near the deadline | Cut order in section 4. D-03. |
 | AI-generated code drifting from the architecture | `CLAUDE.md` rules, ADRs, and module boundaries that the compiler enforces. |
+
+23 October installed-device repair: see [Phase 9 feedback repair](learning/phase-9-device-feedback-repair.md). Source and device evidence are separate; pending acceptance checks are listed there.
+
+
+23 October Phase 9 App Lock repair: device-bound verifier migration, compact app selection/search and strong-biometric/independent-code recovery replace phone-PIN reset. See [follow-up evidence](learning/phase-9-app-lock-latency-recovery.md); device/release acceptance remains explicitly scoped there.
+
+Phase 9 lock-input polish remains in the existing repair scope: see [pattern and rejection feedback](learning/phase-9-lock-input-feedback.md). No credential/storage/permission change; physical acceptance awaits the owner’s phone.
+
+24 October Phase 9 App Lock service/entry repair: [lifecycle and automatic-entry guide](learning/phase-9-lock-service-entry.md). Current verification and physical acceptance are scoped there.
+
+24 October Phase 9 rotation continuity repair: [lock rotation guide](learning/phase-9-lock-rotation.md). No new biometric scanning mode; physical-sensor-after-cancel is explicitly unimplemented.
+
+24 October existing Phase 9 shared default icon contrast repair: [guide and evidence](learning/phase-9-default-icon-contrast.md). Includes pending-phone rotation repair; does not start another phase.
+
+24–25 October existing Phase 9 scan/result usability audit: [scan and dashboard guide](learning/phase-9-scan-usability-audit.md).
+Shared progress/failure, retained findings, app-domain projection, explicit saved-overview update and
+content cancellation remain within current policy/storage boundaries. Host evidence and pending
+physical/participant/model checks are recorded separately; Phase 10 remains unstarted.
+
+25 October owner-requested visual follow-up: [visual scan feedback](learning/phase-9-visual-scan-feedback.md)
+replaces numerical-first output with actual read stages and concise domain states. It preserves the
+functional-audit policy and storage contract; phone and human usability evidence remain pending.
+
+28 October owner-requested Network usability repair: [implementation and evidence](learning/phase-9-network-usability.md).
+The page leads with a circular scan control, concise protection state and visible actions. Technical
+facts are optional; app display numbers use 0–9. Owner-steered security additions include an
+informational default-link proxy observation (coverage policy 4) and six manual router-hardening
+topics. No active vulnerability test or numerical risk score is implied.
+[Capability follow-up](research/network-capability-follow-up.md) records that remaining
+request and its ADR/evaluation dependencies. Other pages and Phase 10 remain unstarted.
+
+27 October phone follow-up: [installed-device record](testing/2026-10-27-device-acceptance.md).
+Verified current APK installed with data preserved; two postponed rotation/repository tests passed.
+Final same-APK replacement left the own service enabled/bound, not crashed, without grant toggling.
+Owner-selected-app biometric/rotation and scan-to-dashboard acceptance still await human feedback.
+
+2 November owner-requested Phase 9 Network protection extension: [ADR-0015](adr/0015-local-app-internet-firewall.md) and [implementation guide](learning/phase-9-network-firewall.md). Live UI, explicit local app firewall and two bounded gateway service checks; no malware-monitoring or release-readiness claim. Phase 10 remains unstarted.
+
+10 November Phase 9 Network polish adds a [guided Private DNS setup](learning/phase-9-network-release-polish.md) with Android Settings handoff. Suspicious-activity monitoring remains a separate prototype.

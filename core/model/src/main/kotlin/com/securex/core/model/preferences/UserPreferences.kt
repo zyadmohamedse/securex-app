@@ -6,18 +6,18 @@ package com.securex.core.model.preferences
  */
 data class UserPreferences(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val onboardingCompleted: Boolean = false,
+    val onboardingCompleted: Boolean = false
 )
 
 /** Appearance choice from the Appearance screen. SYSTEM follows Android's dark-mode setting. */
 enum class ThemeMode {
     SYSTEM,
     LIGHT,
-    DARK,
+    DARK
 }
 
 /** Languages SecureX ships. Arabic is the default (brand kit). */
 enum class AppLanguage(val tag: String) {
     ARABIC("ar"),
-    ENGLISH("en"),
+    ENGLISH("en")
 }

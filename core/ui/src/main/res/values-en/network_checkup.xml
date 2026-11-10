@@ -1,0 +1,5 @@
+<resources>
+    <string name="network_checkup_ok">All good</string>
+    <string name="network_checkup_basic_scope">Basic network check</string>
+    <string name="network_checkup_incomplete">Check incomplete</string>
+</resources>

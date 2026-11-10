@@ -1,71 +1,151 @@
 package com.securex.feature.onboarding
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.activity.compose.BackHandler
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
-import com.securex.core.designsystem.component.SecureXListDivider
-import com.securex.core.designsystem.component.SecureXListGroup
-import com.securex.core.designsystem.component.SecureXMasthead
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXNote
 import com.securex.core.designsystem.component.SecureXPrimaryButton
-import com.securex.core.designsystem.component.SecureXSectionTitle
-import com.securex.core.designsystem.component.Tone
+import com.securex.core.designsystem.component.SecureXScopeCaption
+import com.securex.core.designsystem.component.SecureXWorkIndicator
 import com.securex.core.designsystem.icon.SecureXIcons
-import com.securex.core.designsystem.theme.SecureXSpacing
 import com.securex.core.designsystem.theme.SecureXTheme
 
-/**
- * Setup step (design: setup.png). Explains which checks exist and that permissions are asked
- * only when a feature is used (least privilege, Phase 0). No permission is requested here.
- */
+/** Only the coded step is saved. Android owns the camera grant. */
 @Composable
-internal fun SetupScreen(onContinue: () -> Unit, onBack: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(SecureXTheme.colors.canvas)
-            .verticalScroll(rememberScrollState()),
-    ) {
-        SecureXMasthead(
-            title = stringResource(R.string.setup_title),
-            eyebrow = stringResource(R.string.setup_eyebrow),
-            subtitle = stringResource(R.string.setup_subtitle),
-            onBack = onBack,
-        )
-        Column(
-            modifier = Modifier.padding(SecureXSpacing.page),
-            verticalArrangement = Arrangement.spacedBy(SecureXSpacing.sm),
-        ) {
-            SecureXSectionTitle(stringResource(R.string.setup_checks))
-            SecureXListGroup {
-                SecureXNavRow(SecureXIcons.Shield, stringResource(R.string.setup_device), supporting = stringResource(R.string.setup_device_body), tone = Tone.POSITIVE)
-                SecureXListDivider()
-                SecureXNavRow(SecureXIcons.Wifi, stringResource(R.string.setup_network), supporting = stringResource(R.string.setup_network_body), tone = Tone.CAUTION)
-                SecureXListDivider()
-                SecureXNavRow(SecureXIcons.Qr, stringResource(R.string.setup_qr), supporting = stringResource(R.string.setup_qr_body), tone = Tone.BRAND)
-            }
+internal fun SetupScreen(
+    onContinue: () -> Unit,
+    onBack: () -> Unit,
+    state: OnboardingUiState = OnboardingUiState(),
+    cameraGranted: Boolean = false,
+    onAllowCamera: () -> Unit = {}
+) {
+    var step by rememberSaveable { mutableIntStateOf(0) }
+    val enabled = !state.busy && !state.completed
+    val back: () -> Unit = { if (step > 0) step-- else onBack() }
+    BackHandler(enabled = step > 0) { if (enabled) step-- }
+    OnboardingFrame(step + 1, onContinue, enabled, footer = {
+        if (state.failed) {
             SecureXNote(
-                icon = SecureXIcons.Lock,
-                title = stringResource(R.string.setup_no_account_title),
-                body = stringResource(R.string.setup_no_account_body),
-                tone = Tone.POSITIVE,
+                SecureXIcons.Alert,
+                stringResource(R.string.consumer_save_failed)
             )
-            SecureXPrimaryButton(stringResource(R.string.setup_continue), onClick = onContinue)
+        }
+        if (state.busy) SecureXWorkIndicator(stringResource(R.string.consumer_saving))
+        SecureXPrimaryButton(
+            stringResource(
+                if (step <
+                    2
+                ) {
+                    R.string.consumer_next
+                } else {
+                    R.string.setup_continue
+                }
+            ),
+            { if (step < 2) step++ else onContinue() },
+            enabled = enabled
+        )
+        TextButton(onClick = back, enabled = enabled) {
+            Text(stringResource(R.string.consumer_previous), color = SecureXTheme.colors.muted)
+        }
+    }) {
+        when (step) {
+            0 -> {
+                OnboardingArtwork(R.drawable.consumer_welcome)
+                IntroductionTitle(R.string.onboarding_fidelity_jobs)
+                SecureXNavRow(
+                    SecureXIcons.Link,
+                    stringResource(R.string.onboarding_fidelity_link),
+                    supporting = stringResource(R.string.onboarding_fidelity_link_hint)
+                )
+                SecureXNavRow(
+                    SecureXIcons.Message,
+                    stringResource(R.string.onboarding_fidelity_message),
+                    supporting = stringResource(R.string.onboarding_fidelity_message_hint)
+                )
+                SecureXNavRow(
+                    SecureXIcons.Qr,
+                    stringResource(R.string.onboarding_fidelity_qr),
+                    supporting = stringResource(R.string.onboarding_fidelity_qr_hint)
+                )
+            }
+
+            1 -> {
+                IntroductionTitle(R.string.onboarding_fidelity_access)
+                Text(
+                    stringResource(R.string.setup_access_optional),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = SecureXTheme.colors.muted,
+                    textAlign = TextAlign.Center
+                )
+                SecureXNavRow(
+                    if (cameraGranted) SecureXIcons.Check else SecureXIcons.Camera,
+                    stringResource(if (cameraGranted) R.string.setup_camera_allowed else R.string.setup_allow_camera),
+                    supporting = stringResource(R.string.setup_camera_reason),
+                    onClick = onAllowCamera.takeUnless { cameraGranted },
+                    enabled = enabled
+                )
+                SecureXNavRow(
+                    SecureXIcons.Shield,
+                    stringResource(R.string.setup_firewall_access),
+                    supporting = stringResource(R.string.setup_firewall_reason)
+                )
+                SecureXNavRow(
+                    SecureXIcons.Lock,
+                    stringResource(R.string.setup_applock_access),
+                    supporting = stringResource(R.string.setup_applock_reason)
+                )
+            }
+
+            else -> {
+                IntroductionTitle(R.string.onboarding_fidelity_privacy)
+                Text(
+                    stringResource(R.string.onboarding_fidelity_privacy_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = SecureXTheme.colors.muted,
+                    textAlign = TextAlign.Center
+                )
+                SecureXNavRow(
+                    SecureXIcons.Message,
+                    stringResource(R.string.onboarding_fidelity_memory),
+                    supporting = stringResource(R.string.onboarding_fidelity_memory_hint)
+                )
+                SecureXNavRow(
+                    SecureXIcons.Database,
+                    stringResource(R.string.onboarding_fidelity_summary),
+                    supporting = stringResource(R.string.onboarding_fidelity_summary_hint)
+                )
+                SecureXNavRow(
+                    SecureXIcons.Clock,
+                    stringResource(R.string.onboarding_fidelity_history),
+                    supporting = stringResource(R.string.onboarding_fidelity_history_hint)
+                )
+                SecureXScopeCaption(SecureXIcons.Camera, stringResource(R.string.consumer_context))
+            }
         }
     }
 }
 
-@Preview(locale = "ar")
 @Composable
-private fun SetupScreenPreview() {
-    SecureXTheme { SetupScreen({}, {}) }
+private fun IntroductionTitle(resource: Int) {
+    Text(
+        stringResource(resource),
+        style = MaterialTheme.typography.headlineSmall.copy(fontSize = 26.sp),
+        color = SecureXTheme.colors.ink,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.semantics { heading() }
+    )
 }

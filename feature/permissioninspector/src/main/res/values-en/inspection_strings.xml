@@ -1,0 +1,42 @@
+<resources>
+    <string name="inspector_scope">Visible apps only · partial coverage</string>
+    <string name="inspector_privacy">Session results stay in memory until the app process closes. App lists are never stored on disk. Up to 200 visible apps. Refresh after changing permissions.</string>
+    <string name="inspector_refresh">Inspect visible apps</string>
+    <string name="inspector_retry">Retry inspection</string>
+    <string name="inspector_busy">Inspecting…</string>
+    <string name="inspector_failed">Inspection failed. Any previous details below are older; retry to update them.</string>
+    <string name="inspector_special_limits">Declarations are not enabled states. Positive accessibility, device-admin and notification-listener observations are shown where reported for visible apps. Unreported states, overlays and installation access remain unassessed: review them in system Settings. Hidden apps, other profiles and exact permission scopes are not fully assessed.</string>
+    <string name="inspector_manual">Open system Settings to review enabled access</string>
+    <string name="inspector_count">Visible apps inspected: %1$d</string>
+    <string name="inspector_incomplete">Some visible apps could not be read or the 200-app limit was reached. Coverage is partial.</string>
+    <string name="inspector_empty">No readable launcher apps observed. This does not establish that the device has no apps or risks.</string>
+    <string name="inspector_unassessed">No inspection yet. Choose Inspect visible apps.</string>
+    <string name="inspector_accessibility">Accessibility services</string>
+    <string name="inspector_overlay">Display over other apps</string>
+    <string name="inspector_admin">Device administrators</string>
+    <string name="inspector_listener">Notification access</string>
+    <string name="inspector_install">Install unknown apps</string>
+    <string name="inspector_camera">Camera</string>
+    <string name="inspector_microphone">Microphone</string>
+    <string name="inspector_location">Location</string>
+    <string name="inspector_contacts">Contacts</string>
+    <string name="inspector_calendar">Calendar</string>
+    <string name="inspector_messages">Messages</string>
+    <string name="inspector_phone">Phone</string>
+    <string name="inspector_media">Media</string>
+    <string name="inspector_separator">, </string>
+    <string name="inspector_none_observed">None observed</string>
+    <string name="inspector_source_unknown">Unknown; not a trust verdict</string>
+    <string name="inspector_source_unsupported">Unavailable before Android 11</string>
+    <string name="inspector_grants">Observed granted clusters: %1$s</string>
+    <string name="inspector_declared">Declared special capabilities (not proof of enabled access): %1$s</string>
+    <string name="inspector_reported_enabled">Reported enabled special access (absence is unassessed): %1$s</string>
+    <string name="inspector_source">Reported installer (not verified): %1$s</string>
+    <string name="inspector_installed">Android first-install timestamp: %1$s</string>
+    <string name="inspector_newly_visible">Newly visible since the previous successful inspection in this session; may not be newly installed.</string>
+    <string name="inspector_app_action">Open app settings to review permissions</string>
+    <string name="inspector_search_heading">Apps and permissions</string>
+    <string name="inspector_session_limits">Scope and privacy</string>
+    <string name="inspector_session_result">Session result · refresh after changing permissions</string>
+</resources>
+

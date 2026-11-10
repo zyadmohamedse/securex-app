@@ -10,5 +10,5 @@ data class ThreatSignal(
     val verdict: Verdict,
     val confidence: Confidence,
     val evidence: List<Evidence>,
-    val engine: EngineInfo,
+    val engine: EngineInfo
 )

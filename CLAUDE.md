@@ -1,6 +1,11 @@
 # SecureX — rules for AI-assisted development
 
-SecureX is a privacy-first, offline-first Android security-health app (graduation project, later Google Play).
+Read [AGENTS.md](AGENTS.md) first. It is the canonical shared instruction file, including the
+audit prevention rules and quality gates for future phases. If this older summary differs, AGENTS.md wins.
+For remaining phases, also read ADR-0011 and the updated roadmap: category navigation and Actions
+preserve existing policies; overall health scoring remains deferred. This is planned, not implemented.
+
+SecureX is a privacy-first Android security-health app (graduation project, later Google Play). Local processing is the default. User-initiated URL phishing detection may require a backend under [ADR-0016](docs/adr/0016-server-backed-url-phishing-detection.md).
 The owner is learning Android while building it: every change must be explainable.
 Source of truth: Phase 0 / Phase 0.5 planning PDFs, `docs/ROADMAP.md`, `docs/adr/`, `new designs/` (brand kit).
 
@@ -35,7 +40,7 @@ core:testing: shared fakes + MainDispatcherRule (testImplementation only)
 - Domain returns codes (enums), never user-facing sentences; the UI maps codes to string resources.
 
 ## Privacy & security rules
-- No `INTERNET` permission. Adding one requires an ADR.
+- App network use is limited to flows explicitly covered by an ADR. See ADR-0014 for Network tests and ADR-0016 for planned server-backed URL phishing detection.
 - Never log URLs, message text, app inventories, Wi-Fi identifiers or results. Release builds strip `Log.v/d/i`.
 - Do not persist raw SMS text or full URLs (query strings, tokens) by default.
 - Only the launcher activity is exported; validate every external input.

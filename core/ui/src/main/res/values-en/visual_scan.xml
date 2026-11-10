@@ -1,0 +1,24 @@
+<resources>
+    <string name="health_visual_link_working">Checking the link with local rules…</string>
+    <string name="health_visual_message_working">Reviewing the message and its links…</string>
+    <string name="health_visual_device">Device</string>
+    <string name="health_visual_connection">Connection</string>
+    <string name="health_visual_apps">Apps</string>
+    <string name="health_visual_waiting">Waiting</string>
+    <string name="health_visual_read_done">Read complete</string>
+    <string name="health_visual_limited">Limited reading</string>
+    <string name="health_visual_review_short">Needs review</string>
+    <string name="health_visual_working">Checking device, connection and apps…</string>
+    <string name="health_visual_loading">Loading the last result…</string>
+    <string name="health_visual_not_checked">Not checked yet</string>
+    <string name="health_visual_no_assessment">Readings without an assessment</string>
+    <string name="health_visual_no_findings">No findings in the check</string>
+    <string name="health_visual_limited_scope">Partial assessment · available checks only</string>
+    <string name="health_visual_checked_scope">Within the assessed checks only</string>
+    <string name="health_visual_details">What was assessed?</string>
+    <string name="health_visual_counts">%1$d assessed · %2$d unassessed. Coverage counts, not successful checks.</string>
+    <plurals name="health_visual_reviews">
+        <item quantity="one">1 observation needs review</item>
+        <item quantity="other">%d observations need review</item>
+    </plurals>
+</resources>

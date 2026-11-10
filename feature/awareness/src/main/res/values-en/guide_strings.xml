@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="awareness_local">Bundled offline guide. These tips explain current tool limits; this is not a live news feed.</string>
+    <string name="awareness_link_title">Read the destination host</string>
+    <string name="awareness_link_body">A familiar name in the path or before @ does not identify the destination. Review the displayed host and reasons. An uncertain result needs verification before opening.</string>
+    <string name="awareness_message_title">Pause before acting on urgent messages</string>
+    <string name="awareness_message_body">Verify requests through a known channel before sharing a code or paying. SecureX checks text you paste or share; it does not read your inbox, and local rules can miss threats.</string>
+    <string name="awareness_health_title">Coverage is part of the result</string>
+    <string name="awareness_health_body">Unassessed checks are not passing checks. Opening settings does not clear a finding; run an explicit confirming assessment after reviewing settings.</string>
+    <string name="awareness_apps_title">Permission is not proof of misuse</string>
+    <string name="awareness_apps_body">Review whether visible apps need their observed grants. A declared capability is not enabled access. Missing observations and installer metadata do not prove trust.</string>
+    <string name="awareness_network_title">A network snapshot has limits</string>
+    <string name="awareness_network_body">Reported encryption, VPN and private DNS facts do not prove network identity or protection of every app. Historical findings may belong to a different network; refresh explicitly.</string>
+</resources>

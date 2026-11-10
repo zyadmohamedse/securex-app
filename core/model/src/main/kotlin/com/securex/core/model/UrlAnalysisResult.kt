@@ -1,7 +1,9 @@
 package com.securex.core.model
 
-/** Result of analyzing one URL. Lives only in memory; it is not persisted in Phase 1. */
+/** Complete URL forms live only in memory; storage keeps separate host-only summaries. */
 data class UrlAnalysisResult(
     val analyzedUrl: String,
     val verdict: RiskVerdict,
+    val analyticalUrl: String = analyzedUrl,
+    val host: String = ""
 )

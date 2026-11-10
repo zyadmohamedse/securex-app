@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="startup_error_title">Could not read settings</string>
+    <string name="startup_error_body">Your data and preferences have not been changed. Retry. If the problem continues, reopen the app or free some device storage.</string>
+    <string name="startup_retry">Retry</string>
+</resources>

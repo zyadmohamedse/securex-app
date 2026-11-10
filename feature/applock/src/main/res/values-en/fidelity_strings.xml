@@ -1,0 +1,14 @@
+<resources>
+    <string name="lock_fidelity_only_you">Only for you</string>
+    <string name="lock_fidelity_privacy">More privacy for your apps</string>
+    <string name="lock_fidelity_confirm">Confirm your choice</string>
+    <string name="lock_fidelity_choices">Lock choices</string>
+    <string name="lock_fidelity_six_digits">A six-digit PIN</string>
+    <string name="lock_fidelity_your_pattern">Your own pattern</string>
+    <string name="lock_fidelity_reset_verify">1 · Confirm device credential</string>
+    <string name="lock_fidelity_in_android">In Android</string>
+    <string name="lock_fidelity_reset_clear">2 · Clear SecureX credential &amp; choices</string>
+    <string name="lock_fidelity_stops">Protection stops</string>
+    <string name="lock_fidelity_reset_setup">3 · Set up a new credential</string>
+    <string name="lock_fidelity_reselect">Choose applications again</string>
+</resources>

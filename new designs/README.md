@@ -1,5 +1,15 @@
 # SecureX · Arabic first app design
 
+> **Current redesign reference:** [v3 measured screens and preview](redesign-v3-2026-10-12/README.md)
+> and [persistent design rules](DESIGN-RULES.md). V3 replaces the older generated references for
+> geometry, fixed-left logo, navigation indicators and bilingual layout. The approved brand assets
+> below remain in use. Proposed navigation/Settings behavior still requires the ADR-0011 update.
+
+> Remaining-phase navigation plan: ADR-0011 and the updated [navigation notes](NAVIGATION.md)
+> supersede this proposal's three-tab shell. Screens/prototype remain illustrative legacy assets;
+> Phase 8 navigation and Actions are implemented in Android. See the
+> [Phase 8 learning guide](../docs/learning/phase-8.md); device/participant acceptance is pending.
+
 This is the complete design proposal based on the accepted Arabic home composition in `../old designs/review-v2-ar/01-home-ar.png`. The approved **Black Gold + Garnet** palette now runs through **36 connected screens**, the logo, and the brand assets.
 
 ## Start here

@@ -18,10 +18,10 @@
     <string name="settings_capabilities_body">ما الذي يستطيع SecureX فحصه؟</string>
     <string name="settings_about">كيف يعمل SecureX</string>
     <string name="settings_about_body">النتائج وحدودها</string>
-    <string name="settings_engine_title">محرك الكشف: تجريبي</string>
-    <string name="settings_engine_body">نماذج الذكاء الاصطناعي لم تُدمج بعد. النتائج الحالية للاختبار فقط وتظهر عليها علامة واضحة.</string>
+    <string name="settings_engine_title">محرك الروابط: قواعد محلية</string>
+    <string name="settings_engine_body">تُفحص بنية الرابط محلياً. نموذجا الروابط والرسائل غير مدمجين؛ توضح النتائج حدودها.</string>
     <string name="settings_offline_title">يعمل دون اتصال</string>
-    <string name="settings_offline_body">لا يطلب التطبيق إذن الوصول إلى الإنترنت، فلا يمكنه إرسال بياناتك إلى أي مكان.</string>
+    <string name="settings_offline_body">التحليل الأساسي محلي. اختبار HTTPS الاختياري يتصل بـ Google بعد موافقتك للجلسة فقط.</string>
     <!-- Language names are shown in their own script in every locale. -->
     <string name="settings_language_arabic" translatable="false">العربية</string>
     <string name="settings_language_english" translatable="false">English</string>
@@ -57,11 +57,11 @@
     <string name="capabilities_subtitle">تختلف الرؤية حسب إصدار أندرويد وأذوناته.</string>
     <string name="capabilities_when_needed">الأذونات عند الحاجة فقط</string>
     <string name="capabilities_camera">الكاميرا</string>
-    <string name="capabilities_camera_body">لمسح رمز الاستجابة السريعة فقط. لم تُطلب بعد.</string>
+    <string name="capabilities_camera_body">يُطلب فقط عند فتح مسح QR. لا تُحفظ صور الكاميرا.</string>
     <string name="capabilities_network">الشبكة</string>
-    <string name="capabilities_network_body">قد نحتاج إذناً لقراءة تفاصيل الشبكة الحالية. لم يُطلب بعد.</string>
+    <string name="capabilities_network_body">تستخدم ملاحظات الشبكة الافتراضية إذن حالة الشبكة العادي. لا طلب للموقع أو أجهزة Wi-Fi القريبة، وتبقى المعلومات غير المتاحة غير مُقيّمة.</string>
     <string name="capabilities_apps">التطبيقات الظاهرة</string>
-    <string name="capabilities_apps_body">قد يحدّ أندرويد مما يمكن رؤيته من تطبيقات. لم يُطلب بعد.</string>
+    <string name="capabilities_apps_body">يفحص الطلب الصريح التطبيقات الظاهرة القابلة للتشغيل فقط، حتى 200 تطبيق. لا إذن شامل للتطبيقات. تبقى التفاصيل في الذاكرة وتُراجع صلاحيات الوصول الخاصة في إعدادات النظام.</string>
     <string name="capabilities_never">ما لا نطلبه</string>
     <string name="capabilities_never_sms">قراءة رسائلك تلقائياً</string>
     <string name="capabilities_never_sms_body">نحلل فقط النص الذي تلصقه أو تشاركه معنا.</string>
@@ -89,9 +89,9 @@
     <string name="history_title">سجلّك المحلي</string>
     <string name="history_subtitle">ملخصات فقط، دون محتوى الرسائل.</string>
     <string name="history_empty_title">لا يوجد سجل بعد</string>
-    <string name="history_empty_body">لا يحفظ التطبيق أي نتائج حالياً. سيظهر هنا ملخص لكل فحص بعد إضافة السجل في المرحلة 3.</string>
+    <string name="history_empty_body">يُحفظ هنا تحليل الروابط القادم فقط بعد تفعيل سجل الروابط في ضوابط البيانات. فحوص الجهاز والشبكة وصلاحيات التطبيقات والرسائل لا تُضاف إلى هذا السجل. التفعيل لا يحفظ النتائج السابقة.</string>
     <string name="history_minimal_title">نحفظ أقل قدر ممكن</string>
-    <string name="history_minimal_body">لن نحفظ نصوص الرسائل أو الروابط كاملة.</string>
+    <string name="history_minimal_body">تُحفظ النطاقات وبيانات النتائج فقط، بحد أقصى 100 سجل. قد تحدد النطاقات الخدمات المستخدمة.</string>
 
     <!-- Data controls -->
     <string name="data_eyebrow">خصوصيتك</string>
@@ -101,13 +101,30 @@
     <string name="data_on_device_body">لا يحتاج الفحص الأساسي إلى حساب، ولا تُنسخ بيانات التطبيق احتياطياً.</string>
     <string name="data_stored">البيانات المحفوظة</string>
     <string name="data_results">سجل النتائج</string>
-    <string name="data_results_body">لا شيء محفوظ حالياً</string>
+    <string name="data_results_body">سجل روابط اختياري: أحدث 100 ملخص بالنطاق فقط. لبيانات الصحة تحكم منفصل أدناه.</string>
     <string name="data_messages">نصوص الرسائل</string>
     <string name="data_messages_body">لا تُحفظ أبداً</string>
     <string name="data_links">الروابط الحساسة</string>
     <string name="data_links_body">لا تُحفظ كاملة أبداً</string>
     <string name="data_preferences">التفضيلات</string>
-    <string name="data_preferences_body">اللغة والمظهر فقط</string>
+    <string name="data_preferences_body">اللغة والمظهر والإعداد الأولي وتفضيل السجل</string>
     <string name="data_delete_title">حذف السجل</string>
-    <string name="data_delete_body">سيتوفر زر الحذف مع تأكيد واضح عندما يبدأ التطبيق في حفظ السجل.</string>
+    <string name="data_delete_body">المسح يحذف الملخصات المحفوظة. إيقاف السجل يمنع الحفظ الجديد فقط.</string>
+    <string name="history_enable">حفظ سجل الروابط</string>
+    <string name="history_enable_body">متوقف افتراضياً. إيقافه يمنع الحفظ الجديد؛ امسح السجل لحذف النتائج السابقة.</string>
+    <string name="history_clear">مسح السجل</string>
+    <string name="history_clear_title">مسح سجل الروابط بالكامل؟</string>
+    <string name="history_clear_body">يحذف ملخصات الروابط المحفوظة. تبقى اللغة والمظهر وتفضيل حفظ السجل.</string>
+    <string name="history_cancel">إلغاء</string>
+    <string name="history_error">تعذر الوصول إلى السجل أو تحديثه.</string>
+    <string name="history_retry">إعادة المحاولة</string>
+    <string name="history_uncertain">غير حاسم</string>
+    <string name="history_suspicious">يستحق المراجعة</string>
+    <string name="history_phishing">مؤشر خطر مرتفع</string>
+    <string name="history_no_risk">لا خطر ملحوظ فيما فُحص</string>
+    <string name="history_versions">المحرك: %1$s · السياسة: %2$s</string>
+    <string name="settings_read_failed">تعذر قراءة التفضيلات. لم تتغير الإعدادات المحفوظة.</string>
+    <string name="settings_write_failed">تعذر حفظ اختيار المظهر. أعد اختيار المظهر للمحاولة مجدداً.</string>
+    <string name="settings_language_failed">تعذر تغيير اللغة. أعد اختيارها للمحاولة مجدداً.</string>
+    <string name="settings_reload">إعادة قراءة الإعدادات</string>
 </resources>

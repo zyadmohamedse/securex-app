@@ -1,0 +1,222 @@
+# ADR-0011 — Security categories and a shared Action Center
+
+## Owner-pinned Network flow — 2 November 2026
+
+The owner supplied the Network/app-access/scan/manual references and requested their
+actual implementation and user journey. Network retains the five-destination root bar;
+app access, scanning, activity and manual-security workspaces are focused children with
+a visible Back control and system Back to the Network hub. The shell receives only a
+transient presentation-focus callback; leaving the destination restores root navigation.
+No inventories, input or selections are saved into navigation state. This extends the
+existing focused-flow rule; real-device Back/share/restoration acceptance remains pending.
+
+## Owner-approved consumer navigation amendment — 21 October 2026
+
+22 October fidelity clarification: the App access/category workspace is owned by
+Device and retains the five-destination bar, like the approved consumer reference.
+The Home privacy shortcut enters that workspace with Device as its Back parent.
+Inspection details still expand within it; genuinely focused findings/system
+authentication views retain their focused behavior. No inventory is saved or
+inspection silently started by this navigation change.
+
+The owner explicitly requested applying the achieved consumer design to Android,
+including the earlier instruction to merge Actions into Settings. The five primary
+destinations are now Home, Device, Network, Content and Settings. Remove the duplicate
+Settings utility row. Settings contains the entry to the existing Action Center;
+its findings still project the health repository and are not copied or auto-resolved.
+Appearance and language choices operate inline with existing save/error handling.
+Content tools share a labeled workspace and in-place input/result states; route codes
+may identify modes for share handling without requiring an intermediate landing page.
+Back from a workspace returns Home, while focused findings/privacy/history retain Back.
+No raw content is added to saved state and no detector, consent, storage or risk policy
+changes. The fixed-left wordmark exception and adaptive labeled navigation remain.
+This supersedes the old Actions-tab/Settings-utility placement below. Android/device
+and participant validation are still acceptance gaps.
+
+Date: 2026-10-08. Status: accepted for remaining-phase planning by the owner's request.
+Owner-approved UI implementation amendment: 2026-10-14 (Phase 9).
+Phase 8 implementation added 2026-10-10. Device and participant validation remain pending;
+see [the learning guide](../learning/phase-8.md) for code choices and verification evidence.
+
+## Context and authority
+
+The owner authorized research and integration of three changes into the remaining roadmap:
+Device / Network / Content navigation, preservation of current policies, and a unified Action Center.
+The owner explicitly deferred an overall health score and the difficult online/network extensions.
+This updates Phase 8's former score-presentation commitment and the brand proposal's three-tab shell.
+Phase 0/0.5 PDFs remain unavailable: their compatibility cannot be independently rechecked. Preserve
+the recorded requirements and ADRs; flag any conflict if the originals become available.
+
+Inspected: roadmap Phases 8–10 and ML handoff, ADRs 0001/0008/0009/0010, existing app navigation,
+health calculation and issue models, brand navigation/content rules, and the existing study protocols.
+
+## Assessment and decision
+
+Adopt the three changes incrementally in Phase 8, harden them in Phase 9, and document evidence in
+Phase 10. They improve the opportunity to find a tool and understand a next step without requiring
+a new detector or backend rewrite. These are engineering/design judgments; improved task success,
+comprehension, speed, performance or a rating above 8 has not been measured.
+
+Use five labeled primary destinations in logical order: Home, Device, Network, Content, Actions.
+Mirror placement appropriately in Arabic RTL while keeping the logical hierarchy consistent.
+Settings is a labeled neutral utility row immediately above root navigation. Focused tools, findings
+and Settings subpages hide root navigation and retain localized Back plus the physical-left wordmark.
+At narrow widths or large fonts, a labeled Navigation control opens the five destinations and
+Settings; it does not shrink or clip labels. The same 64 × 32dp gold indicator is shared by regular
+navigation and destination selection. History and Data Controls remain reachable from Settings.
+This replaces the earlier toolbar placement by explicit owner approval of the final v3 reference
+and implementation request on 14 October. Do not use six tabs. Real-device validation is pending.
+The five-destination shell is the implementation baseline subject to formative validation; if its
+Arabic labels or accessibility fail, revise layout/labels before acceptance rather than hide text.
+Evaluate a navigation rail on wider windows with the same destinations; choose supported components
+against the project's existing dependency versions, not an automatic navigation-library migration.
+
+| UI area | Existing responsibilities exposed | Policy/storage boundary |
+|---|---|---|
+| Home | Health coverage/time, explicit refresh, category shortcuts, Actions shortcut | No new overall score or implicit assessment |
+| Device | Device protection, permission/privacy review, application-trust observations | Preserve DEVICE_PROTECTION, PRIVACY, APPLICATION_TRUST as distinct internal domains |
+| Network | Passive default-network facts, coverage, limitations and related findings | Preserve NETWORK and ADR-0009; historical findings do not identify the current network |
+| Content | Existing URL, QR-to-URL and pasted/shared SMS/text tools | Individual RiskVerdictPolicy results; never alter device health |
+| Actions | Recorded health findings and separately labeled temporary content guidance | Reuse source facts; no combined risk score or new durable content history |
+
+Candidate short labels: الرئيسية / الجهاز / الشبكة / المحتوى / الإجراءات, and Home / Device /
+Network / Content / Actions. Content landing copy explicitly says links, QR and messages; Device
+explains settings, permissions and app indicators. These are draft translations to test, not approved
+participant outcomes. Preserve quick URL/QR/SMS entry points on Home so grouping adds no mandatory hop.
+No label promises traffic protection, nearby-device discovery, malware detection or inbox scanning.
+
+## Preserve policy and module boundaries
+
+- Keep existing health check ownership, domain codes, verdict thresholds, severity/confidence,
+  coverage rules, recorded policy versions, timestamps and retention behavior. UI grouping does not
+  rename persisted enums, change Room schemas, resolve findings or bump the security-policy version.
+- Use a small explicit mapping for presentation categories. It is not a new security classification.
+  Test that each existing health check appears once and that grouping preserves total/pass/review/
+  unassessed counts, including old snapshots with absent checks. Content is outside that denominator.
+- Continue feature → domain ← adapter dependencies. Put reusable action projection/ordering in pure
+  domain code only if it contains shared nonvisual rules; localized text stays in UI resources.
+  The app shell wires navigation callbacks. No feature-to-feature calls, duplicate rule engine,
+  direct feature-to-database access, giant SecurityCore, or module renaming solely for the new labels.
+- Reuse existing feature destinations and shared health/result presentation. The Action Center can
+  start in the existing health presentation feature; decide a new feature module only if real cohesive
+  responsibilities justify it, with the existing allowed-edge guard. Do not prescribe new modules now.
+- Keep raw URLs, message text and detailed app inventories out of saved navigation arguments,
+  SavedStateHandle, saved back stacks, persistence, logs and analytics. Route IDs/coded filters only.
+  Preserve nonsensitive navigation position; process recreation may require content re-entry.
+
+## Action Center contract
+
+The durable source is the latest health snapshot and its retained open findings. Project it, rather
+than copy findings into another database or maintain a second mutable status. Identify items by stable
+source/check/issue identifiers; deduplicate shortcuts to the same finding. Domain/category filters are
+presentation filters, not security reclassification. Show severity, observation time, current coverage,
+the reason, scope limits and a safe next step. Stable default ordering: existing severity descending,
+then observed time descending, then stable ID. This orders work without inventing risk weights.
+
+Retained findings after an unknown refresh must say that the finding was previously observed and is
+not reconfirmed now. A prior network finding cannot claim to describe today's network. Show missing
+coverage separately as assessment opportunities, not invented risk findings. Zero open findings means
+no recorded open findings in assessed scope; it never means the entire device is safe. No assessment,
+loading, read error/retry and successful empty results are distinct states.
+
+Actions open existing validated app/settings destinations or show safe verification guidance. Explain
+what the action can accomplish; launch failure is recoverable. Opening Settings, returning to the app,
+or tapping a button never marks a finding resolved. Only a confirming assessment can establish that a
+finding has cleared; unknown/error cannot do so. No new dismiss/snooze/mark-fixed state, automatic
+revocation, uninstall, notification permission, background worker or automatic rescan in this phase.
+
+Content guidance is a separate optional session section sourced from the currently available result,
+without retaining raw content or creating another history. Avoid expanding ViewModel lifetimes merely
+to populate it. If no current result is available, provide a tool shortcut and re-entry explanation.
+Do not resurrect content actions from redacted host-only URL history: it lacks full result context.
+QR shares URL guidance. No malicious-content count contributes to device health, and no action silently
+opens a suspicious URL. Critical advice remains visible in the original result screen as well.
+
+## Phase allocation and bounded timeline
+
+Phase 8 proceeds in reviewable steps: 8A mapping/navigation and label validation; 8B Action Center;
+8C redacted health timeline and existing optional awareness work. These are steps within one phase,
+not permission to start Phase 9 automatically. Favor navigation/actions over timeline/awareness extras.
+
+For the already planned timeline, use a bounded latest 100 coded health events, local only, generated
+by successful explicit health refreshes. Do not log navigation, taps, raw content, package identities,
+network identifiers or background observations. Define events as changes between recorded assessments,
+not proof of the time a setting actually changed. First assessment establishes a baseline; unknown
+does not generate a resolution; identical refreshes do not duplicate change events. Commit snapshot
+and events atomically. Before coding, specify the real Room migration and field allowlist; preserve
+old snapshots and test rollback/failure. Health deletion clears snapshots and these health events under
+the existing serialization, without touching URL-history consent. Explain local retention before use.
+If safe transaction/migration/deletion cannot be verified, defer timeline persistence, not these gates.
+
+Phase 9 executes device/navigation/accessibility/privacy/performance and participant checks in the
+roadmap and study protocol. Phase 10 reports actual results, unresolved limitations and diagrams.
+Neither phase adds a score by default. Future scoring needs a separately approved calibrated policy
+and evidence; a preference or comprehension study alone cannot validate numerical risk.
+
+## Validation and evidence limits
+
+Use [the dedicated protocol](../testing/navigation-action-center-study.md). Before phase acceptance,
+test mapping parity, old/partial snapshots, deduplication, timestamps, action launch failure,
+refresh/delete races, session expiration, restoration without sensitive state, repeated shares,
+back/up/tab ownership, settings/history discoverability, and AR/EN theme/font/window/TalkBack behavior.
+Run build, focused tests, lint and release shrinking after implementation. This documentation-only
+decision establishes no new build result, device result, participant result or detection accuracy.
+
+## Research informing the decision
+
+- [Android architecture recommendations](https://developer.android.com/topic/architecture/recommendations):
+  retain separated UI/data responsibilities and reusable domain behavior. This supports reuse of the
+  existing architecture, not a special new security framework.
+- [Android adaptive navigation](https://developer.android.com/develop/ui/compose/layouts/adaptive/build-adaptive-navigation):
+  primary destinations can share a navigation bar/rail across window sizes. It does not prove that
+  five SecureX destinations or our particular labels outperform the present shell.
+- [Android multiple back stacks](https://developer.android.com/guide/navigation/backstack/multi-back-stacks):
+  preserve a user's place across flows. Save only nonsensitive state within SecureX's privacy boundary.
+- [Material navigation bar](https://m3.material.io/components/navigation-bar/overview): primary navigation
+  is a destination selector; refresh/scan remain explicit actions inside destinations.
+- [NN/g tree testing](https://www.nngroup.com/articles/tree-testing/): test category labels and findability
+  independently of visual polish. Apply this to the overlapping privacy/app/device concepts.
+- [NN/g usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/): visible system
+  status, recognition and user control inform timestamped findings, labeled routes and explicit actions.
+
+## Alternatives and trade-offs
+
+### Phase 8 implementation choices (2026-10-10)
+
+- Reuse `feature:analyze` for small Device/Content landings and `feature:securityscore` for Actions,
+  timeline and finding details. No new module or security-policy version is necessary.
+- The existing Compose primitives provide the same five destinations in a bar below 600 dp and
+  a scrollable rail on wider windows. Label/RTL/device usability acceptance is still pending.
+- Switching a category returns to its root and releases detail sessions rather than saving a
+  ViewModel containing text or inventories in a per-tab stack. Nonsensitive current route/tab/filter
+  state restores; tool input requires re-entry after expiration. This trades detail-place retention
+  for bounded transient lifetimes and must be included in the formative review.
+- Actions does not retain other features' results to populate its optional content section. It
+  explains session expiry and offers Content re-entry; original tools retain critical advice.
+- Health Room schema v2 adds only an autogenerated local event sequence, check ID, change code,
+  assessment timestamp and recorded policy version. The v1-to-v2 migration preserves old facts;
+  first assessment is baseline, unknown is never clearance, retention is latest 100 insertions.
+  Snapshot/event/retention writes are atomic; full health clear shares the existing refresh mutex
+  and preserves URL history and consent. See the phase guide for actual migration/rollback tests.
+
+Retaining Home/Analyze/Settings with only category cards changes less but keeps Device/Network one
+level deeper. The five-destination baseline makes these areas and Actions persistent, at the cost of
+label space and reduced primary prominence for Settings. Explicit Settings access and bilingual
+large-text testing address that cost. Replacing Home with Actions loses the neutral assessment/start
+state; adding all six destinations crowds the shell. A backend rewrite, merged health/content score,
+new online analysis or a general action execution framework adds risk without serving this request.
+
+## Owner-directed repair amendment — 23 October 2026
+
+The owner’s installed-device review supersedes the earlier placement of security review groups inside Settings. Contextual Device findings belong under Device and network findings under Network; Home retains a compact next step. Settings contains appearance/language, privacy/data, history and help. This changes presentation ownership only, not stored codes, policy, severity or resolution. Existing issue detail routes remain reachable from contextual findings. Settings handoffs must describe a meaningful supported destination; opening them never resolves an issue.
+
+## Owner-approved Device navigation refinement
+
+The Device root offers the basic device result, App Lock, permission review and
+manual additional protection. App Lock opens its existing authenticated picker.
+Permissions, scan details and manual guidance use focused screens. App rows
+expand in the permission list and offer the existing Android Settings action.
+Manual steps do not add coverage. Visible app names and icons remain transient,
+and selected lock apps come from the existing encrypted App Lock configuration.
+The current permission observations, finding retention and refresh policy
+continue to govern the displayed results.

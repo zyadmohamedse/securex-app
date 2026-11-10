@@ -1,0 +1,6 @@
+<resources>
+    <string name="firewall_service_starting">Starting local firewall connection…</string>
+    <string name="firewall_service_name">SecureX · App internet firewall</string>
+    <string name="firewall_service_running">Blocking on Wi-Fi and mobile data</string>
+    <string name="firewall_service_stop">Stop blocking</string>
+</resources>

@@ -1,32 +1,366 @@
 package com.securex.feature.securityscore
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
-import com.securex.core.ui.FeaturePlaceholderScreen
+import androidx.navigation.toRoute
+import com.securex.core.designsystem.component.SecureXCard
+import com.securex.core.designsystem.component.SecureXManualSteps
+import com.securex.core.designsystem.component.SecureXNavRow
+import com.securex.core.designsystem.component.SecureXNote
+import com.securex.core.designsystem.component.SecureXPrimaryButton
+import com.securex.core.designsystem.component.SecureXScanButton
+import com.securex.core.designsystem.component.SecureXScopeCaption
+import com.securex.core.designsystem.component.SecureXSecondaryButton
+import com.securex.core.designsystem.component.SecureXSectionTitle
+import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.designsystem.theme.secureXDateTime
+import com.securex.core.model.health.CheckOutcome
+import com.securex.core.model.health.HealthAction
+import com.securex.core.model.health.HealthCheckId
+import com.securex.core.model.health.SecurityDomain
+import com.securex.core.ui.R as HealthR
+import com.securex.core.ui.health.HealthCheckList
+import com.securex.core.ui.health.HealthCoverageStrip
+import com.securex.core.ui.health.HealthScaffold
+import com.securex.core.ui.health.HealthSummaryCard
+import com.securex.core.ui.health.HealthUiState
+import com.securex.core.ui.health.failureMessageRes
+import com.securex.core.ui.health.reviewCount
+import com.securex.core.ui.health.titleRes
 import kotlinx.serialization.Serializable
 
 /** Type-safe route of this feature. */
 @Serializable
-data object SecurityScoreDestination
+data class SecurityScoreDestination(val deviceProtectionOnly: Boolean = false)
 
-fun NavController.navigateToSecurityScore() = navigate(SecurityScoreDestination)
+fun NavController.navigateToSecurityScore() = navigate(SecurityScoreDestination())
+fun NavController.navigateToDeviceProtection() =
+    navigate(SecurityScoreDestination(deviceProtectionOnly = true))
 
-fun NavGraphBuilder.securityScoreScreen(onBack: () -> Unit) {
-    composable<SecurityScoreDestination> { SecurityScoreScreen(onBack = onBack) }
+fun NavGraphBuilder.securityScoreScreen(
+    onBack: () -> Unit,
+    onIssue: (String) -> Unit,
+    onAction: (HealthAction) -> Boolean = { false }
+) {
+    composable<SecurityScoreDestination> { entry ->
+        val viewModel: SecurityHealthViewModel = hiltViewModel()
+        val state by viewModel.state.collectAsStateWithLifecycle()
+        SecurityScoreScreen(
+            state,
+            onBack,
+            viewModel::refresh,
+            viewModel::reload,
+            onIssue,
+            domain = if (entry.toRoute<SecurityScoreDestination>().deviceProtectionOnly) {
+                SecurityDomain.DEVICE_PROTECTION
+            } else {
+                null
+            },
+            onAction = onAction
+        )
+    }
 }
 
-/** Placeholder until roadmap phase 5. Shows what the feature will do, nothing fake. */
+/** Coverage and findings stay visible alongside the explicit assessment action. */
 @Composable
-internal fun SecurityScoreScreen(onBack: () -> Unit) {
-    FeaturePlaceholderScreen(
-        eyebrow = stringResource(R.string.securityscore_eyebrow),
-        title = stringResource(R.string.securityscore_title),
-        subtitle = stringResource(R.string.securityscore_subtitle),
-        plannedDescription = stringResource(R.string.securityscore_planned),
-        plannedPhase = 5,
-        onBack = onBack,
-    )
+internal fun SecurityScoreScreen(
+    state: HealthUiState,
+    onBack: () -> Unit,
+    onRefresh: () -> Unit,
+    onRetry: () -> Unit,
+    onIssue: (String) -> Unit,
+    domain: SecurityDomain? = null,
+    onAction: (HealthAction) -> Boolean = { false }
+) {
+    HealthScaffold(
+        title = stringResource(
+            if (domain == SecurityDomain.DEVICE_PROTECTION) R.string.device_assessment_details
+            else HealthR.string.health_breakdown
+        ),
+        onBack = onBack
+    ) {
+        if (domain == SecurityDomain.DEVICE_PROTECTION) {
+            val usb = state.snapshot?.checks?.firstOrNull { it.id == HealthCheckId.USB_DEBUGGING }
+            if (usb?.outcome == CheckOutcome.WARNING) DeviceUsbGuidance(onAction)
+        }
+        com.securex.core.ui.health.HealthCoverageStrip(state, domain)
+        SecureXNote(SecureXIcons.Info, stringResource(HealthR.string.health_storage))
+        com.securex.core.designsystem.component.SecureXScanButton(
+            stringResource(HealthR.string.health_refresh),
+            onRefresh,
+            enabled = !state.loading && !state.busy
+        )
+        if (state.failed) {
+            SecureXPrimaryButton(
+                stringResource(HealthR.string.health_retry),
+                onRetry,
+                enabled = !state.loading && !state.busy
+            )
+        }
+        state.summary?.domains?.filter {
+            domain == null || it.domain == domain
+        }?.forEach { coverage ->
+            SecureXNavRow(
+                SecureXIcons.Shield,
+                stringResource(coverage.domain.titleRes),
+                supporting = if (coverage.total ==
+                    0
+                ) {
+                    stringResource(HealthR.string.health_not_assessed)
+                } else {
+                    stringResource(
+                        HealthR.string.health_domain_counts,
+                        coverage.assessed,
+                        coverage.total,
+                        state.reviewCount(coverage.domain)
+                    )
+                }
+            )
+        }
+        HealthCheckList(state, onIssue, domain = domain)
+        SecureXSectionTitle(stringResource(HealthR.string.health_issues))
+        state.snapshot?.issues?.filter { domain == null || it.domain == domain }?.forEach { issue ->
+            issue.checkId?.let { checkId ->
+                SecureXNavRow(
+                    SecureXIcons.Alert,
+                    stringResource(checkId.titleRes),
+                    supporting = stringResource(HealthR.string.health_retained),
+                    onClick = {
+                        onIssue(issue.id)
+                    }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun DeviceUsbGuidance(onAction: (HealthAction) -> Boolean) {
+    var failed by androidx.compose.runtime.saveable.rememberSaveable {
+        androidx.compose.runtime.mutableStateOf(false)
+    }
+    SecureXCard(containerColor = SecureXTheme.colors.amberSoft) {
+        SecureXSectionTitle(stringResource(HealthR.string.health_adb))
+        Text(stringResource(R.string.device_usb_advice), color = SecureXTheme.colors.ink)
+        SecureXManualSteps(
+            listOf(
+                stringResource(R.string.device_usb_open),
+                stringResource(R.string.device_usb_disable),
+                stringResource(R.string.device_usb_recheck)
+            )
+        )
+        SecureXPrimaryButton(stringResource(R.string.device_usb_open), {
+            failed = !onAction(HealthAction.DEVELOPER_SETTINGS)
+        })
+        if (failed) SecureXNote(SecureXIcons.Alert, stringResource(HealthR.string.health_settings_failed))
+    }
+}
+
+/** App-wired inline projection for Device. Uses the same repository and policy as the focused view. */
+@Composable
+fun DeviceProtectionPanel(onIssue: (String) -> Unit) {
+    val viewModel: SecurityHealthViewModel = hiltViewModel()
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    DeviceProtectionContent(state, onIssue)
+}
+
+@Composable
+fun DeviceProtectionContent(state: HealthUiState, onIssue: (String) -> Unit) {
+    if (state.snapshot == null && !state.loading && !state.busy && !state.failed) {
+        SecureXScopeCaption(SecureXIcons.Info, stringResource(HealthR.string.health_not_assessed))
+    }
+    state.snapshot?.checks?.filter {
+        it.id.domain != SecurityDomain.NETWORK &&
+            it.id != com.securex.core.model.health.HealthCheckId.ANDROID_VERSION &&
+            it.id != com.securex.core.model.health.HealthCheckId.PATCH_AGE &&
+            it.id != com.securex.core.model.health.HealthCheckId.APP_INSTALL_SOURCE
+    }?.forEach { check ->
+        val issue = state.snapshot?.issues?.firstOrNull { it.checkId == check.id }
+        com.securex.core.ui.health.HealthObservationRow(
+            check,
+            busy = state.busy,
+            onIssue = issue?.let { { onIssue(it.id) } }
+        )
+    }
+    // Retained findings stay actionable even if the latest read is missing or unknown.
+    state.snapshot?.issues?.filter { it.domain != SecurityDomain.NETWORK }?.forEach { issue ->
+        issue.checkId?.let { id ->
+            SecureXNavRow(
+                SecureXIcons.Alert,
+                stringResource(id.titleRes),
+                supporting = stringResource(HealthR.string.health_retained),
+                tone = com.securex.core.designsystem.component.Tone.REVIEW,
+                onClick = { onIssue(issue.id) }
+            )
+        }
+    }
+}
+
+/** Visible even while every Device category is collapsed. */
+@Composable
+fun DeviceRefreshControl(onDetails: () -> Unit, onPermissions: () -> Unit) {
+    val viewModel: SecurityHealthViewModel = hiltViewModel()
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    DeviceAssessmentCard(state, viewModel::refresh, viewModel::reload, onDetails)
+    if (state.reviewCount(SecurityDomain.PRIVACY) > 0 ||
+        state.reviewCount(SecurityDomain.APPLICATION_TRUST) > 0
+    ) {
+        SecureXNavRow(
+            SecureXIcons.Camera,
+            stringResource(R.string.device_access_review_title),
+            supporting = stringResource(R.string.device_access_review_caption),
+            tone = com.securex.core.designsystem.component.Tone.REVIEW,
+            onClick = onPermissions
+        )
+    }
+}
+
+private val basicDeviceChecks = setOf(
+    HealthCheckId.SECURE_LOCK, HealthCheckId.DEVELOPER_OPTIONS, HealthCheckId.USB_DEBUGGING
+)
+
+@Composable
+internal fun DeviceAssessmentCard(
+    state: HealthUiState,
+    onRefresh: () -> Unit,
+    onRetry: () -> Unit,
+    onDetails: (() -> Unit)? = null
+) {
+    val colors = SecureXTheme.colors
+    val snapshot = state.snapshot
+    val review = state.reviewCount(SecurityDomain.DEVICE_PROTECTION) > 0
+    val completed = snapshot != null && snapshot.policyVersion == state.summary?.policyVersion &&
+        snapshot.checks.filter { it.outcome == CheckOutcome.PASS }.map { it.id }.containsAll(basicDeviceChecks)
+    val displayResult = snapshot != null && !state.loading && !state.busy && !state.failed
+    val cardColor = when {
+        !displayResult -> colors.paper
+        review -> colors.amberSoft
+        completed -> colors.mint
+        else -> colors.paper
+    }
+    SecureXCard(containerColor = cardColor) {
+        if (displayResult) {
+            val accent = when {
+                review -> colors.amberText
+                completed -> colors.mint
+                else -> colors.blueText
+            }
+            val container = when {
+                review -> colors.amberSoft
+                completed -> colors.greenText
+                else -> colors.sky
+            }
+            Box(
+                Modifier.align(Alignment.CenterHorizontally).size(62.dp).background(container, CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    painterResource(
+                        when {
+                            review -> SecureXIcons.Alert
+                            completed -> SecureXIcons.Check
+                            else -> SecureXIcons.Info
+                        }
+                    ),
+                    contentDescription = null,
+                    modifier = Modifier.size(32.dp),
+                    tint = accent
+                )
+            }
+            Text(
+                stringResource(
+                    when {
+                        review -> R.string.device_assessment_review
+                        completed -> R.string.device_assessment_clear
+                        else -> R.string.device_assessment_partial
+                    }
+                ),
+                modifier = Modifier.align(Alignment.CenterHorizontally),
+                style = MaterialTheme.typography.headlineSmall,
+                textAlign = TextAlign.Center,
+                color = colors.ink
+            )
+            if (completed && !review) {
+                Text(
+                    stringResource(R.string.device_assessment_clear_scope),
+                    modifier = Modifier.align(Alignment.CenterHorizontally),
+                    textAlign = TextAlign.Center,
+                    color = colors.muted
+                )
+            }
+            Text(
+                stringResource(HealthR.string.health_checked_at, "\u2066${secureXDateTime(checkNotNull(snapshot).checkedAtMillis)}\u2069"),
+                modifier = Modifier.align(Alignment.CenterHorizontally),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.muted
+            )
+        } else if (state.failed && snapshot == null && !state.loading && !state.busy) {
+            SecureXNote(SecureXIcons.Alert, stringResource(state.failureMessageRes))
+        } else {
+            HealthCoverageStrip(state, SecurityDomain.DEVICE_PROTECTION)
+        }
+        if (snapshot == null || state.busy) {
+            SecureXScopeCaption(SecureXIcons.Info, stringResource(R.string.device_assessment_scope))
+        }
+        if (state.failed && !state.loading && !state.busy) {
+            SecureXPrimaryButton(stringResource(HealthR.string.health_retry), onRetry)
+        } else if (displayResult) {
+            SecureXSecondaryButton(stringResource(R.string.device_assessment_repeat), onRefresh)
+        } else {
+            SecureXScanButton(
+                stringResource(HealthR.string.health_refresh),
+                onRefresh,
+                enabled = !state.loading && !state.busy,
+                busy = state.busy
+            )
+        }
+        if (snapshot != null && onDetails != null) {
+            TextButton(onClick = onDetails, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                Text(stringResource(R.string.device_assessment_details))
+            }
+        }
+    }
+}
+
+@Composable
+fun DeviceFactsPanel() {
+    val viewModel: SecurityHealthViewModel = hiltViewModel()
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    if (state.snapshot == null) {
+        com.securex.core.designsystem.component.SecureXScopeCaption(
+            SecureXIcons.Info,
+            stringResource(HealthR.string.health_not_assessed)
+        )
+    }
+    state.snapshot?.checks?.filter {
+        it.id == com.securex.core.model.health.HealthCheckId.ANDROID_VERSION ||
+            it.id == com.securex.core.model.health.HealthCheckId.PATCH_AGE
+    }?.forEach { check ->
+        SecureXNavRow(
+            SecureXIcons.DevicePhone,
+            stringResource(check.id.titleRes),
+            supporting = com.securex.core.ui.health.checkStatus(check)
+        )
+    }
 }

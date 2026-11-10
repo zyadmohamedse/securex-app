@@ -1,0 +1,4 @@
+<resources>
+    <string name="device_app_lock">قفل التطبيقات</string>
+    <string name="device_app_lock_body">رمز PIN أو نمط ومصادقة حيوية اختيارية</string>
+</resources>

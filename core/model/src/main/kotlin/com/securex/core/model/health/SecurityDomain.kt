@@ -5,5 +5,5 @@ enum class SecurityDomain {
     DEVICE_PROTECTION,
     PRIVACY,
     NETWORK,
-    APPLICATION_TRUST,
+    APPLICATION_TRUST
 }

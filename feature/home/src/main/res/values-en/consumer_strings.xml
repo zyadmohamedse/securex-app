@@ -1,0 +1,12 @@
+<resources>
+    <string name="consumer_device_check">Device check</string>
+    <string name="consumer_scan_scope">Settings · apps · connection</string>
+    <string name="consumer_app_privacy">App privacy</string>
+    <string name="consumer_content">Content</string>
+    <string name="consumer_on_demand">Check on demand</string>
+    <string name="consumer_content_scope">Links, messages &amp; QR</string>
+    <string name="consumer_review_count">%1$d to review</string>
+    <string name="consumer_no_findings">No findings in assessed checks</string>
+    <string name="consumer_visible_only">Visible apps only</string>
+    <string name="consumer_recorded_scope">Within latest recorded assessment</string>
+<string name="consumer_overview">Overview</string><string name="home_tool_link">Link</string><string name="home_tool_qr">QR code</string><string name="home_tool_message">Message</string><string name="home_consumer_working">Checking your device…</string><string name="consumer_start">Start checking</string></resources>

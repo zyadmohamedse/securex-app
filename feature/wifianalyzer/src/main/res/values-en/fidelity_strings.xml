@@ -1,0 +1,5 @@
+<resources>
+<string name="network_fidelity_reported">Reading connection state reported by Android</string>
+<string name="network_fidelity_storage">Explicit refresh saves a bounded coded summary locally.</string>
+<string name="network_fidelity_title">Connection</string>
+</resources>

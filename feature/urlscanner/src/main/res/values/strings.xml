@@ -1,16 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ar">
     <string name="urlscanner_eyebrow">رابط أو عنوان</string>
-    <string name="urlscanner_title">افحص رابطاً قبل فتحه</string>
+    <string name="urlscanner_title">فحص رابط</string>
     <string name="urlscanner_subtitle">الصقه هنا. لن نزوره أثناء التحليل.</string>
     <string name="urlscanner_input_label">الرابط</string>
     <string name="urlscanner_privacy_title">لن نفتح الرابط نيابة عنك.</string>
     <string name="urlscanner_privacy_body">يُفحص الرابط على جهازك ولا يُرسل إلى أي خادم.</string>
-    <string name="urlscanner_analyze">حلّل الرابط</string>
+    <string name="urlscanner_analyze">افحص الرابط</string>
 
     <string name="urlscanner_error_empty">الصق رابطاً أولاً.</string>
     <string name="urlscanner_error_not_a_url">هذا لا يبدو رابطاً صالحاً.</string>
     <string name="urlscanner_error_unsupported_scheme">نفحص روابط الويب فقط (http و https).</string>
     <string name="urlscanner_error_too_long">الرابط أطول من الحد المسموح.</string>
     <string name="urlscanner_error_analysis_failed">تعذّر إكمال التحليل. حاول مرة أخرى.</string>
+    <string name="urlscanner_example">https://example.com</string>
+    <string name="urlscanner_clipboard">لصق من الحافظة</string>
+    <string name="urlscanner_clipboard_empty">لا يوجد رابط نصي في الحافظة.</string>
+    <string name="urlscanner_scan_qr">مسح رمز QR</string>
+    <string name="urlscanner_original">الرابط المدخل</string>
+    <string name="urlscanner_normalized">الصيغة التحليلية</string>
+    <string name="urlscanner_host">نطاق الوجهة</string>
+    <string name="urlscanner_result">نتيجة التحليل</string>
+    <string name="urlscanner_edit">فحص رابط آخر</string>
+    <string name="urlscanner_history_failed">النتيجة متاحة؛ تعذر حفظ السجل.</string>
+    <string name="qr_title">مسح QR</string>
+    <string name="qr_permission">نحتاج إذن الكاميرا للمسح. يمكنك أيضاً لصق رابط.</string>
+    <string name="qr_allow">السماح بالكاميرا</string>
+    <string name="qr_settings">فتح إعدادات الكاميرا</string>
+    <string name="qr_error">الكاميرا غير متاحة. أعد المحاولة أو الصق رابطاً.</string>
+    <string name="qr_retry">مسح مرة أخرى</string>
+    <string name="qr_not_url">لا يحتوي رمز QR على رابط ويب مدعوم. لم يُفتح أو يُحلل.</string>
+    <string name="qr_return">العودة إلى إدخال الرابط</string>
+    <string name="qr_preview">معاينة الكاميرا</string>
+    <string name="share_invalid">يجب أن يكون المحتوى المشترك رابط ويب واحداً مدعوماً لا يتجاوز 2048 حرفاً.</string>
 </resources>

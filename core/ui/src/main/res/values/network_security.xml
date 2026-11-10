@@ -1,0 +1,6 @@
+<resources>
+    <string name="health_proxy">وسيط اتصال الويب</string>
+    <string name="health_proxy_present">يوجد Proxy مضبوط</string>
+    <string name="health_proxy_absent">لم يُبلّغ عن Proxy لهذا الاتصال</string>
+    <string name="health_proxy_body">نقرأ وجود وسيط ويب موصى به على الاتصال الافتراضي، دون قراءة عنوانه. قد يكون تابعًا للعمل أو مضبوطًا باختيارك. وجوده أو غيابه لا يثبت اعتراض البيانات، ولا يكشف كل الوسطاء أو مسارات التطبيقات.</string>
+</resources>

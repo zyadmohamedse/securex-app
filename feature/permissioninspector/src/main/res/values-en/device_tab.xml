@@ -1,0 +1,4 @@
+<resources>
+    <string name="device_permissions_heading">Review your app permissions</string>
+    <string name="device_permissions_with_grant">Apps with %1$s permission</string>
+</resources>

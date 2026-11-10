@@ -1,0 +1,45 @@
+package com.securex
+
+import android.content.Intent
+import android.net.Uri
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [28], application = android.app.Application::class)
+class SharedAnalysisIntakeTest {
+    private fun share(text: String, mime: String = "text/plain") =
+        Intent(Intent.ACTION_SEND).setType(mime).putExtra(Intent.EXTRA_TEXT, text)
+
+    @Test fun `standalone URL and message shares route separately`() {
+        assertEquals(
+            SharedAnalysisKind.URL,
+            SharedAnalysisIntake.read(share("example.com/path"))?.kind
+        )
+        val message = "Urgent visit https://example.com"
+        val event = SharedAnalysisIntake.read(share(message))!!
+        assertEquals(SharedAnalysisKind.SMS, event.kind)
+        assertEquals(message, event.text)
+        assertEquals(
+            SharedAnalysisKind.SMS,
+            SharedAnalysisIntake.read(share("https://example.com\nhttps://other.example"))?.kind
+        )
+    }
+
+    @Test fun `unsupported oversized empty and stream shares reject without retaining text`() {
+        listOf(
+            share("x".repeat(6001)),
+            share(" "),
+            share("message", "text/html"),
+            share("message").putExtra(Intent.EXTRA_STREAM, Uri.parse("content://test/file")),
+            Intent(Intent.ACTION_SEND).setType("text/plain")
+        ).forEach {
+            assertNull(SharedAnalysisIntake.read(it)?.text)
+        }
+        assertNull(SharedAnalysisIntake.read(Intent(Intent.ACTION_VIEW)))
+    }
+}

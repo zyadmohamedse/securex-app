@@ -1,16 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="urlscanner_eyebrow">Link or address</string>
-    <string name="urlscanner_title">Check a link before opening it</string>
+    <string name="urlscanner_title">Check link</string>
     <string name="urlscanner_subtitle">Paste it here. We do not visit it during analysis.</string>
     <string name="urlscanner_input_label">Link</string>
     <string name="urlscanner_privacy_title">We will not open the link for you.</string>
     <string name="urlscanner_privacy_body">The link is checked on your device and never sent to a server.</string>
-    <string name="urlscanner_analyze">Analyze link</string>
+    <string name="urlscanner_analyze">Check link</string>
 
     <string name="urlscanner_error_empty">Paste a link first.</string>
     <string name="urlscanner_error_not_a_url">This does not look like a valid link.</string>
     <string name="urlscanner_error_unsupported_scheme">Only web links (http and https) can be checked.</string>
     <string name="urlscanner_error_too_long">The link is longer than the allowed limit.</string>
     <string name="urlscanner_error_analysis_failed">The analysis could not be completed. Try again.</string>
+    <string name="urlscanner_example">https://example.com</string>
+    <string name="urlscanner_clipboard">Paste from clipboard</string>
+    <string name="urlscanner_clipboard_empty">No plain-text link on the clipboard.</string>
+    <string name="urlscanner_scan_qr">Scan QR code</string>
+    <string name="urlscanner_original">Submitted link</string>
+    <string name="urlscanner_normalized">Analytical form</string>
+    <string name="urlscanner_host">Destination host</string>
+    <string name="urlscanner_result">Analysis result</string>
+    <string name="urlscanner_edit">Check another link</string>
+    <string name="urlscanner_history_failed">Result available; history could not be saved.</string>
+    <string name="qr_title">Scan QR</string>
+    <string name="qr_permission">Camera access is needed to scan. You can also paste a link.</string>
+    <string name="qr_allow">Allow camera</string>
+    <string name="qr_settings">Open camera settings</string>
+    <string name="qr_error">Camera unavailable. Retry or paste a link.</string>
+    <string name="qr_retry">Scan again</string>
+    <string name="qr_not_url">This QR code does not contain a supported web link. It was not opened or analyzed.</string>
+    <string name="qr_return">Return to link input</string>
+    <string name="qr_preview">Camera preview</string>
+    <string name="share_invalid">Shared content must be one supported web link, up to 2048 characters.</string>
 </resources>

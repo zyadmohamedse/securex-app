@@ -11,7 +11,11 @@ The PNGs show a coherent **example session**: one permission merits review, devi
 | Uncertain | `النتيجة غير حاسمة` | Amber note | Describe missing evidence and safe next step |
 | Assessment error | `تعذر إكمال الفحص` | Neutral error card | Retry without changing previous result silently |
 
-The security score or coverage explanation may show only after at least one assessment. Before that, show the start state and coverage placeholders. Never treat unknown or denied permission as safe. A scan summary should state which domains were checked, skipped or blocked, and when.
+Coverage explanations may show only after at least one assessment. Overall health scores/grades remain
+deferred under ADR-0011. Before assessment, show the start state and coverage placeholders. Never treat
+unknown or denied permission as safe. A scan summary states which domains were checked, skipped or
+blocked, and when. The future Action Center retains observation times and unknown state; opening
+Settings never proves a finding is resolved. Content verdicts stay separate from device health.
 
 ## Feature boundaries
 

@@ -1,5 +1,7 @@
 # ADR-0001: Feature-oriented modular Clean Architecture
 
+21 October 2026: [ADR-0013](0013-app-lock-capability-proposal.md) adds feature:applock with explicit feature-only edges, a private foreground lock activity and an Android-bound service as a scoped exception to the original single-activity shell. Normal navigation still belongs to MainActivity.
+
 - **Status:** Accepted, 2026-10-02
 - **Decides:** Phase 0 D-10 and D-11 in concrete Gradle modules; ROADMAP decision D4.
 

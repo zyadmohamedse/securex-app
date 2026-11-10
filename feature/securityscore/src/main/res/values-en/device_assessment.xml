@@ -1,0 +1,4 @@
+<resources>
+    <string name="device_assessment_title">Device protection assessment</string>
+    <string name="device_assessment_scope">Refresh checks device settings, visible apps and the default network, and saves a limited summary on this phone.</string>
+</resources>

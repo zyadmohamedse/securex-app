@@ -8,9 +8,9 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import com.securex.core.domain.preferences.UserPreferencesRepository
 import com.securex.core.model.preferences.ThemeMode
 import com.securex.core.model.preferences.UserPreferences
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
 
 /**
  * ADAPTER: stores [UserPreferences] in a Preferences DataStore file inside app-private storage.
@@ -19,7 +19,7 @@ import javax.inject.Inject
  * The file is excluded from backups by the app's backup rules.
  */
 class DataStoreUserPreferencesRepository @Inject constructor(
-    private val dataStore: DataStore<Preferences>,
+    private val dataStore: DataStore<Preferences>
 ) : UserPreferencesRepository {
 
     override val preferences: Flow<UserPreferences> = dataStore.data.map { stored ->
@@ -27,7 +27,7 @@ class DataStoreUserPreferencesRepository @Inject constructor(
             themeMode = stored[Keys.THEME_MODE]
                 ?.let { name -> ThemeMode.entries.firstOrNull { it.name == name } }
                 ?: ThemeMode.SYSTEM,
-            onboardingCompleted = stored[Keys.ONBOARDING_COMPLETED] ?: false,
+            onboardingCompleted = stored[Keys.ONBOARDING_COMPLETED] ?: false
         )
     }
 

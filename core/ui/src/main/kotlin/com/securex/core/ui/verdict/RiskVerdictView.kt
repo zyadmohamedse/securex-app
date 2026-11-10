@@ -11,6 +11,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -21,6 +25,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.securex.core.designsystem.component.SecureXDisclosure
 import com.securex.core.designsystem.component.SecureXListDivider
 import com.securex.core.designsystem.component.SecureXListGroup
 import com.securex.core.designsystem.component.SecureXNavRow
@@ -43,41 +48,119 @@ import com.securex.core.model.RiskVerdict
 import com.securex.core.model.Severity
 import com.securex.core.model.Verdict
 import com.securex.core.ui.R
-
 /**
  * Shows any [RiskVerdict] (URL today, SMS in Phase 4) in three layers (Phase 0.5, U-09):
  * the conclusion first, then the reasons, then the recommended next step.
  */
 @Composable
-fun RiskVerdictView(verdict: RiskVerdict, modifier: Modifier = Modifier) {
-    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(SecureXSpacing.sm)) {
+fun RiskVerdictView(
+    verdict: RiskVerdict,
+    modifier: Modifier = Modifier,
+    rulesCoverage: String? = null,
+    compact: Boolean = false
+) {
+    var expanded by remember(verdict, compact) { mutableStateOf(false) }
+    var technicalDetails by remember(verdict) { mutableStateOf(false) }
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(SecureXSpacing.sm)
+    ) {
         if (verdict.isDevelopmentResult) {
             SecureXNote(
                 icon = SecureXIcons.Alert,
                 title = stringResource(R.string.ui_development_result_title),
                 body = stringResource(R.string.ui_development_result_body),
-                tone = Tone.NEUTRAL,
+                tone = Tone.NEUTRAL
             )
         }
 
         VerdictHeadline(verdict)
 
-        SecureXSectionTitle(stringResource(R.string.ui_section_why))
-        SecureXListGroup {
-            verdict.evidence.forEachIndexed { index, evidence ->
-                if (index > 0) SecureXListDivider()
-                SecureXNavRow(
-                    icon = SecureXIcons.Info,
-                    title = stringResource(evidence.type.titleRes),
-                    supporting = stringResource(evidence.type.bodyRes),
-                    tone = Tone.NEUTRAL,
-                )
-            }
+        if (verdict.engine.kind == EngineKind.LOCAL_RULES) {
+            SecureXNote(
+                icon = SecureXIcons.Info,
+                title = stringResource(R.string.ui_rules_title),
+                body = rulesCoverage ?: stringResource(R.string.ui_rules_body),
+                tone = Tone.INFO
+            )
         }
 
+        // Safety guidance stays visible even when per-link evidence is collapsed.
         SecureXSectionTitle(stringResource(R.string.ui_section_next_step))
-        verdict.recommendedActions.forEach { action ->
-            SecureXNote(icon = SecureXIcons.Shield, title = stringResource(action.labelRes), tone = Tone.POSITIVE)
+        com.securex.core.designsystem.component.SecureXCard {
+            verdict.recommendedActions.forEach { action ->
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.Top
+                ) {
+                    Icon(
+                        painterResource(SecureXIcons.Shield),
+                        null,
+                        Modifier.size(22.dp),
+                        tint = SecureXTheme.colors.blueText
+                    )
+                    Text(
+                        stringResource(action.labelRes),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = SecureXTheme.colors.ink
+                    )
+                }
+            }
+        }
+        SecureXDisclosure(
+            title = stringResource(
+                if (compact) {
+                    if (expanded) R.string.ui_hide_evidence else R.string.ui_show_evidence
+                } else {
+                    R.string.ui_section_why
+                }
+            ),
+            expanded = expanded,
+            onToggle = { expanded = !expanded },
+            stateLabel = stringResource(
+                if (expanded) R.string.redesign_expanded else R.string.redesign_collapsed
+            )
+        ) {
+            SecureXSectionTitle(stringResource(R.string.ui_section_why))
+            if (verdict.evidence.isEmpty()) {
+                SecureXNote(
+                    icon = SecureXIcons.Info,
+                    title = stringResource(R.string.ui_no_indicators),
+                    body = stringResource(R.string.ui_no_indicators_body),
+                    tone = Tone.NEUTRAL
+                )
+            } else {
+                SecureXListGroup {
+                    verdict.evidence.forEachIndexed { index, evidence ->
+                        if (index > 0) SecureXListDivider()
+                        SecureXNavRow(
+                            icon = SecureXIcons.Info,
+                            title = stringResource(evidence.type.titleRes),
+                            supporting = stringResource(evidence.type.bodyRes),
+                            tone = Tone.NEUTRAL
+                        )
+                    }
+                }
+            }
+        }
+        SecureXNavRow(
+            SecureXIcons.Info,
+            stringResource(
+                if (technicalDetails) R.string.ui_hide_technical else R.string.ui_show_technical
+            ),
+            tone = Tone.NEUTRAL,
+            onClick = { technicalDetails = !technicalDetails }
+        )
+        if (technicalDetails) {
+            Text(
+                stringResource(
+                    R.string.ui_engine_policy,
+                    verdict.engine.version,
+                    verdict.policyVersion
+                ),
+                style = MaterialTheme.typography.bodySmall,
+                color = SecureXTheme.colors.muted
+            )
         }
 
         Row(
@@ -85,19 +168,19 @@ fun RiskVerdictView(verdict: RiskVerdict, modifier: Modifier = Modifier) {
                 .fillMaxWidth()
                 .padding(top = SecureXSpacing.xs),
             horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically,
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
                 painterResource(SecureXIcons.Lock),
                 contentDescription = null,
                 tint = SecureXTheme.colors.muted,
-                modifier = Modifier.size(14.dp),
+                modifier = Modifier.size(14.dp)
             )
             Text(
                 text = stringResource(R.string.ui_analyzed_on_device),
                 style = MaterialTheme.typography.bodySmall,
                 color = SecureXTheme.colors.muted,
-                modifier = Modifier.padding(start = SecureXSpacing.xxs),
+                modifier = Modifier.padding(start = SecureXSpacing.xxs)
             )
         }
     }
@@ -113,29 +196,35 @@ private fun VerdictHeadline(verdict: RiskVerdict) {
             .background(tones.container)
             .padding(SecureXSpacing.md)
             .semantics { liveRegion = LiveRegionMode.Polite }, // TalkBack announces the new result
-        horizontalArrangement = Arrangement.spacedBy(SecureXSpacing.sm),
+        horizontalArrangement = Arrangement.spacedBy(SecureXSpacing.sm)
     ) {
         Icon(
             painterResource(verdict.verdict.icon),
             contentDescription = null,
             tint = tones.accent,
-            modifier = Modifier.size(28.dp),
+            modifier = Modifier.size(28.dp)
         )
-        Column(verticalArrangement = Arrangement.spacedBy(SecureXSpacing.xxs)) {
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(SecureXSpacing.xxs)
+        ) {
             Text(
                 text = stringResource(verdict.verdict.titleRes),
                 style = MaterialTheme.typography.headlineSmall,
-                color = SecureXTheme.colors.ink,
+                color = SecureXTheme.colors.ink
             )
             Text(
                 text = stringResource(verdict.verdict.bodyRes),
                 style = MaterialTheme.typography.bodyMedium,
-                color = SecureXTheme.colors.ink,
+                color = SecureXTheme.colors.ink
             )
             Text(
-                text = stringResource(R.string.ui_confidence_label, stringResource(verdict.confidence.labelRes)),
+                text = stringResource(
+                    R.string.ui_confidence_label,
+                    stringResource(verdict.confidence.labelRes)
+                ),
                 style = MaterialTheme.typography.labelMedium,
-                color = tones.accent,
+                color = tones.accent
             )
         }
     }
@@ -150,12 +239,14 @@ private fun RiskVerdictViewPreview() {
                 verdict = Verdict.UNCERTAIN,
                 severity = Severity.LOW,
                 confidence = Confidence.LOW,
-                evidence = listOf(Evidence(EvidenceType.DEVELOPMENT_PLACEHOLDER, EvidenceSource.DEVELOPMENT_STUB)),
+                evidence = listOf(
+                    Evidence(EvidenceType.DEVELOPMENT_PLACEHOLDER, EvidenceSource.DEVELOPMENT_STUB)
+                ),
                 recommendedActions = listOf(RecommendedAction.VERIFY_THROUGH_OFFICIAL_CHANNEL),
                 engine = EngineInfo(EngineKind.DEVELOPMENT_STUB, "preview"),
-                policyVersion = "preview",
+                policyVersion = "preview"
             ),
-            modifier = Modifier.padding(SecureXSpacing.page),
+            modifier = Modifier.padding(SecureXSpacing.page)
         )
     }
 }

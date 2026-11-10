@@ -1,0 +1,5 @@
+<resources>
+<string name="qr_fidelity_title">الكاميرا لقراءة الرمز</string>
+<string name="qr_fidelity_body">نُظهر الوجهة قبل فحصها. يمكنك لصق الرابط أيضًا.</string>
+<string name="qr_fidelity_limits">لا نطلب الموقع أو الميكروفون.</string>
+</resources>

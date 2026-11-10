@@ -12,5 +12,5 @@ enum class Verdict {
     PHISHING,
 
     /** Evidence was insufficient or contradictory, so SecureX abstains (S-14, C-10). */
-    UNCERTAIN,
+    UNCERTAIN
 }

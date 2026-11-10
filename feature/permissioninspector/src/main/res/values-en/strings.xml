@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="permissioninspector_eyebrow">Privacy</string>
-    <string name="permissioninspector_title">App permissions and trust</string>
+    <string name="permissioninspector_title">App permissions</string>
     <string name="permissioninspector_subtitle">Review what your apps can access.</string>
     <string name="permissioninspector_planned">Shows sensitive permission clusters, special access and install source, and explains why they deserve review without claiming malware detection.</string>
+    <string name="inspector_overview_scope">This app list is session-only. Updating the overview checks device settings, apps and connection, and saves a local summary.</string>
+    <string name="inspector_overview_update">Update phone overview</string>
+    <string name="inspector_overview_working">Updating phone overview</string>
+    <string name="inspector_overview_retry">Retry phone overview update</string>
+    <string name="inspector_session_count">Visible apps read: %1$s · session only</string>
 </resources>

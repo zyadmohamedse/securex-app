@@ -12,10 +12,23 @@ captures/
 # Build outputs
 *.apk
 *.aab
+/output/tmp/
+# Local Phase 9 test transcripts/helpers can contain device/tool diagnostics.
+/output/phase-9-*
+/output/platform-audit-*
+/output/engineering-*
+
+# Local JVM crash diagnostics contain machine details, not application source.
+hs_err_pid*.log
+replay_pid*.log
 
 # Signing keys must never be committed
 *.jks
 *.keystore
+keystore.properties
+signing.properties
+/.env
+/docs/testing/private/
 
 # Python helpers in design/
 __pycache__/

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="redesign_url_edit">Edit link</string>
+    <string name="redesign_clear">Clear text</string>
+    <string name="redesign_qr_destination">QR destination</string>
+    <string name="redesign_qr_unchecked">Not checked yet. Decoding is not a security assessment.</string>
+    <string name="redesign_qr_instruction">Point the camera at a QR code. No link opens automatically.</string>
+    <string name="redesign_cancel">Cancel</string>
+</resources>

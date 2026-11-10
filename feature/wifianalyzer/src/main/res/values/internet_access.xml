@@ -1,0 +1,85 @@
+<resources>
+    <string name="firewall_blocked_now">محجوب الآن</string>
+    <string name="firewall_cancel">إلغاء</string>
+    <string name="firewall_title">إنترنت التطبيقات</string>
+    <string name="firewall_choose">اسمح لمن تختاره فقط</string>
+    <string name="firewall_default_deny">Wi-Fi + بيانات الهاتف · الباقي محجوب أثناء التشغيل</string>
+    <string name="firewall_active">الحجب نشط</string>
+    <string name="firewall_inactive">الحجب متوقف</string>
+    <string name="firewall_allowed">مسموح</string>
+    <string name="firewall_blocked">سيُحجب عند التشغيل</string>
+    <string name="firewall_other_visible">تطبيق ظاهر سيُحجب</string>
+    <string name="firewall_start">تشغيل الحجب</string>
+    <string name="firewall_stop">إيقاف الحجب</string>
+    <string name="firewall_starting">جارٍ تفعيل الحجب…</string>
+    <string name="firewall_edit_after_stop">أوقف الحجب لتعديل التطبيقات المسموحة.</string>
+    <string name="firewall_disclosure">VPN محلي بلا خادم خارجي. يستبدل أي VPN نشط. يمنع اتصال التطبيقات الأخرى في ملف Android الحالي؛ قد يؤثر في الإشعارات والتحديثات. نحفظ اختيارك محليًا لاستعادة الحجب بعد إعادة التشغيل وفتح القفل، ما دام إذن VPN متاحًا. لا يفحص محتوى الاتصال. إيقاف الخدمة أو سحب الإذن يعيد الوصول. لا يعمل مع «حظر الاتصالات بدون VPN». التطبيقات ذات الهوية المشتركة تتشارك الاستثناء.</string>
+    <string name="firewall_failed">لم يبدأ الحجب. وافق على طلب Android أو أعد المحاولة. لا نعتمد الحجب قبل تفعيل الاتصال.</string>
+    <string name="firewall_search">ابحث عن تطبيق</string>
+    <string name="firewall_partial">تطبيقات ظاهرة فقط · يشمل الحجب أيضًا التطبيقات الأخرى ضمن نطاق VPN.</string>
+    <string name="firewall_more">عرض 10 إضافية</string>
+    <string name="firewall_empty">لا توجد تطبيقات مطابقة</string>
+    <string name="firewall_load_failed">تعذّر قراءة التطبيقات. أعد المحاولة.</string>
+    <string name="firewall_retry">إعادة المحاولة</string>
+    <string name="firewall_activity">نشاط الحجب</string>
+    <string name="firewall_packets">حزمة اتصال أُسقطت</string>
+    <string name="firewall_manage">إدارة إنترنت التطبيقات</string>
+    <string name="firewall_activity_scope">أرقام الجلسة الحالية فقط. الحزم المحجوبة ليست هجمات. التطبيقات المسموحة تتصل خارج VPN ولا نقيس نشاطها. لا نحتفظ بالمحتوى أو الوجهات، ولا نكتشف اختراق الهاتف من هذه الأرقام.</string>
+    <string name="network_protection_title">حماية الاتصال</string>
+    <string name="network_protection_off">الحجب متوقف · اختر التطبيقات المسموحة</string>
+    <string name="network_protection_on">الحجب يعمل · Wi-Fi + بيانات الهاتف</string>
+    <string name="network_additional_title">حماية إضافية</string>
+    <string name="network_additional_badge">بنفسك · خطوات اختيارية</string>
+    <string name="network_scan_options">خيارات الفحص</string>
+    <string name="network_scan_options_hint">الراوتر وHTTPS · بإذنك فقط</string>
+    <string name="network_action_ssh">إدارة SSH للراوتر</string>
+    <string name="network_action_upnp">اكتشاف UPnP للراوتر</string>
+    <string name="network_action_ssh_found">استجابت خدمة SSH. إدارة مشفّرة وليست دليل اختراق؛ راجع حاجتك لتركها متاحة.</string>
+    <string name="network_action_upnp_found">استجاب UPnP. وجوده لا يثبت ثغرة؛ عطّله من الراوتر إن لم تحتجه.</string>
+    <string name="network_result_remaining">لم يكتمل اختبار؟ افتح النتائج لمعرفة السبب وإعادة المحاولة.</string>
+    <string name="network_manual_steps">تختلف المسميات حسب الراوتر. خطوات يدوية لا تدخل في نتيجة الفحص.</string>
+    <string name="network_manual_encryption">1. افتح تطبيق الراوتر الرسمي.
+2. افتح إعدادات Wi-Fi ثم الأمان.
+3. اختر WPA3 إن توفر، أو WPA2-AES.
+4. احفظ وأعد توصيل أجهزتك.</string>
+    <string name="network_manual_update">1. افتح تطبيق الراوتر الرسمي.
+2. افتح النظام ثم تحديث البرنامج.
+3. شغّل التحديث الرسمي دون فصل الكهرباء.</string>
+    <string name="network_manual_remote">1. افتح إعدادات إدارة الراوتر.
+2. أوقف الإدارة عن بعد إن لم تستخدمها.
+3. عطّل Telnet وFTP وUPnP غير المطلوبة، ثم احفظ.</string>
+    <string name="network_result_unrequested">غير مفعّل</string>
+    <string name="network_result_unavailable">لم يكتمل</string>
+    <string name="network_result_observed">رُصد</string>
+    <string name="network_hub_tools">أدوات الشبكة</string>
+    <string name="network_hub_last">آخر فحص: %1$s</string>
+    <string name="network_hub_unchecked">ابدأ اختبار اتصالك والراوتر</string>
+    <string name="network_hub_activity_scope">حزم أُسقطت في الجلسة الحالية</string>
+    <string name="firewall_activity_brief">الجلسة الحالية فقط · الحزم المحجوبة ليست هجمات</string>
+    <string name="firewall_count_scope">ما الذي نعدّه؟</string>
+    <string name="firewall_choose_blocked">اختر التطبيقات اللي عايز تحجبها</string>
+    <string name="firewall_block_selected">احجب التطبيقات المختارة</string>
+    <string name="firewall_blocked_count">%1$s محجوبة</string>
+    <string name="firewall_block_selected_hint">اختار تطبيق واحد على الأقل. باقي التطبيقات هتفضل متصلة.</string>
+    <string name="firewall_block_selected_disclosure">SecureX بيستخدم VPN محلي لحجب اتصال التطبيقات المختارة بالكامل. قد يحل محل VPN آخر. باقي التطبيقات تستخدم اتصالها المعتاد.</string>
+    <string name="firewall_block_selected_scope">القائمة تعرض التطبيقات المتاحة للاختيار.</string>
+    <string name="firewall_activity_observed">الحجب منع حركة شبكة خلال الجلسة دي.</string>
+    <string name="network_dns_setup">إعداد Private DNS</string>
+    <string name="network_dns_steps">افتح الدليل خطوة بخطوة قبل تغيير الإعدادات.</string>
+    <string name="network_dns_scope">يساعد DNS الخاص على تشفير استعلامات DNS. اختر المزوّد واحفظ التغيير في إعدادات Android.</string>
+    <string name="network_dns_step1">افتح الإعدادات وابحث عن DNS الخاص أو Private DNS.</string>
+    <string name="network_dns_step2">اختر اسم مضيف مزوّد DNS الخاص.</string>
+    <string name="network_dns_step3">أدخل اسم مضيف المزوّد واضغط على حفظ.</string>
+    <string name="network_dns_example_label">مثال لمزوّد الخدمة · Google Public DNS</string>
+    <string name="network_dns_copy">نسخ اسم المضيف كمثال</string>
+    <string name="network_dns_open_settings">فتح إعدادات الشبكة</string>
+    <string name="network_dns_recovery">إذا توقفت المواقع عن التحميل بعد التغيير، ارجع إلى DNS الخاص واختر تلقائي.</string>
+    <string name="network_dns_example_host" translatable="false">dns.google</string>
+    <string name="network_router_services_action">خطوات مراجعة الراوتر</string>
+    <string name="network_router_services_step_1">افتح لوحة إدارة الراوتر من تطبيق الشركة أو عنوان الإدارة الموجود في دليله.</string>
+    <string name="network_router_services_step_2">من إعدادات الخدمات، عطّل Telnet أو FTP أو UPnP لو مش بتستخدمها. اختَر HTTPS للإدارة لو متاح.</string>
+    <string name="network_router_services_step_3">احفظ التغييرات وأعد فحص الراوتر. لو الراوتر مش بتاعك، راجع المسؤول عنه.</string>
+    <string name="firewall_no_blocked">القائمة فارغة</string>
+    <string name="network_checkup_missing_readings">بعض قراءات الفحص الأساسي غير متاحة. اتصل بشبكة Wi-Fi وأعد الفحص.</string>
+    <string name="network_https_review">شهادة الاتصال تحتاج مراجعة</string>
+</resources>

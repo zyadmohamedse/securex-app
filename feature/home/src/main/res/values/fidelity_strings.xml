@@ -1,0 +1,19 @@
+<resources>
+    <string name="home_fidelity_tools">افحص قبل أن تتفاعل</string>
+    <string name="home_fidelity_link_caption">الصق وتحقّق</string>
+    <string name="home_fidelity_qr_caption">اقرأ الوجهة</string>
+    <string name="home_fidelity_message_caption">راجع النص</string>
+    <string name="home_fidelity_areas">على هاتفك</string>
+    <string name="home_fidelity_coverage">الحالة ضمن ما تم تقييمه</string>
+    <string name="home_fidelity_partial">تغطية جزئية · التطبيقات الظاهرة والشبكة الافتراضية</string>
+    <string name="home_fidelity_local">ملخص مرمّز محليًا عند طلب الفحص</string>
+    <string name="home_fidelity_device">حماية الجهاز</string>
+    <string name="home_fidelity_connection">الاتصال</string>
+    <string name="home_fidelity_default_network">حقائق الشبكة الافتراضية</string>
+    <string name="home_fidelity_start_device">ابدأ بفحص الجهاز</string>
+    <string name="home_fidelity_not_checked">لم يُفحص بعد</string>
+    <string name="home_fidelity_recorded">آخر فحص مسجل</string>
+    <string name="home_fidelity_ready">ابدأ حين تكون مستعدًا</string>
+<string name="home_fidelity_review_device">راجع الملاحظة المسجلة من الجهاز</string>
+<string name="home_fidelity_review_network">راجع الملاحظة المسجلة من الاتصال</string>
+</resources>

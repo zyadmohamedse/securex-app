@@ -30,3 +30,10 @@
 ## Moved out of Phase 2
 - **`core:security` → Phase 3.** Nothing sensitive is persisted yet, so a redaction module would be empty.
 - **detekt/ktlint → Phase 9.** Android Lint runs everywhere, and third-party analyzers often lag behind new Kotlin versions.
+
+## Phase 9 update (2026-10-10)
+
+Phase 9 adds an isolated pinned ktlint CLI with an explicit historical style baseline and a new-debt
+CI gate. New Phase 9 handwritten files are formatted; this does not claim all legacy source is clean.
+Detekt type-resolution remains deferred against the app's newer Kotlin compiler. See
+[ADR-0012](0012-release-hardening-and-device-tests.md) for compatibility and verification choices.

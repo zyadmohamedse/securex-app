@@ -19,6 +19,7 @@ dependencyResolutionManagement {
 rootProject.name = "SecureX"
 
 include(":app")
+include(":benchmark")
 
 include(":core:model")
 include(":core:domain")
@@ -27,6 +28,7 @@ include(":core:data")
 include(":core:designsystem")
 include(":core:ui")
 include(":core:testing")
+include(":core:security")
 
 include(":feature:onboarding")
 include(":feature:home")
@@ -38,3 +40,4 @@ include(":feature:wifianalyzer")
 include(":feature:permissioninspector")
 include(":feature:securityscore")
 include(":feature:awareness")
+include(":feature:applock")

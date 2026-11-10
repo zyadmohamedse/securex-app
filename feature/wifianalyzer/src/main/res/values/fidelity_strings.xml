@@ -1,0 +1,5 @@
+<resources>
+<string name="network_fidelity_reported">نقرأ حالة الاتصال التي يبلّغ عنها Android</string>
+<string name="network_fidelity_storage">يحفظ التحديث الصريح ملخصًا مرمّزًا محدودًا محليًا.</string>
+<string name="network_fidelity_title">الاتصال</string>
+</resources>

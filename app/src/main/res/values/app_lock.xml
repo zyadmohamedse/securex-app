@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_lock_service_name">SecureX · قفل التطبيقات</string>
+    <string name="app_lock_service_description">يلاحظ أسماء التطبيقات الظاهرة لقفل التطبيقات التي تختارها. لا يقرأ محتوى الشاشة أو الرسائل ولا يسجل الاستخدام. يمكنك تعطيله في أي وقت.</string>
+</resources>

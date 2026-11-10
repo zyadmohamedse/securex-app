@@ -1,0 +1,22 @@
+<resources>
+    <string name="device_permissions_title">أذونات التطبيقات</string>
+    <string name="device_permissions_caption">الكاميرا والميكروفون والموقع</string>
+    <string name="device_review_permissions">مراجعة الأذونات</string>
+    <string name="device_additional_title">حماية إضافية</string>
+    <string name="device_additional_manual">بنفسك</string>
+    <string name="device_additional_caption">خطوات بسيطة تعزّز حماية هاتفك.</string>
+    <string name="device_update_title">تحديث Android</string>
+    <string name="device_update_intro">تثبيت التحديثات يساعد على إصلاح الثغرات المعروفة.</string>
+    <string name="device_open_settings">افتح الإعدادات على هاتفك.</string>
+    <string name="device_update_find">ابحث عن «تحديث النظام» أو «تحديث البرنامج».</string>
+    <string name="device_update_install">ثبّت التحديث إن كان متاحًا.</string>
+    <string name="device_oem_names">قد يختلف اسم الخيار حسب نوع الهاتف.</string>
+    <string name="device_screen_lock_title">تأمين قفل الشاشة</string>
+    <string name="device_screen_lock_find">ابحث عن «قفل الشاشة».</string>
+    <string name="device_screen_lock_choose">اختر رمزًا أو كلمة مرور أو نمطًا.</string>
+    <string name="device_developer_title">إيقاف أدوات التطوير بعد الاستخدام</string>
+    <string name="device_developer_open">افتح خيارات المطوّر في الإعدادات.</string>
+    <string name="device_developer_disable">أوقِف «تصحيح أخطاء USB» بعد الانتهاء من استخدامه.</string>
+    <string name="device_recheck">ارجع إلى SecureX وأعد الفحص لتأكيد الحالة.</string>
+    <string name="device_manual_scope">هذه الخطوات يدوية ولا تدخل في نتيجة الفحص.</string>
+</resources>
