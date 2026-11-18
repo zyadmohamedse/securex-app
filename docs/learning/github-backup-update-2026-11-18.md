@@ -97,10 +97,23 @@ data, manifests and environments.
 
 ## Delivery record and limitations
 
-The exact pushed commit, remote hash verification and CI state are recorded in
-the task response after the push. This guide is committed with the snapshot so
-it cannot contain its own resulting commit hash. Repository backup success does
-not mean the deployment detection target or release acceptance has passed.
+The source/design backup commit is
+`a059b796cbbd25ff4462a5eb5f1362c1b1dc0939` (`chore: back up current SecureX app
+through November 2026`). It contains 1,824 changed files compared with the
+previous app commit. After the interrupted tool session, a live
+`git ls-remote --heads origin main` check verified that GitHub stored this exact
+commit. The local application working tree was clean.
+
+GitHub Android CI run `44277174681` completed with conclusion `cancelled`;
+both its `build` and `emulator-smoke` jobs were cancelled. No reason for the
+cancellation was established in this backup check. This is not a passing CI
+result, and the run was not automatically retried. The 18 lightweight local
+fixture tests and model-asset integrity checks are separately recorded above.
+
+This delivery note is a small follow-up documentation commit. Repository backup
+success does not mean the deployment detection target or release acceptance
+has passed. See `docs/audits/github-backup-delivery-2026-11-18.json` for the
+machine-readable source-snapshot receipt.
 
 ## Questions and answers
 

@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-18",
+  "status": "SOURCE_SNAPSHOT_VERIFIED_ON_PRIVATE_GITHUB_MAIN",
+  "source_snapshot_commit": "a059b796cbbd25ff4462a5eb5f1362c1b1dc0939",
+  "source_snapshot_changed_files": 1824,
+  "verification": "Live remote main hash matched local source snapshot; working tree clean before this documentation update",
+  "local_fixture_tests_passed": 18,
+  "bundled_model_artifact_hashes_matched": 4,
+  "ci": {
+    "run_id": 44277174681,
+    "conclusion": "cancelled",
+    "build_job": "cancelled",
+    "emulator_smoke_job": "cancelled",
+    "cancellation_reason_verified": false
+  },
+  "full_android_validation_completed_for_backup": false,
+  "production_release": false,
+  "excluded": [
+    "SecureX-ML separate repository",
+    "raw and generated training datasets",
+    "ML/SMS experiment artifacts",
+    "output generated/browser/device material",
+    "local settings and signing credentials"
+  ],
+  "note": "App-bundled E8 runtime assets are included. This receipt describes the source snapshot, not its own follow-up documentation commit."
+}
