@@ -1,0 +1,56 @@
+{
+  "scope": "New IDE source/Javadoc downloads compared with official HTTPS repository hashes before adding checksums",
+  "previous_metadata_sha256": "76ae38bb7cc498202678445d44fe90e59af93ef1ef7ffb064885dca3ba554b26",
+  "artifacts": 4,
+  "results": [
+    {
+      "group": "androidx.test",
+      "module": "core",
+      "version": "1.5.0",
+      "artifact": "core-1.5.0-sources.jar",
+      "expected_sha256": [
+        "505e01edc532ac8259ad52264bc0f004f42043c446b47957438e673f82fd1944"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/test/core/1.5.0/core-1.5.0-sources.jar",
+      "actual_sha256": "505e01edc532ac8259ad52264bc0f004f42043c446b47957438e673f82fd1944"
+    },
+    {
+      "group": "androidx.test.ext",
+      "module": "junit",
+      "version": "1.1.5",
+      "artifact": "junit-1.1.5-sources.jar",
+      "expected_sha256": [
+        "751febaf516e08ff72749e693b2f5351c97af8a1451c23dcf18b522cd1940e96"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/test/ext/junit/1.1.5/junit-1.1.5-sources.jar",
+      "actual_sha256": "751febaf516e08ff72749e693b2f5351c97af8a1451c23dcf18b522cd1940e96"
+    },
+    {
+      "group": "androidx.test.services",
+      "module": "storage",
+      "version": "1.4.2",
+      "artifact": "storage-1.4.2-sources.jar",
+      "expected_sha256": [
+        "160b0c0c957fa33046d93942a0937b7d08bc09ccb51003e83c1e94f65b64034a"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/test/services/storage/1.4.2/storage-1.4.2-sources.jar",
+      "actual_sha256": "160b0c0c957fa33046d93942a0937b7d08bc09ccb51003e83c1e94f65b64034a"
+    },
+    {
+      "group": "androidx.compose.ui",
+      "module": "ui-test-manifest",
+      "version": "1.12.1",
+      "artifact": "ui-test-manifest-1.12.1-sources.jar",
+      "expected_sha256": [
+        "384785272b2eb412c8b9137eb8c597408238dd78a5e605b23368152f7a19485e"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-test-manifest/1.12.1/ui-test-manifest-1.12.1-sources.jar",
+      "actual_sha256": "384785272b2eb412c8b9137eb8c597408238dd78a5e605b23368152f7a19485e"
+    }
+  ],
+  "failures": 0
+}

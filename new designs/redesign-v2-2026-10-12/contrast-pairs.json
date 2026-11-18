@@ -1,0 +1,114 @@
+{
+  "method": "sRGB relative luminance; (Llighter+0.05)/(Ldarker+0.05)",
+  "scope": "Selected solid existing token pairs only; not rendered UI or image validation",
+  "pairs": [
+    {
+      "role": "Light primary",
+      "fg": "#FFFFFF",
+      "bg": "#2B3034",
+      "ratio": "13.33"
+    },
+    {
+      "role": "Light body",
+      "fg": "#262A2E",
+      "bg": "#F5F4F1",
+      "ratio": "13.14"
+    },
+    {
+      "role": "Light secondary",
+      "fg": "#646B70",
+      "bg": "#FFFFFF",
+      "ratio": "5.41"
+    },
+    {
+      "role": "Light green",
+      "fg": "#23755E",
+      "bg": "#E2F0E8",
+      "ratio": "4.73"
+    },
+    {
+      "role": "Light amber",
+      "fg": "#8A5E10",
+      "bg": "#FFF0D3",
+      "ratio": "5.06"
+    },
+    {
+      "role": "Light coral",
+      "fg": "#A8463B",
+      "bg": "#FBE4DE",
+      "ratio": "4.79"
+    },
+    {
+      "role": "Light information",
+      "fg": "#3A6672",
+      "bg": "#DEECEE",
+      "ratio": "5.22"
+    },
+    {
+      "role": "Light garnet",
+      "fg": "#A83C58",
+      "bg": "#F5E3E9",
+      "ratio": "4.94"
+    },
+    {
+      "role": "Light nav",
+      "fg": "#9B680A",
+      "bg": "#FFFFFF",
+      "ratio": "4.80"
+    },
+    {
+      "role": "Dark primary",
+      "fg": "#17191C",
+      "bg": "#FFC629",
+      "ratio": "11.21"
+    },
+    {
+      "role": "Dark body",
+      "fg": "#ECEDEE",
+      "bg": "#1B1E21",
+      "ratio": "14.28"
+    },
+    {
+      "role": "Dark secondary",
+      "fg": "#A3A9AE",
+      "bg": "#1B1E21",
+      "ratio": "7.05"
+    },
+    {
+      "role": "Dark green",
+      "fg": "#6FCFAE",
+      "bg": "#16302A",
+      "ratio": "7.52"
+    },
+    {
+      "role": "Dark amber",
+      "fg": "#F0C266",
+      "bg": "#3A2C12",
+      "ratio": "8.14"
+    },
+    {
+      "role": "Dark coral",
+      "fg": "#F2A096",
+      "bg": "#3D2421",
+      "ratio": "6.96"
+    },
+    {
+      "role": "Dark information",
+      "fg": "#91C6D2",
+      "bg": "#182D33",
+      "ratio": "7.67"
+    },
+    {
+      "role": "Dark garnet",
+      "fg": "#EE9DB3",
+      "bg": "#3A1E28",
+      "ratio": "7.24"
+    },
+    {
+      "role": "Camera instruction",
+      "fg": "#FFFFFF",
+      "bg": "#17191C",
+      "ratio": "17.61"
+    }
+  ]
+}

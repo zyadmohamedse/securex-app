@@ -1,0 +1,7 @@
+{
+  "artifact": "aapt2-9.4.1-15978811-linux.jar",
+  "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2/9.4.1-15978811/aapt2-9.4.1-15978811-linux.jar",
+  "sha256": "f5bebd466ecf14d341fd465f2756a16d86052f29eb4532003d5ff7bcffd08de5",
+  "purpose": "Explicit Linux CI classifier missing from Windows candidate generation",
+  "method": "Actual artifact streamed and SHA-256 hashed; not executed"
+}

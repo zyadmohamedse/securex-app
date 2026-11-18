@@ -3,34 +3,44 @@ package com.securex.navigation
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.navigation.NavController
+import com.securex.R
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.feature.analyze.AnalyzeDestination
+import com.securex.feature.analyze.DeviceDestination
 import com.securex.feature.home.HomeDestination
-import com.securex.feature.settings.navigation.SettingsDestination
-import com.securex.feature.analyze.R as AnalyzeR
-import com.securex.feature.home.R as HomeR
-import com.securex.feature.settings.R as SettingsR
+import com.securex.feature.wifianalyzer.WifiAnalyzerDestination
 
-/** The three bottom tabs (Phase 0, D-08). In Arabic, HOME sits on the right. */
+/** ADR-0011: four labeled destinations. In Arabic, HOME sits on the right. */
 enum class TopLevelDestination(
     val route: Any,
     @DrawableRes val icon: Int,
-    @StringRes val label: Int,
+    @StringRes val label: Int
 ) {
-    HOME(HomeDestination, SecureXIcons.Home, HomeR.string.home_tab),
-    ANALYZE(AnalyzeDestination, SecureXIcons.Scan, AnalyzeR.string.analyze_tab),
-    SETTINGS(SettingsDestination, SecureXIcons.Settings, SettingsR.string.settings_tab),
+    HOME(HomeDestination, SecureXIcons.Home, R.string.nav_home),
+    DEVICE(DeviceDestination, SecureXIcons.Shield, R.string.nav_device),
+    NETWORK(WifiAnalyzerDestination, SecureXIcons.Wifi, R.string.nav_network),
+    CONTENT(AnalyzeDestination, SecureXIcons.Scan, R.string.nav_content),
+
+    // Retain the enum constant for saved state from previous app versions.
+    SETTINGS(
+        com.securex.feature.settings.navigation.SettingsDestination,
+        SecureXIcons.Settings,
+        R.string.nav_settings
+    );
+
+    companion object {
+        val visible = entries.filter { it != SETTINGS }
+    }
 }
 
 /**
- * Switch tab while keeping each tab's own history: going back to a tab restores where the
- * user was, and tapping the current tab does not stack duplicate screens.
+ * Switch to a category root and release the previous tool session. Navigation restoration
+ * contains route codes only; raw content is never a navigation argument or a saved back stack.
  */
 fun NavController.navigateToTopLevel(destination: TopLevelDestination) {
     navigate(destination.route) {
         // Home is the root of the app once onboarding is done.
-        popUpTo<HomeDestination> { saveState = true }
+        popUpTo<HomeDestination> { inclusive = false }
         launchSingleTop = true
-        restoreState = true
     }
 }

@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -26,14 +27,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.theme.MinTouchTarget
 import com.securex.core.designsystem.theme.SecureXSpacing
 import com.securex.core.designsystem.theme.SecureXTheme
-
 /**
- * The three-tab bottom bar. In Arabic (RTL) the first tab automatically sits on the right.
- * The selected tab shows a dark-gold top stroke plus darker text (brand kit "RTL bottom tabs").
+ * Labeled destination bar. In Arabic (RTL) the first tab automatically sits on the right.
+ * The selected tab uses the shared fixed gold indicator and semantic selection state.
  */
 @Composable
 fun SecureXBottomBar(content: @Composable RowScope.() -> Unit) {
@@ -41,10 +43,14 @@ fun SecureXBottomBar(content: @Composable RowScope.() -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .background(SecureXTheme.colors.paper)
-            .windowInsetsPadding(WindowInsets.navigationBars),
+            .windowInsetsPadding(WindowInsets.navigationBars)
     ) {
         HorizontalDivider(color = SecureXTheme.colors.line)
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, content = content)
+        Row(
+            modifier = Modifier.fillMaxWidth().selectableGroup(),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            content = content
+        )
     }
 }
 
@@ -53,36 +59,25 @@ fun RowScope.SecureXBottomBarItem(
     selected: Boolean,
     onClick: () -> Unit,
     icon: Int,
-    label: String,
+    label: String
 ) {
     val colors = SecureXTheme.colors
-    val contentColor = if (selected) colors.ink else colors.faint
+    val contentColor = navigationColors(colors, selected, rail = false).text
     Column(
         modifier = Modifier
             .weight(1f)
-            .heightIn(min = MinTouchTarget)
+            .heightIn(min = 80.dp)
+            .semantics(mergeDescendants = true) {}
             .selectable(selected = selected, onClick = onClick, role = Role.Tab),
-        horizontalAlignment = Alignment.CenterHorizontally,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Box(
-            modifier = Modifier
-                .width(56.dp)
-                .height(3.dp)
-                .background(if (selected) colors.navActive else Color.Transparent),
-        )
-        Icon(
-            painterResource(icon),
-            contentDescription = null,
-            tint = contentColor,
-            modifier = Modifier
-                .padding(top = SecureXSpacing.xs)
-                .size(22.dp),
-        )
+        Box(Modifier.padding(top = 8.dp)) { SecureXNavigationIndicator(selected, icon) }
         Text(
             label,
             style = MaterialTheme.typography.labelMedium,
             color = contentColor,
-            modifier = Modifier.padding(top = 2.dp, bottom = SecureXSpacing.xs),
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 2.dp, bottom = SecureXSpacing.xs)
         )
     }
 }

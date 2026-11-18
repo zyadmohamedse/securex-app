@@ -1,0 +1,39 @@
+{
+  "designs": 61,
+  "missingLocalLinks": [],
+  "badDimensions": [],
+  "motion": [
+    {
+      "file": "network-check.gif",
+      "frames": 40,
+      "size": [
+        390,
+        888
+      ],
+      "visibleChange": true
+    },
+    {
+      "file": "onboarding.gif",
+      "frames": 40,
+      "size": [
+        390,
+        888
+      ],
+      "visibleChange": true
+    }
+  ],
+  "browserSummary": {
+    "designs": 61,
+    "variantPNGs": 244,
+    "boards": 92,
+    "themePairs": 122,
+    "themeFailures": 0,
+    "baseFailures": 0,
+    "stressCases": 108,
+    "stressFailures": 0,
+    "interactionChecks": 35,
+    "interactionFailures": 0,
+    "httpRequests": 0,
+    "pageErrors": 0
+  }
+}

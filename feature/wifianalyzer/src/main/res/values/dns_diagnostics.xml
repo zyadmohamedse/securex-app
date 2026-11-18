@@ -1,0 +1,23 @@
+<resources>
+    <string name="resolver_title">DNS وتسجيل الدخول</string>
+    <string name="resolver_loading">جارٍ قراءة تفاصيل الاتصال…</string>
+    <string name="resolver_sign_in_required">يشير Android إلى أن هذه الشبكة تتطلب تسجيل الدخول.</string>
+    <string name="resolver_open_wifi">فتح إعدادات Wi-Fi</string>
+    <string name="resolver_no_portal_report">لم يبلغ Android عن صفحة تسجيل دخول.</string>
+    <string name="resolver_validated">أكّد Android توفر الاتصال بالإنترنت.</string>
+    <string name="resolver_private_active">DNS الخاص نشط على هذا الاتصال.</string>
+    <string name="resolver_private_inactive">DNS الخاص غير نشط على هذا الاتصال.</string>
+    <string name="resolver_private_unknown">حالة DNS الخاص غير متاحة.</string>
+    <string name="resolver_no_connection_facts">تفاصيل الاتصال غير متاحة.</string>
+    <string name="resolver_testing">جارٍ فحص DNS…</string>
+    <string name="resolver_cancel">إلغاء</string>
+    <string name="resolver_run">فحص DNS</string>
+    <string name="resolver_unavailable">فحص DNS غير متاح على هذا الاتصال أو إصدار Android.</string>
+    <string name="resolver_answers">أعاد محلّل النظام إجابات (%1$s، بحد أقصى 16 في العد).</string>
+    <string name="resolver_empty">لم يُعد محلّل النظام أي عناوين.</string>
+    <string name="resolver_duration">مدة الطلب: %1$s مللي ثانية. قد تكون الإجابة من ذاكرة التخزين المؤقت.</string>
+    <string name="resolver_name_not_found">أبلغ محلّل النظام بأن اسم مضيف الفحص غير موجود.</string>
+    <string name="resolver_timeout">انتهت مهلة فحص DNS.</string>
+    <string name="resolver_network_changed">تغيّر الاتصال. أعد الفحص.</string>
+    <string name="resolver_disclosure">يطلب الفحص من محلّل DNS في النظام البحث عن connectivitycheck.gstatic.com. قد يتلقى المحلّل اسم المضيف وبيانات الاتصال. تصف النتيجة هذا الطلب فقط.</string>
+</resources>

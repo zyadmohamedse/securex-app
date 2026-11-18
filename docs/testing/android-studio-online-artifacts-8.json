@@ -1,0 +1,152 @@
+{
+  "scope": "New IDE source/Javadoc downloads compared with official HTTPS repository hashes before adding checksums",
+  "previous_metadata_sha256": "164bdca3fc6f9581c94467a262e91daf808687b058d70b660a019aefc2268dae",
+  "artifacts": 12,
+  "results": [
+    {
+      "group": "androidx.annotation",
+      "module": "annotation-jvm",
+      "version": "1.8.1",
+      "artifact": "annotation-jvm-1.8.1-sources.jar",
+      "expected_sha256": [
+        "5add69d7bb907ade52823bf4b15730a1a32cfce6657bfbe7eb865b00107a6369"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-jvm/1.8.1/annotation-jvm-1.8.1-sources.jar",
+      "actual_sha256": "5add69d7bb907ade52823bf4b15730a1a32cfce6657bfbe7eb865b00107a6369"
+    },
+    {
+      "group": "androidx.benchmark",
+      "module": "benchmark-common",
+      "version": "1.4.1",
+      "artifact": "benchmark-common-1.4.1-samples-sources.jar",
+      "expected_sha256": [
+        "729f9e74e34828afae5d60144c195ac41243a2a7c1793d47aa6056d0cb45f08c"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/benchmark/benchmark-common/1.4.1/benchmark-common-1.4.1-samples-sources.jar",
+      "actual_sha256": "729f9e74e34828afae5d60144c195ac41243a2a7c1793d47aa6056d0cb45f08c"
+    },
+    {
+      "group": "androidx.benchmark",
+      "module": "benchmark-common",
+      "version": "1.4.1",
+      "artifact": "benchmark-common-1.4.1-sources.jar",
+      "expected_sha256": [
+        "55d075a7fede74c60c4ca8a9c9a86cfd067e7e55ee4e33e3f5c7e285a298e930"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/benchmark/benchmark-common/1.4.1/benchmark-common-1.4.1-sources.jar",
+      "actual_sha256": "55d075a7fede74c60c4ca8a9c9a86cfd067e7e55ee4e33e3f5c7e285a298e930"
+    },
+    {
+      "group": "androidx.benchmark",
+      "module": "benchmark-macro",
+      "version": "1.4.1",
+      "artifact": "benchmark-macro-1.4.1-sources.jar",
+      "expected_sha256": [
+        "7eee75b0a5982329906d2ae074c5cc05e4d25500a35d580a3401bb97dbfce2c4"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/benchmark/benchmark-macro/1.4.1/benchmark-macro-1.4.1-sources.jar",
+      "actual_sha256": "7eee75b0a5982329906d2ae074c5cc05e4d25500a35d580a3401bb97dbfce2c4"
+    },
+    {
+      "group": "androidx.benchmark",
+      "module": "benchmark-macro-junit4",
+      "version": "1.4.1",
+      "artifact": "benchmark-macro-junit4-1.4.1-samples-sources.jar",
+      "expected_sha256": [
+        "729f9e74e34828afae5d60144c195ac41243a2a7c1793d47aa6056d0cb45f08c"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/benchmark/benchmark-macro-junit4/1.4.1/benchmark-macro-junit4-1.4.1-samples-sources.jar",
+      "actual_sha256": "729f9e74e34828afae5d60144c195ac41243a2a7c1793d47aa6056d0cb45f08c"
+    },
+    {
+      "group": "androidx.benchmark",
+      "module": "benchmark-macro-junit4",
+      "version": "1.4.1",
+      "artifact": "benchmark-macro-junit4-1.4.1-sources.jar",
+      "expected_sha256": [
+        "ff7366bb397a251ab78f609f6ccd2374174b4bbbbccfe8943dff8e3bea0c2066"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/benchmark/benchmark-macro-junit4/1.4.1/benchmark-macro-junit4-1.4.1-sources.jar",
+      "actual_sha256": "ff7366bb397a251ab78f609f6ccd2374174b4bbbbccfe8943dff8e3bea0c2066"
+    },
+    {
+      "group": "androidx.benchmark",
+      "module": "benchmark-traceprocessor-android",
+      "version": "1.4.1",
+      "artifact": "benchmark-traceprocessor-1.4.1-samples-sources.jar",
+      "expected_sha256": [
+        "729f9e74e34828afae5d60144c195ac41243a2a7c1793d47aa6056d0cb45f08c"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/benchmark/benchmark-traceprocessor-android/1.4.1/benchmark-traceprocessor-android-1.4.1-samples-sources.jar",
+      "actual_sha256": "729f9e74e34828afae5d60144c195ac41243a2a7c1793d47aa6056d0cb45f08c"
+    },
+    {
+      "group": "androidx.benchmark",
+      "module": "benchmark-traceprocessor-android",
+      "version": "1.4.1",
+      "artifact": "benchmark-traceprocessor-android-1.4.1-sources.jar",
+      "expected_sha256": [
+        "26f72193c714665d13fd4c5baa08256cf2b40b318caa962168f5f9cf094f74ba"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/benchmark/benchmark-traceprocessor-android/1.4.1/benchmark-traceprocessor-android-1.4.1-sources.jar",
+      "actual_sha256": "26f72193c714665d13fd4c5baa08256cf2b40b318caa962168f5f9cf094f74ba"
+    },
+    {
+      "group": "org.jetbrains.kotlinx",
+      "module": "kotlinx-coroutines-core-jvm",
+      "version": "1.8.1",
+      "artifact": "kotlinx-coroutines-core-jvm-1.8.1-sources.jar",
+      "expected_sha256": [
+        "737e71610738eb308ae4caa9d352c963df7c25efed7ca176de3a35a2141bed92"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.1/kotlinx-coroutines-core-jvm-1.8.1-sources.jar",
+      "actual_sha256": "737e71610738eb308ae4caa9d352c963df7c25efed7ca176de3a35a2141bed92"
+    },
+    {
+      "group": "androidx.lifecycle",
+      "module": "lifecycle-common",
+      "version": "2.3.1",
+      "artifact": "lifecycle-common-2.3.1-sources.jar",
+      "expected_sha256": [
+        "68ad8199336509f3daa27a9dedb61f6b770d5f0b712f064e02fefa1a2aafad6a"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-common/2.3.1/lifecycle-common-2.3.1-sources.jar",
+      "actual_sha256": "68ad8199336509f3daa27a9dedb61f6b770d5f0b712f064e02fefa1a2aafad6a"
+    },
+    {
+      "group": "androidx.test.uiautomator",
+      "module": "uiautomator",
+      "version": "2.3.0",
+      "artifact": "uiautomator-2.3.0-sources.jar",
+      "expected_sha256": [
+        "e2073bbf776baf17ffe232e2eb38a158d93a4d5911eff48a1a5bb9025f8d005a"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/test/uiautomator/uiautomator/2.3.0/uiautomator-2.3.0-sources.jar",
+      "actual_sha256": "e2073bbf776baf17ffe232e2eb38a158d93a4d5911eff48a1a5bb9025f8d005a"
+    },
+    {
+      "group": "com.squareup.wire",
+      "module": "wire-runtime-jvm",
+      "version": "5.2.1",
+      "artifact": "wire-runtime-jvm-5.2.1-sources.jar",
+      "expected_sha256": [
+        "823e31022c00db255f155a8b10963726544fdd1274499f4dcce2e3415287e41b"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/squareup/wire/wire-runtime-jvm/5.2.1/wire-runtime-jvm-5.2.1-sources.jar",
+      "actual_sha256": "823e31022c00db255f155a8b10963726544fdd1274499f4dcce2e3415287e41b"
+    }
+  ],
+  "failures": 0
+}

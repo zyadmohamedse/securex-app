@@ -1,0 +1,3 @@
+<resources><string name="device_scan_working">Checking your device…</string><string name="review_fidelity_recorded">Recorded device observations</string>
+<string name="review_fidelity_network">Recorded connection · may be historical</string>
+</resources>

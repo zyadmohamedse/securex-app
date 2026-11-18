@@ -1,0 +1,19 @@
+<resources>
+    <string name="device_assessment_review">Settings to review</string>
+    <string name="device_assessment_clear">No action needed</string>
+    <string name="device_assessment_partial">Limited scan result</string>
+    <string name="device_assessment_clear_scope">The basic device checks found no issues.</string>
+    <string name="device_assessment_repeat">Scan again</string>
+    <string name="device_assessment_details">Scan details</string>
+    <string name="device_usb_advice">Turn off USB debugging after you finish using developer tools.</string>
+    <string name="device_usb_open">Open Developer options.</string>
+    <string name="device_usb_disable">Turn off USB debugging.</string>
+    <string name="device_usb_recheck">Return and scan again to confirm the change.</string>
+    <string name="device_assessment_running">Checking phone settings, apps and connection…</string>
+    <string name="device_assessment_lock_missing">Screen lock is off</string>
+    <string name="device_assessment_lock_advice">Set a screen lock to protect your phone when you leave it unattended.</string>
+    <string name="device_assessment_usb_enabled">USB debugging is on</string>
+    <string name="device_assessment_usb_action">How to turn off USB debugging</string>
+    <string name="device_access_review_short">Permissions and access to review</string>
+    <string name="device_permission_examples">Camera, microphone and location</string>
+</resources>

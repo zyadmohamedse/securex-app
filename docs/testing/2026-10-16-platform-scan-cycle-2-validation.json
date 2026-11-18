@@ -1,0 +1,99 @@
+{
+  "Date": "2026-10-16",
+  "Cycle": 2,
+  "Scope": "Existing Phases 5–9: settings/device, passive default-network, scoped app/permission inspection and shared health state/storage",
+  "FindingsFixed": 5,
+  "FindingIds": [
+    "C2-01",
+    "C2-02",
+    "C2-03",
+    "C2-04",
+    "C2-05"
+  ],
+  "PreFixFailingTestMethods": 12,
+  "Baseline": {
+    "TasksUpToDate": 262,
+    "PrincipalFilesCaptured": 181,
+    "FirstCycleSourceHashes": "matched",
+    "Duration": "39s",
+    "Status": "passed"
+  },
+  "DebugBuild": "passed",
+  "Tests": {
+    "Skipped": 0,
+    "Tests": 220,
+    "Limit": "Some unchanged tasks were up-to-date; no coverage percentage or device validation claimed",
+    "Errors": 0,
+    "Failures": 0,
+    "Suites": 61
+  },
+  "AndroidLint": {
+    "Issues": 0,
+    "Reports": 15
+  },
+  "KotlinStyle": "passed; baseline unchanged",
+  "HostDuration": "3m 15s",
+  "ConfigurationCache": {
+    "FinalRelease": "reused",
+    "FinalHost": "stored"
+  },
+  "Release": {
+    "Signed": false,
+    "Shrinking": "R8 executed successfully",
+    "InvocationHeapMB": 1536,
+    "Status": "passed",
+    "Duration": "2m 57s",
+    "ApkSha256": "eda0862409176fa0477c7075dfe45ef6ae8145260314892218b250f71e7fbbf6",
+    "DebugApkSha256": "a586c676972010b3c4a73aeb438cd00d031c9d5b62efa5b885d7f934bf0720cf"
+  },
+  "Privacy": {
+    "Limit": "Manifest/schema/backup/logging/mapping checks; no device or certification claim",
+    "SelectedStaticInvariants": "passed",
+    "NegativeProbesPassed": 6
+  },
+  "RoomHypotheses": {
+    "SameTimestampInvalidation": "passed without production change",
+    "ContradictoryKnownTuple": "passed after conservative-read repair",
+    "UnknownStoredEnum": "passed without reset",
+    "HealthDeletionRollback": "passed without production change"
+  },
+  "Device": {
+    "Connected": false,
+    "NewDeviceTestsRun": false,
+    "Limit": "ADB reported no devices/emulators. Prior device evidence does not validate this changed build."
+  },
+  "InvocationTemp": "output/platform-audit-cycle-2-temp.init.gradle.kts; TEMP/TMP/java.io.tmpdir redirected per process only",
+  "PreservedAttempts": [
+    "First broad host run exhausted system-temp disk; native SQLite and unrelated temp creation failed",
+    "A newly added invisible-label case ran against a preceding compiled helper; corrected final source rerun passed",
+    "First separate release JVM failed native allocation during R8; hs_err_pid3244.log preserved",
+    "Stopped only identified completed audit Gradle daemon and orphan release Kotlin compiler; same-heap retry passed; no system memory setting changed"
+  ],
+  "Warnings": [
+    "Gradle deprecated features",
+    "Third-party native and sun.misc.Unsafe access",
+    "Deprecated Robolectric package-manager fixture API"
+  ],
+  "SourceHashManifest": "output/platform-audit-cycle-2-final-source-hashes.csv",
+  "SourceHashes": 187,
+  "PostValidationSourceDrift": 0,
+  "ReviewDiff": "output/platform-audit-cycle-2-review.diff",
+  "Logs": [
+    "output/platform-audit-cycle-2-baseline.log",
+    "output/platform-audit-cycle-2-reproductions.log",
+    "output/platform-audit-cycle-2-host.log",
+    "output/platform-audit-cycle-2-final-host.log",
+    "output/platform-audit-cycle-2-release.log",
+    "output/platform-audit-cycle-2-final-release.log",
+    "output/platform-audit-cycle-2-privacy-tests.log",
+    "output/platform-audit-cycle-2-privacy.log",
+    "output/platform-audit-cycle-2-doc-links.log"
+  ],
+  "PendingEvidence": [
+    "Real OEM/API/work-profile observations and listener-setting compatibility",
+    "Arabic/English, light/dark, large text, narrow/landscape and TalkBack",
+    "Real Settings/permission routing and network transitions",
+    "Rotation/process death and refresh/delete/read-retry lifecycle acceptance",
+    "Participant comprehension and release acceptance"
+  ]
+}

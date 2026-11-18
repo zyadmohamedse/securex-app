@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="redesign_assessed">قُيّم %1$d من %2$d</string>
+    <string name="redesign_passed">دون ملاحظة</string>
+    <string name="redesign_review">للمراجعة</string>
+    <string name="redesign_unassessed">غير مقيّم</string>
+    <string name="redesign_expanded">موسّع</string>
+    <string name="redesign_collapsed">مطوي</string>
+    <string name="redesign_details">التفاصيل</string>
+    <string name="redesign_observations">كل الملاحظات</string>
+    <string name="redesign_health_brief">المتاح فقط؛ الأجزاء غير المفحوصة ليست سليمة تلقائيًا.</string>
+    <string name="redesign_network_brief">ملاحظات Android المتاحة؛ ليست ضمانًا لأمان الشبكة.</string>
+    <string name="redesign_coverage_details">حدود التغطية والإصدارات</string>
+    <string name="redesign_policy_changed">نتيجة مسجلة بسياسة أقدم. أعد الفحص لتقييم الفحوص الحالية.</string>
+</resources>

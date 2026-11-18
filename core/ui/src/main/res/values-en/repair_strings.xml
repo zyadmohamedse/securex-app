@@ -1,0 +1,8 @@
+<resources>
+    <string name="health_reading">Reading…</string>
+    <string name="health_status_value">%1$s</string>
+    <string name="health_compact_coverage">%1$d of %2$d assessed · %3$d to review</string>
+    <string name="health_progress_checks">%1$d of %2$d read · provisional results</string>
+    <string name="health_saving">Saving assessment…</string>
+    <string name="health_connection_settings">Connection settings</string>
+</resources>

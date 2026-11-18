@@ -1,0 +1,6 @@
+<resources>
+<string name="device_fidelity_access">وصول التطبيقات</string>
+<string name="device_fidelity_access_caption">الأذونات الحساسة في مجموعات</string>
+<string name="device_fidelity_visible">التطبيقات الظاهرة</string>
+<string name="device_fidelity_facts">معلومات الجهاز وتغطية الفحص</string>
+</resources>

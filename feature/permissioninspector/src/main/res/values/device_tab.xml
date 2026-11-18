@@ -1,0 +1,6 @@
+<resources>
+    <string name="device_permissions_page">أذونات التطبيقات</string>
+    <string name="device_permissions_refresh">تحديث قائمة التطبيقات</string>
+    <string name="device_permissions_heading">راجع أذونات تطبيقاتك</string>
+    <string name="device_permissions_with_grant">التطبيقات التي لديها إذن %1$s</string>
+</resources>

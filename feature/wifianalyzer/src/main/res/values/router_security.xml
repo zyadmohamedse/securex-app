@@ -1,0 +1,20 @@
+<resources>
+    <string name="network_scan_proxy_step">إعداد وسيط اتصال الويب</string>
+    <string name="network_scan_proxy_review">راجع وسيط اتصال الويب</string>
+    <string name="network_scan_proxy_advice">يوجد Proxy مضبوط. لو لم تضبطه بنفسك أو لا تعرف سببه، راجع مسؤول الشبكة أو إعدادات الاتصال. وجوده ليس دليل اختراق.</string>
+    <string name="network_router_title">تقوية حماية الراوتر</string>
+    <string name="network_router_subtitle">6 إعدادات أمنية تراجعها بنفسك</string>
+    <string name="network_router_manual">دليل يدوي لراوتر تملكه أو تديره. التطبيق لا يقرأ هذه الإعدادات ولا يعتبرها فحوصًا ناجحة.</string>
+    <string name="network_router_encryption">اختر تشفيرًا حديثًا</string>
+    <string name="network_router_encryption_body">في إعدادات Wi-Fi بالراوتر، اختر WPA3 Personal إن كان مدعومًا، أو WPA2 مع AES. تجنب Open وWEP وWPA القديم. استخدم كلمة مرور طويلة وفريدة للشبكة.</string>
+    <string name="network_router_admin">غيّر كلمة إدارة الراوتر</string>
+    <string name="network_router_admin_body">استخدم تطبيق الشركة أو دليلها الرسمي لفتح إدارة الراوتر. غيّر كلمة الإدارة الافتراضية لكلمة فريدة؛ فهي مختلفة عن كلمة Wi-Fi. لا تدخل أي كلمة مرور داخل SecureX.</string>
+    <string name="network_router_updates">حدّث برنامج الراوتر</string>
+    <string name="network_router_updates_body">راجع تحديثات Firmware من الشركة أو مزوّد الإنترنت، وفعّل التحديث التلقائي إن توفر. لا تثبّت ملفات من مصدر غير موثوق؛ اتبع تعليمات طرازك.</string>
+    <string name="network_router_wps">أوقف WPS غير المستخدم</string>
+    <string name="network_router_wps_body">إذا كنت لا تحتاج WPS لإقران الأجهزة، أوقفه من إعدادات الراوتر، واستخدم كلمة Wi-Fi بدلًا منه. راجع دليل الشركة قبل تغيير الإعداد.</string>
+    <string name="network_router_remote">راجع الإدارة عن بُعد وUPnP</string>
+    <string name="network_router_remote_body">أوقف إدارة الراوتر من الإنترنت إذا لم تكن تحتاجها. راجع UPnP وأوقفه إن لم تكن تعتمد عليه؛ قد يؤثر ذلك على بعض الألعاب والأجهزة. اسأل مزوّدك قبل تعديل إعداد يديره هو.</string>
+    <string name="network_router_devices">راجع الأجهزة المتصلة</string>
+    <string name="network_router_devices_body">افتح قائمة الأجهزة في تطبيق الراوتر أو صفحة إدارته، وتحقق من الأجهزة التي لا تعرفها قبل اتخاذ إجراء. قد تظهر هواتفك بأسماء غير مألوفة أو عناوين عشوائية. استخدم شبكة ضيوف للزوار والأجهزة الذكية إن توفرت.</string>
+</resources>

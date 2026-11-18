@@ -1,0 +1,1146 @@
+{
+  "scope": "IDE source artifacts compared with official HTTPS repository SHA-256 or bytes",
+  "artifacts": 92,
+  "results": [
+    {
+      "group": "org.jetbrains",
+      "module": "annotations",
+      "version": "23.0.0",
+      "artifact": "annotations-23.0.0-sources.jar",
+      "expected_sha256": [
+        "ff2309b42f7584520497bb48bc609aca04c9886cf48708f14be83f00423ec144"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/23.0.0/annotations-23.0.0-sources.jar",
+      "actual_sha256": "ff2309b42f7584520497bb48bc609aca04c9886cf48708f14be83f00423ec144"
+    },
+    {
+      "group": "org.hamcrest",
+      "module": "hamcrest-core",
+      "version": "1.3",
+      "artifact": "hamcrest-core-1.3-sources.jar",
+      "expected_sha256": [
+        "e223d2d8fbafd66057a8848cc94222d63c3cedd652cc48eddc0ab5c39c0f84df"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3-sources.jar",
+      "actual_sha256": "e223d2d8fbafd66057a8848cc94222d63c3cedd652cc48eddc0ab5c39c0f84df"
+    },
+    {
+      "group": "junit",
+      "module": "junit",
+      "version": "4.13.2",
+      "artifact": "junit-4.13.2-sources.jar",
+      "expected_sha256": [
+        "34181df6482d40ea4c046b063cb53c7ffae94bdf1b1d62695bdf3adf9dea7e3a"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/junit/junit/4.13.2/junit-4.13.2-sources.jar",
+      "actual_sha256": "34181df6482d40ea4c046b063cb53c7ffae94bdf1b1d62695bdf3adf9dea7e3a"
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "module": "kotlin-stdlib",
+      "version": "2.4.20",
+      "artifact": "kotlin-stdlib-2.4.20-sources.jar",
+      "expected_sha256": [
+        "9a2ce1266925b3cb0ff361392b91c3e288d3e78ca0961bb39e33e27aa6d1749a"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.20/kotlin-stdlib-2.4.20-sources.jar",
+      "actual_sha256": "9a2ce1266925b3cb0ff361392b91c3e288d3e78ca0961bb39e33e27aa6d1749a"
+    },
+    {
+      "group": "org.jetbrains.kotlinx",
+      "module": "kotlinx-coroutines-core-jvm",
+      "version": "1.11.0",
+      "artifact": "kotlinx-coroutines-core-jvm-1.11.0-sources.jar",
+      "expected_sha256": [
+        "3e0847c0b463965404d5b6fe5d6868000a220b050180dec68501801e9439976a"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.11.0/kotlinx-coroutines-core-jvm-1.11.0-sources.jar",
+      "actual_sha256": "3e0847c0b463965404d5b6fe5d6868000a220b050180dec68501801e9439976a"
+    },
+    {
+      "group": "org.jetbrains.kotlinx",
+      "module": "kotlinx-coroutines-test-jvm",
+      "version": "1.11.0",
+      "artifact": "kotlinx-coroutines-test-jvm-1.11.0-sources.jar",
+      "expected_sha256": [
+        "7159352cfc943f007fcc0003d986656538644cac3dcd8af1c9c775ca0f73f87c"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-test-jvm/1.11.0/kotlinx-coroutines-test-jvm-1.11.0-sources.jar",
+      "actual_sha256": "7159352cfc943f007fcc0003d986656538644cac3dcd8af1c9c775ca0f73f87c"
+    },
+    {
+      "group": "javax.inject",
+      "module": "javax.inject",
+      "version": "1",
+      "artifact": "javax.inject-1-sources.jar",
+      "expected_sha256": [
+        "c4b87ee2911c139c3daf498a781967f1eb2e75bc1a8529a2e7b328a15d0e433e"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/javax/inject/javax.inject/1/javax.inject-1-sources.jar",
+      "actual_sha256": "c4b87ee2911c139c3daf498a781967f1eb2e75bc1a8529a2e7b328a15d0e433e"
+    },
+    {
+      "group": "com.sun.xml.fastinfoset",
+      "module": "FastInfoset",
+      "version": "1.2.16",
+      "artifact": "FastInfoset-1.2.16-sources.jar",
+      "expected_sha256": [
+        "b648209797a327140d6fa4ecf78a276f613ec92c5d9ccd6e7a51ff71976b84b0"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/sun/xml/fastinfoset/FastInfoset/1.2.16/FastInfoset-1.2.16-sources.jar",
+      "actual_sha256": "b648209797a327140d6fa4ecf78a276f613ec92c5d9ccd6e7a51ff71976b84b0"
+    },
+    {
+      "group": "com.android.tools.build",
+      "module": "aapt2-proto",
+      "version": "9.4.1-15978811",
+      "artifact": "aapt2-proto-9.4.1-15978811-sources.jar",
+      "expected_sha256": [
+        "4b0bb9f065c6826a014c06f34c111998f423875a2fdd14f711a819ad8b782b4d"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2-proto/9.4.1-15978811/aapt2-proto-9.4.1-15978811-sources.jar",
+      "actual_sha256": "4b0bb9f065c6826a014c06f34c111998f423875a2fdd14f711a819ad8b782b4d"
+    },
+    {
+      "group": "com.android.tools.build",
+      "module": "aaptcompiler",
+      "version": "9.4.1",
+      "artifact": "aaptcompiler-9.4.1-sources.jar",
+      "expected_sha256": [
+        "60237e90334d6db447c37a825e35f7ff83337c1542ea0e9f0aee06b6e0484336"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aaptcompiler/9.4.1/aaptcompiler-9.4.1-sources.jar",
+      "actual_sha256": "60237e90334d6db447c37a825e35f7ff83337c1542ea0e9f0aee06b6e0484336"
+    },
+    {
+      "group": "com.android.tools",
+      "module": "annotations",
+      "version": "32.4.1",
+      "artifact": "annotations-32.4.1-sources.jar",
+      "expected_sha256": [
+        "ed67d455a1b4b0ce47d32b546f19f6114e990d574b6bbf276068e79ccf92fbd7"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/annotations/32.4.1/annotations-32.4.1-sources.jar",
+      "actual_sha256": "ed67d455a1b4b0ce47d32b546f19f6114e990d574b6bbf276068e79ccf92fbd7"
+    },
+    {
+      "group": "org.ow2.asm",
+      "module": "asm-analysis",
+      "version": "9.9",
+      "artifact": "asm-analysis-9.9-sources.jar",
+      "expected_sha256": [
+        "ff731d401ea2407759ea19b4b025800d32495a51a912f2553d987cddda424773"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/9.9/asm-analysis-9.9-sources.jar",
+      "actual_sha256": "ff731d401ea2407759ea19b4b025800d32495a51a912f2553d987cddda424773"
+    },
+    {
+      "group": "org.ow2.asm",
+      "module": "asm-commons",
+      "version": "9.9",
+      "artifact": "asm-commons-9.9-sources.jar",
+      "expected_sha256": [
+        "218bbb648e24578a385cb6b6a21ceff222a2a8f8b2d5f6a256a8099dd336dc76"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.9/asm-commons-9.9-sources.jar",
+      "actual_sha256": "218bbb648e24578a385cb6b6a21ceff222a2a8f8b2d5f6a256a8099dd336dc76"
+    },
+    {
+      "group": "org.ow2.asm",
+      "module": "asm-tree",
+      "version": "9.9",
+      "artifact": "asm-tree-9.9-sources.jar",
+      "expected_sha256": [
+        "9d1fe261fa1d29904ca9dbc76878396e76bc225191676a8c16ad2669a205321a"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.9/asm-tree-9.9-sources.jar",
+      "actual_sha256": "9d1fe261fa1d29904ca9dbc76878396e76bc225191676a8c16ad2669a205321a"
+    },
+    {
+      "group": "org.ow2.asm",
+      "module": "asm-util",
+      "version": "9.9",
+      "artifact": "asm-util-9.9-sources.jar",
+      "expected_sha256": [
+        "e518a00b1d004832e72c6448351c4865971ac95a7cfe78fb0315d76acb393a46"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-util/9.9/asm-util-9.9-sources.jar",
+      "actual_sha256": "e518a00b1d004832e72c6448351c4865971ac95a7cfe78fb0315d76acb393a46"
+    },
+    {
+      "group": "com.google.auto.value",
+      "module": "auto-value-annotations",
+      "version": "1.6.2",
+      "artifact": "auto-value-annotations-1.6.2-sources.jar",
+      "expected_sha256": [
+        "9cca705ffd696133e998e289defcc332be5196dbcb6813fcd317b14775a24612"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value-annotations/1.6.2/auto-value-annotations-1.6.2-sources.jar",
+      "actual_sha256": "9cca705ffd696133e998e289defcc332be5196dbcb6813fcd317b14775a24612"
+    },
+    {
+      "group": "com.android.databinding",
+      "module": "baseLibrary",
+      "version": "9.4.1",
+      "artifact": "baseLibrary-9.4.1-sources.jar",
+      "expected_sha256": [
+        "ad96bfd215758fe334d3ad7f33f9bbdb6cf931878aeaeb679c9b3e362d00419c"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/databinding/baseLibrary/9.4.1/baseLibrary-9.4.1-sources.jar",
+      "actual_sha256": "ad96bfd215758fe334d3ad7f33f9bbdb6cf931878aeaeb679c9b3e362d00419c"
+    },
+    {
+      "group": "org.bouncycastle",
+      "module": "bcpkix-jdk18on",
+      "version": "1.80.2",
+      "artifact": "bcpkix-jdk18on-1.80.2-sources.jar",
+      "expected_sha256": [
+        "fa68eb41688f126c41524e97bce7de3e4b851eb2fa3d987e06535b0c38570ba6"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcpkix-jdk18on/1.80.2/bcpkix-jdk18on-1.80.2-sources.jar",
+      "actual_sha256": "fa68eb41688f126c41524e97bce7de3e4b851eb2fa3d987e06535b0c38570ba6"
+    },
+    {
+      "group": "org.bouncycastle",
+      "module": "bcprov-jdk18on",
+      "version": "1.80.2",
+      "artifact": "bcprov-jdk18on-1.80.2-sources.jar",
+      "expected_sha256": [
+        "961815a1175dfb39b552a94e90e3b1c80f11705bea9ac8d853c520f6db16cac0"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.80.2/bcprov-jdk18on-1.80.2-sources.jar",
+      "actual_sha256": "961815a1175dfb39b552a94e90e3b1c80f11705bea9ac8d853c520f6db16cac0"
+    },
+    {
+      "group": "org.bouncycastle",
+      "module": "bcutil-jdk18on",
+      "version": "1.80.2",
+      "artifact": "bcutil-jdk18on-1.80.2-sources.jar",
+      "expected_sha256": [
+        "f1e43055e8287cde556a7741bf16b7fd7896b8f572ab91e0cadb337e710b015f"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcutil-jdk18on/1.80.2/bcutil-jdk18on-1.80.2-sources.jar",
+      "actual_sha256": "f1e43055e8287cde556a7741bf16b7fd7896b8f572ab91e0cadb337e710b015f"
+    },
+    {
+      "group": "com.android.tools.build",
+      "module": "builder-test-api",
+      "version": "9.4.1",
+      "artifact": "builder-test-api-9.4.1-sources.jar",
+      "expected_sha256": [
+        "0a3772d5aa670cd5f732a784524af66a898d18896f14fa8197dd9ea178f5eba3"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/build/builder-test-api/9.4.1/builder-test-api-9.4.1-sources.jar",
+      "actual_sha256": "0a3772d5aa670cd5f732a784524af66a898d18896f14fa8197dd9ea178f5eba3"
+    },
+    {
+      "group": "org.checkerframework",
+      "module": "checker-qual",
+      "version": "3.43.0",
+      "artifact": "checker-qual-3.43.0-sources.jar",
+      "expected_sha256": [
+        "d6bdee58964cd05aabfca4e44947d3cbdada6bf617ed618b62b3b0d5a21de339"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/checkerframework/checker-qual/3.43.0/checker-qual-3.43.0-sources.jar",
+      "actual_sha256": "d6bdee58964cd05aabfca4e44947d3cbdada6bf617ed618b62b3b0d5a21de339"
+    },
+    {
+      "group": "com.android.tools",
+      "module": "common",
+      "version": "32.4.1",
+      "artifact": "common-32.4.1-sources.jar",
+      "expected_sha256": [
+        "61c72dfa55d90d38b543d569ca3688037f8a4d948112aa1071a4a287c6a4ba6f"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/common/32.4.1/common-32.4.1-sources.jar",
+      "actual_sha256": "61c72dfa55d90d38b543d569ca3688037f8a4d948112aa1071a4a287c6a4ba6f"
+    },
+    {
+      "group": "commons-codec",
+      "module": "commons-codec",
+      "version": "1.17.1",
+      "artifact": "commons-codec-1.17.1-sources.jar",
+      "expected_sha256": [
+        "2283aff7f425dff23ebdb7a8fc0f03ae21b4ced7a43aacba47cedae126dc5d4a"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.17.1/commons-codec-1.17.1-sources.jar",
+      "actual_sha256": "2283aff7f425dff23ebdb7a8fc0f03ae21b4ced7a43aacba47cedae126dc5d4a"
+    },
+    {
+      "group": "org.apache.commons",
+      "module": "commons-compress",
+      "version": "1.27.1",
+      "artifact": "commons-compress-1.27.1-sources.jar",
+      "expected_sha256": [
+        "90839ce19b8afb8ee50db75c84aa7555ebc054ba1bd43fdb2202cbf094c77f81"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.27.1/commons-compress-1.27.1-sources.jar",
+      "actual_sha256": "90839ce19b8afb8ee50db75c84aa7555ebc054ba1bd43fdb2202cbf094c77f81"
+    },
+    {
+      "group": "commons-io",
+      "module": "commons-io",
+      "version": "2.16.1",
+      "artifact": "commons-io-2.16.1-sources.jar",
+      "expected_sha256": [
+        "fcfe84e39fb44e38a0ea0ab0815b53adea6fff89c7b72535bc42495f400cb9a1"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1-sources.jar",
+      "actual_sha256": "fcfe84e39fb44e38a0ea0ab0815b53adea6fff89c7b72535bc42495f400cb9a1"
+    },
+    {
+      "group": "org.apache.commons",
+      "module": "commons-lang3",
+      "version": "3.16.0",
+      "artifact": "commons-lang3-3.16.0-sources.jar",
+      "expected_sha256": [
+        "268058f1ce33558da48f07b5f5dae4ae6433357bf07e1bbd0f1d864adda1269c"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.16.0/commons-lang3-3.16.0-sources.jar",
+      "actual_sha256": "268058f1ce33558da48f07b5f5dae4ae6433357bf07e1bbd0f1d864adda1269c"
+    },
+    {
+      "group": "commons-logging",
+      "module": "commons-logging",
+      "version": "1.2",
+      "artifact": "commons-logging-1.2-sources.jar",
+      "expected_sha256": [
+        "44347acfe5860461728e9cb33251e97345be36f8a0dfd5c5130c172559455f41"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/commons-logging/commons-logging/1.2/commons-logging-1.2-sources.jar",
+      "actual_sha256": "44347acfe5860461728e9cb33251e97345be36f8a0dfd5c5130c172559455f41"
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "module": "compose-compiler-gradle-plugin",
+      "version": "2.4.20",
+      "artifact": "compose-compiler-gradle-plugin-2.4.20-gradle96-sources.jar",
+      "expected_sha256": [
+        "0271ceab73f0601bd77836a31a8508756053ccab49aab5c2c8f9038c775701b9"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/compose-compiler-gradle-plugin/2.4.20/compose-compiler-gradle-plugin-2.4.20-gradle96-sources.jar",
+      "actual_sha256": "0271ceab73f0601bd77836a31a8508756053ccab49aab5c2c8f9038c775701b9"
+    },
+    {
+      "group": "com.android.tools.analytics-library",
+      "module": "crash",
+      "version": "32.4.1",
+      "artifact": "crash-32.4.1-sources.jar",
+      "expected_sha256": [
+        "19b696222be9f571e337ca66ed1b2728110439d896e86410fb3530a07a874816"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/analytics-library/crash/32.4.1/crash-32.4.1-sources.jar",
+      "actual_sha256": "19b696222be9f571e337ca66ed1b2728110439d896e86410fb3530a07a874816"
+    },
+    {
+      "group": "com.google.dagger",
+      "module": "dagger",
+      "version": "2.28.3",
+      "artifact": "dagger-2.28.3-sources.jar",
+      "expected_sha256": [
+        "bd27a8952be63263a86c3dad1ee175eb02a66cdf9956d041a3985b50a1979b3a"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/dagger/dagger/2.28.3/dagger-2.28.3-sources.jar",
+      "actual_sha256": "bd27a8952be63263a86c3dad1ee175eb02a66cdf9956d041a3985b50a1979b3a"
+    },
+    {
+      "group": "androidx.databinding",
+      "module": "databinding-common",
+      "version": "9.4.1",
+      "artifact": "databinding-common-9.4.1-sources.jar",
+      "expected_sha256": [
+        "1fffe5f560c73547df8c451fe47a7943463be3a8bbe72b9c49683fde9ab2fe21"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/databinding/databinding-common/9.4.1/databinding-common-9.4.1-sources.jar",
+      "actual_sha256": "1fffe5f560c73547df8c451fe47a7943463be3a8bbe72b9c49683fde9ab2fe21"
+    },
+    {
+      "group": "androidx.databinding",
+      "module": "databinding-compiler-common",
+      "version": "9.4.1",
+      "artifact": "databinding-compiler-common-9.4.1-sources.jar",
+      "expected_sha256": [
+        "af3da8b458222a1a00e83fa969610bdaf9fac9ce13c91232a0bd70681e5522d0"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/databinding/databinding-compiler-common/9.4.1/databinding-compiler-common-9.4.1-sources.jar",
+      "actual_sha256": "af3da8b458222a1a00e83fa969610bdaf9fac9ce13c91232a0bd70681e5522d0"
+    },
+    {
+      "group": "com.android.tools.ddms",
+      "module": "ddmlib",
+      "version": "32.4.1",
+      "artifact": "ddmlib-32.4.1-sources.jar",
+      "expected_sha256": [
+        "f42b1724ab2a35a9dbf7d5d23d8875211191c318baf2fc262b547b6c3bb43221"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/ddms/ddmlib/32.4.1/ddmlib-32.4.1-sources.jar",
+      "actual_sha256": "f42b1724ab2a35a9dbf7d5d23d8875211191c318baf2fc262b547b6c3bb43221"
+    },
+    {
+      "group": "com.android.tools",
+      "module": "dvlib",
+      "version": "32.4.1",
+      "artifact": "dvlib-32.4.1-sources.jar",
+      "expected_sha256": [
+        "a67a7ad7b7eed6cf08e2d8349fbc5b46e69b609f08da43cd082f56225faf98bc"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/dvlib/32.4.1/dvlib-32.4.1-sources.jar",
+      "actual_sha256": "a67a7ad7b7eed6cf08e2d8349fbc5b46e69b609f08da43cd082f56225faf98bc"
+    },
+    {
+      "group": "com.google.errorprone",
+      "module": "error_prone_annotations",
+      "version": "2.36.0",
+      "artifact": "error_prone_annotations-2.36.0-sources.jar",
+      "expected_sha256": [
+        "7e117e0931cb2cb4226372af336189b49edb79969d120ec958a6df0beacb0612"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0-sources.jar",
+      "actual_sha256": "7e117e0931cb2cb4226372af336189b49edb79969d120ec958a6df0beacb0612"
+    },
+    {
+      "group": "com.google.guava",
+      "module": "failureaccess",
+      "version": "1.0.2",
+      "artifact": "failureaccess-1.0.2-sources.jar",
+      "expected_sha256": [
+        "dd3bfa5e2ec5bc5397efb2c3cef044c192313ff77089573667ff97a60c6978e0"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2-sources.jar",
+      "actual_sha256": "dd3bfa5e2ec5bc5397efb2c3cef044c192313ff77089573667ff97a60c6978e0"
+    },
+    {
+      "group": "com.google.flatbuffers",
+      "module": "flatbuffers-java",
+      "version": "1.12.0",
+      "artifact": "flatbuffers-java-1.12.0-sources.jar",
+      "expected_sha256": [
+        "6522155eaadf630f60c05154c4f79505f14675e408d10e0f40c7fbfebf0a21ab"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/flatbuffers/flatbuffers-java/1.12.0/flatbuffers-java-1.12.0-sources.jar",
+      "actual_sha256": "6522155eaadf630f60c05154c4f79505f14675e408d10e0f40c7fbfebf0a21ab"
+    },
+    {
+      "group": "gradle",
+      "module": "gradle",
+      "version": "9.8.0",
+      "artifact": "gradle-9.8.0-src.zip",
+      "expected_sha256": [
+        "c15b7b5878c5e9717aa8919013627bb04acf9633bb4a582c2f7eefd82b702343"
+      ],
+      "origin": "https://downloads.gradle.org/distributions/gradle-9.8.0-src.zip",
+      "actual_sha256": "c15b7b5878c5e9717aa8919013627bb04acf9633bb4a582c2f7eefd82b702343",
+      "status": "verified"
+    },
+    {
+      "group": "com.android.tools.build",
+      "module": "gradle-settings-api",
+      "version": "9.4.1",
+      "artifact": "gradle-settings-api-9.4.1-sources.jar",
+      "expected_sha256": [
+        "b763c8c95da2786c088edb9d9d89adb8a07ca3e7e4f0698b923d593960f1ed6e"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle-settings-api/9.4.1/gradle-settings-api-9.4.1-sources.jar",
+      "actual_sha256": "b763c8c95da2786c088edb9d9d89adb8a07ca3e7e4f0698b923d593960f1ed6e"
+    },
+    {
+      "group": "com.android.tools.utp",
+      "module": "gradle-work-action-api",
+      "version": "32.4.1",
+      "artifact": "gradle-work-action-api-32.4.1-sources.jar",
+      "expected_sha256": [
+        "04b973e25f3c14a18b175f7219736a6a7777697712f19395c296eefda3432eea"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/gradle-work-action-api/32.4.1/gradle-work-action-api-32.4.1-sources.jar",
+      "actual_sha256": "04b973e25f3c14a18b175f7219736a6a7777697712f19395c296eefda3432eea"
+    },
+    {
+      "group": "com.google.code.gson",
+      "module": "gson",
+      "version": "2.11.0",
+      "artifact": "gson-2.11.0-sources.jar",
+      "expected_sha256": [
+        "49a853f71bc874ee1898a4ad5009b57d0c536e5a998b3890253ffbf4b7276ad3"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0-sources.jar",
+      "actual_sha256": "49a853f71bc874ee1898a4ad5009b57d0c536e5a998b3890253ffbf4b7276ad3"
+    },
+    {
+      "group": "com.google.dagger",
+      "module": "hilt-android-gradle-plugin",
+      "version": "2.60.1",
+      "artifact": "hilt-android-gradle-plugin-2.60.1-sources.jar",
+      "expected_sha256": [
+        "9833867d445524529da0ef9e8209906053864b3cde122765f81e4e1314d8012c"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/dagger/hilt-android-gradle-plugin/2.60.1/hilt-android-gradle-plugin-2.60.1-sources.jar",
+      "actual_sha256": "9833867d445524529da0ef9e8209906053864b3cde122765f81e4e1314d8012c"
+    },
+    {
+      "group": "org.apache.httpcomponents",
+      "module": "httpclient",
+      "version": "4.5.14",
+      "artifact": "httpclient-4.5.14-sources.jar",
+      "expected_sha256": [
+        "55b01f9f4cbec9ac646866a4b64b176570d79e293a556796b5b0263d047ef8e6"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient/4.5.14/httpclient-4.5.14-sources.jar",
+      "actual_sha256": "55b01f9f4cbec9ac646866a4b64b176570d79e293a556796b5b0263d047ef8e6"
+    },
+    {
+      "group": "org.apache.httpcomponents",
+      "module": "httpcore",
+      "version": "4.4.16",
+      "artifact": "httpcore-4.4.16-sources.jar",
+      "expected_sha256": [
+        "705f8cf3671093b6c1db16bbf6971a7ef400e3819784f1af53e5bc3e67b5a9a0"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.4.16/httpcore-4.4.16-sources.jar",
+      "actual_sha256": "705f8cf3671093b6c1db16bbf6971a7ef400e3819784f1af53e5bc3e67b5a9a0"
+    },
+    {
+      "group": "org.apache.httpcomponents",
+      "module": "httpmime",
+      "version": "4.5.6",
+      "artifact": "httpmime-4.5.6-sources.jar",
+      "expected_sha256": [
+        "3054d6f3160cdc1a4a60cf2a199f5acd2f3b209aa3e82e2f69e7028741847622"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6-sources.jar",
+      "actual_sha256": "3054d6f3160cdc1a4a60cf2a199f5acd2f3b209aa3e82e2f69e7028741847622"
+    },
+    {
+      "group": "com.sun.istack",
+      "module": "istack-commons-runtime",
+      "version": "3.0.8",
+      "artifact": "istack-commons-runtime-3.0.8-sources.jar",
+      "expected_sha256": [
+        "4874ce5789c8684debd0099c8fa4ec8e00545626af4c9890760f0cb6fdf6d4db"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/sun/istack/istack-commons-runtime/3.0.8/istack-commons-runtime-3.0.8-sources.jar",
+      "actual_sha256": "4874ce5789c8684debd0099c8fa4ec8e00545626af4c9890760f0cb6fdf6d4db"
+    },
+    {
+      "group": "com.google.j2objc",
+      "module": "j2objc-annotations",
+      "version": "3.0.0",
+      "artifact": "j2objc-annotations-3.0.0-sources.jar",
+      "expected_sha256": [
+        "bd60019a0423c3a025ef6ab24fe0761f5f45ffb48a8cca74a01b678de1105d38"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0-sources.jar",
+      "actual_sha256": "bd60019a0423c3a025ef6ab24fe0761f5f45ffb48a8cca74a01b678de1105d38"
+    },
+    {
+      "group": "jakarta.activation",
+      "module": "jakarta.activation-api",
+      "version": "1.2.1",
+      "artifact": "jakarta.activation-api-1.2.1-sources.jar",
+      "expected_sha256": [
+        "e9638b764202c0def1b4d54bd37a984c681b2ed46a548ae94ef3f7e4a4b58a31"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/jakarta/activation/jakarta.activation-api/1.2.1/jakarta.activation-api-1.2.1-sources.jar",
+      "actual_sha256": "e9638b764202c0def1b4d54bd37a984c681b2ed46a548ae94ef3f7e4a4b58a31"
+    },
+    {
+      "group": "jakarta.xml.bind",
+      "module": "jakarta.xml.bind-api",
+      "version": "2.3.2",
+      "artifact": "jakarta.xml.bind-api-2.3.2-sources.jar",
+      "expected_sha256": [
+        "61ceb3ed35ecf99f1803eac9c4b8f12103c7531952beae38ba53cc727f405532"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/jakarta/xml/bind/jakarta.xml.bind-api/2.3.2/jakarta.xml.bind-api-2.3.2-sources.jar",
+      "actual_sha256": "61ceb3ed35ecf99f1803eac9c4b8f12103c7531952beae38ba53cc727f405532"
+    },
+    {
+      "group": "com.squareup",
+      "module": "javapoet",
+      "version": "1.13.0",
+      "artifact": "javapoet-1.13.0-sources.jar",
+      "expected_sha256": [
+        "d1699067787846453fdcc104aeba3946f070fb2c167cfb3445838e4c86bb1f11"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/squareup/javapoet/1.13.0/javapoet-1.13.0-sources.jar",
+      "actual_sha256": "d1699067787846453fdcc104aeba3946f070fb2c167cfb3445838e4c86bb1f11"
+    },
+    {
+      "group": "org.glassfish.jaxb",
+      "module": "jaxb-runtime",
+      "version": "2.3.2",
+      "artifact": "jaxb-runtime-2.3.2-sources.jar",
+      "expected_sha256": [
+        "b85c2e314e6565e7dc4fb7e00ec8688c1c0fe9c9f7275125fb8dee43898f3743"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-runtime/2.3.2/jaxb-runtime-2.3.2-sources.jar",
+      "actual_sha256": "b85c2e314e6565e7dc4fb7e00ec8688c1c0fe9c9f7275125fb8dee43898f3743"
+    },
+    {
+      "group": "org.jdom",
+      "module": "jdom2",
+      "version": "2.0.6",
+      "artifact": "jdom2-2.0.6-sources.jar",
+      "expected_sha256": [
+        "6c22216da089669c24bbb3607e974a8eb8b5c5dbd729613898ebc4ff9fe1bc7d"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jdom/jdom2/2.0.6/jdom2-2.0.6-sources.jar",
+      "actual_sha256": "6c22216da089669c24bbb3607e974a8eb8b5c5dbd729613898ebc4ff9fe1bc7d"
+    },
+    {
+      "group": "com.android.tools.build.jetifier",
+      "module": "jetifier-core",
+      "version": "1.0.0-beta10",
+      "artifact": "jetifier-core-1.0.0-beta10-sources.jar",
+      "expected_sha256": [
+        "9b86f5a3a70d14a27363d20526276917c18e5a9d479a4eb179c2763f494ae007"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-core/1.0.0-beta10/jetifier-core-1.0.0-beta10-sources.jar",
+      "actual_sha256": "9b86f5a3a70d14a27363d20526276917c18e5a9d479a4eb179c2763f494ae007"
+    },
+    {
+      "group": "com.android.tools.build.jetifier",
+      "module": "jetifier-processor",
+      "version": "1.0.0-beta10",
+      "artifact": "jetifier-processor-1.0.0-beta10-sources.jar",
+      "expected_sha256": [
+        "535e86bd7967d7461bd2e5520649df271bfd6be15ea9a534ce7e3adcbe6ee616"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/build/jetifier/jetifier-processor/1.0.0-beta10/jetifier-processor-1.0.0-beta10-sources.jar",
+      "actual_sha256": "535e86bd7967d7461bd2e5520649df271bfd6be15ea9a534ce7e3adcbe6ee616"
+    },
+    {
+      "group": "com.google.jimfs",
+      "module": "jimfs",
+      "version": "1.1",
+      "artifact": "jimfs-1.1-sources.jar",
+      "expected_sha256": [
+        "adebb53450d2313d6927db5155c9be85336109e8f8c0af106ec2a30bc37e64ce"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/jimfs/jimfs/1.1/jimfs-1.1-sources.jar",
+      "actual_sha256": "adebb53450d2313d6927db5155c9be85336109e8f8c0af106ec2a30bc37e64ce"
+    },
+    {
+      "group": "net.java.dev.jna",
+      "module": "jna",
+      "version": "5.6.0",
+      "artifact": "jna-5.6.0-sources.jar",
+      "expected_sha256": [
+        "3bb0536c6bfe8931afa898a5022af628f936b09a8437552429a2f9977d254c46"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/net/java/dev/jna/jna/5.6.0/jna-5.6.0-sources.jar",
+      "actual_sha256": "3bb0536c6bfe8931afa898a5022af628f936b09a8437552429a2f9977d254c46"
+    },
+    {
+      "group": "net.java.dev.jna",
+      "module": "jna-platform",
+      "version": "5.6.0",
+      "artifact": "jna-platform-5.6.0-sources.jar",
+      "expected_sha256": [
+        "ec090292829f0974710c1890634a58b55d3285feecad8ac6121515a7e27891fe"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/net/java/dev/jna/jna-platform/5.6.0/jna-platform-5.6.0-sources.jar",
+      "actual_sha256": "ec090292829f0974710c1890634a58b55d3285feecad8ac6121515a7e27891fe"
+    },
+    {
+      "group": "net.sf.jopt-simple",
+      "module": "jopt-simple",
+      "version": "4.9",
+      "artifact": "jopt-simple-4.9-sources.jar",
+      "expected_sha256": [
+        "17cf5b2a5fc3da6a077e37ec6567ce4999a8518704ca1253cc07fac190f8ff02"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/net/sf/jopt-simple/jopt-simple/4.9/jopt-simple-4.9-sources.jar",
+      "actual_sha256": "17cf5b2a5fc3da6a077e37ec6567ce4999a8518704ca1253cc07fac190f8ff02"
+    },
+    {
+      "group": "org.bitbucket.b_c",
+      "module": "jose4j",
+      "version": "0.9.5",
+      "artifact": "jose4j-0.9.5-sources.jar",
+      "expected_sha256": [
+        "9865f3f3a5c60fde3bfb285d45071135cfd1a07dccae98d4d03abc29a1ba638f"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/bitbucket/b_c/jose4j/0.9.5/jose4j-0.9.5-sources.jar",
+      "actual_sha256": "9865f3f3a5c60fde3bfb285d45071135cfd1a07dccae98d4d03abc29a1ba638f"
+    },
+    {
+      "group": "com.google.code.findbugs",
+      "module": "jsr305",
+      "version": "3.0.2",
+      "artifact": "jsr305-3.0.2-sources.jar",
+      "expected_sha256": [
+        "1c9e85e272d0708c6a591dc74828c71603053b48cc75ae83cce56912a2aa063b"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2-sources.jar",
+      "actual_sha256": "1c9e85e272d0708c6a591dc74828c71603053b48cc75ae83cce56912a2aa063b"
+    },
+    {
+      "group": "com.googlecode.juniversalchardet",
+      "module": "juniversalchardet",
+      "version": "1.0.3",
+      "artifact": "juniversalchardet-1.0.3-sources.jar",
+      "expected_sha256": [
+        "3d1cb067f5cfe3cc19b77c837156f22368462af9acac5dd878e785966758fc27"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/googlecode/juniversalchardet/juniversalchardet/1.0.3/juniversalchardet-1.0.3-sources.jar",
+      "actual_sha256": "3d1cb067f5cfe3cc19b77c837156f22368462af9acac5dd878e785966758fc27"
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "module": "kotlin-build-statistics",
+      "version": "2.4.20",
+      "artifact": "kotlin-build-statistics-2.4.20-sources.jar",
+      "expected_sha256": [
+        "ecbd634434ee64033d46617be715d2a4ba4dfd58fbf47fb61ba544906fdc47e1"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-statistics/2.4.20/kotlin-build-statistics-2.4.20-sources.jar",
+      "actual_sha256": "ecbd634434ee64033d46617be715d2a4ba4dfd58fbf47fb61ba544906fdc47e1"
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "module": "kotlin-compiler-runner",
+      "version": "2.4.20",
+      "artifact": "kotlin-compiler-runner-2.4.20-sources.jar",
+      "expected_sha256": [
+        "1cb4641dbaed635d216418079bc7beacfeae284c239f09d31eb76580c39da5fb"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-runner/2.4.20/kotlin-compiler-runner-2.4.20-sources.jar",
+      "actual_sha256": "1cb4641dbaed635d216418079bc7beacfeae284c239f09d31eb76580c39da5fb"
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "module": "kotlin-daemon-client",
+      "version": "2.4.20",
+      "artifact": "kotlin-daemon-client-2.4.20-sources.jar",
+      "expected_sha256": [
+        "2aabd44c99459c847c9a8c83b5c1a5c02c7a5ceba8b828d30b38b7b6ddd1133a"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-daemon-client/2.4.20/kotlin-daemon-client-2.4.20-sources.jar",
+      "actual_sha256": "2aabd44c99459c847c9a8c83b5c1a5c02c7a5ceba8b828d30b38b7b6ddd1133a"
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "module": "kotlin-gradle-plugin-idea",
+      "version": "2.4.20",
+      "artifact": "kotlin-gradle-plugin-idea-2.4.20-sources.jar",
+      "expected_sha256": [
+        "7d2c62633e1d654bb9400253d8e510e3744a109e403939423c74768e2b2fe062"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.4.20/kotlin-gradle-plugin-idea-2.4.20-sources.jar",
+      "actual_sha256": "7d2c62633e1d654bb9400253d8e510e3744a109e403939423c74768e2b2fe062"
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "module": "kotlin-gradle-plugin-idea-proto",
+      "version": "2.4.20",
+      "artifact": "kotlin-gradle-plugin-idea-proto-2.4.20-sources.jar",
+      "expected_sha256": [
+        "65673fb356b7d7ad49d3404ceb038d1810b552ec4b988261bfc2f90c0146997f"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea-proto/2.4.20/kotlin-gradle-plugin-idea-proto-2.4.20-sources.jar",
+      "actual_sha256": "65673fb356b7d7ad49d3404ceb038d1810b552ec4b988261bfc2f90c0146997f"
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "module": "kotlin-klib-commonizer-api",
+      "version": "2.4.20",
+      "artifact": "kotlin-klib-commonizer-api-2.4.20-sources.jar",
+      "expected_sha256": [
+        "c3cccf183731604a7a882f9a2c89444c2951b2f5b45c071bd9cf633d019aa0ed"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-klib-commonizer-api/2.4.20/kotlin-klib-commonizer-api-2.4.20-sources.jar",
+      "actual_sha256": "c3cccf183731604a7a882f9a2c89444c2951b2f5b45c071bd9cf633d019aa0ed"
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "module": "kotlin-serialization",
+      "version": "2.4.20",
+      "artifact": "kotlin-serialization-2.4.20-gradle96-sources.jar",
+      "expected_sha256": [
+        "42ab5e732a3f2397a35271501b45d9985f91cee6850c5d2170a5586bbf04ecd0"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-serialization/2.4.20/kotlin-serialization-2.4.20-gradle96-sources.jar",
+      "actual_sha256": "42ab5e732a3f2397a35271501b45d9985f91cee6850c5d2170a5586bbf04ecd0"
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "module": "kotlin-stdlib-jdk7",
+      "version": "2.2.10",
+      "artifact": "kotlin-stdlib-jdk7-2.2.10-sources.jar",
+      "expected_sha256": [
+        "2534c8908432e06de73177509903d405b55f423dd4c2f747e16b92a2162611e6"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk7/2.2.10/kotlin-stdlib-jdk7-2.2.10-sources.jar",
+      "actual_sha256": "2534c8908432e06de73177509903d405b55f423dd4c2f747e16b92a2162611e6"
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "module": "kotlin-stdlib-jdk8",
+      "version": "2.2.10",
+      "artifact": "kotlin-stdlib-jdk8-2.2.10-sources.jar",
+      "expected_sha256": [
+        "3cb6895054a0985bba591c165503fe4dd63a215af53263b67a071ccdc242bf6e"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/2.2.10/kotlin-stdlib-jdk8-2.2.10-sources.jar",
+      "actual_sha256": "3cb6895054a0985bba591c165503fe4dd63a215af53263b67a071ccdc242bf6e"
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "module": "kotlin-util-klib",
+      "version": "2.4.20",
+      "artifact": "kotlin-util-klib-2.4.20-sources.jar",
+      "expected_sha256": [
+        "f8679bc3ce76f03d6d22b5f6ea6a4cc1f74afce722ee0e5db1c2321a863080fd"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-util-klib/2.4.20/kotlin-util-klib-2.4.20-sources.jar",
+      "actual_sha256": "f8679bc3ce76f03d6d22b5f6ea6a4cc1f74afce722ee0e5db1c2321a863080fd"
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "module": "kotlin-util-klib-metadata",
+      "version": "2.4.20",
+      "artifact": "kotlin-util-klib-metadata-2.4.20-sources.jar",
+      "expected_sha256": [
+        "0e1a1b057190d9ac59839d35396435ed7e1f70d75f2bfc1423941452eaa38ab8"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-util-klib-metadata/2.4.20/kotlin-util-klib-metadata-2.4.20-sources.jar",
+      "actual_sha256": "0e1a1b057190d9ac59839d35396435ed7e1f70d75f2bfc1423941452eaa38ab8"
+    },
+    {
+      "group": "org.jetbrains.kotlinx",
+      "module": "kotlinx-coroutines-core-jvm",
+      "version": "1.9.0",
+      "artifact": "kotlinx-coroutines-core-jvm-1.9.0-sources.jar",
+      "expected_sha256": [
+        "01e0f26a274d8f2f2ae702b161bc0980cea817bfcaf66ca4944434ea7b601771"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0-sources.jar",
+      "actual_sha256": "01e0f26a274d8f2f2ae702b161bc0980cea817bfcaf66ca4944434ea7b601771"
+    },
+    {
+      "group": "net.sf.kxml",
+      "module": "kxml2",
+      "version": "2.3.0",
+      "artifact": "kxml2-2.3.0-sources.jar",
+      "expected_sha256": [
+        "85495366666158b58961e8911ced0f6f3bc92f1ebee865518b493fdb90760250"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/net/sf/kxml/kxml2/2.3.0/kxml2-2.3.0-sources.jar",
+      "actual_sha256": "85495366666158b58961e8911ced0f6f3bc92f1ebee865518b493fdb90760250"
+    },
+    {
+      "group": "com.android.tools.layoutlib",
+      "module": "layoutlib-api",
+      "version": "32.4.1",
+      "artifact": "layoutlib-api-32.4.1-sources.jar",
+      "expected_sha256": [
+        "c2dbddbb3b1a82e95aa6e591a5f19b3dd06853b6b7d2fa7904a4486484c7d4c2"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/layoutlib/layoutlib-api/32.4.1/layoutlib-api-32.4.1-sources.jar",
+      "actual_sha256": "c2dbddbb3b1a82e95aa6e591a5f19b3dd06853b6b7d2fa7904a4486484c7d4c2"
+    },
+    {
+      "group": "com.android.tools.lint",
+      "module": "lint-model",
+      "version": "32.4.1",
+      "artifact": "lint-model-32.4.1-sources.jar",
+      "expected_sha256": [
+        "2b71c402a328bc9c7b58aafac862e89d180e47d84a163f63107e8270cbf93009"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/lint/lint-model/32.4.1/lint-model-32.4.1-sources.jar",
+      "actual_sha256": "2b71c402a328bc9c7b58aafac862e89d180e47d84a163f63107e8270cbf93009"
+    },
+    {
+      "group": "com.android.tools.lint",
+      "module": "lint-typedef-remover",
+      "version": "32.4.1",
+      "artifact": "lint-typedef-remover-32.4.1-sources.jar",
+      "expected_sha256": [
+        "d9519caf32cacd176d06ee35adf0a9eec6a7c3e8d4d4e11c31e6c0e264529c55"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/lint/lint-typedef-remover/32.4.1/lint-typedef-remover-32.4.1-sources.jar",
+      "actual_sha256": "d9519caf32cacd176d06ee35adf0a9eec6a7c3e8d4d4e11c31e6c0e264529c55"
+    },
+    {
+      "group": "com.google.protobuf",
+      "module": "protobuf-java",
+      "version": "3.25.5",
+      "artifact": "protobuf-java-3.25.5-sources.jar",
+      "expected_sha256": [
+        "d686e802329e42954e72e9b3b148b67eeb4f6f3ed327abc4508b79fda4937c3b"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/3.25.5/protobuf-java-3.25.5-sources.jar",
+      "actual_sha256": "d686e802329e42954e72e9b3b148b67eeb4f6f3ed327abc4508b79fda4937c3b"
+    },
+    {
+      "group": "com.google.protobuf",
+      "module": "protobuf-java-util",
+      "version": "3.25.5",
+      "artifact": "protobuf-java-util-3.25.5-sources.jar",
+      "expected_sha256": [
+        "db5bda981edcda1fd4d60bf4cc7dca9ab144f6b880233fd4d1582fd0065f232c"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java-util/3.25.5/protobuf-java-util-3.25.5-sources.jar",
+      "actual_sha256": "db5bda981edcda1fd4d60bf4cc7dca9ab144f6b880233fd4d1582fd0065f232c"
+    },
+    {
+      "group": "com.android.tools.analytics-library",
+      "module": "protos",
+      "version": "32.4.1",
+      "artifact": "protos-32.4.1-sources.jar",
+      "expected_sha256": [
+        "5ebdaa81bf5cf184bd94f7ad9f9984af1de1cd306f214b4eff5ab8127c344b12"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/analytics-library/protos/32.4.1/protos-32.4.1-sources.jar",
+      "actual_sha256": "5ebdaa81bf5cf184bd94f7ad9f9984af1de1cd306f214b4eff5ab8127c344b12"
+    },
+    {
+      "group": "com.android.tools",
+      "module": "repository",
+      "version": "32.4.1",
+      "artifact": "repository-32.4.1-sources.jar",
+      "expected_sha256": [
+        "770b35ee75031185ffe53637b98bc400494b2837bf6ab8731f798bb5208bb7a4"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/repository/32.4.1/repository-32.4.1-sources.jar",
+      "actual_sha256": "770b35ee75031185ffe53637b98bc400494b2837bf6ab8731f798bb5208bb7a4"
+    },
+    {
+      "group": "com.android.tools",
+      "module": "sdk-common",
+      "version": "32.4.1",
+      "artifact": "sdk-common-32.4.1-sources.jar",
+      "expected_sha256": [
+        "e09a0de2b21ff620c8a5e91ec129b142e3833968fc4e7ce93a692033c10e9b02"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/sdk-common/32.4.1/sdk-common-32.4.1-sources.jar",
+      "actual_sha256": "e09a0de2b21ff620c8a5e91ec129b142e3833968fc4e7ce93a692033c10e9b02"
+    },
+    {
+      "group": "com.android.tools",
+      "module": "sdklib",
+      "version": "32.4.1",
+      "artifact": "sdklib-32.4.1-sources.jar",
+      "expected_sha256": [
+        "eb7d9fc8866c645f399ad2fc9c34b075b46e3a439031416255612600b1631b24"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/sdklib/32.4.1/sdklib-32.4.1-sources.jar",
+      "actual_sha256": "eb7d9fc8866c645f399ad2fc9c34b075b46e3a439031416255612600b1631b24"
+    },
+    {
+      "group": "com.android.tools.analytics-library",
+      "module": "shared",
+      "version": "32.4.1",
+      "artifact": "shared-32.4.1-sources.jar",
+      "expected_sha256": [
+        "dc889127eebdb2151a44a1bc64b501f622018c5c29c4632023be228f0d0009da"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/analytics-library/shared/32.4.1/shared-32.4.1-sources.jar",
+      "actual_sha256": "dc889127eebdb2151a44a1bc64b501f622018c5c29c4632023be228f0d0009da"
+    },
+    {
+      "group": "com.android",
+      "module": "signflinger",
+      "version": "9.4.1",
+      "artifact": "signflinger-9.4.1-sources.jar",
+      "expected_sha256": [
+        "6ea6551350faf30f27845283e2961eed980228efaa1899f1839303b648ac50bb"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/signflinger/9.4.1/signflinger-9.4.1-sources.jar",
+      "actual_sha256": "6ea6551350faf30f27845283e2961eed980228efaa1899f1839303b648ac50bb"
+    },
+    {
+      "group": "org.slf4j",
+      "module": "slf4j-api",
+      "version": "1.7.30",
+      "artifact": "slf4j-api-1.7.30-sources.jar",
+      "expected_sha256": [
+        "9ee459644577590fed7ea94afae781fa3cc9311d4553faee8a3219ffbd7cc386"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30-sources.jar",
+      "actual_sha256": "9ee459644577590fed7ea94afae781fa3cc9311d4553faee8a3219ffbd7cc386"
+    },
+    {
+      "group": "org.jvnet.staxex",
+      "module": "stax-ex",
+      "version": "1.8.1",
+      "artifact": "stax-ex-1.8.1-sources.jar",
+      "expected_sha256": [
+        "1333d591414aa494425e49fae1f3cb8aec6b58148956353ef1d0b53fac49129c"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jvnet/staxex/stax-ex/1.8.1/stax-ex-1.8.1-sources.jar",
+      "actual_sha256": "1333d591414aa494425e49fae1f3cb8aec6b58148956353ef1d0b53fac49129c"
+    },
+    {
+      "group": "org.tensorflow",
+      "module": "tensorflow-lite-metadata",
+      "version": "0.2.0",
+      "artifact": "tensorflow-lite-metadata-0.2.0-sources.jar",
+      "expected_sha256": [
+        "178c49195d9728480e655cf37ab480963cb7d4065af52c5450e9508c18c64a1d"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite-metadata/0.2.0/tensorflow-lite-metadata-0.2.0-sources.jar",
+      "actual_sha256": "178c49195d9728480e655cf37ab480963cb7d4065af52c5450e9508c18c64a1d"
+    },
+    {
+      "group": "com.google.crypto.tink",
+      "module": "tink",
+      "version": "1.7.0",
+      "artifact": "tink-1.7.0-sources.jar",
+      "expected_sha256": [
+        "b2795d77719b0df17ee03c68c2bc00be0ffc61072fbb46d7de42d849ff16af60"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink/1.7.0/tink-1.7.0-sources.jar",
+      "actual_sha256": "b2795d77719b0df17ee03c68c2bc00be0ffc61072fbb46d7de42d849ff16af60"
+    },
+    {
+      "group": "com.android.tools.analytics-library",
+      "module": "tracker",
+      "version": "32.4.1",
+      "artifact": "tracker-32.4.1-sources.jar",
+      "expected_sha256": [
+        "a59ea291312286f1a7c7f34902803455044e286ba4affe9f197f1dbd75673a95"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/analytics-library/tracker/32.4.1/tracker-32.4.1-sources.jar",
+      "actual_sha256": "a59ea291312286f1a7c7f34902803455044e286ba4affe9f197f1dbd75673a95"
+    },
+    {
+      "group": "org.glassfish.jaxb",
+      "module": "txw2",
+      "version": "2.3.2",
+      "artifact": "txw2-2.3.2-sources.jar",
+      "expected_sha256": [
+        "a5ae8ac7886df60992e4039c75b7095cf04d1bea3a81f77f72e2c652f8f57a56"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/glassfish/jaxb/txw2/2.3.2/txw2-2.3.2-sources.jar",
+      "actual_sha256": "a5ae8ac7886df60992e4039c75b7095cf04d1bea3a81f77f72e2c652f8f57a56"
+    }
+  ],
+  "metadata_sha256": "cbf6ab841fe2351d9f11f237cc9df737f2381335b90bd7785f4b8a4d18329821",
+  "previous_metadata_sha256": "2efbbef6a65a276224b864afb7663b5027b61b49e6e2edeb2bcbe8d874e4bbd7",
+  "previous_artifacts_preserved": 1280,
+  "failures": 0,
+  "validation": {
+    "strict_source_resolution": {
+      "artifacts": 92,
+      "exit_code": 0,
+      "log": "output/ide-sources-strict.log",
+      "scope": "Isolated Gradle configurations preserve both coroutines source versions; includes Gradle source ZIP"
+    },
+    "host_gate": {
+      "Gate": "Focused",
+      "Tasks": [
+        "assembleDebug",
+        "testDebugUnitTest",
+        ":core:domain:test",
+        ":core:model:test",
+        ":core:testing:test",
+        "lintDebug"
+      ],
+      "ExitCode": 0,
+      "StartedUtc": "2026-10-18T17:30:33.3546957+00:00",
+      "FinishedUtc": "2026-10-18T17:31:00.5857601+00:00",
+      "HeapMB": 512,
+      "Offline": true,
+      "WriteLocks": false,
+      "BootstrapVerification": false,
+      "Log": "Focused.log"
+    },
+    "integrity_checker_tests": {
+      "tests": 8,
+      "failures": 0
+    },
+    "limits": "Host gate successful with 880 up-to-date tasks; no claim of fresh execution of cached tests/lint, Android Studio UI sync or emulator/phone run. Initial host run failed on native memory allocation; sequential 512 MB retry passed."
+  }
+}

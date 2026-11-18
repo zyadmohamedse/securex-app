@@ -1,0 +1,15 @@
+<resources>
+    <string name="network_repair_off_scope">الحجب متوقف · SecureX لا يحجب أي تطبيق</string>
+    <string name="network_repair_list_count">%1$s ضمن القائمة</string>
+    <string name="network_repair_in_list">ضمن القائمة</string>
+    <string name="network_repair_outside_list">خارج القائمة</string>
+    <string name="network_repair_draft_hint">جهّز قائمة المسموح. القواعد تبدأ عند تشغيل الحجب فقط.</string>
+    <string name="network_repair_activate_list">تشغيل الحجب بهذه القائمة</string>
+    <string name="network_repair_exact_packets">إجمالي الحزم: %1$s</string>
+    <string name="network_repair_change_failed">تعذّر حفظ أو تطبيق آخر تعديل. الحالة المعروضة تخص القواعد المطبّقة؛ أعد المحاولة قبل إعادة التشغيل.</string>
+    <string name="network_repair_live_hint">غيّر صلاحية أي تطبيق هنا؛ تُطبّق القاعدة أثناء تشغيل الحماية.</string>
+    <string name="network_repair_no_allowed">لا تطبيقات مسموح لها بالإنترنت</string>
+    <string name="network_repair_encrypted_link">Android يؤكد وجود تشفير للاتصال؛ لا يؤكد قوته الدقيقة.</string>
+    <string name="network_repair_port_refused">الراوتر رفض الاتصال بهذا المنفذ وقت الفحص.</string>
+    <string name="network_repair_not_completed">لم يكتمل فحص أمني</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="apk_check_title">فحص ملف تثبيت تطبيق</string>
+    <string name="apk_entry_body">راجع ملف تثبيت تطبيق أندرويد قبل تثبيته</string>
+    <string name="apk_intro">اختر التطبيق الذي تتوقعه، ثم حدّد ملف تثبيت أندرويد تم تنزيله (APK).</string>
+    <string name="apk_expected_app">التطبيق المتوقع ومصدره</string>
+    <string name="apk_reference_none">تطبيق أو مصدر آخر</string>
+    <string name="apk_reference_signal">Signal · تنزيل من الموقع الرسمي</string>
+    <string name="apk_choose">اختر ملف APK</string>
+    <string name="apk_choose_another">اختر ملف APK آخر</string>
+    <string name="apk_checking">جارٍ فحص الملف المحدد…</string>
+    <string name="apk_cancel">إلغاء الفحص</string>
+    <string name="apk_too_large">يتجاوز حجم الملف الحد المسموح به وهو 256 ميغابايت</string>
+    <string name="apk_unreadable">تعذّرت قراءة هذا الملف. اختر ملف تثبيت أندرويد يمكن قراءته.</string>
+    <string name="apk_picker_unavailable">تعذّر فتح أداة اختيار الملفات</string>
+    <string name="apk_local_scope">يفحص SecureX ملفًا واحدًا على هذا الهاتف دون تثبيته أو رفعه.</string>
+    <string name="apk_match">التوقيع مطابق</string>
+    <string name="apk_match_body">معرّف الحزمة والتوقيع الذي تحقّقنا منه يطابقان المرجع للمصدر المحدد.</string>
+    <string name="apk_different_package">معرّف الحزمة مختلف</string>
+    <string name="apk_different_signer">التوقيع مختلف</string>
+    <string name="apk_mismatch_body">إذا كنت تنوي تثبيت التطبيق، نزّل نسخة جديدة من المصدر الرسمي للناشر.</string>
+    <string name="apk_no_reference">لم يتم التحقّق من الناشر</string>
+    <string name="apk_no_reference_body">لا يتوفر مرجع توقيع لهذا الاختيار في SecureX. احصل على التطبيق من مصدره الرسمي.</string>
+    <string name="apk_signature_unavailable">تعذّر التحقّق من التوقيع</string>
+    <string name="apk_official_source">افتح المصدر الرسمي لتطبيق Signal</string>
+    <string name="apk_browser_unavailable">تعذّر فتح المتصفح. تفضّل بزيارة signal.org للحصول على Signal.</string>
+    <string name="apk_package">معرّف الحزمة: %1$s</string>
+    <string name="apk_version">رمز الإصدار: %1$s</string>
+    <string name="apk_access_title">الوصول الحسّاس المعلن في الملف</string>
+    <string name="apk_access_empty">لم نجد خدمة لتسهيل الاستخدام أو طلبًا لقراءة الرسائل النصية أو تلقّيها في هذا الملف.</string>
+    <string name="apk_accessibility">خدمة تسهيل الاستخدام · إذا فُعّلت الخدمة وهُيّئت لذلك، فقد تتمكّن من قراءة محتوى الشاشة أو تنفيذ إجراءات.</string>
+    <string name="apk_read_sms">قراءة الرسائل النصية · إذا مُنح الإذن، فقد يقرأ التطبيق الرسائل المخزّنة، بما فيها رموز التحقّق.</string>
+    <string name="apk_receive_sms">تلقّي الرسائل النصية · إذا مُنح الإذن، فقد يتلقّى التطبيق معلومات من الرسائل الواردة.</string>
+    <string name="apk_result_scope">يعرض الفحص ما يعلنه الملف عن الوصول. يمنح أندرويد الأذونات ويُفعّل الخدمات بصورة منفصلة. لم يشمل الفحص اكتشاف البرمجيات الخبيثة.</string>
+</resources>

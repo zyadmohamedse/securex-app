@@ -1,0 +1,79 @@
+package com.securex.feature.applock
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.error
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.domain.applock.LockMethod
+
+/** One reflowable status slot keeps normal validation/loading from moving the input grid. */
+@Composable
+internal fun LockInputStatus(
+    state: AppLockUiState,
+    errorResource: Int?,
+    rejected: Boolean,
+    offset: Float
+) {
+    val pattern = state.method == LockMethod.PATTERN
+    val instruction = when (state.stage) {
+        LockStage.CREATE -> if (pattern) R.string.lock_pattern_short else R.string.lock_pin_short
+
+        LockStage.CONFIRM -> if (pattern) {
+            R.string.lock_pattern_confirm
+        } else {
+            R.string.lock_pin_confirm
+        }
+
+        else -> if (pattern) R.string.lock_pattern_empty else R.string.lock_pin_empty
+    }
+    val message = stringResource(
+        if (state.busy) {
+            R.string.lock_verifying
+        } else {
+            errorResource
+                ?: instruction
+        }
+    )
+    val invalid = errorResource != null && rejected && !state.busy
+    val ink = if (invalid) SecureXTheme.colors.coralText else SecureXTheme.colors.muted
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 56.dp).graphicsLayer { translationX = offset }
+            .semantics(mergeDescendants = true) {
+                liveRegion = LiveRegionMode.Polite
+                if (invalid) error(message)
+            },
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (state.busy) {
+            CircularProgressIndicator(Modifier.size(20.dp), color = ink)
+        } else if (invalid) {
+            Icon(painterResource(SecureXIcons.Alert), null, Modifier.size(20.dp), ink)
+        }
+        Text(
+            message,
+            color = ink,
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.Center
+        )
+    }
+}

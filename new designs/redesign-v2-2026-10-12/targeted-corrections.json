@@ -1,0 +1,37 @@
+[
+  {
+    "board": "02-permissions",
+    "reference": "C:/Users/zyadm/.codex/generated_images/01a12d20-513d-7542-97e4-e9b3eb5c13bb/exec-9e035979-934f-4de1-bfdd-102a53417dcb.png",
+    "prompt": "Change both granted-permission chips and the microphone granted fact panel from pale GREEN/mint to NEUTRAL light gray #F1F1EF with ink #262A2E; a grant is neither a passing assessment nor proof of misuse. Remove the Settings utility and entire five-tab navigation at the bottom of the LEFT nested permission screen, extending its neutral body cleanly to system gesture inset. Keep RTL Back on both screens. Keep all counts, filtered list, app detail, three steps, primary button and text. No other meaning or layout changes."
+  },
+  {
+    "board": "03-network-actions",
+    "reference": "C:/Users/zyadm/.codex/generated_images/01a12d20-513d-7542-97e4-e9b3eb5c13bb/exec-ce90798a-fc38-4a97-892c-5c98592e886a.png",
+    "prompt": "In LEFT Network screen only: remove both header Back chevrons from these two ROOT screens; replace shield-check icon on VPN with plain neutral VPN/network icon. CRITICAL replace small text under Android connectivity observation that currently falsely says protection with EXACT 'تحقق النظام من الاتصال فقط'. Change its icon from phone-check/protection to plain connection dots. NEVER say 'حماية الاتصال مفعلة'. Under VPN use exact 'معلومة عن الاتصال فقط'. Keep visible VPN limit. No claims about trust, all apps, cipher or probing. Leave RIGHT Actions cards, scopes, times and actions unchanged. Keep bottom primary navigation."
+  },
+  {
+    "board": "04-content-result",
+    "reference": "C:/Users/zyadm/.codex/generated_images/01a12d20-513d-7542-97e4-e9b3eb5c13bb/exec-f178a46d-f3f5-49c0-a021-ea245d694934.png",
+    "prompt": "On RIGHT link result remove the external-open arrow icon beside example.com completely; host is a nonclickable fact, never a button to visit URL. Replace unclear generated explanatory sentence under the uncertain verdict with exact short 'الأدلة غير كافية للحسم'. Keep existing canonical example.com, low confidence text and essential 'لا يثبت ذلك أمان الرابط'. Remove antenna-strength icon beside confidence, leaving quiet text. LEFT root Content has no Back arrow: remove its header chevron only; keep RIGHT RTL Back. Preserve all task tiles, colors, footer, buttons and expanders."
+  },
+  {
+    "board": "05-qr-flow",
+    "reference": "C:/Users/zyadm/.codex/generated_images/01a12d20-513d-7542-97e4-e9b3eb5c13bb/exec-65726613-e9c4-41ae-9f6b-429004d3541a.png",
+    "prompt": "Remove the Settings utility row and the ENTIRE five-tab bottom navigation from the LEFT nested QR permission screen; extend light body to normal system gesture inset. These are all focused tools with RTL Back. In CENTER live camera screen make instruction panel fully OPAQUE charcoal #17191C with white text; not translucent on variable camera pixels. Keep preview large, gold corners, camera request, manual-link alternate and destination confirmation all unchanged. No active flashlight/gallery or fake scan progress."
+  },
+  {
+    "board": "06-url-flow",
+    "reference": "C:/Users/zyadm/.codex/generated_images/01a12d20-513d-7542-97e4-e9b3eb5c13bb/exec-bd363e26-866d-4c56-927e-7ed9744cf93a.png",
+    "prompt": "CRITICAL RIGHT result: low confidence must be quiet neutral ink text 'الثقة: منخفضة'; remove red/brown outlined shield and REMOVE the invented sentence 'الموقع غير شائع في قواعدنا المحلية'. We do not assess site popularity. Use exact plain result statement 'لم نجد مؤشرات بالقواعد المتاحة' and short essential 'النتيجة لا تثبت أمان الرابط'. Change advice card from GREEN/mint to neutral light gray; use a lightbulb not security-check shield. Advice remains 'استخدم التطبيق الرسمي أو عنواناً تعرفه'. LEFT intro: remove security-guarantee paragraph; use one short exact 'حلّل الرابط بالقواعد المتاحة'. Reduce oversized intro icon/card so input prominent. Busy middle remains indeterminate, not percentage. Preserve correct host, input URL, buttons, limits and nested Back. Do not invent evidence, threat probability or trust."
+  },
+  {
+    "board": "07-message-flow",
+    "reference": "C:/Users/zyadm/.codex/generated_images/01a12d20-513d-7542-97e4-e9b3eb5c13bb/exec-c9775864-e8e6-4929-95a7-e66970a66cc7.png",
+    "prompt": "Remove Settings utility and the ENTIRE five-tab navigation from LEFT and CENTER nested message screens; extend body to standard system gesture inset. Remove the made-up '82 / 1000' character count below input entirely. RIGHT link detail must preserve extracted URL PATH: change displayed full URL to exact 'https://example.com/event' wherever shown, keep canonical host example.com. RIGHT safe advice should match link guidance not message-request text: exact 'استخدم التطبيق الرسمي أو عنواناً تعرفه'. Change its green/mint advice panel to neutral light gray. Keep BLUE uncertain result, separate failed example.org link, coverage counts and expanded reasons. No inbox scan, live website opening or invented failure verdict."
+  },
+  {
+    "board": "09-network-detail-recovery",
+    "reference": "C:/Users/zyadm/.codex/generated_images/01a12d20-513d-7542-97e4-e9b3eb5c13bb/exec-ce36007b-d439-4ace-99b9-151ec6756212.png",
+    "prompt": "Remove Settings utility and ENTIRE five-tab nav from LEFT nested busy refresh screen; extend canvas to gesture inset. Make each header compact with SecureX horizontally beside title, rather than isolated brand line plus giant second title; keep RTL Back at right on all three. CENTER replace shield on VPN informational observation with plain network/VPN icon, no shield or check. Preserve missing Wi-Fi limits, VPN text information only, indeterminate progress, cancellation and entire RIGHT old-result/failure/retry semantics. No invented fresh successful timestamp or resolved network finding."
+  }
+]

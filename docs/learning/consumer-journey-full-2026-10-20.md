@@ -1,0 +1,41 @@
+# Consumer journey: full image and motion study
+
+**Latest icon/native-lock revision:** 61 states / 244 images / 92 boards, with shared SVG centering fixes and full-screen lock/reset/confirmation states. The owner explicitly requested Android implementation too; the bounded native extension now lives in feature:applock with a domain port, encrypted local adapter and app-owned private activity/Accessibility service. See [the native guide](phase-9-app-lock-extension.md). The browser remains a synthetic design artifact. Earlier statements that App Lock is proposed-only or that Android source is unchanged are historical.
+
+**Final-polish update, 21 October:** shared shaped scan actions now cover Device, Network and Content. App Lock has nine proposed states, with no real secrets or enforcement. Total: 53 states / 212 exports / 80 boards; 106 theme comparisons, 108 layout stress cases and 35 preview interactions passed. The separate scanner audit reran 181 tests and checked debug build/lint successfully. It found genuine Device/Network observations within approved scope, unavailable production URL/SMS learned detectors and outstanding physical-device performance evidence. Read [the audit](../audits/2026-10-21-scan-functionality-and-ui-readiness.md) and [proposed ADR-0013](../adr/0013-app-lock-capability-proposal.md). No native source, accepted ADR or roadmap phase was changed; earlier entries below are history.
+
+**21 October:** the owner removed the scan section's enclosing card, requested English logo-right/title-left placement, and further reduced content subpages. Content is now one tabbed workspace with input/progress/result/evidence states and an in-context QR permission modal. This supersedes the prototype's earlier physical-left-logo-for-both-locales rule, by explicit owner instruction; native design/ADR baselines remain unchanged until integration. The current artifact has 44 states, 176 locale/theme exports and 68 boards; 88 theme comparisons, 72 stress cases and 32 preview interactions passed the recorded checks. See `2026-10-21-flow-refinement.md` in the image package for routing/privacy details and remaining device-validation gaps.
+
+The owner's subsequent screenshot review refined the scan action into a charcoal/gold focal control, made primary Device categories collapsed by default, gave App access the shared category-card surface, and changed title alignment to Arabic-right/English-left at a larger 18-unit size. This remains a visual-artifact refinement; no Android code or accepted design ADR was silently changed. Expanded-panel reference states remain explicit exceptions for demonstration, not default navigation.
+
+**Latest typography/hierarchy refinement:** the owner's follow-up moved ordinary titles into a compact app bar, gave the dashboard an integrated scan hub and equally prominent Link/QR/Message tools, added scoped visual area statuses, moved Skip/Back away from the logo, requested Almarai for Arabic while preserving English Plex, and replaced language's native select with styled segmented buttons. See the package's `native-ui-refinement.md`. The current atlas has 50 visual states; older counts below are historical. Android source and accepted ADRs remain unchanged.
+
+**Latest owner refinement:** the navigation-simplification proposal supersedes the original 86-state batch below. Current Home is a four-area overview; the fifth tab is Settings with review actions, direct theme/language controls, data/history and help. Information-only pages were folded into their owners. See `new designs/consumer-journey-full-2026-10-20/navigation-simplification.md` and the current `verification.json` for current scope/results. No Android implementation or accepted ADR was changed.
+
+The simplified batch now contains 49 visual states, 196 locale/theme exports and 76 boards. Its 98 theme comparisons, 72 stress cases and 23 preview-interaction checks passed the defined checks, with no page errors or HTTP requests. Local artifact checks found no missing links or invalid PNG dimensions. Expanded-state images do not represent additional destinations. Actual device and usability gaps remain unchanged.
+
+This is a visual-study supplement to Phase 9, not a new roadmap phase or native app implementation. The owner requested the full image batch after reviewing the six-screen direction and asked to remove package IDs, reduce permission subpages, explore direct permission toggles, improve Network icons and add motion.
+
+## What changed and why
+
+The proposal uses a direct Manage action on each app row. A single inline category explanation avoids repeating the same paragraph under every app. The optional access-detail image and Android guide are review references, not required steps. The main screens use app names/icons and omit package names. Application installer/time observations are offered separately without trust ratings.
+
+Network visuals distinguish phone, default connection, VPN observation and system DNS with consistent rounded line icons. Explicit checks show labeled stages and an active icon. The image package includes recoverable errors and partial coverage rather than treating missing data as a successful result. Onboarding uses original art with separate animated cards; page content enters with a short transition. The preview pauses motion when requested or when the system asks for reduced motion.
+
+## How the artifact works
+
+The generator reuses the existing consumer research helper to embed bundled fonts, brand SVGs, three original illustrations and icon assets into one offline HTML viewer. Shared screen definitions and components produce both themes. A local isolated headless Edge renderer exports numbered PNGs and compact boards, checks geometry and routes, then generates four image atlases. Native CSS animation is captured as optional GIFs. No model is trained, downloaded or simulated. All processing stages and observed values are explicitly synthetic visual fixtures.
+
+## Permission authority
+
+`DevicePolicyManager.setPermissionGrantState` is for managed-device owners/delegates, not ordinary consumer apps. Accessibility UI automation would be a distinct capability with broad privileges, consent/policy requirements, OEM-specific failure modes and an ADR decision. It is not introduced under a request to create image concepts. The review therefore shows a supported app-info Settings handoff, an optional guide and a deliberate recheck. The preview never claims a grant changed merely because the user returned.
+
+## Evidence and remaining work
+
+See the image package's `verification.json` for executed browser checks and `motion-spec.md` for timing and production requirements. Screens, variant counts, routing failures and gaps must be reported from that evidence rather than inferred from appearance. APK build/unit/lint gates are not run for this artifact-only task because no Android sources changed.
+
+The completed browser run exported 86 designs in four locale/theme variants (344 standard PNGs), plus scrolled bottoms and 128 three-or-fewer-screen boards. All 172 light/dark geometry comparisons, 72 selected narrow/large-text/landscape cases and 17 interaction checks passed the defined checks; no page errors or HTTP requests occurred. This is the scope of the browser evidence, not an overall product rating. Two 40-frame GIFs demonstrate onboarding and check motion. The final archive is checked for corrupt members.
+
+Before any native implementation, update ADR-0011/design-reference placement decisions, map strings to Arabic/English resources, bind progress to real provider events, preserve coroutine cancellation and storage ordering, and test actual Settings routes. Required device evidence remains Arabic/English, light/dark, font scaling/narrow/landscape, TalkBack, real Camera/permission denial/recovery, rapid navigation, return/recheck, rotation/process death and performance under real load. Browser stress rendering does not establish these results. Preference write, consent and deletion states must use real storage outcomes. Raw input and app/network identities must not be persisted for animations or restoration.
+
+After reviewing the numbered images, the owner can give edits by screen number before any app integration is attempted.

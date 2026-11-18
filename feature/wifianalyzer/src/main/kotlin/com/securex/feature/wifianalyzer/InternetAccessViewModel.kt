@@ -1,0 +1,172 @@
+package com.securex.feature.wifianalyzer
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.securex.core.domain.network.FirewallApp
+import com.securex.core.domain.network.FirewallMode
+import com.securex.core.domain.network.FirewallStatus
+import com.securex.core.domain.network.InternetFirewall
+import com.securex.core.domain.network.expandedAppLimit
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+
+internal enum class InternetAppFilter { ALL, ALLOWED, BLOCKED }
+
+internal data class InternetAccessState(
+    val apps: List<FirewallApp> = emptyList(),
+    val selection: Set<String> = emptySet(),
+    val loading: Boolean = false,
+    val loaded: Boolean = false,
+    val failed: Boolean = false,
+    val consentFailed: Boolean = false,
+    val query: String = "",
+    val limit: Int = 20,
+    val filter: InternetAppFilter = InternetAppFilter.ALL,
+    val mode: FirewallMode = FirewallMode.ALLOW_SELECTED,
+    val saving: Boolean = false,
+    val saveFailed: Boolean = false,
+    val restored: Boolean = false
+) {
+    val blocksSelection: Boolean get() = mode == FirewallMode.BLOCK_SELECTED
+    val canStart: Boolean get() = !blocksSelection || selection.isNotEmpty()
+    val matching: List<FirewallApp> get() = apps.filter {
+        (listOf(it.label, it.packageName) + it.searchLabels).any { name ->
+            name.contains(query.trim(), ignoreCase = true)
+        } && when (filter) {
+            InternetAppFilter.ALL -> true
+            InternetAppFilter.ALLOWED -> it.packageName in selection
+            InternetAppFilter.BLOCKED -> it.packageName !in selection
+        }
+    }
+}
+
+@HiltViewModel
+class InternetAccessViewModel @Inject constructor(private val firewall: InternetFirewall) :
+    ViewModel() {
+    val firewallState = firewall.state
+    private val mutableUi = MutableStateFlow(InternetAccessState())
+    internal val ui = mutableUi.asStateFlow()
+
+    internal fun restore() {
+        viewModelScope.launch {
+            try {
+                firewall.restore()
+                mutableUi.value = ui.value.copy(restored = true)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                mutableUi.value = ui.value.copy(failed = true)
+            }
+        }
+    }
+
+    internal fun load() {
+        if (ui.value.loading || ui.value.saving) return
+        mutableUi.value = ui.value.copy(loading = true, failed = false)
+        viewModelScope.launch {
+            try {
+                firewall.restore()
+                val apps = firewall.visibleApps()
+                mutableUi.value = ui.value.copy(
+                    apps = apps,
+                    mode = firewallState.value.mode,
+                    selection = firewallState.value.selectedPackages,
+                    loaded = true,
+                    restored = true,
+                    loading = false,
+                    failed = false
+                )
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                mutableUi.value = ui.value.copy(loading = false, failed = true)
+            }
+        }
+    }
+
+    internal fun select(packageName: String, allow: Boolean) {
+        if (ui.value.saving || firewallState.value.status == FirewallStatus.STARTING ||
+            firewallState.value.status == FirewallStatus.UPDATING ||
+            firewallState.value.status == FirewallStatus.STOPPING ||
+            ui.value.apps.none { it.packageName == packageName }
+        ) {
+            return
+        }
+        mutableUi.value = ui.value.copy(
+            selection = if (allow) {
+                ui.value.selection + packageName
+            } else {
+                ui.value.selection -
+                    packageName
+            }
+        )
+    }
+
+    internal fun changeMode() {
+        if (!ui.value.loaded || ui.value.saving ||
+            firewallState.value.status !in setOf(FirewallStatus.OFF, FirewallStatus.FAILED)
+        ) {
+            return
+        }
+        val current = ui.value
+        val mode = if (current.blocksSelection) {
+            FirewallMode.ALLOW_SELECTED
+        } else {
+            FirewallMode.BLOCK_SELECTED
+        }
+        mutableUi.value =
+            current.copy(mode = mode, selection = emptySet(), filter = InternetAppFilter.ALL)
+    }
+
+    internal fun search(query: String) {
+        mutableUi.value = ui.value.copy(query = query.take(100), limit = 20)
+    }
+
+    internal fun more() {
+        mutableUi.value =
+            ui.value.copy(limit = expandedAppLimit(ui.value.limit, ui.value.matching.size))
+    }
+
+    internal fun filter(filter: InternetAppFilter) {
+        mutableUi.value = ui.value.copy(filter = filter, limit = 20)
+    }
+
+    internal fun start() {
+        val saved = firewallState.value
+        if (!canActivate) return
+        mutableUi.value = ui.value.copy(consentFailed = false)
+        firewall.start(saved.selectedPackages, saved.mode)
+    }
+
+    internal val canActivate: Boolean
+        get() = ui.value.restored && !ui.value.saving && firewallState.value.let {
+            it.mode == FirewallMode.ALLOW_SELECTED || it.selectedPackages.isNotEmpty()
+        }
+
+    internal fun save() {
+        val draft = ui.value
+        if (draft.saving || draft.loading || !draft.loaded || draft.failed) return
+        mutableUi.value = draft.copy(saving = true, saveFailed = false)
+        viewModelScope.launch {
+            try {
+                firewall.saveRules(draft.selection, draft.mode)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                mutableUi.value = ui.value.copy(saveFailed = true)
+            } finally {
+                mutableUi.value = ui.value.copy(saving = false)
+            }
+        }
+    }
+
+    internal fun consentDenied() {
+        mutableUi.value = ui.value.copy(consentFailed = true)
+    }
+
+    internal fun stop() = firewall.stop()
+}

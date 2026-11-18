@@ -30,30 +30,30 @@ fun FeaturePlaceholderScreen(
     plannedDescription: String,
     plannedPhase: Int,
     onBack: () -> Unit,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(SecureXTheme.colors.canvas)
-            .verticalScroll(rememberScrollState()),
+            .verticalScroll(rememberScrollState())
     ) {
         SecureXMasthead(title = title, eyebrow = eyebrow, subtitle = subtitle, onBack = onBack)
         Column(
             modifier = Modifier.padding(SecureXSpacing.page),
-            verticalArrangement = Arrangement.spacedBy(SecureXSpacing.sm),
+            verticalArrangement = Arrangement.spacedBy(SecureXSpacing.sm)
         ) {
             SecureXNote(
                 icon = SecureXIcons.Clock,
                 title = stringResource(R.string.ui_placeholder_title),
                 body = stringResource(R.string.ui_placeholder_phase, plannedPhase),
-                tone = Tone.NEUTRAL,
+                tone = Tone.NEUTRAL
             )
             SecureXNote(
                 icon = SecureXIcons.Info,
                 title = stringResource(R.string.ui_placeholder_planned),
                 body = plannedDescription,
-                tone = Tone.INFO,
+                tone = Tone.INFO
             )
         }
     }
@@ -63,6 +63,14 @@ fun FeaturePlaceholderScreen(
 @Composable
 private fun FeaturePlaceholderPreview() {
     SecureXTheme {
-        FeaturePlaceholderScreen("الشبكة", "أمان الشبكة", "وصف قصير", "ما ستفعله الميزة.", 6, onBack = {})
+        FeaturePlaceholderScreen(
+            "الشبكة",
+            "أمان الشبكة",
+            "وصف قصير",
+            "ما ستفعله الميزة.",
+            6,
+            onBack = {
+            }
+        )
     }
 }

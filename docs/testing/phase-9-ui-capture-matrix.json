@@ -1,0 +1,67 @@
+{
+  "date": "2026-10-12",
+  "device": "Samsung SM-A155F / Android 14",
+  "records": [
+    {
+      "configuration": "ar-light",
+      "passed": true,
+      "scope": "all 49 registered screen/state fixtures",
+      "log": "phase-9-ui-matrix-ar-light.log"
+    },
+    {
+      "configuration": "ar-dark",
+      "passed": true,
+      "scope": "all 49 registered screen/state fixtures",
+      "log": "phase-9-ui-matrix-ar-dark.log"
+    },
+    {
+      "configuration": "en-light",
+      "passed": true,
+      "scope": "all 49 registered screen/state fixtures",
+      "log": "phase-9-ui-matrix-en-light.log"
+    },
+    {
+      "configuration": "en-dark",
+      "passed": true,
+      "scope": "all 49 registered screen/state fixtures",
+      "log": "phase-9-ui-matrix-en-dark.log"
+    },
+    {
+      "configuration": "ar-dark-large",
+      "passed": true,
+      "scope": "17 critical screen/state fixtures",
+      "log": "phase-9-ui-matrix-ar-dark-large.log"
+    },
+    {
+      "configuration": "en-light-large",
+      "passed": true,
+      "scope": "17 critical screen/state fixtures",
+      "log": "phase-9-ui-matrix-en-light-large.log"
+    },
+    {
+      "configuration": "ar-light-narrow",
+      "passed": true,
+      "scope": "17 critical screen/state fixtures",
+      "log": "phase-9-ui-matrix-ar-light-narrow.log"
+    },
+    {
+      "configuration": "en-dark-narrow",
+      "passed": true,
+      "scope": "17 critical screen/state fixtures",
+      "log": "phase-9-ui-matrix-en-dark-narrow.log"
+    },
+    {
+      "configuration": "ar-dark-landscape",
+      "passed": true,
+      "scope": "17 critical screen/state fixtures",
+      "log": "phase-9-ui-matrix-ar-dark-landscape.log"
+    },
+    {
+      "configuration": "en-light-landscape",
+      "passed": true,
+      "scope": "17 critical screen/state fixtures",
+      "log": "phase-9-ui-matrix-en-light-landscape.log"
+    }
+  ],
+  "limits": "Synthetic stateless screen fixtures on real device, per-composition locale/theme/font overrides; 320dp narrow container and actual Activity landscape. Not global OEM display scale or every screen in every stress configuration. Dialog roots separate; camera frames excluded."
+}

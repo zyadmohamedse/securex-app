@@ -1,0 +1,42 @@
+<resources>
+    <string name="inspector_scope">تطبيقات ظاهرة فقط · تغطية جزئية</string>
+    <string name="inspector_privacy">تُحفظ نتيجة الجلسة في الذاكرة فقط حتى إغلاق عملية التطبيق. لا تُخزّن قائمة التطبيقات على القرص. الحد الأقصى 200 تطبيق ظاهر. حدّث الفحص بعد تعديل الأذونات.</string>
+    <string name="inspector_refresh">فحص التطبيقات الظاهرة</string>
+    <string name="inspector_retry">إعادة محاولة الفحص</string>
+    <string name="inspector_busy">جارٍ الفحص…</string>
+    <string name="inspector_failed">تعذر الفحص. التفاصيل السابقة أدناه أقدم؛ أعد المحاولة لتحديثها.</string>
+    <string name="inspector_special_limits">الإعلان لا يعني التفعيل. نعرض ملاحظات تفعيل تسهيلات الاستخدام وإدارة الجهاز والوصول إلى الإشعارات عند الإبلاغ عنها للتطبيقات الظاهرة. الحالات غير المبلّغ عنها والتراكب والتثبيت تظل دون تقييم؛ راجعها في إعدادات النظام. لا يشمل التقييم بالكامل التطبيقات المخفية والملفات الشخصية الأخرى ونطاق الأذونات الدقيق.</string>
+    <string name="inspector_manual">افتح إعدادات النظام لمراجعة الوصول المفعّل</string>
+    <string name="inspector_count">التطبيقات الظاهرة المفحوصة: %1$d</string>
+    <string name="inspector_incomplete">تعذرت قراءة بعض التطبيقات الظاهرة أو تم بلوغ حد 200 تطبيق. التغطية جزئية.</string>
+    <string name="inspector_empty">لم تُرصد تطبيقات قابلة للتشغيل يمكن قراءتها. هذا لا يثبت خلو الجهاز من التطبيقات أو المخاطر.</string>
+    <string name="inspector_unassessed">لم يُجرَ فحص بعد. اختر فحص التطبيقات الظاهرة.</string>
+    <string name="inspector_accessibility">خدمات تسهيلات الاستخدام</string>
+    <string name="inspector_overlay">الظهور فوق التطبيقات الأخرى</string>
+    <string name="inspector_admin">مسؤولو إدارة الجهاز</string>
+    <string name="inspector_listener">الوصول إلى الإشعارات</string>
+    <string name="inspector_install">تثبيت تطبيقات غير معروفة</string>
+    <string name="inspector_camera">الكاميرا</string>
+    <string name="inspector_microphone">الميكروفون</string>
+    <string name="inspector_location">الموقع</string>
+    <string name="inspector_contacts">جهات الاتصال</string>
+    <string name="inspector_calendar">التقويم</string>
+    <string name="inspector_messages">الرسائل</string>
+    <string name="inspector_phone">الهاتف</string>
+    <string name="inspector_media">الوسائط</string>
+    <string name="inspector_separator">، </string>
+    <string name="inspector_none_observed">لم يُرصد شيء</string>
+    <string name="inspector_source_unknown">غير معروف؛ ليس حكماً بالثقة</string>
+    <string name="inspector_source_unsupported">غير متاح قبل أندرويد 11</string>
+    <string name="inspector_grants">مجموعات الأذونات الممنوحة المرصودة: %1$s</string>
+    <string name="inspector_declared">القدرات الخاصة المعلنة (ليست دليلاً على التفعيل): %1$s</string>
+    <string name="inspector_reported_enabled">الوصول الخاص المفعّل المبلّغ عنه (الغياب دون تقييم): %1$s</string>
+    <string name="inspector_source">المثبّت المبلّغ عنه (غير متحقق منه): %1$s</string>
+    <string name="inspector_installed">وقت أول تثبيت بحسب أندرويد: %1$s</string>
+    <string name="inspector_newly_visible">ظهر منذ آخر فحص ناجح في هذه الجلسة؛ ليس بالضرورة مثبّتاً حديثاً.</string>
+    <string name="inspector_app_action">افتح إعدادات التطبيق لمراجعة الأذونات</string>
+    <string name="inspector_search_heading">التطبيقات والأذونات</string>
+    <string name="inspector_session_limits">حدود الفحص والخصوصية</string>
+    <string name="inspector_session_result">نتيجة الجلسة · حدّث بعد تغيير الأذونات</string>
+</resources>
+

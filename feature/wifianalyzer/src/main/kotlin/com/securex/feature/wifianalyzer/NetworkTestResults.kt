@@ -1,0 +1,335 @@
+package com.securex.feature.wifianalyzer
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import com.securex.core.designsystem.component.SecureXCard
+import com.securex.core.designsystem.component.SecureXDisclosure
+import com.securex.core.designsystem.component.SecureXMetric
+import com.securex.core.designsystem.component.SecureXMetrics
+import com.securex.core.designsystem.component.SecureXPrimaryButton
+import com.securex.core.designsystem.component.Tone
+import com.securex.core.designsystem.component.colors
+import com.securex.core.designsystem.component.secureXNumber
+import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.theme.SecureXShapes
+import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.designsystem.theme.secureXDateTime
+import com.securex.core.domain.health.RouterService
+import com.securex.core.domain.health.RouterServiceResult
+import com.securex.core.domain.health.SecureConnectionResult
+import com.securex.core.model.health.CapabilityAvailability
+import com.securex.core.model.health.CheckOutcome
+import com.securex.core.model.health.HealthCheckId
+import com.securex.core.model.health.HealthObservation
+import com.securex.core.ui.R as HealthR
+import com.securex.core.ui.health.HealthUiState
+
+internal enum class TestStatus(val tone: Tone, val label: Int, val icon: Int) {
+    CONFIRMED(Tone.POSITIVE, R.string.network_action_confirmed, SecureXIcons.Check),
+    REVIEW(Tone.CAUTION, R.string.network_action_review, SecureXIcons.Alert),
+    UNKNOWN(Tone.NEUTRAL, R.string.network_result_unavailable, SecureXIcons.Clock),
+    NOT_ENABLED(Tone.NEUTRAL, R.string.network_result_unrequested, SecureXIcons.Info),
+    OBSERVED(Tone.INFO, R.string.network_result_observed, SecureXIcons.Info)
+}
+
+internal data class NetworkTestRow(val title: Int, val status: TestStatus, val detail: Int)
+
+/** Map existing evidence to visuals without changing the durable health policy. */
+internal fun networkTestRows(
+    state: HealthUiState,
+    session: NetworkTestSession
+): List<NetworkTestRow> {
+    val checks = if (state.failed) emptyList() else state.networkChecks()
+    val wifi = checks.firstOrNull { it.id == HealthCheckId.WIFI_SECURITY }?.takeIf {
+        it.availability == CapabilityAvailability.AVAILABLE ||
+            it.availability == CapabilityAvailability.LIMITED
+    }
+    val proxy = checks.firstOrNull { it.id == HealthCheckId.NETWORK_PROXY }?.takeIf {
+        it.availability == CapabilityAvailability.AVAILABLE ||
+            it.availability == CapabilityAvailability.LIMITED
+    }
+    val local = listOf(
+        NetworkTestRow(
+            R.string.network_scan_encryption,
+            when (wifi?.observation) {
+                HealthObservation.WIFI_WPA3, HealthObservation.WIFI_ENHANCED_OPEN,
+                HealthObservation.WIFI_PERSONAL, HealthObservation.WIFI_ENTERPRISE -> {
+                    TestStatus.CONFIRMED
+                }
+
+                HealthObservation.WIFI_OPEN, HealthObservation.WIFI_WEP -> TestStatus.REVIEW
+
+                else -> TestStatus.UNKNOWN
+            },
+            when (wifi?.observation) {
+                HealthObservation.WIFI_OPEN -> R.string.network_action_open
+
+                HealthObservation.WIFI_WEP -> R.string.network_action_wep
+
+                HealthObservation.WIFI_WPA3 -> R.string.network_action_wpa3
+
+                HealthObservation.WIFI_ENHANCED_OPEN -> R.string.network_action_owe
+
+                HealthObservation.WIFI_PERSONAL, HealthObservation.WIFI_ENTERPRISE -> {
+                    R.string.network_repair_encrypted_link
+                }
+
+                else -> R.string.network_action_wifi_unknown
+            }
+        ),
+        NetworkTestRow(
+            R.string.network_scan_proxy_step,
+            when (proxy?.observation) {
+                HealthObservation.ENABLED -> TestStatus.REVIEW
+                HealthObservation.DISABLED -> TestStatus.CONFIRMED
+                else -> TestStatus.UNKNOWN
+            },
+            when (proxy?.observation) {
+                HealthObservation.ENABLED -> R.string.network_action_proxy_present
+                HealthObservation.DISABLED -> R.string.network_action_proxy_absent
+                else -> R.string.network_action_wifi_unknown
+            }
+        ),
+        NetworkTestRow(
+            R.string.network_action_https,
+            when (session.result) {
+                SecureConnectionResult.VERIFIED -> TestStatus.CONFIRMED
+                SecureConnectionResult.CERTIFICATE_REJECTED -> TestStatus.REVIEW
+                SecureConnectionResult.NOT_REQUESTED -> TestStatus.NOT_ENABLED
+                else -> TestStatus.UNKNOWN
+            },
+            when (session.result) {
+                SecureConnectionResult.VERIFIED -> R.string.network_action_tls_verified
+                SecureConnectionResult.CERTIFICATE_REJECTED -> R.string.network_action_tls_rejected
+                SecureConnectionResult.NETWORK_CHANGED -> R.string.network_action_changed
+                SecureConnectionResult.NOT_REQUESTED -> R.string.network_action_not_requested
+                else -> R.string.network_action_tls_unavailable
+            }
+        )
+    )
+    return (
+        local.take(2) + RouterService.entries.map { service ->
+            val result = session.routerResults.firstOrNull { it.service == service }?.result
+            NetworkTestRow(
+                service.title,
+                when (result) {
+                    RouterServiceResult.SERVICE_RESPONDED -> {
+                        if (service == RouterService.SSH) TestStatus.OBSERVED else TestStatus.REVIEW
+                    }
+
+                    RouterServiceResult.NOT_REQUESTED, null -> TestStatus.NOT_ENABLED
+
+                    RouterServiceResult.CONNECTION_REFUSED -> TestStatus.CONFIRMED
+
+                    RouterServiceResult.NOT_REACHABLE, RouterServiceResult.HTTPS_REDIRECT -> {
+                        TestStatus.OBSERVED
+                    }
+
+                    else -> TestStatus.UNKNOWN
+                },
+                when (result) {
+                    RouterServiceResult.SERVICE_RESPONDED -> when (service) {
+                        RouterService.TELNET -> R.string.network_action_telnet_found
+                        RouterService.FTP -> R.string.network_action_ftp_found
+                        RouterService.HTTP -> R.string.network_action_http_found
+                        RouterService.SSH -> R.string.network_action_ssh_found
+                        RouterService.UPNP -> R.string.network_action_upnp_found
+                    }
+
+                    RouterServiceResult.NOT_REACHABLE -> R.string.network_action_service_closed
+
+                    RouterServiceResult.CONNECTION_REFUSED -> R.string.network_repair_port_refused
+
+                    RouterServiceResult.HTTPS_REDIRECT -> R.string.network_action_https_redirect
+
+                    RouterServiceResult.NOT_APPLICABLE -> R.string.network_action_router_unavailable
+
+                    RouterServiceResult.NETWORK_CHANGED -> R.string.network_action_changed
+
+                    RouterServiceResult.NOT_AUTHORIZED -> R.string.network_action_changed
+
+                    RouterServiceResult.NOT_REQUESTED, null -> {
+                        R.string.network_action_router_not_requested
+                    }
+
+                    else -> R.string.network_action_service_unknown
+                }
+            )
+        } + local.takeLast(1)
+        ).filter { it.status != TestStatus.NOT_ENABLED }
+}
+
+internal val RouterService.title: Int get() = when (this) {
+    RouterService.TELNET -> R.string.network_action_telnet
+    RouterService.FTP -> R.string.network_action_ftp
+    RouterService.HTTP -> R.string.network_action_http
+    RouterService.SSH -> R.string.network_action_ssh
+    RouterService.UPNP -> R.string.network_action_upnp
+}
+
+@Composable
+internal fun NetworkResultSummary(state: HealthUiState, session: NetworkTestSession) {
+    val rows = networkTestRows(state, session)
+    SecureXMetrics(
+        listOf(TestStatus.CONFIRMED, TestStatus.REVIEW, TestStatus.OBSERVED).map { status ->
+            SecureXMetric(
+                secureXNumber(
+                    rows.count {
+                        it.status == status
+                    }
+                ),
+                stringResource(status.label),
+                status.tone
+            )
+        }
+    )
+}
+
+@Composable
+internal fun NetworkDirectActions(
+    state: HealthUiState,
+    session: NetworkTestSession,
+    onSettings: () -> Unit,
+    onRouterAdvice: (() -> Unit)? = null
+) {
+    val review = networkReviewRows(state, session)
+    if (review.isNotEmpty()) {
+        SecureXCard {
+            review.forEach { NetworkTestStatus(it) }
+            if (review.any { !it.isRouterReview }) {
+                SecureXPrimaryButton(
+                    stringResource(R.string.network_action_change_network),
+                    onSettings
+                )
+            }
+            val routerFinding = review.any { it.isRouterReview }
+            if (onRouterAdvice != null && routerFinding) {
+                SecureXPrimaryButton(
+                    stringResource(R.string.network_router_services_action),
+                    onRouterAdvice
+                )
+            }
+        }
+    }
+}
+
+internal fun networkReviewRows(state: HealthUiState, session: NetworkTestSession) =
+    networkTestRows(state, session).filter {
+        it.status == TestStatus.REVIEW && it.title != R.string.network_scan_proxy_step
+    }
+
+internal val NetworkTestRow.isRouterReview: Boolean get() =
+    title != R.string.network_scan_encryption && title != R.string.network_action_https
+
+@Composable
+internal fun NetworkTestDetails(
+    state: HealthUiState,
+    session: NetworkTestSession
+) {
+    val rows = networkTestRows(state, session)
+    val confirmed = rows.filter {
+        it.status == TestStatus.CONFIRMED &&
+            (it.title == R.string.network_scan_encryption || it.title == R.string.network_action_https)
+    }
+    if (confirmed.isNotEmpty()) {
+        SecureXCard {
+            confirmed.forEach { NetworkTestStatus(it) }
+        }
+    }
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    SecureXDisclosure(
+        title = stringResource(R.string.network_action_tests),
+        expanded = expanded,
+        onToggle = { expanded = !expanded },
+        stateLabel = stringResource(
+            if (expanded) HealthR.string.redesign_expanded else HealthR.string.redesign_collapsed
+        )
+    ) {
+        if (rows.any { it.detail == R.string.network_action_router_unavailable }) {
+            NetworkTestStatus(
+                NetworkTestRow(
+                    R.string.network_ref_router_services,
+                    TestStatus.UNKNOWN,
+                    R.string.network_action_router_unavailable
+                )
+            )
+        }
+        rows.filterNot {
+            it.detail == R.string.network_action_router_unavailable ||
+                it in confirmed
+        }
+            .forEach { NetworkTestStatus(it) }
+        session.checkedAtMillis?.let {
+            Text(
+                stringResource(
+                    R.string.network_action_tls_time,
+                    "\u2066${secureXDateTime(it, short = true)}\u2069"
+                ),
+                style = MaterialTheme.typography.bodySmall,
+                color = SecureXTheme.colors.muted
+            )
+        }
+        session.routerCheckedAtMillis?.let {
+            Text(
+                stringResource(
+                    R.string.network_action_router_time,
+                    "\u2066${secureXDateTime(it, short = true)}\u2069"
+                ),
+                style = MaterialTheme.typography.bodySmall,
+                color = SecureXTheme.colors.muted
+            )
+        }
+        NetworkScanDetails(state)
+        Text(
+            stringResource(R.string.network_action_test_limit),
+            style = MaterialTheme.typography.bodySmall,
+            color = SecureXTheme.colors.muted
+        )
+    }
+}
+
+@Composable
+private fun NetworkTestStatus(row: NetworkTestRow) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            painterResource(row.status.icon),
+            stringResource(row.status.label),
+            Modifier.size(24.dp),
+            tint = row.status.tone.colors().accent
+        )
+        Column(Modifier.weight(1f)) {
+            Text(
+                stringResource(row.title),
+                style = MaterialTheme.typography.titleSmall,
+                color = SecureXTheme.colors.ink
+            )
+            Text(
+                stringResource(row.detail),
+                style = MaterialTheme.typography.bodySmall,
+                color = SecureXTheme.colors.muted
+            )
+        }
+    }
+}

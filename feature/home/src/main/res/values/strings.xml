@@ -11,10 +11,10 @@
     <string name="home_status_action">عرض تفاصيل الأمان</string>
 
     <string name="home_domains_title">نظرة على هاتفك</string>
-    <string name="home_domain_device">حماية الجهاز</string>
+    <string name="home_domain_device">الجهاز</string>
     <string name="home_domain_privacy">الخصوصية</string>
     <string name="home_domain_network">الشبكة</string>
-    <string name="home_domain_apps">ثقة التطبيقات</string>
+    <string name="home_domain_apps">وصول التطبيقات</string>
     <string name="home_not_checked">لم يُفحص بعد</string>
 
     <string name="home_link_title">قبل أن تفتح رابطاً</string>
@@ -23,4 +23,9 @@
 
     <string name="home_guide_title">دليل الأمان</string>
     <string name="home_guide_body">نصائح قصيرة تعمل دون إنترنت.</string>
+    <string name="home_checked_no_findings">لا ملاحظات في %1$d فحوص مقيّمة</string>
+    <string name="home_tile_coverage">تم تقييم %1$d من %2$d · التغطية جزئية</string>
+    <string name="home_check_in_progress">جارٍ التحقق</string>
+    <string name="home_review_app_access">راجع وصول التطبيقات</string>
+    <string name="home_finding_observed">آخر رصد: %1$s</string>
 </resources>

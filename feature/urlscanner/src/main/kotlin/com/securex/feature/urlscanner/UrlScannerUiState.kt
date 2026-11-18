@@ -1,7 +1,6 @@
 package com.securex.feature.urlscanner
 
 import com.securex.core.model.UrlAnalysisResult
-
 /**
  * Everything the URL screen can show. The screen draws exactly one of these at a time,
  * so impossible combinations (e.g. "loading" and "error" together) cannot happen.
@@ -9,7 +8,9 @@ import com.securex.core.model.UrlAnalysisResult
 sealed interface UrlScannerUiState {
     data object Idle : UrlScannerUiState
     data object Loading : UrlScannerUiState
-    data class Success(val result: UrlAnalysisResult) : UrlScannerUiState
+    data class Decoded(val host: String) : UrlScannerUiState
+    data class Success(val result: UrlAnalysisResult, val historyFailed: Boolean = false) :
+        UrlScannerUiState
     data class Error(val reason: UrlScannerError) : UrlScannerUiState
 }
 
@@ -20,4 +21,6 @@ enum class UrlScannerError {
     UNSUPPORTED_SCHEME,
     TOO_LONG,
     ANALYSIS_FAILED,
+    NON_URL_QR,
+    INVALID_SHARE
 }

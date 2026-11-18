@@ -18,7 +18,13 @@ import com.securex.core.model.preferences.AppLanguage
 @Composable
 internal fun LanguageRoute(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    LanguageScreen(selected = state.selectedLanguage, onSelect = viewModel::setLanguage, onBack = onBack)
+    LanguageScreen(
+        selected = state.selectedLanguage,
+        onSelect = viewModel::setLanguage,
+        onBack = onBack,
+        state = state,
+        onReload = viewModel::reload
+    )
 }
 
 /**
@@ -26,14 +32,21 @@ internal fun LanguageRoute(onBack: () -> Unit, viewModel: SettingsViewModel = hi
  * in that language and direction: Arabic right-to-left, English left-to-right.
  */
 @Composable
-internal fun LanguageScreen(selected: AppLanguage?, onSelect: (AppLanguage) -> Unit, onBack: () -> Unit) {
+internal fun LanguageScreen(
+    selected: AppLanguage?,
+    onSelect: (AppLanguage) -> Unit,
+    onBack: () -> Unit,
+    state: SettingsUiState = SettingsUiState(loading = false),
+    onReload: () -> Unit = {}
+) {
     val current = effectiveLanguage(selected)
     SettingsScaffold(
         title = stringResource(R.string.language_title),
         eyebrow = stringResource(R.string.language_eyebrow),
         subtitle = stringResource(R.string.language_subtitle),
-        onBack = onBack,
+        onBack = onBack
     ) {
+        SettingsStatus(state, onReload)
         SecureXSectionTitle(stringResource(R.string.language_available))
         SecureXChoiceCard(
             icon = SecureXIcons.Globe,
@@ -42,6 +55,7 @@ internal fun LanguageScreen(selected: AppLanguage?, onSelect: (AppLanguage) -> U
             selected = current == AppLanguage.ARABIC,
             onSelect = { onSelect(AppLanguage.ARABIC) },
             tone = Tone.POSITIVE,
+            enabled = state.canChange
         )
         SecureXChoiceCard(
             icon = SecureXIcons.Globe,
@@ -50,12 +64,13 @@ internal fun LanguageScreen(selected: AppLanguage?, onSelect: (AppLanguage) -> U
             selected = current == AppLanguage.ENGLISH,
             onSelect = { onSelect(AppLanguage.ENGLISH) },
             tone = Tone.INFO,
+            enabled = state.canChange
         )
         SecureXNote(
             icon = SecureXIcons.Info,
             title = stringResource(R.string.language_note_title),
             body = stringResource(R.string.language_note_body),
-            tone = Tone.INFO,
+            tone = Tone.INFO
         )
         SecureXPrimaryButton(stringResource(R.string.settings_back_to_settings), onClick = onBack)
     }

@@ -1,0 +1,70 @@
+package com.securex.feature.analyze.apk
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.securex.core.domain.apk.ApkInspector
+import com.securex.core.model.apk.ApkInspection
+import com.securex.core.model.apk.ApkReference
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+
+internal data class ApkUiState(
+    val reference: ApkReference? = null,
+    val picking: Boolean = false,
+    val working: Boolean = false,
+    val result: ApkInspection? = null,
+    val pickerUnavailable: Boolean = false,
+    val officialSourceUnavailable: Boolean = false
+)
+
+@HiltViewModel
+class ApkInspectionViewModel @Inject constructor(private val inspector: ApkInspector) :
+    ViewModel() {
+    private val mutableState = MutableStateFlow(ApkUiState())
+    internal val state = mutableState.asStateFlow()
+    private var job: Job? = null
+
+    fun selectReference(reference: ApkReference?) {
+        val current = mutableState.value
+        if (current.working || current.picking || current.reference == reference) return
+        mutableState.value = ApkUiState(reference = reference)
+    }
+
+    fun beginPicking(): Boolean {
+        val current = mutableState.value
+        if (current.working || current.picking) return false
+        mutableState.value = current.copy(picking = true, pickerUnavailable = false)
+        return true
+    }
+
+    fun pickerUnavailable() {
+        mutableState.value = mutableState.value.copy(picking = false, pickerUnavailable = true)
+    }
+
+    fun selectFile(documentUri: String?) {
+        val current = mutableState.value
+        if (!current.picking) return
+        if (documentUri == null) {
+            mutableState.value = current.copy(picking = false)
+            return
+        }
+        mutableState.value = ApkUiState(reference = current.reference, working = true)
+        job = viewModelScope.launch {
+            val result = inspector.inspect(documentUri, current.reference)
+            mutableState.value = ApkUiState(reference = current.reference, result = result)
+        }
+    }
+
+    fun cancel() {
+        job?.cancel()
+        mutableState.value = ApkUiState(reference = mutableState.value.reference)
+    }
+
+    fun setOfficialSourceUnavailable(unavailable: Boolean) {
+        mutableState.value = mutableState.value.copy(officialSourceUnavailable = unavailable)
+    }
+}

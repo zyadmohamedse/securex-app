@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-12",
+  "method": "Background app, am kill, confirm own PID absent, normal launcher start, confirm new process; own content UI XML held in memory and removed from device",
+  "results": [
+    {
+      "kind": "url",
+      "syntheticInputVisibleBefore": true,
+      "processConfirmedDead": true,
+      "newProcess": true,
+      "rawMarkerAbsentAfter": true,
+      "passed": true
+    },
+    {
+      "kind": "sms",
+      "syntheticInputVisibleBefore": true,
+      "processConfirmedDead": true,
+      "newProcess": true,
+      "rawMarkerAbsentAfter": true,
+      "passed": true
+    }
+  ],
+  "limits": "Real OS process death on this phone; no restore/transfer or force-stop substitute; no raw input or PID retained"
+}

@@ -18,10 +18,10 @@
     <string name="settings_capabilities_body">What can SecureX check?</string>
     <string name="settings_about">How SecureX works</string>
     <string name="settings_about_body">Results and their limits</string>
-    <string name="settings_engine_title">Detection engine: development</string>
-    <string name="settings_engine_body">The AI models are not integrated yet. Current results are for testing only and are clearly labeled.</string>
+    <string name="settings_engine_title">URL engine: local rules</string>
+    <string name="settings_engine_body">URL structure is checked locally. URL and SMS models are not integrated; results show their limits.</string>
     <string name="settings_offline_title">Works offline</string>
-    <string name="settings_offline_body">The app does not request internet access, so it cannot send your data anywhere.</string>
+    <string name="settings_offline_body">Core analysis works offline. The optional HTTPS network test contacts Google only after session consent.</string>
     <string name="settings_theme_system">Follow device</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
@@ -54,11 +54,11 @@
     <string name="capabilities_subtitle">What is visible depends on your Android version and permissions.</string>
     <string name="capabilities_when_needed">Permissions only when needed</string>
     <string name="capabilities_camera">Camera</string>
-    <string name="capabilities_camera_body">Only to scan QR codes. Not requested yet.</string>
+    <string name="capabilities_camera_body">Requested only when you open QR scanning. Frames are never saved.</string>
     <string name="capabilities_network">Network</string>
-    <string name="capabilities_network_body">May be needed to read details of the current network. Not requested yet.</string>
+    <string name="capabilities_network_body">Passive default-network observations use normal network-state access. No location or nearby-Wi-Fi prompt; unavailable facts stay unassessed.</string>
     <string name="capabilities_apps">Visible apps</string>
-    <string name="capabilities_apps_body">Android may limit which apps are visible. Not requested yet.</string>
+    <string name="capabilities_apps_body">Explicit inspection reads visible launcher apps only, up to 200. No broad package permission. App details stay in memory; special access is reviewed in system Settings.</string>
     <string name="capabilities_never">What we never request</string>
     <string name="capabilities_never_sms">Reading your messages automatically</string>
     <string name="capabilities_never_sms_body">We only analyze text you paste or share with us.</string>
@@ -86,9 +86,9 @@
     <string name="history_title">Your local history</string>
     <string name="history_subtitle">Summaries only, never message content.</string>
     <string name="history_empty_title">No history yet</string>
-    <string name="history_empty_body">The app does not save any results yet. A summary of each check will appear here once history is added in phase 3.</string>
+    <string name="history_empty_body">This history keeps future URL analyses only after URL history is enabled in Data controls. Device, network, app-permission and message checks do not appear here. Enabling history does not save earlier results.</string>
     <string name="history_minimal_title">We keep as little as possible</string>
-    <string name="history_minimal_body">Message texts and full links are never saved.</string>
+    <string name="history_minimal_body">Only hosts and result metadata are saved, up to 100 entries. Hosts can still identify services.</string>
 
     <!-- Data controls -->
     <string name="data_eyebrow">Your privacy</string>
@@ -98,13 +98,30 @@
     <string name="data_on_device_body">Core checks need no account, and app data is never backed up.</string>
     <string name="data_stored">Stored data</string>
     <string name="data_results">Result history</string>
-    <string name="data_results_body">Nothing stored yet</string>
+    <string name="data_results_body">Optional URL history: latest 100 host-only summaries. Health data has a separate control below.</string>
     <string name="data_messages">Message texts</string>
     <string name="data_messages_body">Never stored</string>
     <string name="data_links">Sensitive links</string>
     <string name="data_links_body">Never stored in full</string>
     <string name="data_preferences">Preferences</string>
-    <string name="data_preferences_body">Language and appearance only</string>
+    <string name="data_preferences_body">Language, appearance, onboarding and history preference</string>
     <string name="data_delete_title">Deleting history</string>
-    <string name="data_delete_body">A delete button with a clear confirmation will appear once the app starts saving history.</string>
+    <string name="data_delete_body">Clearing removes saved summaries. Disabling history only stops future records.</string>
+    <string name="history_enable">Keep URL history</string>
+    <string name="history_enable_body">Off by default. Turning it off stops new records; clear history to remove existing ones.</string>
+    <string name="history_clear">Clear history</string>
+    <string name="history_clear_title">Clear all URL history?</string>
+    <string name="history_clear_body">Removes all saved URL summaries. Language, appearance and history preference are kept.</string>
+    <string name="history_cancel">Cancel</string>
+    <string name="history_error">Could not access or update history.</string>
+    <string name="history_retry">Retry</string>
+    <string name="history_uncertain">Inconclusive</string>
+    <string name="history_suspicious">Worth reviewing</string>
+    <string name="history_phishing">High-risk signal</string>
+    <string name="history_no_risk">No significant risk in covered checks</string>
+    <string name="history_versions">Engine: %1$s · Policy: %2$s</string>
+    <string name="settings_read_failed">Could not read preferences. Saved settings have not been changed.</string>
+    <string name="settings_write_failed">Could not save the appearance choice. Select it again to retry.</string>
+    <string name="settings_language_failed">Could not change the language. Select it again to retry.</string>
+    <string name="settings_reload">Reload settings</string>
 </resources>

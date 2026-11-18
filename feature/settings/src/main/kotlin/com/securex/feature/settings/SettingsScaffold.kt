@@ -12,31 +12,25 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import com.securex.core.designsystem.component.SecureXMasthead
+import com.securex.core.designsystem.component.SecureXPage
 import com.securex.core.designsystem.theme.SecureXSpacing
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.model.preferences.AppLanguage
+internal val LocalInlineSettings = androidx.compose.runtime.staticCompositionLocalOf { false }
 
-/** Common layout of every Settings screen: masthead on top, scrolling content below. */
+/** Focused pages and inline Settings sections use the same content tree. */
 @Composable
 internal fun SettingsScaffold(
     title: String,
     eyebrow: String,
     subtitle: String,
     onBack: (() -> Unit)? = null,
-    content: @Composable ColumnScope.() -> Unit,
+    content: @Composable ColumnScope.() -> Unit
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(SecureXTheme.colors.canvas)
-            .verticalScroll(rememberScrollState()),
-    ) {
-        SecureXMasthead(title = title, eyebrow = eyebrow, subtitle = subtitle, onBack = onBack)
-        Column(
-            modifier = Modifier.padding(SecureXSpacing.page),
-            verticalArrangement = Arrangement.spacedBy(SecureXSpacing.sm),
-            content = content,
-        )
+    if (LocalInlineSettings.current) {
+        Column(verticalArrangement = Arrangement.spacedBy(SecureXSpacing.sm), content = content)
+    } else {
+        SecureXPage(title, onBack, content = content)
     }
 }
 

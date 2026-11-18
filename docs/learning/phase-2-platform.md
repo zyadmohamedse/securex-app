@@ -1,5 +1,8 @@
 # Phase 2 Learning Guide: Platform Foundation
 
+> Updated behavior after the 2026-10-08 audit: startup/settings failures are recoverable,
+> and onboarding saves once before navigation. See [audit repairs](audit-repairs.md).
+
 > **What Phase 2 added:**
 > - first-run onboarding;
 > - a real Settings tab (Language, Appearance, Capabilities, How it works, History, Data controls);
@@ -8,7 +11,11 @@
 > - a splash screen;
 > - automatic checks on GitHub (CI).
 >
-> **Open homework from Phase 1:** see the top of [phase-1-foundation.md](phase-1-foundation.md) (the 9-step URL flow + 5 exercises).
+> **Study checkpoint deferred:** You chose to answer the Phase 1 and Phase 2 exercises and the
+> nine-step URL-flow question together during the Phase 3 study review. No answers are due now.
+> Keep [the Phase 1 question](phase-1-foundation.md)
+> and Section 5 below for that review. Phase 2 implementation is complete; Phase 3 starts only
+> when you request it.
 
 ---
 
@@ -43,15 +50,21 @@
 ## 2. New concepts
 
 ### DataStore
-- A small key-value file in app-private storage. Here it holds `theme_mode` and `onboarding_completed`.
+- A small key-value file in app-private storage. Here it holds `theme_mode` and `onboarding_completed`;
+  Phase 3 also uses the shared file for history consent, so a silent reset would affect consent.
 - It's **asynchronous**: reading never freezes the screen, and it exposes a `Flow` that emits every change.
 - It replaces the older `SharedPreferences`.
 - It's provided as a `@Singleton` in [DataModule.kt](../../core/data/src/main/kotlin/com/securex/core/data/di/DataModule.kt), because two DataStore objects on one file would corrupt it.
 
-### `stateIn` and StateFlow
-`preferencesRepository.preferences.map {...}.stateIn(viewModelScope, ...)` turns a stream from storage into a **state with a current value** that the UI can read at any moment.
-- `SharingStarted.Eagerly` (main activity): start reading immediately, because the splash waits for it.
-- `WhileSubscribed(5_000)` (settings): stop 5 seconds after the screen disappears, which saves work.
+### StateFlow and recoverable reads
+The original Phase 2 used `map(...).stateIn(...)`. After the audit, each ViewModel exposes a read-only
+`StateFlow` backed by a private `MutableStateFlow`, with an explicitly managed observation job.
+- Startup begins reading immediately and transitions from `Loading` to `Ready` or `Failed`.
+  A failure dismisses the splash into a retry screen; it does not fabricate stored preferences.
+- Settings exposes loading, busy and typed error states. Retry cancels the old observer and starts
+  another collection. Writes and language changes handle failure without falsely changing selection.
+- Canceling a coroutine is not a storage failure. Re-throw `CancellationException`.
+- Observation jobs belong to `viewModelScope` and are canceled when the ViewModel is cleared.
 
 ### Ports again (consistent with Phase 1)
 - `UserPreferencesRepository` and `AppLanguageController` live in **core:domain**.
@@ -113,7 +126,9 @@ Screens use semantic color names, and the theme supplies a light or dark palette
 Through Android's per-app language API. Android stores the choice, reloads resources from `values/` (Arabic) or `values-en/` (English), and mirrors the layout direction.
 
 **Q: Why is there no flash of the wrong theme at startup?**
-The splash screen stays up until preferences are loaded (`setKeepOnScreenCondition`).
+The splash stays while preferences are loading (`setKeepOnScreenCondition`). Successful reads choose
+the stored theme before drawing the app; failed reads show an explicitly labeled retry screen using
+the system theme, without inferring saved settings or onboarding completion.
 
 **Q: What is CI and why use it?**
 An automated server that builds, tests and lints every push, so broken code is detected immediately.
@@ -123,10 +138,26 @@ We calculated WCAG contrast ratios for every text/background pair and added dark
 
 ---
 
-## 5. Exercises (together with the Phase 1 homework)
+## 5. Exercises (save for the Phase 3 study review)
 
 1. **Single source of truth.** Switch to Dark in Appearance, then go to Home. Explain in one paragraph *which object* told Home to recolor. Hint: none did directly.
 2. **Add a theme option.** Add `ThemeMode.HIGH_CONTRAST` to the enum and build. Read the compiler errors: every `when` that must handle it is listed. Then revert.
 3. **Language on Android 13+.** Change SecureX's language from *Android system settings*, open the app, and check that the Language screen shows the change.
 4. **Write a test.** In `DataStoreUserPreferencesRepositoryTest`, add a test proving that `setThemeMode(LIGHT)` followed by `setThemeMode(DARK)` leaves `DARK`.
 5. **Read CI.** Open the repository on GitHub → *Actions*, open the latest run, and find the "Unit tests" step log.
+
+## 6. Questions to think about (save for the same review)
+
+1. If the phone uses dark mode but SecureX is set to Light, which value wins? Trace it from
+   DataStore through `MainActivity` to `SecureXTheme`.
+2. Why does changing a language recreate the Activity, while changing a theme can redraw Compose
+   in place? Which state survives both changes?
+3. What would a first-time user see if the preferences file is still loading? What prevents Home
+   from appearing briefly before onboarding?
+4. What is the difference between a color's fill token, its `…Text` token, and its `on…` token?
+   Use the warning card as an example.
+5. Which Settings pages display real saved state today, and which explain features that will be
+   implemented in later phases? How would you prove the distinction to a professor?
+
+Use the three flows in Section 1 and the linked code as your study notes. When you answer, explain
+the path through the files in your own words; memorizing class names alone is not the goal.

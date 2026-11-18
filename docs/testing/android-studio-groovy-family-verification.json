@@ -1,0 +1,414 @@
+{
+  "scope": "Missing source JAR/module/POM checksums for all 11 Groovy 4.0.33 libraries bundled in installed Gradle 9.8.0, compared with official HTTPS repository hashes",
+  "previous_metadata_sha256": "ed6047f68a6b982645fb2135e1ef16f8706836c3b1573e672d8f0cab262d8654",
+  "artifacts": 31,
+  "results": [
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-ant",
+      "version": "4.0.33",
+      "artifact": "groovy-ant-4.0.33-sources.jar",
+      "expected_sha256": [
+        "827008386971f98bdac31080e73dcc7048290faa115bb9093981d04a6f070e42"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-ant/4.0.33/groovy-ant-4.0.33-sources.jar",
+      "actual_sha256": "827008386971f98bdac31080e73dcc7048290faa115bb9093981d04a6f070e42"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-ant",
+      "version": "4.0.33",
+      "artifact": "groovy-ant-4.0.33.module",
+      "expected_sha256": [
+        "c498aa114fb510a7f6841c94f973fb16d4580357c170ab978fd5ae2a8e4fb57a"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-ant/4.0.33/groovy-ant-4.0.33.module",
+      "actual_sha256": "c498aa114fb510a7f6841c94f973fb16d4580357c170ab978fd5ae2a8e4fb57a"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy",
+      "version": "4.0.33",
+      "artifact": "groovy-4.0.33.pom",
+      "expected_sha256": [
+        "4a077cc859cb0fabab55f8637e77889fe03b2489692c9d1da253e43715c28cf8"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy/4.0.33/groovy-4.0.33.pom",
+      "actual_sha256": "4a077cc859cb0fabab55f8637e77889fe03b2489692c9d1da253e43715c28cf8"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-ant",
+      "version": "4.0.33",
+      "artifact": "groovy-ant-4.0.33.pom",
+      "expected_sha256": [
+        "e64319f32699287e1d39c1f8da358a6a7740c8a8dc5516a7c43d606b0fa16298"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-ant/4.0.33/groovy-ant-4.0.33.pom",
+      "actual_sha256": "e64319f32699287e1d39c1f8da358a6a7740c8a8dc5516a7c43d606b0fa16298"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-astbuilder",
+      "version": "4.0.33",
+      "artifact": "groovy-astbuilder-4.0.33-sources.jar",
+      "expected_sha256": [
+        "90535bea5d48955e958fcca5b258b30ab808e6440f3227e61f79f30b295ef00f"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-astbuilder/4.0.33/groovy-astbuilder-4.0.33-sources.jar",
+      "actual_sha256": "90535bea5d48955e958fcca5b258b30ab808e6440f3227e61f79f30b295ef00f"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-astbuilder",
+      "version": "4.0.33",
+      "artifact": "groovy-astbuilder-4.0.33.module",
+      "expected_sha256": [
+        "655c1b59499c7e590dbc3d643a9485f2d512e34145f1735fd477bcb03e3ced73"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-astbuilder/4.0.33/groovy-astbuilder-4.0.33.module",
+      "actual_sha256": "655c1b59499c7e590dbc3d643a9485f2d512e34145f1735fd477bcb03e3ced73"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-astbuilder",
+      "version": "4.0.33",
+      "artifact": "groovy-astbuilder-4.0.33.pom",
+      "expected_sha256": [
+        "fe25b6081390bbb9cf32fc9cf5b373fa391cb3854bfdedcde81a238ea88ad68c"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-astbuilder/4.0.33/groovy-astbuilder-4.0.33.pom",
+      "actual_sha256": "fe25b6081390bbb9cf32fc9cf5b373fa391cb3854bfdedcde81a238ea88ad68c"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-datetime",
+      "version": "4.0.33",
+      "artifact": "groovy-datetime-4.0.33-sources.jar",
+      "expected_sha256": [
+        "600371f3fd06f75a6ee0835279e8fb8c5456e565ad62fc4845671682dee3094c"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-datetime/4.0.33/groovy-datetime-4.0.33-sources.jar",
+      "actual_sha256": "600371f3fd06f75a6ee0835279e8fb8c5456e565ad62fc4845671682dee3094c"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-datetime",
+      "version": "4.0.33",
+      "artifact": "groovy-datetime-4.0.33.module",
+      "expected_sha256": [
+        "97199c00ad134459c8c3c5244f16f0d9e3f08d61a8b2a7b1ad66e827f027d10e"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-datetime/4.0.33/groovy-datetime-4.0.33.module",
+      "actual_sha256": "97199c00ad134459c8c3c5244f16f0d9e3f08d61a8b2a7b1ad66e827f027d10e"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-datetime",
+      "version": "4.0.33",
+      "artifact": "groovy-datetime-4.0.33.pom",
+      "expected_sha256": [
+        "691f2eb07b9a60f69926644902103fb2b4ae6370a4154eb4aac765d073fc9e1d"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-datetime/4.0.33/groovy-datetime-4.0.33.pom",
+      "actual_sha256": "691f2eb07b9a60f69926644902103fb2b4ae6370a4154eb4aac765d073fc9e1d"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-dateutil",
+      "version": "4.0.33",
+      "artifact": "groovy-dateutil-4.0.33-sources.jar",
+      "expected_sha256": [
+        "e195a98e50395ce0da5e1571139ac464bb925523ac5ccfea35867ef50043ff3a"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-dateutil/4.0.33/groovy-dateutil-4.0.33-sources.jar",
+      "actual_sha256": "e195a98e50395ce0da5e1571139ac464bb925523ac5ccfea35867ef50043ff3a"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-dateutil",
+      "version": "4.0.33",
+      "artifact": "groovy-dateutil-4.0.33.module",
+      "expected_sha256": [
+        "b7848a9cf1159b796c11097d380a9f1cb3c2c60fdb9feb560dc88c5bb5b441bd"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-dateutil/4.0.33/groovy-dateutil-4.0.33.module",
+      "actual_sha256": "b7848a9cf1159b796c11097d380a9f1cb3c2c60fdb9feb560dc88c5bb5b441bd"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-dateutil",
+      "version": "4.0.33",
+      "artifact": "groovy-dateutil-4.0.33.pom",
+      "expected_sha256": [
+        "c7bab371bf9f8666d6c738bcf268671b45ebc305160d2d170520110527ee106b"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-dateutil/4.0.33/groovy-dateutil-4.0.33.pom",
+      "actual_sha256": "c7bab371bf9f8666d6c738bcf268671b45ebc305160d2d170520110527ee106b"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-docgenerator",
+      "version": "4.0.33",
+      "artifact": "groovy-docgenerator-4.0.33-sources.jar",
+      "expected_sha256": [
+        "8a594d988a10fab7d9ddf39b32f48c9bb7c9a68ba8b3ac98a340421cec26feef"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-docgenerator/4.0.33/groovy-docgenerator-4.0.33-sources.jar",
+      "actual_sha256": "8a594d988a10fab7d9ddf39b32f48c9bb7c9a68ba8b3ac98a340421cec26feef"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-docgenerator",
+      "version": "4.0.33",
+      "artifact": "groovy-docgenerator-4.0.33.module",
+      "expected_sha256": [
+        "594227fa51d93092f70be2d17ac90c1358960131a7ccd9e9c589b82bca3b640f"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-docgenerator/4.0.33/groovy-docgenerator-4.0.33.module",
+      "actual_sha256": "594227fa51d93092f70be2d17ac90c1358960131a7ccd9e9c589b82bca3b640f"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-docgenerator",
+      "version": "4.0.33",
+      "artifact": "groovy-docgenerator-4.0.33.pom",
+      "expected_sha256": [
+        "cfd1d47f567d2d8c1047c9fa69e5ac873d25c57088767204c5a7cb888d95104e"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-docgenerator/4.0.33/groovy-docgenerator-4.0.33.pom",
+      "actual_sha256": "cfd1d47f567d2d8c1047c9fa69e5ac873d25c57088767204c5a7cb888d95104e"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-groovydoc",
+      "version": "4.0.33",
+      "artifact": "groovy-groovydoc-4.0.33-sources.jar",
+      "expected_sha256": [
+        "662db065433cb48c242bf2455ffb423f1544b1b27c96fd81fde1c831d5287096"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-groovydoc/4.0.33/groovy-groovydoc-4.0.33-sources.jar",
+      "actual_sha256": "662db065433cb48c242bf2455ffb423f1544b1b27c96fd81fde1c831d5287096"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-groovydoc",
+      "version": "4.0.33",
+      "artifact": "groovy-groovydoc-4.0.33.module",
+      "expected_sha256": [
+        "70cf9d616c4757ebbe206e1db77e4f2225b9e238e9d79634a62ddc2cc45f706c"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-groovydoc/4.0.33/groovy-groovydoc-4.0.33.module",
+      "actual_sha256": "70cf9d616c4757ebbe206e1db77e4f2225b9e238e9d79634a62ddc2cc45f706c"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-groovydoc",
+      "version": "4.0.33",
+      "artifact": "groovy-groovydoc-4.0.33.pom",
+      "expected_sha256": [
+        "de5bec405a6a258dc48820cd136bd2d2920142a6bc620921a05271157be62945"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-groovydoc/4.0.33/groovy-groovydoc-4.0.33.pom",
+      "actual_sha256": "de5bec405a6a258dc48820cd136bd2d2920142a6bc620921a05271157be62945"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-json",
+      "version": "4.0.33",
+      "artifact": "groovy-json-4.0.33-sources.jar",
+      "expected_sha256": [
+        "2246ce515d60b462c1670160e0ee66c3ffa06675fa18c5f745853f283ff48c52"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-json/4.0.33/groovy-json-4.0.33-sources.jar",
+      "actual_sha256": "2246ce515d60b462c1670160e0ee66c3ffa06675fa18c5f745853f283ff48c52"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-json",
+      "version": "4.0.33",
+      "artifact": "groovy-json-4.0.33.module",
+      "expected_sha256": [
+        "591dc453651b086a4301984b64c18679b5f8fb70fc6dd4f2ab25263d4119dfb4"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-json/4.0.33/groovy-json-4.0.33.module",
+      "actual_sha256": "591dc453651b086a4301984b64c18679b5f8fb70fc6dd4f2ab25263d4119dfb4"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-json",
+      "version": "4.0.33",
+      "artifact": "groovy-json-4.0.33.pom",
+      "expected_sha256": [
+        "d92a8fa210f6fb7777a1f0f123fe96f268a7d25d000666f1884d3520535b2900"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-json/4.0.33/groovy-json-4.0.33.pom",
+      "actual_sha256": "d92a8fa210f6fb7777a1f0f123fe96f268a7d25d000666f1884d3520535b2900"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-nio",
+      "version": "4.0.33",
+      "artifact": "groovy-nio-4.0.33-sources.jar",
+      "expected_sha256": [
+        "9b4d2719f3b4a653854eaa01d36281e65360024d577be3aff1545c4806e990f0"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-nio/4.0.33/groovy-nio-4.0.33-sources.jar",
+      "actual_sha256": "9b4d2719f3b4a653854eaa01d36281e65360024d577be3aff1545c4806e990f0"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-nio",
+      "version": "4.0.33",
+      "artifact": "groovy-nio-4.0.33.module",
+      "expected_sha256": [
+        "0a3d28bb3c364d2dd83e78127100facd2de4a7be491f8f64a58f7852be29d716"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-nio/4.0.33/groovy-nio-4.0.33.module",
+      "actual_sha256": "0a3d28bb3c364d2dd83e78127100facd2de4a7be491f8f64a58f7852be29d716"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-nio",
+      "version": "4.0.33",
+      "artifact": "groovy-nio-4.0.33.pom",
+      "expected_sha256": [
+        "044bfe5a61dce53a32031c1ee373efac9648c3eb27272a64f2c05e0eed4d1ec5"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-nio/4.0.33/groovy-nio-4.0.33.pom",
+      "actual_sha256": "044bfe5a61dce53a32031c1ee373efac9648c3eb27272a64f2c05e0eed4d1ec5"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-templates",
+      "version": "4.0.33",
+      "artifact": "groovy-templates-4.0.33-sources.jar",
+      "expected_sha256": [
+        "240e8898d3ee6a7fa5779c2e99faafc22556fd656b5b7e8fd8ab5c30ae578e08"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-templates/4.0.33/groovy-templates-4.0.33-sources.jar",
+      "actual_sha256": "240e8898d3ee6a7fa5779c2e99faafc22556fd656b5b7e8fd8ab5c30ae578e08"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-templates",
+      "version": "4.0.33",
+      "artifact": "groovy-templates-4.0.33.module",
+      "expected_sha256": [
+        "8eae833715e00c5d56aafa0d3bb6dd7efcbb6245cd3e9ea5f6776de4c6e9eef1"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-templates/4.0.33/groovy-templates-4.0.33.module",
+      "actual_sha256": "8eae833715e00c5d56aafa0d3bb6dd7efcbb6245cd3e9ea5f6776de4c6e9eef1"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-templates",
+      "version": "4.0.33",
+      "artifact": "groovy-templates-4.0.33.pom",
+      "expected_sha256": [
+        "5819f6df4c0536bcd76d28aeb044e570e68aff3e2546118c6715a615460e92bf"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-templates/4.0.33/groovy-templates-4.0.33.pom",
+      "actual_sha256": "5819f6df4c0536bcd76d28aeb044e570e68aff3e2546118c6715a615460e92bf"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-xml",
+      "version": "4.0.33",
+      "artifact": "groovy-xml-4.0.33-sources.jar",
+      "expected_sha256": [
+        "04efe4a57b97ae4b4303170b825d4296b0cac4bd39e11a663ac86da6a643e6a5"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-xml/4.0.33/groovy-xml-4.0.33-sources.jar",
+      "actual_sha256": "04efe4a57b97ae4b4303170b825d4296b0cac4bd39e11a663ac86da6a643e6a5"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-xml",
+      "version": "4.0.33",
+      "artifact": "groovy-xml-4.0.33.module",
+      "expected_sha256": [
+        "bd326e05cf9e63da4e509eeb03689889be869605eb4ac5459970adef5ba32202"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-xml/4.0.33/groovy-xml-4.0.33.module",
+      "actual_sha256": "bd326e05cf9e63da4e509eeb03689889be869605eb4ac5459970adef5ba32202"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-xml",
+      "version": "4.0.33",
+      "artifact": "groovy-xml-4.0.33.pom",
+      "expected_sha256": [
+        "01eb2e96423efa4725424036b578ddf95647979438f3a92a017f2ed176ce5abd"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-xml/4.0.33/groovy-xml-4.0.33.pom",
+      "actual_sha256": "01eb2e96423efa4725424036b578ddf95647979438f3a92a017f2ed176ce5abd"
+    }
+  ],
+  "metadata_sha256": "8603e97bbe744b1223055fd077102fe2c3fe3e9ac9c16ab833202658697e92d5",
+  "previous_artifacts_preserved": 1658,
+  "failures": 0,
+  "validation": {
+    "strict_gradle": {
+      "directly_requested_artifacts": 378,
+      "bundled_groovy_modules": 11,
+      "log": "output/ide-groovy-family-strict.log",
+      "exit_code": 0
+    },
+    "integrity_checker_tests": {
+      "tests": 8,
+      "failures": 0
+    },
+    "host_gate": {
+      "Gate": "Focused",
+      "Tasks": [
+        "assembleDebug",
+        "testDebugUnitTest",
+        ":core:domain:test",
+        ":core:model:test",
+        ":core:testing:test",
+        "lintDebug"
+      ],
+      "ExitCode": 0,
+      "StartedUtc": "2026-10-18T17:42:53.9611489+00:00",
+      "FinishedUtc": "2026-10-18T17:43:38.2435283+00:00",
+      "HeapMB": 512,
+      "Offline": true,
+      "WriteLocks": false,
+      "BootstrapVerification": false,
+      "Log": "Focused.log"
+    },
+    "limits": "Host checks passed; 884 tasks up-to-date. No fresh cached-test/lint execution, Android Studio UI sync or device launch claim."
+  }
+}

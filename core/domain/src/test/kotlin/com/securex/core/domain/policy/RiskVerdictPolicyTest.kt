@@ -28,7 +28,10 @@ class RiskVerdictPolicyTest {
     @Test
     fun `every verdict gets at least one recommended action`() {
         Verdict.entries.forEach { verdict ->
-            assertTrue(verdict.name, policy.toVerdict(signal(verdict)).recommendedActions.isNotEmpty())
+            assertTrue(
+                verdict.name,
+                policy.toVerdict(signal(verdict)).recommendedActions.isNotEmpty()
+            )
         }
     }
 

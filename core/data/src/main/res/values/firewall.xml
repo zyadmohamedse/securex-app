@@ -1,0 +1,6 @@
+<resources>
+    <string name="firewall_service_starting">جارٍ إنشاء اتصال الحجب المحلي…</string>
+    <string name="firewall_service_name">SecureX · حجب إنترنت التطبيقات</string>
+    <string name="firewall_service_running">الحجب نشط على Wi-Fi وبيانات الهاتف</string>
+    <string name="firewall_service_stop">إيقاف الحجب</string>
+</resources>

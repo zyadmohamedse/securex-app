@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- "assessed" is invariant for every count; no count-dependent noun appears here. -->
+    <string name="redesign_assessed" tools:ignore="PluralsCandidate">%1$d of %2$d assessed</string>
+    <string name="redesign_passed">Without a finding</string>
+    <string name="redesign_review">For review</string>
+    <string name="redesign_unassessed">Not assessed</string>
+    <string name="redesign_expanded">Expanded</string>
+    <string name="redesign_collapsed">Collapsed</string>
+    <string name="redesign_details">Details</string>
+    <string name="redesign_observations">All observations</string>
+    <string name="redesign_health_brief">Available checks only; unchecked areas do not count as passing.</string>
+    <string name="redesign_network_brief">Available Android observations; not a network safety guarantee.</string>
+    <string name="redesign_coverage_details">Coverage limits and versions</string>
+    <string name="redesign_policy_changed">An older assessment policy was recorded. Refresh to assess current checks.</string>
+</resources>

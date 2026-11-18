@@ -1,4 +1,5 @@
 import com.securex.buildlogic.SecureXBuildConfig
+import com.securex.buildlogic.installArchitectureGuard
 import com.securex.buildlogic.lib
 import com.securex.buildlogic.libs
 import org.gradle.api.Plugin
@@ -18,6 +19,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 class JvmLibraryConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
         pluginManager.apply("org.jetbrains.kotlin.jvm")
+        installArchitectureGuard()
 
         extensions.configure<JavaPluginExtension> {
             sourceCompatibility = SecureXBuildConfig.JAVA_VERSION

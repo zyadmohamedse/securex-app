@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">الجهاز</string>
+    <string name="device_body">إعدادات الجهاز والأذونات ومؤشرات التطبيقات.</string>
+    <string name="device_protection">حماية الجهاز</string>
+    <string name="device_protection_body">قفل الشاشة وإعدادات التطوير وتغطية التقييم المسجّلة.</string>
+    <string name="device_privacy">الخصوصية ومراجعة الأذونات</string>
+    <string name="device_privacy_body">راجع الأذونات الملحوظة في التطبيقات الظاهرة القابلة للتشغيل.</string>
+    <string name="device_apps">مؤشرات الثقة بالتطبيقات</string>
+    <string name="device_apps_body">القدرات المعلنة وملاحظات الوصول المفعّل وحدود معلومات المثبّت.</string>
+    <string name="device_limits">لا تثبت هذه الأدوات وجود برمجيات خبيثة أو أمان الجهاز كاملاً. فحص التطبيقات محدود النطاق ويبدأ بطلبك فقط.</string>
+</resources>

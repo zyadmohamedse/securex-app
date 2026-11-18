@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-16",
+  "method": "git ls-remote official repository refs/tags/<major> and refs/tags/<major>^{}; annotated tags peeled to commits",
+  "actions": [
+    {
+      "repository": "actions/checkout",
+      "tag": "v4",
+      "tag_object": "11d5960a326750d5838078e36cf38b85af677262",
+      "commit": "11d5960a326750d5838078e36cf38b85af677262"
+    },
+    {
+      "repository": "actions/setup-java",
+      "tag": "v4",
+      "tag_object": "cf277c60eb25467037889841efdb72551f06f6c3",
+      "commit": "cf277c60eb25467037889841efdb72551f06f6c3"
+    },
+    {
+      "repository": "gradle/actions",
+      "tag": "v4",
+      "tag_object": "0b6dd653ba04f4f93bf581ec31e66cbd7dcb644d",
+      "commit": "ed408507eac070d1f99cc633dbcf757c94c7933a"
+    },
+    {
+      "repository": "actions/upload-artifact",
+      "tag": "v4",
+      "tag_object": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+      "commit": "ea165f8d65b6e75b540449e92b4886f43607fa02"
+    },
+    {
+      "repository": "ReactiveCircus/android-emulator-runner",
+      "tag": "v2",
+      "tag_object": "4c44018e59b437e86cdfc41da381398f93ed8808",
+      "commit": "a421e43855164a8197daf9d8d40fe71c6996bb0d"
+    }
+  ],
+  "limit": "Pins reviewed locally; remote workflow execution is separate evidence"
+}

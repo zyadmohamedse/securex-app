@@ -1,0 +1,44 @@
+{
+  "scope": "New IDE source/Javadoc downloads compared with official HTTPS repository hashes before adding checksums",
+  "previous_metadata_sha256": "a0db95374f74577bb64450d5d7324f88d3ee3aedd956d4d1538c9691f84b8542",
+  "artifacts": 3,
+  "results": [
+    {
+      "group": "org.jetbrains.kotlin",
+      "module": "kotlin-stdlib-jdk7",
+      "version": "1.8.0",
+      "artifact": "kotlin-stdlib-jdk7-1.8.0-javadoc.jar",
+      "expected_sha256": [
+        "69e1a62e5752ca3f43fb1607f161379bbe88b64af89c1a543c126160adf7cc53"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk7/1.8.0/kotlin-stdlib-jdk7-1.8.0-javadoc.jar",
+      "actual_sha256": "69e1a62e5752ca3f43fb1607f161379bbe88b64af89c1a543c126160adf7cc53"
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "module": "kotlin-stdlib-jdk8",
+      "version": "1.8.0",
+      "artifact": "kotlin-stdlib-jdk8-1.8.0-javadoc.jar",
+      "expected_sha256": [
+        "69e1a62e5752ca3f43fb1607f161379bbe88b64af89c1a543c126160adf7cc53"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/1.8.0/kotlin-stdlib-jdk8-1.8.0-javadoc.jar",
+      "actual_sha256": "69e1a62e5752ca3f43fb1607f161379bbe88b64af89c1a543c126160adf7cc53"
+    },
+    {
+      "group": "androidx.test",
+      "module": "rules",
+      "version": "1.5.0",
+      "artifact": "rules-1.5.0-javadoc.jar",
+      "expected_sha256": [
+        "cf58068742fc684425fec845780d8e72a1a2670228d7569b370367ae4d71dd12"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/test/rules/1.5.0/rules-1.5.0-javadoc.jar",
+      "actual_sha256": "cf58068742fc684425fec845780d8e72a1a2670228d7569b370367ae4d71dd12"
+    }
+  ],
+  "failures": 0
+}

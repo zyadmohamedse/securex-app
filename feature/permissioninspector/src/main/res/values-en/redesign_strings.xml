@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inspector_review_count">For review</string>
+    <string name="inspector_visible_count">Visible apps</string>
+    <string name="inspector_search">Search apps</string>
+    <string name="inspector_review_filter">For review</string>
+    <string name="inspector_all_filter">All apps</string>
+    <string name="inspector_grant_note">Access is not proof of misuse. Review whether you need the feature.</string>
+    <string name="inspector_no_review">No apps match this view. Some access observations may remain unavailable.</string>
+    <string name="inspector_review_app">Review access</string>
+    <string name="inspector_guidance">Open app settings, choose Permissions, then select appropriate access. Changing access may affect the feature.</string>
+    <string name="inspector_observation_details">Source and details</string>
+    <string name="inspector_special_section">Special access</string>
+    <string name="inspector_back_list">Back to list</string>
+    <string name="inspector_enabled_short">Enabled access reported: %1$s</string>
+    <string name="inspector_declared_short">Declared capabilities: %1$s</string>
+    <string name="inspector_step_permissions">1 · Open Permissions</string>
+    <string name="inspector_step_cluster">2 · Choose %1$s</string>
+    <string name="inspector_step_choice">3 · Choose an available access option</string>
+    <string name="inspector_change_impact">Changing access may affect app features. SecureX does not change permissions itself. Check again to update the observation.</string>
+    <string name="inspector_purpose_camera">Photos or document scanning may need camera access. Review whether you use those features.</string>
+    <string name="inspector_purpose_microphone">Calls or audio recording may need microphone access. Review whether you use those features.</string>
+    <string name="inspector_purpose_location">Maps or nearby services may need location. Review the need and available Android access scope.</string>
+    <string name="inspector_purpose_contacts">Contact selection or syncing may need this access. Review whether the feature is needed.</string>
+    <string name="inspector_purpose_calendar">Viewing or adding events may need calendar access. Review whether the feature is needed.</string>
+    <string name="inspector_purpose_messages">A messaging function may need this access. The grant does not prove message reading or misuse.</string>
+    <string name="inspector_purpose_phone">A calling function may need this access. Review what you need from the app.</string>
+    <string name="inspector_purpose_media">Photo or media sharing may need access. Limited-access options depend on Android.</string>
+</resources>

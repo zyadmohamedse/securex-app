@@ -1,0 +1,45 @@
+{
+  "scope": "Three Google Maven Javadoc archives compared with official HTTPS repository hashes",
+  "previous_metadata_sha256": "e86ad108d9eddfe3a42cf4ba66a746ee1deac442c9141220a906669b106cdea6",
+  "artifacts": 3,
+  "results": [
+    {
+      "group": "androidx.test",
+      "module": "core",
+      "version": "1.5.0",
+      "artifact": "core-1.5.0-javadoc.jar",
+      "expected_sha256": [
+        "65a026ae570a0bafd3e204e744faf3401c079f08ba023c358f7bb0a28b0362cc"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/test/core/1.5.0/core-1.5.0-javadoc.jar",
+      "actual_sha256": "65a026ae570a0bafd3e204e744faf3401c079f08ba023c358f7bb0a28b0362cc"
+    },
+    {
+      "group": "androidx.test.ext",
+      "module": "junit",
+      "version": "1.1.5",
+      "artifact": "junit-1.1.5-javadoc.jar",
+      "expected_sha256": [
+        "055ab12367c23ef8897a1e771a6872fcf5d0324b59f77a1aff2cab880a0aaf22"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/test/ext/junit/1.1.5/junit-1.1.5-javadoc.jar",
+      "actual_sha256": "055ab12367c23ef8897a1e771a6872fcf5d0324b59f77a1aff2cab880a0aaf22"
+    },
+    {
+      "group": "androidx.test.services",
+      "module": "storage",
+      "version": "1.4.2",
+      "artifact": "storage-1.4.2-javadoc.jar",
+      "expected_sha256": [
+        "fa01afd20fd3b4c7a633050dd4fd47e8a07ba40f54b82bab8dedc7d6b9d874b3"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/test/services/storage/1.4.2/storage-1.4.2-javadoc.jar",
+      "actual_sha256": "fa01afd20fd3b4c7a633050dd4fd47e8a07ba40f54b82bab8dedc7d6b9d874b3"
+    }
+  ],
+  "metadata_sha256": "19d7fd3445eec7dea44d4fa8d758e42521e4e5edf5160027e9bd1f90f8d55140",
+  "failures": 0
+}

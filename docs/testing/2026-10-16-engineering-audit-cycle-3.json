@@ -1,0 +1,202 @@
+{
+  "date": "2026-10-16",
+  "cycle": 3,
+  "mode": "Assessment, ratings and repair plan; no implementation changes",
+  "scope": "Whole Android app engineering structure; deeper health/settings/network/application inspection tracing; separate ML repository excluded",
+  "ratings": [
+    {
+      "aspect": "Architecture and layers",
+      "score_out_of_10": 8.5,
+      "weight_percent": 20
+    },
+    {
+      "aspect": "Scalability and extensibility",
+      "score_out_of_10": 7.5,
+      "weight_percent": 15
+    },
+    {
+      "aspect": "Code hygiene",
+      "score_out_of_10": 7.0,
+      "weight_percent": 10
+    },
+    {
+      "aspect": "Maintainability and technical debt",
+      "score_out_of_10": 7.0,
+      "weight_percent": 15
+    },
+    {
+      "aspect": "Reliability and data evolution",
+      "score_out_of_10": 8.0,
+      "weight_percent": 10
+    },
+    {
+      "aspect": "Testability and assurance",
+      "score_out_of_10": 8.0,
+      "weight_percent": 10
+    },
+    {
+      "aspect": "Privacy and security engineering",
+      "score_out_of_10": 8.5,
+      "weight_percent": 10
+    },
+    {
+      "aspect": "Build reproducibility and delivery",
+      "score_out_of_10": 7.0,
+      "weight_percent": 5
+    },
+    {
+      "aspect": "Documentation and explainability",
+      "score_out_of_10": 8.0,
+      "weight_percent": 5
+    }
+  ],
+  "weighted_total": 7.775,
+  "overall_rounded": 7.8,
+  "rating_limit": "Subjective reviewer judgments, not measured quality percentages, app health, detection accuracy or release acceptance",
+  "inventory": {
+    "selected_kotlin_and_scripts": 264,
+    "style_scan_files": 266,
+    "shipping_main_kotlin_files": 143,
+    "shipping_main_lines_including_comments_blank": 9660,
+    "shipping_median_lines": 50,
+    "test_source_files": 68,
+    "project_modules": 20,
+    "shipping_files_above_300_lines": 1,
+    "largest_shipping_file": "feature/urlscanner/src/main/kotlin/com/securex/feature/urlscanner/QrScannerScreen.kt",
+    "largest_shipping_lines": 305,
+    "shipping_wildcard_imports": 3,
+    "domain_model_main_files_scanned": 43,
+    "forbidden_import_matches": 0
+  },
+  "style": {
+    "entries": 2557,
+    "files": 110,
+    "shipping_entries": 1250,
+    "baseline_entries": 6134,
+    "baseline_files": 176,
+    "mode": "Unbaselined reporting-only scan; expected exit 1; no formatting/baseline changes",
+    "baseline_vs_current": "Historical baseline and active report are different sets; not bug counts"
+  },
+  "new_execution": {
+    "architecture_negative_probe": "Forbidden :feature:settings -> :core:data debugImplementation correctly rejected",
+    "diagnostic_bug": "Reports (data) instead of (debugImplementation) due to nested name resolution",
+    "initial_probe_assertion": "Failed expecting correct configuration text; raw failure preserved",
+    "cycle_2_manifest": "0 drift in 187 code/resource/ADR hashes before assessment",
+    "full_build_unit_lint_rerun": false,
+    "device_tests_run": false,
+    "performance_measured": false,
+    "coverage_measured": false
+  },
+  "inherited_cycle_2_evidence": {
+    "source": "docs/testing/2026-10-16-platform-scan-cycle-2-validation.json",
+    "tests": 220,
+    "suites": 61,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "lint_reports": 15,
+    "lint_issues": 0,
+    "debug_release_style_privacy": "passed in cycle 2, not rerun in cycle 3",
+    "device": "No cycle-2 repaired-build device validation"
+  },
+  "findings": [
+    {
+      "id": "C3-01",
+      "priority": "P2",
+      "kind": "Confirmed design debt",
+      "title": "Duplicated refresh/observer state management",
+      "status": "Open; plan only"
+    },
+    {
+      "id": "C3-02",
+      "priority": "P2",
+      "kind": "Confirmed contract debt; consumers guarded by cycle 2",
+      "title": "Permissive health construction",
+      "status": "Open; plan only"
+    },
+    {
+      "id": "C3-03",
+      "priority": "P2",
+      "kind": "Conditional future compatibility risk",
+      "title": "Persisted enum-name coupling",
+      "status": "Open; plan only"
+    },
+    {
+      "id": "C3-04",
+      "priority": "P2",
+      "kind": "Runtime evidence gap and control-flow risk",
+      "title": "Scale/cancellation budgets unmeasured",
+      "status": "Open; plan only"
+    },
+    {
+      "id": "C3-05",
+      "priority": "P3 diagnostic / P2 prevention",
+      "kind": "Reproduced diagnostic bug and test gap",
+      "title": "Guard configuration name and negative-test matrix",
+      "status": "Open; plan only"
+    },
+    {
+      "id": "C3-06",
+      "priority": "P3",
+      "kind": "Measured readability debt",
+      "title": "Historical baseline and active style violations",
+      "status": "Open; plan only"
+    },
+    {
+      "id": "C3-07",
+      "priority": "P2",
+      "kind": "Hardening gap; no compromise or CVE claimed",
+      "title": "Dependency/action integrity",
+      "status": "Open; plan only"
+    },
+    {
+      "id": "C3-08",
+      "priority": "P1 before release",
+      "kind": "Changed-build acceptance evidence gap",
+      "title": "Device/coverage/delivery assurance",
+      "status": "Open; plan only"
+    },
+    {
+      "id": "C3-09",
+      "priority": "P2 reproducibility / P3 docs",
+      "kind": "Workflow and evidence portability debt",
+      "title": "Invocation-specific audit runner and historical ledger",
+      "status": "Open; plan only"
+    }
+  ],
+  "repair_order": [
+    "Guard diagnostic and TestKit/CI contracts",
+    "Explicit health construction",
+    "Shared presentation orchestration",
+    "Persisted-code compatibility fixtures",
+    "Reusable local verification and evidence links",
+    "Dependency/action integrity",
+    "Scale measurement and changed-build device/delivery acceptance",
+    "Incremental behavior-neutral style reduction"
+  ],
+  "code_hash_manifest": "output/engineering-cycle-3-source-hashes.csv",
+  "portable_report": "docs/audits/2026-10-16-engineering-audit-cycle-3.md",
+  "owner_guide": "docs/learning/engineering-audit-cycle-3.md",
+  "local_evidence": [
+    "output/engineering-cycle-3-inventory.json",
+    "output/engineering-cycle-3-style.xml",
+    "output/engineering-cycle-3-style.log",
+    "output/engineering-cycle-3-forbidden-edge.init.gradle.kts",
+    "output/engineering-cycle-3-forbidden-edge.log",
+    "output/engineering-cycle-3-forbidden-edge-result.txt"
+  ],
+  "limits": [
+    "Current working tree only; no remote CI result claimed",
+    "No fresh runtime scalability, branch coverage or device metric",
+    "Historical device evidence is dated and does not validate repaired build",
+    "Original planning PDFs unavailable; recorded rules/roadmap/ADRs used",
+    "No real or simulated ML work, new permissions or risk-policy changes"
+  ],
+  "final_checks": {
+    "source_build_test_files_hashed": 269,
+    "source_build_test_drift": 0,
+    "local_links_checked": 88,
+    "missing_local_links": 0,
+    "implementation_unchanged": true
+  }
+}

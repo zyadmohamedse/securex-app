@@ -1,0 +1,5 @@
+<resources>
+    <string name="network_checkup_ok">تمام</string>
+    <string name="network_checkup_basic_scope">الفحص الأساسي للشبكة</string>
+    <string name="network_checkup_incomplete">الفحص غير مكتمل</string>
+</resources>

@@ -1,0 +1,2276 @@
+{
+  "date": "2026-10-20",
+  "scope": "Six concept screens; no Android implementation",
+  "checks": [
+    {
+      "id": "welcome",
+      "lang": "ar",
+      "theme": "light",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "btn ",
+          [
+            20,
+            694,
+            350,
+            52
+          ]
+        ],
+        [
+          "btn quiet",
+          [
+            20,
+            756,
+            350,
+            44
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 728,
+      "viewportHeight": 728,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "welcome",
+      "lang": "ar",
+      "theme": "dark",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "btn ",
+          [
+            20,
+            694,
+            350,
+            52
+          ]
+        ],
+        [
+          "btn quiet",
+          [
+            20,
+            756,
+            350,
+            44
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 728,
+      "viewportHeight": 728,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "home",
+      "lang": "ar",
+      "theme": "light",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "page-lead",
+          [
+            20,
+            102,
+            350,
+            32.390625
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            271.390625,
+            350,
+            147.03125
+          ]
+        ],
+        [
+          "btn secondary",
+          [
+            37,
+            349.421875,
+            316,
+            52
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            476.0625,
+            350,
+            150.375
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            493.0625,
+            316,
+            58.6875
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            551.75,
+            316,
+            57.6875
+          ]
+        ],
+        [
+          "bottom-nav",
+          [
+            0,
+            748,
+            390,
+            76
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 652,
+      "viewportHeight": 652,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "home",
+      "lang": "ar",
+      "theme": "dark",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "page-lead",
+          [
+            20,
+            102,
+            350,
+            32.390625
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            271.390625,
+            350,
+            147.03125
+          ]
+        ],
+        [
+          "btn secondary",
+          [
+            37,
+            349.421875,
+            316,
+            52
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            476.0625,
+            350,
+            150.375
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            493.0625,
+            316,
+            58.6875
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            551.75,
+            316,
+            57.6875
+          ]
+        ],
+        [
+          "bottom-nav",
+          [
+            0,
+            748,
+            390,
+            76
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 652,
+      "viewportHeight": 652,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "network",
+      "lang": "ar",
+      "theme": "light",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "page-lead",
+          [
+            20,
+            102,
+            350,
+            32.390625
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            182.1875,
+            350,
+            372.859375
+          ]
+        ],
+        [
+          "row",
+          [
+            20,
+            569.046875,
+            350,
+            48
+          ]
+        ],
+        [
+          "btn secondary",
+          [
+            20,
+            631.046875,
+            350,
+            52
+          ]
+        ],
+        [
+          "bottom-nav",
+          [
+            0,
+            748,
+            390,
+            76
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 652,
+      "viewportHeight": 652,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "network",
+      "lang": "ar",
+      "theme": "dark",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "page-lead",
+          [
+            20,
+            102,
+            350,
+            32.390625
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            182.1875,
+            350,
+            372.859375
+          ]
+        ],
+        [
+          "row",
+          [
+            20,
+            569.046875,
+            350,
+            48
+          ]
+        ],
+        [
+          "btn secondary",
+          [
+            20,
+            631.046875,
+            350,
+            52
+          ]
+        ],
+        [
+          "bottom-nav",
+          [
+            0,
+            748,
+            390,
+            76
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 652,
+      "viewportHeight": 652,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "permissions",
+      "lang": "ar",
+      "theme": "light",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "page-lead",
+          [
+            20,
+            102,
+            350,
+            32.390625
+          ]
+        ],
+        [
+          "row permission-category",
+          [
+            20,
+            188.78125,
+            350,
+            53.5
+          ]
+        ],
+        [
+          "row permission-category",
+          [
+            20,
+            265.28125,
+            350,
+            53.5
+          ]
+        ],
+        [
+          "row permission-category",
+          [
+            20,
+            341.78125,
+            350,
+            53.5
+          ]
+        ],
+        [
+          "row permission-category",
+          [
+            20,
+            418.28125,
+            350,
+            53.5
+          ]
+        ],
+        [
+          "row",
+          [
+            20,
+            494.78125,
+            350,
+            48
+          ]
+        ],
+        [
+          "row",
+          [
+            20,
+            556.78125,
+            350,
+            48
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 728,
+      "viewportHeight": 728,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "permissions",
+      "lang": "ar",
+      "theme": "dark",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "page-lead",
+          [
+            20,
+            102,
+            350,
+            32.390625
+          ]
+        ],
+        [
+          "row permission-category",
+          [
+            20,
+            188.78125,
+            350,
+            53.5
+          ]
+        ],
+        [
+          "row permission-category",
+          [
+            20,
+            265.28125,
+            350,
+            53.5
+          ]
+        ],
+        [
+          "row permission-category",
+          [
+            20,
+            341.78125,
+            350,
+            53.5
+          ]
+        ],
+        [
+          "row permission-category",
+          [
+            20,
+            418.28125,
+            350,
+            53.5
+          ]
+        ],
+        [
+          "row",
+          [
+            20,
+            494.78125,
+            350,
+            48
+          ]
+        ],
+        [
+          "row",
+          [
+            20,
+            556.78125,
+            350,
+            48
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 728,
+      "viewportHeight": 728,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "camera-apps",
+      "lang": "ar",
+      "theme": "light",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "page-lead",
+          [
+            20,
+            102,
+            350,
+            32.390625
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            185.78125,
+            350,
+            331.75
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            202.78125,
+            316,
+            74.4375
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            277.21875,
+            316,
+            74.4375
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            351.65625,
+            316,
+            74.4375
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            426.09375,
+            316,
+            74.4375
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 728,
+      "viewportHeight": 728,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "camera-apps",
+      "lang": "ar",
+      "theme": "dark",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "page-lead",
+          [
+            20,
+            102,
+            350,
+            32.390625
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            185.78125,
+            350,
+            331.75
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            202.78125,
+            316,
+            74.4375
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            277.21875,
+            316,
+            74.4375
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            351.65625,
+            316,
+            74.4375
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            426.09375,
+            316,
+            74.4375
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 728,
+      "viewportHeight": 728,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "camera-detail",
+      "lang": "ar",
+      "theme": "light",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            102,
+            350,
+            82.890625
+          ]
+        ],
+        [
+          "page-lead",
+          [
+            20,
+            198.890625,
+            350,
+            32.390625
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            245.28125,
+            350,
+            78.6875
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            378.359375,
+            350,
+            156.1875
+          ]
+        ],
+        [
+          "btn ",
+          [
+            37,
+            461.046875,
+            316,
+            56.5
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 728,
+      "viewportHeight": 728,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "camera-detail",
+      "lang": "ar",
+      "theme": "dark",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            102,
+            350,
+            82.890625
+          ]
+        ],
+        [
+          "page-lead",
+          [
+            20,
+            198.890625,
+            350,
+            32.390625
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            245.28125,
+            350,
+            78.6875
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            378.359375,
+            350,
+            156.1875
+          ]
+        ],
+        [
+          "btn ",
+          [
+            37,
+            461.046875,
+            316,
+            56.5
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 728,
+      "viewportHeight": 728,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "welcome",
+      "lang": "en",
+      "theme": "light",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "btn ",
+          [
+            20,
+            694,
+            350,
+            52
+          ]
+        ],
+        [
+          "btn quiet",
+          [
+            20,
+            756,
+            350,
+            44
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 728,
+      "viewportHeight": 728,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "welcome",
+      "lang": "en",
+      "theme": "dark",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "btn ",
+          [
+            20,
+            694,
+            350,
+            52
+          ]
+        ],
+        [
+          "btn quiet",
+          [
+            20,
+            756,
+            350,
+            44
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 728,
+      "viewportHeight": 728,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "home",
+      "lang": "en",
+      "theme": "light",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "page-lead",
+          [
+            20,
+            102,
+            350,
+            32.390625
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            271.390625,
+            350,
+            147.03125
+          ]
+        ],
+        [
+          "btn secondary",
+          [
+            37,
+            349.421875,
+            316,
+            52
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            476.0625,
+            350,
+            150.375
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            493.0625,
+            316,
+            58.6875
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            551.75,
+            316,
+            57.6875
+          ]
+        ],
+        [
+          "bottom-nav",
+          [
+            0,
+            748,
+            390,
+            76
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 652,
+      "viewportHeight": 652,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "home",
+      "lang": "en",
+      "theme": "dark",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "page-lead",
+          [
+            20,
+            102,
+            350,
+            32.390625
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            271.390625,
+            350,
+            147.03125
+          ]
+        ],
+        [
+          "btn secondary",
+          [
+            37,
+            349.421875,
+            316,
+            52
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            476.0625,
+            350,
+            150.375
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            493.0625,
+            316,
+            58.6875
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            551.75,
+            316,
+            57.6875
+          ]
+        ],
+        [
+          "bottom-nav",
+          [
+            0,
+            748,
+            390,
+            76
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 652,
+      "viewportHeight": 652,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "network",
+      "lang": "en",
+      "theme": "light",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "page-lead",
+          [
+            20,
+            102,
+            350,
+            32.390625
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            182.1875,
+            350,
+            372.859375
+          ]
+        ],
+        [
+          "row",
+          [
+            20,
+            569.046875,
+            350,
+            48
+          ]
+        ],
+        [
+          "btn secondary",
+          [
+            20,
+            631.046875,
+            350,
+            52
+          ]
+        ],
+        [
+          "bottom-nav",
+          [
+            0,
+            748,
+            390,
+            76
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 666,
+      "viewportHeight": 652,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "network",
+      "lang": "en",
+      "theme": "dark",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "page-lead",
+          [
+            20,
+            102,
+            350,
+            32.390625
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            182.1875,
+            350,
+            372.859375
+          ]
+        ],
+        [
+          "row",
+          [
+            20,
+            569.046875,
+            350,
+            48
+          ]
+        ],
+        [
+          "btn secondary",
+          [
+            20,
+            631.046875,
+            350,
+            52
+          ]
+        ],
+        [
+          "bottom-nav",
+          [
+            0,
+            748,
+            390,
+            76
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 666,
+      "viewportHeight": 652,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "permissions",
+      "lang": "en",
+      "theme": "light",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "page-lead",
+          [
+            20,
+            102,
+            350,
+            32.390625
+          ]
+        ],
+        [
+          "row permission-category",
+          [
+            20,
+            188.78125,
+            350,
+            53.5
+          ]
+        ],
+        [
+          "row permission-category",
+          [
+            20,
+            265.28125,
+            350,
+            53.5
+          ]
+        ],
+        [
+          "row permission-category",
+          [
+            20,
+            341.78125,
+            350,
+            53.5
+          ]
+        ],
+        [
+          "row permission-category",
+          [
+            20,
+            418.28125,
+            350,
+            53.5
+          ]
+        ],
+        [
+          "row",
+          [
+            20,
+            494.78125,
+            350,
+            48
+          ]
+        ],
+        [
+          "row",
+          [
+            20,
+            556.78125,
+            350,
+            48
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 728,
+      "viewportHeight": 728,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "permissions",
+      "lang": "en",
+      "theme": "dark",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "page-lead",
+          [
+            20,
+            102,
+            350,
+            32.390625
+          ]
+        ],
+        [
+          "row permission-category",
+          [
+            20,
+            188.78125,
+            350,
+            53.5
+          ]
+        ],
+        [
+          "row permission-category",
+          [
+            20,
+            265.28125,
+            350,
+            53.5
+          ]
+        ],
+        [
+          "row permission-category",
+          [
+            20,
+            341.78125,
+            350,
+            53.5
+          ]
+        ],
+        [
+          "row permission-category",
+          [
+            20,
+            418.28125,
+            350,
+            53.5
+          ]
+        ],
+        [
+          "row",
+          [
+            20,
+            494.78125,
+            350,
+            48
+          ]
+        ],
+        [
+          "row",
+          [
+            20,
+            556.78125,
+            350,
+            48
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 728,
+      "viewportHeight": 728,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "camera-apps",
+      "lang": "en",
+      "theme": "light",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "page-lead",
+          [
+            20,
+            102,
+            350,
+            32.390625
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            185.78125,
+            350,
+            331.75
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            202.78125,
+            316,
+            74.4375
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            277.21875,
+            316,
+            74.4375
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            351.65625,
+            316,
+            74.4375
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            426.09375,
+            316,
+            74.4375
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 728,
+      "viewportHeight": 728,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "camera-apps",
+      "lang": "en",
+      "theme": "dark",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "page-lead",
+          [
+            20,
+            102,
+            350,
+            32.390625
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            185.78125,
+            350,
+            331.75
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            202.78125,
+            316,
+            74.4375
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            277.21875,
+            316,
+            74.4375
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            351.65625,
+            316,
+            74.4375
+          ]
+        ],
+        [
+          "row",
+          [
+            37,
+            426.09375,
+            316,
+            74.4375
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 728,
+      "viewportHeight": 728,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "camera-detail",
+      "lang": "en",
+      "theme": "light",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            102,
+            350,
+            82.890625
+          ]
+        ],
+        [
+          "page-lead",
+          [
+            20,
+            198.890625,
+            350,
+            32.390625
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            245.28125,
+            350,
+            78.6875
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            378.359375,
+            350,
+            156.1875
+          ]
+        ],
+        [
+          "btn ",
+          [
+            37,
+            461.046875,
+            316,
+            56.5
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 728,
+      "viewportHeight": 728,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    },
+    {
+      "id": "camera-detail",
+      "lang": "en",
+      "theme": "dark",
+      "geometry": [
+        [
+          "masthead",
+          [
+            0,
+            34,
+            390,
+            62
+          ]
+        ],
+        [
+          "wordmark",
+          [
+            20,
+            47,
+            112,
+            32
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            102,
+            350,
+            82.890625
+          ]
+        ],
+        [
+          "page-lead",
+          [
+            20,
+            198.890625,
+            350,
+            32.390625
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            245.28125,
+            350,
+            78.6875
+          ]
+        ],
+        [
+          "card ",
+          [
+            20,
+            378.359375,
+            350,
+            156.1875
+          ]
+        ],
+        [
+          "btn ",
+          [
+            37,
+            461.046875,
+            316,
+            56.5
+          ]
+        ]
+      ],
+      "frame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "overflow": false,
+      "clippedText": [],
+      "scrollHeight": 728,
+      "viewportHeight": 728,
+      "brokenImages": 0,
+      "switches": 0,
+      "logo": [
+        20,
+        47,
+        112,
+        32
+      ]
+    }
+  ],
+  "themeParity": [
+    {
+      "id": "welcome",
+      "lang": "ar",
+      "identical": true
+    },
+    {
+      "id": "home",
+      "lang": "ar",
+      "identical": true
+    },
+    {
+      "id": "network",
+      "lang": "ar",
+      "identical": true
+    },
+    {
+      "id": "permissions",
+      "lang": "ar",
+      "identical": true
+    },
+    {
+      "id": "camera-apps",
+      "lang": "ar",
+      "identical": true
+    },
+    {
+      "id": "camera-detail",
+      "lang": "ar",
+      "identical": true
+    },
+    {
+      "id": "welcome",
+      "lang": "en",
+      "identical": true
+    },
+    {
+      "id": "home",
+      "lang": "en",
+      "identical": true
+    },
+    {
+      "id": "network",
+      "lang": "en",
+      "identical": true
+    },
+    {
+      "id": "permissions",
+      "lang": "en",
+      "identical": true
+    },
+    {
+      "id": "camera-apps",
+      "lang": "en",
+      "identical": true
+    },
+    {
+      "id": "camera-detail",
+      "lang": "en",
+      "identical": true
+    }
+  ],
+  "httpRequests": [],
+  "errors": [],
+  "notes": [
+    "Synthetic observations and app memberships.",
+    "Browser checks do not establish Android, OEM, TalkBack or performance results."
+  ],
+  "galleryScreens": 6,
+  "narrow": {
+    "horizontalOverflow": false
+  },
+  "desktop": {
+    "horizontalOverflow": false
+  },
+  "summary": {
+    "designs": 6,
+    "variantPNGs": 24,
+    "boards": 2,
+    "themePairs": 12,
+    "themeFailures": 0,
+    "overflowCases": 0,
+    "brokenImages": 0,
+    "httpRequests": 0,
+    "pageErrors": 0
+  }
+}

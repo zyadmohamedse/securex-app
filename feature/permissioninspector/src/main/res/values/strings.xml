@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ar">
     <string name="permissioninspector_eyebrow">الخصوصية</string>
-    <string name="permissioninspector_title">أذونات التطبيقات وثقتها</string>
+    <string name="permissioninspector_title">أذونات التطبيقات</string>
     <string name="permissioninspector_subtitle">راجع ما تستطيع تطبيقاتك الوصول إليه.</string>
     <string name="permissioninspector_planned">يعرض تجمّعات الأذونات الحساسة والوصول الخاص ومصدر التثبيت، ويشرح لماذا تستحق المراجعة دون ادعاء اكتشاف برمجيات خبيثة.</string>
+    <string name="inspector_overview_scope">قائمة التطبيقات لهذه الجلسة. تحديث نظرة الهاتف يجري تقييم الجهاز والتطبيقات والاتصال ويحفظ ملخصًا محليًا.</string>
+    <string name="inspector_overview_update">تحديث نظرة الهاتف</string>
+    <string name="inspector_overview_working">جارٍ تحديث نظرة الهاتف</string>
+    <string name="inspector_overview_retry">إعادة محاولة تحديث نظرة الهاتف</string>
+    <string name="inspector_session_count">التطبيقات الظاهرة المقروءة: %1$s · لهذه الجلسة</string>
 </resources>

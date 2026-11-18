@@ -1,0 +1,8 @@
+/* One labeled touch target; the small illustration is not another control. */
+.toggle-row{min-height:72px;width:100%;display:flex;align-items:center;gap:12px;text-align:start;border:0;padding:0;color:var(--ink);background:transparent}
+.toggle-row .grow{flex:1;min-width:0;display:grid;gap:4px}
+.toggle-title{font-size:calc(17px * var(--font-scale,1));line-height:1.4}
+.toggle-row[aria-checked=true] .switch{background:var(--brand);border-color:var(--brand);justify-content:flex-end}
+.toggle-row[aria-checked=true] .thumb{background:var(--onBrand)}
+.phone.adaptive .toggle-row{flex-direction:column;align-items:stretch}
+.phone.adaptive .toggle-row .switch{align-self:flex-start}

@@ -1,0 +1,12 @@
+[
+  {
+    "board": "10-dark-adaptive",
+    "reference": "C:/Users/zyadm/.codex/generated_images/01a12d20-513d-7542-97e4-e9b3eb5c13bb/exec-58b57cee-bd44-452d-89c6-032e16796906.png",
+    "prompt": "Correct this three-panel DARK SecureX board while preserving its palette/layout. LEFT Home remove root Back chevron. Replace Network row description with exact 'معلومات الشبكة الافتراضية فقط'; replace Actions description with exact 'نتائج مسجلة تحتاج مراجعة'; never describe an alerts log or other connected networks. CENTER link result use dark BLUE info background #182D33 and #91C6D2 info icon/text for 'غير حاسمة', low confidence quiet neutral text. Change advice card from green to NEUTRAL paper #1B1E21 with lightbulb; exact advice 'استخدم التطبيق الرسمي أو عنواناً تعرفه'. DELETE all three invented reasons about new link, missing reliable reports and popular domain. Replace reasons region with CLOSED rows 'لماذا هذه النتيجة؟' and 'تفاصيل تقنية' plus always-visible short 'قواعد محلية محدودة • النموذج غير متاح'. No website-popularity judgement, reputation database or traffic scan. Replace 'نسخ الرابط' button with outlined 'تعديل الرابط' to match the intended flow. Keep example.com canonical LTR, primary 'فحص رابط آخر', critical unsafe guarantee disclaimer and RIGHT large-font navigation menu unchanged."
+  },
+  {
+    "board": "11-recovery-states",
+    "reference": "C:/Users/zyadm/.codex/generated_images/01a12d20-513d-7542-97e4-e9b3eb5c13bb/exec-26eebb17-8a0a-4a4f-9bbc-ef347d45998f.png",
+    "prompt": "Correct only these two issues in the three light recovery-state panels. LEFT camera permission denied state is neutral, not a threat: change huge pink/coral background and red crossed-camera stroke to NEUTRAL pale gray and ink; keep clear denial words and settings/manual-entry options. RIGHT input-error example must be valid syntax: replace malformed example text ending in a colon with one LTR line exactly 'https://example.com' and Arabic label 'مثال' placed separately above it. Preserve malformed entered 'example', inline 'أدخل رابطاً صحيحاً', input error styling, rest of layout and center unsupported QR state. No new controls or meanings."
+  }
+]

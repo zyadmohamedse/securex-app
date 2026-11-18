@@ -1,0 +1,92 @@
+{
+  "scope": "New IDE source/Javadoc downloads compared with official HTTPS repository hashes before adding checksums",
+  "previous_metadata_sha256": "19d7fd3445eec7dea44d4fa8d758e42521e4e5edf5160027e9bd1f90f8d55140",
+  "artifacts": 7,
+  "results": [
+    {
+      "group": "androidx.test.ext",
+      "module": "junit",
+      "version": "1.3.0",
+      "artifact": "junit-1.3.0-sources.jar",
+      "expected_sha256": [
+        "0b89b5e8878c5711831a554e9e76f126f4265b8ff696720f035cc4f9c050a924"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/test/ext/junit/1.3.0/junit-1.3.0-sources.jar",
+      "actual_sha256": "0b89b5e8878c5711831a554e9e76f126f4265b8ff696720f035cc4f9c050a924"
+    },
+    {
+      "group": "org.jetbrains.kotlinx",
+      "module": "kotlinx-coroutines-test-jvm",
+      "version": "1.9.0",
+      "artifact": "kotlinx-coroutines-test-jvm-1.9.0-sources.jar",
+      "expected_sha256": [
+        "0a0e99d246d333fd250086cd401a45c903872558ac00b9ebc62cd2ae6206bfd2"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-test-jvm/1.9.0/kotlinx-coroutines-test-jvm-1.9.0-sources.jar",
+      "actual_sha256": "0a0e99d246d333fd250086cd401a45c903872558ac00b9ebc62cd2ae6206bfd2"
+    },
+    {
+      "group": "androidx.test",
+      "module": "runner",
+      "version": "1.7.0",
+      "artifact": "runner-1.7.0-sources.jar",
+      "expected_sha256": [
+        "22d99db01579e249e415802fb7926dfbb04bf8b89d5ea62cba1459ccb0ff0628"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/test/runner/1.7.0/runner-1.7.0-sources.jar",
+      "actual_sha256": "22d99db01579e249e415802fb7926dfbb04bf8b89d5ea62cba1459ccb0ff0628"
+    },
+    {
+      "group": "androidx.test.services",
+      "module": "storage",
+      "version": "1.6.0",
+      "artifact": "storage-1.6.0-sources.jar",
+      "expected_sha256": [
+        "f736724b562eb3568f558f3cfa1e49be9504db6f849ae52e0854646a61b4a101"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/test/services/storage/1.6.0/storage-1.6.0-sources.jar",
+      "actual_sha256": "f736724b562eb3568f558f3cfa1e49be9504db6f849ae52e0854646a61b4a101"
+    },
+    {
+      "group": "androidx.compose.ui",
+      "module": "ui-test-android",
+      "version": "1.12.1",
+      "artifact": "ui-test-1.12.1-samples-sources.jar",
+      "expected_sha256": [
+        "dd53df2356a0c98fcf1796c602f6220eef60e3932a0e76b5fcddafef7630deb9"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-test-android/1.12.1/ui-test-android-1.12.1-samples-sources.jar",
+      "actual_sha256": "dd53df2356a0c98fcf1796c602f6220eef60e3932a0e76b5fcddafef7630deb9"
+    },
+    {
+      "group": "androidx.compose.ui",
+      "module": "ui-test-android",
+      "version": "1.12.1",
+      "artifact": "ui-test-android-1.12.1-sources.jar",
+      "expected_sha256": [
+        "4d717fe2140cc95878df19d830c297ff65e3a1c6128be52873f66062d7c70636"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-test-android/1.12.1/ui-test-android-1.12.1-sources.jar",
+      "actual_sha256": "4d717fe2140cc95878df19d830c297ff65e3a1c6128be52873f66062d7c70636"
+    },
+    {
+      "group": "androidx.compose.ui",
+      "module": "ui-test-junit4-android",
+      "version": "1.12.1",
+      "artifact": "ui-test-junit4-android-1.12.1-sources.jar",
+      "expected_sha256": [
+        "539a431371af2ac92028ec061b29cc371f96197cd4fd9a5ab1291698f2440313"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-test-junit4-android/1.12.1/ui-test-junit4-android-1.12.1-sources.jar",
+      "actual_sha256": "539a431371af2ac92028ec061b29cc371f96197cd4fd9a5ab1291698f2440313"
+    }
+  ],
+  "failures": 0
+}

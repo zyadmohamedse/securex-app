@@ -1,0 +1,27 @@
+<resources>
+    <string name="code_network_open_title">الشبكة بلا تشفير</string>
+    <string name="code_network_open_action">اختر اتصالًا آخر قبل إدخال بيانات حساسة.</string>
+    <string name="code_network_wep_title">تشفير الشبكة ضعيف</string>
+    <string name="code_network_encrypted_title">تم رصد تشفير حديث</string>
+    <string name="code_network_limited_title">قراءة حماية Wi-Fi محدودة</string>
+    <string name="code_network_ready">افحص حماية اتصالك</string>
+    <string name="code_network_scope">تشفير Wi-Fi، خدمات الراوتر، وتوثيق HTTPS.</string>
+    <string name="code_network_options">خيارات الفحص</string>
+    <string name="code_network_consent">الراوتر وHTTPS بموافقتك فقط</string>
+    <string name="code_network_real_work">جارٍ تنفيذ الاختبارات</string>
+    <string name="code_network_choose">اختيار اتصال آخر</string>
+    <string name="code_network_https">نجح توثيق اتصال HTTPS</string>
+    <string name="code_network_https_scope">للوجهة المختبَرة فقط؛ لا يقيّم كل حركة الهاتف.</string>
+    <string name="code_network_additional">حماية إضافية</string>
+    <string name="code_network_manual">بنفسك · خطوات اختيارية</string>
+    <string name="code_network_encryption">تقوية تشفير Wi-Fi</string>
+    <string name="code_network_step_one">1  افتح تطبيق الشركة المصنّعة للراوتر.</string>
+    <string name="code_network_step_two">2  انتقل إلى إعدادات Wi-Fi.</string>
+    <string name="code_network_step_three">3  اختر WPA3 إن كان متاحًا.</string>
+    <string name="code_network_fallback">أو WPA2-AES إذا لم يتوفر WPA3.</string>
+    <string name="code_network_manual_scope">قد تختلف الخطوات حسب الراوتر. لا تدخل هذه الخطوات ضمن نتيجة الفحص.</string>
+    <string name="code_network_home">الرئيسية</string>
+    <string name="code_network_device">الجهاز</string>
+    <string name="code_network_content">المحتوى</string>
+    <string name="code_network_settings">الإعدادات</string>
+</resources>

@@ -18,10 +18,25 @@ kotlin {
 dependencies {
     compileOnly(libs.android.gradlePlugin)
     compileOnly(libs.kotlin.gradlePlugin)
+    testImplementation(gradleTestKit())
+    testImplementation(libs.junit)
+}
+
+tasks.test {
+    maxHeapSize = "256m"
+    maxParallelForks = 1
 }
 
 gradlePlugin {
     plugins {
+        register("architecture") {
+            id = "securex.architecture"
+            implementationClass = "ArchitectureConventionPlugin"
+        }
+        register("androidTest") {
+            id = "securex.android.test"
+            implementationClass = "AndroidTestConventionPlugin"
+        }
         register("androidApplication") {
             id = "securex.android.application"
             implementationClass = "AndroidApplicationConventionPlugin"

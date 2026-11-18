@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="redesign_url_edit">تعديل الرابط</string>
+    <string name="redesign_clear">مسح النص</string>
+    <string name="redesign_qr_destination">وجهة من QR</string>
+    <string name="redesign_qr_unchecked">لم يُفحص الرابط بعد. القراءة ليست حكماً على أمانه.</string>
+    <string name="redesign_qr_instruction">وجّه الكاميرا نحو رمز QR. لا يُفتح الرابط تلقائياً.</string>
+    <string name="redesign_cancel">إلغاء</string>
+</resources>

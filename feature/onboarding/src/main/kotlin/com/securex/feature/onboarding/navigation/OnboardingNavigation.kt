@@ -1,6 +1,19 @@
 package com.securex.feature.onboarding.navigation
 
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
@@ -15,6 +28,7 @@ import kotlinx.serialization.Serializable
 data object OnboardingGraph
 
 @Serializable internal data object WelcomeDestination
+
 @Serializable internal data object SetupDestination
 
 /**
@@ -24,13 +38,32 @@ data object OnboardingGraph
 fun NavGraphBuilder.onboardingSection(navController: NavController, onFinished: () -> Unit) {
     navigation<OnboardingGraph>(startDestination = WelcomeDestination) {
         composable<WelcomeDestination> {
-            WelcomeScreen(onStart = { navController.navigate(SetupDestination) })
+            val viewModel: OnboardingViewModel = hiltViewModel()
+            val state by viewModel.uiState.collectAsStateWithLifecycle()
+            WelcomeScreen(
+                onStart = { navController.navigate(SetupDestination) },
+                onSkip = { viewModel.completeOnboarding(onSaved = onFinished) },
+                state = state
+            )
         }
         composable<SetupDestination> {
             val viewModel: OnboardingViewModel = hiltViewModel()
+            val state by viewModel.uiState.collectAsStateWithLifecycle()
+            val context = LocalContext.current
+            fun cameraIsGranted() = ContextCompat.checkSelfPermission(
+                context, Manifest.permission.CAMERA
+            ) == PackageManager.PERMISSION_GRANTED
+            var cameraGranted by remember(context) { mutableStateOf(cameraIsGranted()) }
+            val cameraPermission = rememberLauncherForActivityResult(
+                ActivityResultContracts.RequestPermission()
+            ) { cameraGranted = cameraIsGranted() }
+            LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { cameraGranted = cameraIsGranted() }
             SetupScreen(
                 onContinue = { viewModel.completeOnboarding(onSaved = onFinished) },
                 onBack = { navController.popBackStack() },
+                state = state,
+                cameraGranted = cameraGranted,
+                onAllowCamera = { cameraPermission.launch(Manifest.permission.CAMERA) }
             )
         }
     }

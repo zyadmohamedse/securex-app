@@ -1,0 +1,66 @@
+{
+  "records": [
+    {
+      "configuration": "ar-light",
+      "passed": true,
+      "scope": "three supplemental synthetic states: consent ON, phishing and no-significant-risk",
+      "log": "output/phase-9-ui-supplement-ar-light.log"
+    },
+    {
+      "configuration": "ar-dark",
+      "passed": true,
+      "scope": "three supplemental synthetic states: consent ON, phishing and no-significant-risk",
+      "log": "output/phase-9-ui-supplement-ar-dark.log"
+    },
+    {
+      "configuration": "en-light",
+      "passed": true,
+      "scope": "three supplemental synthetic states: consent ON, phishing and no-significant-risk",
+      "log": "output/phase-9-ui-supplement-en-light.log"
+    },
+    {
+      "configuration": "en-dark",
+      "passed": true,
+      "scope": "three supplemental synthetic states: consent ON, phishing and no-significant-risk",
+      "log": "output/phase-9-ui-supplement-en-dark.log"
+    },
+    {
+      "configuration": "ar-dark-large",
+      "passed": true,
+      "scope": "three supplemental synthetic states: consent ON, phishing and no-significant-risk",
+      "log": "output/phase-9-ui-supplement-ar-dark-large.log"
+    },
+    {
+      "configuration": "en-light-large",
+      "passed": true,
+      "scope": "three supplemental synthetic states: consent ON, phishing and no-significant-risk",
+      "log": "output/phase-9-ui-supplement-en-light-large.log"
+    },
+    {
+      "configuration": "ar-light-narrow",
+      "passed": true,
+      "scope": "three supplemental synthetic states: consent ON, phishing and no-significant-risk",
+      "log": "output/phase-9-ui-supplement-ar-light-narrow.log"
+    },
+    {
+      "configuration": "en-dark-narrow",
+      "passed": true,
+      "scope": "three supplemental synthetic states: consent ON, phishing and no-significant-risk",
+      "log": "output/phase-9-ui-supplement-en-dark-narrow.log"
+    },
+    {
+      "configuration": "ar-dark-landscape",
+      "passed": true,
+      "scope": "three supplemental synthetic states: consent ON, phishing and no-significant-risk",
+      "log": "output/phase-9-ui-supplement-ar-dark-landscape.log"
+    },
+    {
+      "configuration": "en-light-landscape",
+      "passed": true,
+      "scope": "three supplemental synthetic states: consent ON, phishing and no-significant-risk",
+      "log": "output/phase-9-ui-supplement-en-light-landscape.log"
+    }
+  ],
+  "limits": "Synthetic presentation fixtures only, not detector evaluation.",
+  "date": "2026-10-12"
+}

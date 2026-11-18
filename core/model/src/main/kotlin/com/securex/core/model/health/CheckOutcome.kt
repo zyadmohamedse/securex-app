@@ -9,5 +9,5 @@ enum class CheckOutcome {
     WARNING,
     FAIL,
     NOT_APPLICABLE,
-    NOT_ASSESSED,
+    NOT_ASSESSED
 }

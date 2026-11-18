@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">Device</string>
+    <string name="device_body">Device settings, permissions and application indicators.</string>
+    <string name="device_protection">Device protection</string>
+    <string name="device_protection_body">Screen lock, development settings and recorded health coverage.</string>
+    <string name="device_privacy">Privacy and permission review</string>
+    <string name="device_privacy_body">Review observed grants in visible launcher apps.</string>
+    <string name="device_apps">Application trust indicators</string>
+    <string name="device_apps_body">Declared capabilities, positive enabled-access observations and installer limits.</string>
+    <string name="device_limits">These tools do not prove malware or whole-device safety. App inspection is scoped and starts only when you request it.</string>
+</resources>

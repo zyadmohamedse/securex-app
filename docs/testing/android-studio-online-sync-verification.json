@@ -1,0 +1,144 @@
+{
+  "scope": "Online Android IDE model and artifact verification, all current Android module variants",
+  "metadata_sha256": "f2dc379725a97c1d470045f1e39a7438adffda337d59c5df24505d8add925c7e",
+  "previous_artifacts_preserved": 1717,
+  "reported_javadocs_added": 3,
+  "additional_online_artifacts_added": 61,
+  "total_artifacts": 1781,
+  "origin_reports": [
+    {
+      "path": "docs/testing/dependency-origin-verification.json",
+      "artifacts": 1280,
+      "sha256": "a1de3692a3b757b446d491b616071a025800966763c22e79cddb3a01906d10cf"
+    },
+    {
+      "path": "docs/testing/android-studio-source-verification.json",
+      "artifacts": 92,
+      "sha256": "b61202adbac6a965dc5b52504fdc8d6359a3b390f2f129cd5c11bdfbdc91d858"
+    },
+    {
+      "path": "docs/testing/android-studio-source-verification-followup.json",
+      "artifacts": 282,
+      "sha256": "06cd19e10cf5ea9c6017b9decb9d3d10a4f4bd085a34ad5b2a8e879fa33a1fe6"
+    },
+    {
+      "path": "docs/testing/android-studio-groovy-verification.json",
+      "artifacts": 2,
+      "sha256": "32f071276ef7fa0b848089d2c72dc75b033519df55c63fef24969d9da5b6862f"
+    },
+    {
+      "path": "docs/testing/android-studio-groovy-bom-verification.json",
+      "artifacts": 2,
+      "sha256": "9e9e393ca52c9922110bdda761ef9c4f85c436d856164ff49c79baa2ed71d761"
+    },
+    {
+      "path": "docs/testing/android-studio-groovy-family-verification.json",
+      "artifacts": 31,
+      "sha256": "912bf36b1b7891def1dae08a1ecb83a70a1c67dbc1b9bea6becc4096d99907ab"
+    },
+    {
+      "path": "docs/testing/android-studio-javadoc-verification.json",
+      "artifacts": 28,
+      "sha256": "69309fbb16932c3a0c2b5311ec7cda29e0b95545fde2e2c9db8e29a7f4a353d5"
+    },
+    {
+      "path": "docs/testing/android-studio-javadoc-followup-verification.json",
+      "artifacts": 3,
+      "sha256": "2228974977764b6338c6198d51d772bb852e04a03bb213479fdbfb7501248b84"
+    },
+    {
+      "path": "docs/testing/android-studio-online-artifacts-1.json",
+      "artifacts": 7,
+      "sha256": "69575dc03a6e2332cd3985cde63affd4be1c655aa583e03ebf084e3587d7f37c"
+    },
+    {
+      "path": "docs/testing/android-studio-online-artifacts-2.json",
+      "artifacts": 5,
+      "sha256": "000f5652af936ec425cb75faf96e62458dc9c60c23909e8b1090c3f405d2fe85"
+    },
+    {
+      "path": "docs/testing/android-studio-online-artifacts-3.json",
+      "artifacts": 6,
+      "sha256": "98c767c82aefc0cf1edf220d7c906f761bb1a361448a7eee18f4cf16285b3a2e"
+    },
+    {
+      "path": "docs/testing/android-studio-online-artifacts-4.json",
+      "artifacts": 4,
+      "sha256": "54681e4a0cd99d81d981213b1d34252c8e93a6fb67e90c2114f38ac806598ef1"
+    },
+    {
+      "path": "docs/testing/android-studio-online-artifacts-5.json",
+      "artifacts": 1,
+      "sha256": "5a239dd23877994fa45c294d63cfc015c20cb739e36083adeb21e5e05550fd8b"
+    },
+    {
+      "path": "docs/testing/android-studio-online-artifacts-6.json",
+      "artifacts": 2,
+      "sha256": "cd351e1c4daada8d867346b82b4d0a5573199fba17b53341fd3e74d0a51514a1"
+    },
+    {
+      "path": "docs/testing/android-studio-online-artifacts-7.json",
+      "artifacts": 1,
+      "sha256": "663f07558e8776079a78f7dde82d27fc89910adf0e778763702776467b86a941"
+    },
+    {
+      "path": "docs/testing/android-studio-online-artifacts-8.json",
+      "artifacts": 12,
+      "sha256": "f642d4b2c9edc2ead653506687e1a7b2c332be287921cd04800a7c9c089a8cd3"
+    },
+    {
+      "path": "docs/testing/android-studio-online-artifacts-9.json",
+      "artifacts": 3,
+      "sha256": "db6913b6bc2aa8d537ed3641226890f01190ac9b1247b8517b1a1aab6267831b"
+    },
+    {
+      "path": "docs/testing/android-studio-online-artifacts-10.json",
+      "artifacts": 10,
+      "sha256": "2441156cc530d4882dcfe2b19c2ac3c9f5a567cf11de3bce1c353efe455af20c"
+    },
+    {
+      "path": "docs/testing/android-studio-online-artifacts-11.json",
+      "artifacts": 9,
+      "sha256": "01bb44b32836e04fd619f99df8b1c7105dc3605bbf773dfa5be5ebf24ff332be"
+    },
+    {
+      "path": "docs/testing/android-studio-online-artifacts-12.json",
+      "artifacts": 1,
+      "sha256": "9865ed8a9d5f816676cedbce7c8381edd001e23a702996f1a5f685b4a96ef5bc"
+    }
+  ],
+  "ide_models": {
+    "online": true,
+    "additional_artifacts_requested": true,
+    "module_variant_pairs": 32,
+    "strict_verification": true,
+    "project_memory_defaults": true,
+    "passed": true,
+    "log": "output/ide-all-models-online.log"
+  },
+  "integrity_checker_tests": {
+    "tests": 8,
+    "failures": 0
+  },
+  "limits": "Current online repository responses and installed dependency versions; optional missing documentation may be unavailable. No Android Studio UI completion or device launch claim.",
+  "host_gate": {
+    "Gate": "Focused",
+    "Tasks": [
+      "assembleDebug",
+      "testDebugUnitTest",
+      ":core:domain:test",
+      ":core:model:test",
+      ":core:testing:test",
+      "lintDebug"
+    ],
+    "ExitCode": 0,
+    "StartedUtc": "2026-10-18T20:19:41.1455886+00:00",
+    "FinishedUtc": "2026-10-18T20:20:34.6175800+00:00",
+    "HeapMB": 512,
+    "Offline": true,
+    "WriteLocks": false,
+    "BootstrapVerification": false,
+    "Log": "Focused.log"
+  },
+  "host_gate_limits": "Build, unit-test tasks and lint passed; 884 tasks up-to-date. No fresh execution of cached tests/lint is claimed."
+}

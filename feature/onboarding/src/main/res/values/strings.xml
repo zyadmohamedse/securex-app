@@ -7,16 +7,25 @@
     <string name="welcome_footer">يعمل على جهازك، وبياناتك تبقى معك.</string>
 
     <string name="setup_eyebrow">الخطوة الأولى</string>
-    <string name="setup_title">اختر ما تريد فحصه</string>
-    <string name="setup_subtitle">يمكنك تغيير هذه الخيارات لاحقاً.</string>
-    <string name="setup_checks">الفحوص المتاحة</string>
+    <string name="setup_title">تعرّف على الفحوص</string>
+    <string name="setup_subtitle">اختر فحصاً من التطبيق لاحقاً. لا تُطلب أي أذونات الآن.</string>
+    <string name="setup_checks">الفحوص الحالية والمخطط لها</string>
     <string name="setup_device">حماية الجهاز</string>
-    <string name="setup_device_body">قفل الشاشة والتحديثات. لا تحتاج إذناً.</string>
+    <string name="setup_device_body">راجع القفل الآمن وإعدادات تصحيح الأخطاء، واعرض إصدار أندرويد وعمر التصحيح.</string>
     <string name="setup_network">الشبكة</string>
-    <string name="setup_network_body">قد نطلب إذناً عند فحص الشبكة فقط.</string>
+    <string name="setup_network_body">اقرأ حالة الشبكة المتاحة دون مسح أو طلب الموقع. تبقى المعلومات غير المدعومة غير مُقيّمة.</string>
     <string name="setup_qr">رمز الاستجابة السريعة</string>
     <string name="setup_qr_body">نطلب الكاميرا عند المسح فقط.</string>
     <string name="setup_no_account_title">لا حساب مطلوب</string>
     <string name="setup_no_account_body">الفحوص الأساسية تعمل على جهازك دون اتصال.</string>
     <string name="setup_continue">متابعة إلى الرئيسية</string>
+    <string name="setup_save_failed">تعذر حفظ الإعداد الأولي. أعد المحاولة بالضغط على متابعة.</string>
+    <string name="setup_access_optional">يمكنك إعداد الوصول الآن أو المتابعة والسماح به عند الحاجة.</string>
+    <string name="setup_allow_camera">السماح بالكاميرا لفحص رموز QR</string>
+    <string name="setup_camera_allowed">تم السماح بالكاميرا لفحص رموز QR</string>
+    <string name="setup_camera_reason">اقرأ رموز QR بالكاميرا. يمكنك أيضًا إدخال الرابط يدويًا.</string>
+    <string name="setup_firewall_access">قواعد الوصول إلى الإنترنت</string>
+    <string name="setup_firewall_reason">عند تشغيل حظر التطبيقات لأول مرة، يطلب Android السماح لـ SecureX باستخدام VPN. قد يحل ذلك محل أي VPN نشط.</string>
+    <string name="setup_applock_access">قفل التطبيقات</string>
+    <string name="setup_applock_reason">يطلب قفل التطبيقات إذن تسهيل الاستخدام أثناء إعداده.</string>
 </resources>

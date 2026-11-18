@@ -1,0 +1,99 @@
+<resources>
+    <string name="firewall_save_rules">Save rules</string>
+    <string name="firewall_keep_one_blocked">Keep at least one app selected while blocking is active.</string>
+    <string name="network_back_to_controls">Back to Network controls</string>
+    <string name="network_hub_options">Options</string>
+    <string name="network_hub_blocking">App blocking</string>
+    <string name="network_link_name">Network name</string>
+    <string name="network_link_band">Wi-Fi band</string>
+    <string name="network_link_encryption">Encryption type</string>
+    <string name="network_link_unavailable">Unavailable</string>
+    <string name="network_link_open">Open</string>
+    <string name="network_link_owe">Enhanced Open (OWE)</string>
+    <string name="network_link_wep">WEP</string>
+    <string name="network_link_personal">Personal (PSK)</string>
+    <string name="network_link_enterprise">Enterprise (EAP)</string>
+    <string name="network_link_wpa3">WPA3</string>
+    <string name="firewall_blocked_now">Blocked now</string>
+    <string name="firewall_cancel">Cancel</string>
+    <string name="firewall_title">App internet access</string>
+    <string name="firewall_choose">Only apps you choose</string>
+    <string name="firewall_default_deny">Wi-Fi + mobile data · others blocked while running</string>
+    <string name="firewall_active">Blocking is active</string>
+    <string name="firewall_inactive">Blocking is off</string>
+    <string name="firewall_allowed">Allowed</string>
+    <string name="firewall_blocked">Blocked when started</string>
+    <string name="firewall_other_visible">Visible apps to block</string>
+    <string name="firewall_start">Start blocking</string>
+    <string name="firewall_stop">Stop blocking</string>
+    <string name="firewall_starting">Starting firewall…</string>
+    <string name="firewall_edit_after_stop">Stop blocking to edit allowed apps.</string>
+    <string name="firewall_disclosure">Local VPN, no remote server. Replaces any active VPN. Blocks other covered apps in this Android profile, affecting notifications and updates. Your choices are saved locally to restore blocking after reboot and unlock, while VPN permission remains available. Does not inspect content. Stopping or revoking access restores connectivity. Incompatible with “Block connections without VPN”. Apps sharing an Android identity share exclusions.</string>
+    <string name="firewall_failed">Blocking did not start. Accept the Android request or try again. Blocking is not active until the connection starts.</string>
+    <string name="firewall_search">Search apps</string>
+    <string name="firewall_partial">Visible apps only · other apps covered by the VPN are blocked too.</string>
+    <string name="firewall_more">Show 10 more</string>
+    <string name="firewall_empty">No matching apps</string>
+    <string name="firewall_load_failed">Could not read apps. Try again.</string>
+    <string name="firewall_retry">Try again</string>
+    <string name="firewall_activity">Blocking activity</string>
+    <string name="firewall_packets">Packets discarded</string>
+    <string name="firewall_manage">Manage app internet</string>
+    <string name="firewall_activity_scope">Current session only. Blocked packets are not attacks. Allowed apps bypass this VPN and are not measured. No content or destinations are retained, and these counts do not detect a compromised phone.</string>
+    <string name="network_protection_title">Connection protection</string>
+    <string name="network_protection_off">Blocking off · choose allowed apps</string>
+    <string name="network_protection_on">Blocking on · Wi-Fi + mobile data</string>
+    <string name="network_additional_title">Additional security</string>
+    <string name="network_additional_badge">Do it yourself · optional steps</string>
+    <string name="network_scan_options">Test options</string>
+    <string name="network_scan_options_hint">Router and HTTPS · with your consent</string>
+    <string name="network_action_ssh">Router SSH management</string>
+    <string name="network_action_upnp">Router UPnP discovery</string>
+    <string name="network_action_ssh_found">SSH responded. Encrypted management is not evidence of compromise; review whether it needs to be available.</string>
+    <string name="network_action_upnp_found">UPnP responded. This does not establish a vulnerability; disable it in the router if unnecessary.</string>
+    <string name="network_result_remaining">Test incomplete? Open results to see why and retry.</string>
+    <string name="network_manual_steps">Names vary by router. Manual steps do not contribute to scan results.</string>
+    <string name="network_manual_encryption">1. Open the official router app.
+2. Open Wi-Fi security settings.
+3. Choose WPA3 if supported, or WPA2-AES.
+4. Save and reconnect your devices.</string>
+    <string name="network_manual_update">1. Open the official router app.
+2. Open System, then Firmware update.
+3. Run the official update without disconnecting power.</string>
+    <string name="network_manual_remote">1. Open router administration settings.
+2. Turn off remote management if unused.
+3. Disable unnecessary Telnet, FTP and UPnP services, then save.</string>
+    <string name="network_result_unrequested">Not enabled</string>
+    <string name="network_result_unavailable">Incomplete</string>
+    <string name="network_result_observed">Observed</string>
+    <string name="network_hub_tools">Network tools</string>
+    <string name="network_hub_last">Last checked: %1$s</string>
+    <string name="network_hub_unchecked">Test your connection and router</string>
+    <string name="network_hub_activity_scope">Packets discarded this session</string>
+    <string name="firewall_activity_brief">This session only · blocked packets are not attacks</string>
+    <string name="firewall_count_scope">What is counted?</string>
+    <string name="firewall_choose_blocked">Choose apps to block</string>
+    <string name="firewall_block_selected">Block selected apps</string>
+    <string name="firewall_blocked_count">%1$s blocked</string>
+    <string name="firewall_block_selected_hint">Select at least one app. Other apps keep their connection.</string>
+    <string name="firewall_block_selected_disclosure">SecureX uses a local VPN to block all network access for the selected apps. It may replace another VPN. Other apps use their usual connection.</string>
+    <string name="firewall_block_selected_scope">The list shows apps available for selection.</string>
+    <string name="firewall_activity_observed">The firewall blocked network traffic during this session.</string>
+    <string name="network_dns_setup">Set up Private DNS</string>
+    <string name="network_dns_steps">Open the step-by-step guide before changing your settings.</string>
+    <string name="network_dns_scope">Private DNS helps encrypt DNS lookups. You choose the provider and save the change in Android.</string>
+    <string name="network_dns_step1">Open Settings and search for Private DNS.</string>
+    <string name="network_dns_step2">Select Private DNS provider hostname.</string>
+    <string name="network_dns_step3">Enter your provider’s hostname and tap Save.</string>
+    <string name="network_dns_example_label">Example provider · Google Public DNS</string>
+    <string name="network_dns_copy">Copy example hostname</string>
+    <string name="network_dns_open_settings">Open network settings</string>
+    <string name="network_dns_recovery">If websites stop loading after the change, return to Private DNS and select Automatic.</string>
+    <string name="network_router_services_action">Router review steps</string>
+    <string name="network_router_services_step_1">Open the router settings using its official app or the management address in its manual.</string>
+    <string name="network_router_services_step_2">In service settings, turn off unused Telnet, FTP, or UPnP. Choose HTTPS for management if available.</string>
+    <string name="network_router_services_step_3">Save the changes and rerun the router check. For a router you do not manage, contact its administrator.</string>
+    <string name="firewall_no_blocked">Empty list</string>
+    <string name="network_checkup_missing_readings">Some basic readings are unavailable. Connect to Wi-Fi and scan again.</string>
+    <string name="network_https_review">Connection certificate needs review</string>
+</resources>

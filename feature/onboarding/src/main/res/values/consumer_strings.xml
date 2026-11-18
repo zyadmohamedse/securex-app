@@ -1,0 +1,15 @@
+<resources>
+<string name="consumer_skip">تخطَّ</string>
+<string name="consumer_step">الخطوة %1$d من %2$d</string>
+<string name="consumer_privacy_title">خياراتك. هاتفك.</string>
+<string name="consumer_privacy_body">فحوص محلية محدودة. راجع الإعدادات ووصول التطبيقات التي يمكن رؤيتها.</string>
+<string name="consumer_camera_title">شاهد الوجهة أولاً</string>
+<string name="consumer_camera_body">الكاميرا لقراءة QR حين تختارها. يمكنك لصق الرابط بدلاً منها.</string>
+<string name="consumer_ready_title">ابدأ بفحص واضح</string>
+<string name="consumer_ready_body">الجهاز أو الاتصال أو محتوى تختاره. دون حساب ودون فحص تلقائي.</string>
+<string name="consumer_next">التالي</string>
+<string name="consumer_previous">السابق</string>
+<string name="consumer_context">سنطلب الوصول عند استخدام الميزة فقط.</string>
+<string name="consumer_saving">جارٍ حفظ الاختيار…</string>
+<string name="consumer_save_failed">تعذر حفظ الاختيار. أعد المحاولة.</string>
+</resources>

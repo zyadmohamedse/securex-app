@@ -1,7 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ar">
     <string name="smsscanner_eyebrow">نص مريب</string>
-    <string name="smsscanner_title">افهم الرسالة قبل الرد</string>
+    <string name="smsscanner_title">فحص رسالة</string>
     <string name="smsscanner_subtitle">الصق نص الرسالة أو شاركه مع SecureX.</string>
     <string name="smsscanner_planned">تحليل الرسائل المريبة بالعربية والإنجليزية: كشف الضغط الزمني وطلب البيانات والروابط المضمّنة، دون قراءة صندوق رسائلك.</string>
+    <string name="sms_result">نتيجة الرسالة</string>
+    <string name="sms_input">نص الرسالة</string>
+    <string name="sms_paste">لصق الرسالة</string>
+    <string name="sms_analyze">راجع الرسالة</string>
+    <string name="sms_edit">تعديل الرسالة</string>
+    <string name="sms_clear">مسح النص والنتيجة</string>
+    <string name="sms_clipboard_empty">لا يوجد نص عادي في الحافظة.</string>
+    <string name="sms_empty">أدخل رسالة أولا.</string>
+    <string name="sms_too_long">استخدم 6000 حرف كحد أقصى. لم تحلل الرسالة.</string>
+    <string name="sms_invalid_text">توجد محارف تحكم غير مدعومة. راجع نص الرسالة.</string>
+    <string name="sms_share_invalid">يمكن مشاركة نص عادي فقط بحد أقصى 6000 حرف.</string>
+    <string name="sms_coverage">نموذج الرسائل غير مدمج. قد تخطئ قواعد العبارات المحدودة في فهم النفي أو الاقتباس أو السياق. لم تتحقق هوية المرسل. تظهر فحوص الروابط بشكل منفصل.</string>
+    <string name="sms_privacy">تحليل خاص على الجهاز</string>
+    <string name="sms_privacy_body">لا يقرأ SecureX صندوق الرسائل ولا يحفظ هذا النص أو روابطه. يبقى النص في ذاكرة هذه الشاشة حتى مسحه أو إزالة الشاشة. لا تمسح محتويات الحافظة.</string>
+    <string name="sms_links">الروابط في الرسالة</string>
+    <string name="sms_no_links">لم تستخرج روابط مدعومة. هذا لا يثبت موثوقية الرسالة.</string>
+    <string name="sms_link_invalid">لم يفحص الرابط: عنوان ويب غير صالح أو غير مدعوم.</string>
+    <string name="sms_link_failed">تعذر تحليل الرابط. لا يعد هذا الرابط فحصا ناجحا.</string>
+    <plurals name="sms_links_omitted">
+        <item quantity="zero">لا توجد روابط إضافية غير مفحوصة (الحد: 5 روابط مختلفة).</item>
+        <item quantity="one">لم يفحص رابط إضافي واحد (الحد: 5 روابط مختلفة).</item>
+        <item quantity="two">لم يفحص رابطان إضافيان (الحد: 5 روابط مختلفة).</item>
+        <item quantity="few">لم تفحص %1$d روابط إضافية (الحد: 5 روابط مختلفة).</item>
+        <item quantity="many">لم يفحص %1$d رابطا إضافيا (الحد: 5 روابط مختلفة).</item>
+        <item quantity="other">لم يفحص %1$d رابط إضافي (الحد: 5 روابط مختلفة).</item>
+    </plurals>
+    <string name="sms_detector_failed">تعطل كاشف الرسائل. بقيت الأدلة المحلية وفحوص الروابط المتاحة فقط.</string>
 </resources>

@@ -1,0 +1,80 @@
+{
+  "scope": "New IDE source/Javadoc downloads compared with official HTTPS repository hashes before adding checksums",
+  "previous_metadata_sha256": "176be6e975697b18369030bbb674027f2cdb221b78310a61d096798f31216563",
+  "artifacts": 6,
+  "results": [
+    {
+      "group": "androidx.test",
+      "module": "annotation",
+      "version": "1.0.1",
+      "artifact": "annotation-1.0.1-sources.jar",
+      "expected_sha256": [
+        "2880a29fd9120527ab45afceb611b62c62f5464a655a12801df63e78ed9d50ce"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/test/annotation/1.0.1/annotation-1.0.1-sources.jar",
+      "actual_sha256": "2880a29fd9120527ab45afceb611b62c62f5464a655a12801df63e78ed9d50ce"
+    },
+    {
+      "group": "androidx.test.espresso",
+      "module": "espresso-core",
+      "version": "3.5.0",
+      "artifact": "espresso-core-3.5.0-sources.jar",
+      "expected_sha256": [
+        "f12ec3d9ec4de40cfa901b1d397e4bb30caefe13e9029d44606ec39f2d9b6d9f"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/test/espresso/espresso-core/3.5.0/espresso-core-3.5.0-sources.jar",
+      "actual_sha256": "f12ec3d9ec4de40cfa901b1d397e4bb30caefe13e9029d44606ec39f2d9b6d9f"
+    },
+    {
+      "group": "androidx.test.espresso",
+      "module": "espresso-idling-resource",
+      "version": "3.5.0",
+      "artifact": "espresso-idling-resource-3.5.0-sources.jar",
+      "expected_sha256": [
+        "20e8d17706649666730eb05ce2b148a4295465aec765e4576856a1ab3164dc25"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/test/espresso/espresso-idling-resource/3.5.0/espresso-idling-resource-3.5.0-sources.jar",
+      "actual_sha256": "20e8d17706649666730eb05ce2b148a4295465aec765e4576856a1ab3164dc25"
+    },
+    {
+      "group": "org.hamcrest",
+      "module": "hamcrest-integration",
+      "version": "1.3",
+      "artifact": "hamcrest-integration-1.3-sources.jar",
+      "expected_sha256": [
+        "0827a37533a135bfab9c27e0f4b6d6fb1394856e842ef20a1693d3bfeb061365"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/hamcrest/hamcrest-integration/1.3/hamcrest-integration-1.3-sources.jar",
+      "actual_sha256": "0827a37533a135bfab9c27e0f4b6d6fb1394856e842ef20a1693d3bfeb061365"
+    },
+    {
+      "group": "org.hamcrest",
+      "module": "hamcrest-library",
+      "version": "1.3",
+      "artifact": "hamcrest-library-1.3-sources.jar",
+      "expected_sha256": [
+        "1c0ff84455f539eb3c29a8c430de1f6f6f1ba4b9ab39ca19b195f33203cd539c"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/hamcrest/hamcrest-library/1.3/hamcrest-library-1.3-sources.jar",
+      "actual_sha256": "1c0ff84455f539eb3c29a8c430de1f6f6f1ba4b9ab39ca19b195f33203cd539c"
+    },
+    {
+      "group": "com.squareup",
+      "module": "javawriter",
+      "version": "2.1.1",
+      "artifact": "javawriter-2.1.1-sources.jar",
+      "expected_sha256": [
+        "f57646206c5908c69342022c7b5ccbc15dbf605ce80421da3b96af9f86331e28"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/squareup/javawriter/2.1.1/javawriter-2.1.1-sources.jar",
+      "actual_sha256": "f57646206c5908c69342022c7b5ccbc15dbf605ce80421da3b96af9f86331e28"
+    }
+  ],
+  "failures": 0
+}

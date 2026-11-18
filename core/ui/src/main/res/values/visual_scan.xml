@@ -1,0 +1,28 @@
+<resources>
+    <string name="health_visual_link_working">نراجع الرابط بالقواعد المحلية…</string>
+    <string name="health_visual_message_working">نراجع الرسالة وروابطها…</string>
+    <string name="health_visual_device">الجهاز</string>
+    <string name="health_visual_connection">الاتصال</string>
+    <string name="health_visual_apps">التطبيقات</string>
+    <string name="health_visual_waiting">في الانتظار</string>
+    <string name="health_visual_read_done">انتهت القراءة</string>
+    <string name="health_visual_limited">قراءة محدودة</string>
+    <string name="health_visual_review_short">تحتاج مراجعة</string>
+    <string name="health_visual_working">نفحص الجهاز والاتصال والتطبيقات…</string>
+    <string name="health_visual_loading">نحمّل آخر نتيجة…</string>
+    <string name="health_visual_not_checked">لم تُفحص بعد</string>
+    <string name="health_visual_no_assessment">قراءات بدون تقييم</string>
+    <string name="health_visual_no_findings">لا ملاحظات في الفحص</string>
+    <string name="health_visual_limited_scope">تقييم جزئي · يشمل الفحوص المتاحة فقط</string>
+    <string name="health_visual_checked_scope">في نطاق الفحوص المقيمة فقط</string>
+    <string name="health_visual_details">ما الذي تم تقييمه؟</string>
+    <string name="health_visual_counts">%1$d فحوص مقيمة · %2$d غير مقيمة. هذه أعداد التغطية، وليست عدد الفحوص الناجحة.</string>
+    <plurals name="health_visual_reviews">
+        <item quantity="zero">لا ملاحظات للمراجعة</item>
+        <item quantity="one">ملاحظة تحتاج مراجعة</item>
+        <item quantity="two">ملاحظتان تحتاجان مراجعة</item>
+        <item quantity="few">%d ملاحظات تحتاج مراجعة</item>
+        <item quantity="many">%d ملاحظة تحتاج مراجعة</item>
+        <item quantity="other">%d ملاحظة تحتاج مراجعة</item>
+    </plurals>
+</resources>

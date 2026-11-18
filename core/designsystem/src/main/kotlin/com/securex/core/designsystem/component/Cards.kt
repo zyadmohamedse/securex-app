@@ -3,7 +3,6 @@ package com.securex.core.designsystem.component
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,11 +12,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -29,13 +31,9 @@ import com.securex.core.designsystem.theme.MinTouchTarget
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXSpacing
 import com.securex.core.designsystem.theme.SecureXTheme
-
 /** The gold "lead card": the one current priority on a screen. */
 @Composable
-fun SecureXLeadCard(
-    modifier: Modifier = Modifier,
-    content: @Composable ColumnScope.() -> Unit,
-) {
+fun SecureXLeadCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -43,31 +41,31 @@ fun SecureXLeadCard(
             .background(SecureXTheme.colors.gold)
             .padding(SecureXSpacing.page),
         verticalArrangement = Arrangement.spacedBy(SecureXSpacing.xs),
-        content = content,
+        content = content
     )
 }
 
-/** A white rounded surface that groups rows, separated by thin dividers. */
+private val LocalGroupedRows = staticCompositionLocalOf { false }
+
+/** One enclosing surface; grouped rows do not draw repeated card borders. */
 @Composable
-fun SecureXListGroup(
-    modifier: Modifier = Modifier,
-    content: @Composable ColumnScope.() -> Unit,
-) {
+fun SecureXListGroup(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier = modifier
             .fillMaxWidth()
             .clip(SecureXShapes.card)
             .background(SecureXTheme.colors.paper)
-            .border(1.dp, SecureXTheme.colors.line, SecureXShapes.card),
-        content = content,
-    )
+            .border(1.dp, SecureXTheme.colors.line, SecureXShapes.card)
+    ) {
+        CompositionLocalProvider(LocalGroupedRows provides true) { content() }
+    }
 }
 
 @Composable
 fun SecureXListDivider() {
     HorizontalDivider(
         modifier = Modifier.padding(horizontal = SecureXSpacing.md),
-        color = SecureXTheme.colors.line,
+        color = SecureXTheme.colors.line
     )
 }
 
@@ -81,32 +79,66 @@ fun SecureXNavRow(
     title: String,
     modifier: Modifier = Modifier,
     supporting: String? = null,
-    tone: Tone = Tone.BRAND,
+    tone: Tone = Tone.NEUTRAL,
     onClick: (() -> Unit)? = null,
+    enabled: Boolean = true,
+    leading: (@Composable () -> Unit)? = null
 ) {
     val tones = tone.colors()
+    val frame = if (LocalGroupedRows.current) {
+        Modifier
+    } else {
+        Modifier.clip(SecureXShapes.card).background(SecureXTheme.colors.paper)
+            .border(1.dp, SecureXTheme.colors.line, SecureXShapes.card)
+    }
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = MinTouchTarget)
-            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
+            .heightIn(min = 72.dp)
+            .then(frame)
+            .then(
+                if (onClick !=
+                    null
+                ) {
+                    Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+                } else {
+                    Modifier
+                }
+            )
             .padding(horizontal = SecureXSpacing.md, vertical = SecureXSpacing.sm),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(SecureXSpacing.sm),
+        horizontalArrangement = Arrangement.spacedBy(SecureXSpacing.sm)
     ) {
-        Box(
-            modifier = Modifier
-                .size(36.dp)
-                .clip(SecureXShapes.control)
-                .background(tones.container),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(painterResource(icon), contentDescription = null, tint = tones.accent, modifier = Modifier.size(20.dp))
+        if (leading != null) {
+            leading()
+        } else {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(SecureXShapes.control)
+                    .background(tones.container),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    painterResource(icon),
+                    contentDescription = null,
+                    tint = tones.accent,
+                    modifier = Modifier.size(24.dp)
+                )
+            }
         }
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleSmall, color = SecureXTheme.colors.ink)
+            Text(
+                title,
+                style = MaterialTheme.typography.titleSmall,
+                color = SecureXTheme.colors.ink
+            )
             if (supporting != null) {
-                Text(supporting, style = MaterialTheme.typography.bodySmall, color = SecureXTheme.colors.muted)
+                Text(
+                    supporting,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = SecureXTheme.colors.muted
+                )
             }
         }
         if (onClick != null) {
@@ -114,7 +146,7 @@ fun SecureXNavRow(
                 painterResource(SecureXIcons.ChevronForward),
                 contentDescription = null,
                 tint = SecureXTheme.colors.faint,
-                modifier = Modifier.size(18.dp),
+                modifier = Modifier.size(18.dp)
             )
         }
     }
@@ -127,7 +159,7 @@ fun SecureXNote(
     title: String,
     modifier: Modifier = Modifier,
     body: String? = null,
-    tone: Tone = Tone.INFO,
+    tone: Tone = Tone.INFO
 ) {
     val tones = tone.colors()
     Row(
@@ -136,21 +168,26 @@ fun SecureXNote(
             .clip(SecureXShapes.card)
             .background(tones.container)
             .padding(SecureXSpacing.md),
-        horizontalArrangement = Arrangement.spacedBy(SecureXSpacing.sm),
+        horizontalArrangement = Arrangement.spacedBy(SecureXSpacing.sm)
     ) {
         Box(
             modifier = Modifier
                 .size(32.dp)
                 .clip(SecureXShapes.control)
                 .background(SecureXTheme.colors.paper),
-            contentAlignment = Alignment.Center,
+            contentAlignment = Alignment.Center
         ) {
-            Icon(painterResource(icon), contentDescription = null, tint = tones.accent, modifier = Modifier.size(18.dp))
+            Icon(
+                painterResource(icon),
+                contentDescription = null,
+                tint = tones.accent,
+                modifier = Modifier.size(18.dp)
+            )
         }
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = MaterialTheme.typography.titleSmall, color = SecureXTheme.colors.ink)
+            Text(title, style = MaterialTheme.typography.titleSmall, color = tones.accent)
             if (body != null) {
-                Text(body, style = MaterialTheme.typography.bodySmall, color = SecureXTheme.colors.muted)
+                Text(body, style = MaterialTheme.typography.bodySmall, color = tones.accent)
             }
         }
     }
@@ -163,7 +200,7 @@ fun SecureXSectionTitle(text: String, modifier: Modifier = Modifier) {
         text = text,
         style = MaterialTheme.typography.titleMedium,
         color = SecureXTheme.colors.ink,
-        modifier = modifier.padding(top = SecureXSpacing.md, bottom = SecureXSpacing.xs),
+        modifier = modifier
     )
 }
 
@@ -180,6 +217,7 @@ fun SecureXChoiceCard(
     modifier: Modifier = Modifier,
     supporting: String? = null,
     tone: Tone = Tone.NEUTRAL,
+    enabled: Boolean = true
 ) {
     val colors = SecureXTheme.colors
     val tones = tone.colors()
@@ -191,22 +229,32 @@ fun SecureXChoiceCard(
             .border(
                 width = if (selected) 2.dp else 1.dp,
                 color = if (selected) colors.greenText else colors.line,
-                shape = SecureXShapes.card,
+                shape = SecureXShapes.card
             )
-            .selectable(selected = selected, onClick = onSelect, role = Role.RadioButton)
+            .selectable(
+                selected = selected,
+                enabled = enabled,
+                onClick = onSelect,
+                role = Role.RadioButton
+            )
             .heightIn(min = MinTouchTarget)
             .padding(SecureXSpacing.md),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(SecureXSpacing.sm),
+        horizontalArrangement = Arrangement.spacedBy(SecureXSpacing.sm)
     ) {
         Box(
             modifier = Modifier
                 .size(40.dp)
                 .clip(SecureXShapes.control)
                 .background(tones.container),
-            contentAlignment = Alignment.Center,
+            contentAlignment = Alignment.Center
         ) {
-            Icon(painterResource(icon), contentDescription = null, tint = tones.accent, modifier = Modifier.size(20.dp))
+            Icon(
+                painterResource(icon),
+                contentDescription = null,
+                tint = tones.accent,
+                modifier = Modifier.size(24.dp)
+            )
         }
         Column(modifier = Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleSmall, color = colors.ink)
@@ -219,7 +267,7 @@ fun SecureXChoiceCard(
                 painterResource(SecureXIcons.Check),
                 contentDescription = null,
                 tint = colors.greenText,
-                modifier = Modifier.size(22.dp),
+                modifier = Modifier.size(22.dp)
             )
         }
     }

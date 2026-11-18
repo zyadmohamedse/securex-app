@@ -1,0 +1,6 @@
+<resources>
+    <string name="home_visual_attention">تحتاج مراجعة</string>
+    <string name="home_visual_clear">لا ملاحظات</string>
+    <string name="home_visual_not_checked">غير مقيَّم</string>
+    <string name="home_visual_partial">تقييم جزئي · ضمن ما فُحص</string>
+</resources>

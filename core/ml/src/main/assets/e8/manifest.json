@@ -1,0 +1,10 @@
+{
+  "engine": "url-local-1",
+  "threshold": 0.6996927938100582,
+  "sha256": {
+    "tree.txt": "56c90f55f074e67de73da2b5219e383ee3062bc991469cf20bb6e2d8f8678f6e",
+    "lexical.bin": "3b273baef5b4f0b8e7d97d9e89778d3e0b9e0126aae38b12dd75d300640812d1",
+    "cnn.bin": "4fd8bdaec26c014ba1003585174ca1d9ab229b677f0743ec3fb50343574cdd8b",
+    "suffixes.dat": "a7a4f0d28db423a0b198c0c68fb0f0dd0371aec76e5b77d6c154648e52a9b00d"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "name": "Lock artwork animates, pauses and respects reduced motion",
+      "passed": true
+    },
+    {
+      "name": "Every designed scan mark resolves to an actual SVG",
+      "passed": true
+    },
+    {
+      "name": "Shared icon frames are centered in AR/EN and both themes",
+      "passed": true
+    },
+    {
+      "name": "Lock views take over the screen and recovery has an explicit confirmation chain",
+      "passed": true
+    },
+    {
+      "name": "Readiness report fits desktop and narrow screens and local targets exist",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "httpRequests": []
+}

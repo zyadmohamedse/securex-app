@@ -1,0 +1,8 @@
+<resources>
+    <string name="health_reading">جارٍ القراءة…</string>
+    <string name="health_status_value">%1$s</string>
+    <string name="health_compact_coverage">قُيّم %1$d من %2$d · للمراجعة %3$d</string>
+    <string name="health_progress_checks">اكتملت قراءة %1$d من %2$d · نتائج مؤقتة</string>
+    <string name="health_saving">جارٍ حفظ التقييم…</string>
+    <string name="health_connection_settings">إعدادات الاتصال</string>
+</resources>

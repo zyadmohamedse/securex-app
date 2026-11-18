@@ -1,0 +1,70 @@
+{
+  "scope": "Groovy BOM metadata required by Groovy source resolution, compared with official HTTPS repository hashes",
+  "previous_metadata_sha256": "3de9bc36c21dc65b0b3f1405b2dee7a3fe8e14592f72c90b12d1eb4b32207c6d",
+  "artifacts": 2,
+  "results": [
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-bom",
+      "version": "4.0.33",
+      "artifact": "groovy-bom-4.0.33.module",
+      "expected_sha256": [
+        "a87e4410ce69764f53e10ff399ba4ed8875bc59845b766181e9c82e9ddfc5f75"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-bom/4.0.33/groovy-bom-4.0.33.module",
+      "actual_sha256": "a87e4410ce69764f53e10ff399ba4ed8875bc59845b766181e9c82e9ddfc5f75"
+    },
+    {
+      "group": "org.apache.groovy",
+      "module": "groovy-bom",
+      "version": "4.0.33",
+      "artifact": "groovy-bom-4.0.33.pom",
+      "expected_sha256": [
+        "c30cc3b9184251be043e8b98ec9f6f17c39b0925183e91c7856ea82b18d9f5ce"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-bom/4.0.33/groovy-bom-4.0.33.pom",
+      "actual_sha256": "c30cc3b9184251be043e8b98ec9f6f17c39b0925183e91c7856ea82b18d9f5ce"
+    }
+  ],
+  "metadata_sha256": "ed6047f68a6b982645fb2135e1ef16f8706836c3b1573e672d8f0cab262d8654",
+  "previous_artifacts_preserved": 1656,
+  "failures": 0,
+  "validation": {
+    "strict_gradle": {
+      "directly_requested_artifacts": 345,
+      "includes": "All 28 reported sources, Groovy source JAR and module metadata; Groovy BOM module/POM verified as resolution dependencies",
+      "log": "output/ide-sources-groovy-strict.log",
+      "exit_code": 0
+    },
+    "cross_module_samples": {
+      "artifacts": 31,
+      "scope": "Official-origin SHA-256 comparison; excluded from direct-classifier Gradle fixture"
+    },
+    "integrity_checker_tests": {
+      "tests": 8,
+      "failures": 0
+    },
+    "host_gate": {
+      "Gate": "Focused",
+      "Tasks": [
+        "assembleDebug",
+        "testDebugUnitTest",
+        ":core:domain:test",
+        ":core:model:test",
+        ":core:testing:test",
+        "lintDebug"
+      ],
+      "ExitCode": 0,
+      "StartedUtc": "2026-10-18T17:39:27.0066253+00:00",
+      "FinishedUtc": "2026-10-18T17:40:24.7598748+00:00",
+      "HeapMB": 512,
+      "Offline": true,
+      "WriteLocks": false,
+      "BootstrapVerification": false,
+      "Log": "Focused.log"
+    },
+    "limits": "Host checks passed; 884 tasks up-to-date. No fresh cached-test/lint execution, Android Studio UI sync or device launch claim."
+  }
+}

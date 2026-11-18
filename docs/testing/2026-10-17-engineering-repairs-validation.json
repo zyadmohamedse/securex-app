@@ -1,0 +1,179 @@
+{
+  "record_date": "2026-10-18",
+  "timezone": "Africa/Cairo",
+  "execution_timestamps": "Actual UTC timestamps retained from gate logs; record date follows client context",
+  "scope": "Third-cycle authorized engineering repairs in the existing shared working tree; host only",
+  "gates": {
+    "locks": {
+      "Gate": "LockState",
+      "Tasks": [
+        "resolveLockedClasspaths",
+        ":build-logic:resolveLockedClasspaths"
+      ],
+      "ExitCode": 0,
+      "StartedUtc": "2026-10-16T22:10:58.5712710+00:00",
+      "FinishedUtc": "2026-10-16T22:11:30.5613440+00:00",
+      "HeapMB": 768,
+      "Offline": true,
+      "WriteLocks": false,
+      "BootstrapVerification": false,
+      "Log": "LockState.log",
+      "log_sha256": "e93b6ca19c8697b08ec0f31976194219f79809cedf7477608be8900347399952",
+      "raw_evidence_directory": "output/tmp/engineering-repairs/final-lockstate"
+    },
+    "host": {
+      "Gate": "Host",
+      "Tasks": [
+        "assembleDebug",
+        "testDebugUnitTest",
+        ":core:domain:test",
+        ":core:model:test",
+        ":core:testing:test",
+        ":core:security:test",
+        ":build-logic:convention:test",
+        ":core:domain:jacocoTestReport",
+        "lintDebug",
+        "ktlintCheck"
+      ],
+      "ExitCode": 0,
+      "StartedUtc": "2026-10-16T22:11:30.6171166+00:00",
+      "FinishedUtc": "2026-10-16T22:17:56.8999698+00:00",
+      "HeapMB": 768,
+      "Offline": true,
+      "WriteLocks": false,
+      "BootstrapVerification": false,
+      "Log": "Host.log",
+      "log_sha256": "0084f90dc23e771d63ee43a6b300f8f500fbb8cbeddaf72a4c982fd1eb673555",
+      "raw_evidence_directory": "output/tmp/engineering-repairs/final-host-retry"
+    },
+    "release": {
+      "Gate": "Release",
+      "Tasks": [
+        "assembleRelease"
+      ],
+      "ExitCode": 0,
+      "StartedUtc": "2026-10-18T07:56:36.5701369+00:00",
+      "FinishedUtc": "2026-10-18T08:00:50.8484316+00:00",
+      "HeapMB": 1536,
+      "Offline": true,
+      "WriteLocks": false,
+      "BootstrapVerification": false,
+      "Log": "Release.log",
+      "log_sha256": "a0d56766cbc7bc7a02a229821287ab0802e3498f2b1af69e9dbc373942164980",
+      "raw_evidence_directory": "output/tmp/engineering-repairs/final-release-resumed"
+    },
+    "test_and_benchmark_apks": {
+      "Gate": "DeviceBuild",
+      "Tasks": [
+        ":app:assembleDebugAndroidTest",
+        ":app:assembleBenchmark",
+        ":benchmark:assembleBenchmark"
+      ],
+      "ExitCode": 0,
+      "StartedUtc": "2026-10-18T08:00:50.9309101+00:00",
+      "FinishedUtc": "2026-10-18T08:02:40.0297341+00:00",
+      "HeapMB": 768,
+      "Offline": true,
+      "WriteLocks": false,
+      "BootstrapVerification": false,
+      "Log": "DeviceBuild.log",
+      "log_sha256": "668c39babb002781a62700b43c2a67c0ca7c1e863ec8149ab6bb0626a25fc91f",
+      "raw_evidence_directory": "output/tmp/engineering-repairs/final-devicebuild"
+    }
+  },
+  "tests": {
+    "tests": 238,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "test_suites": 66,
+  "lint": {
+    "reports": 15,
+    "errors": 0,
+    "warnings": 9,
+    "warning_scope": "Nine version-freshness advisories; not suppressed"
+  },
+  "style": {
+    "gate": "ktlintCheck",
+    "baseline_entries": 0
+  },
+  "domain_coverage": {
+    "INSTRUCTION": {
+      "covered": 4168,
+      "missed": 127
+    },
+    "BRANCH": {
+      "covered": 510,
+      "missed": 78
+    },
+    "LINE": {
+      "covered": 663,
+      "missed": 14
+    },
+    "COMPLEXITY": {
+      "covered": 318,
+      "missed": 67
+    },
+    "METHOD": {
+      "covered": 106,
+      "missed": 2
+    },
+    "CLASS": {
+      "covered": 36,
+      "missed": 0
+    }
+  },
+  "python_regressions": {
+    "origin_helper": 8,
+    "release_privacy_helper": 6,
+    "failures": 0
+  },
+  "static_release_privacy": "passed; selected static invariants only",
+  "dependency_integrity": {
+    "strict_builds": true,
+    "artifacts_reviewed": 1280,
+    "official_origin_matches": 1280,
+    "unresolved": 0,
+    "metadata_sha256": "2efbbef6a65a276224b864afb7663b5027b61b49e6e2edeb2bcbe8d874e4bbd7",
+    "lock_files": 23,
+    "bad_checksum_rejected": true
+  },
+  "apk_sha256": {
+    "app/build/outputs/apk/benchmark/app-benchmark.apk": "a97e518cd87899c262db3395937ceb20ccf58955cbb05e1fa945a93aff2a3cb1",
+    "app/build/outputs/apk/debug/app-debug.apk": "987271454326fc815897ce90d5b88c3ebf3a735d01a83ecd038a980af5b56578",
+    "app/build/outputs/apk/release/app-release-unsigned.apk": "9734b0dce9954ce62f360be9418c37382ac748774e6fb240d20ede2b112bae18",
+    "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk": "260d78686dd42fc526a160dade53ccb96bb8184b934fc9e8cc63627f4d11438f",
+    "benchmark/build/outputs/apk/benchmark/benchmark-benchmark.apk": "422447dc1a41aea5f081a717faa72e567cca3df47ddc31b72d19cefc04f49af7"
+  },
+  "source_manifest": "engineering-repairs-source-manifest.json",
+  "source_manifest_files_digest": "386b3a263a9bb9e3572a1117720d72a775c1ecd7ceee815df0a02f2e20cd562b",
+  "ratings": {
+    "rubric": "2026-10-17-engineering-repair-review.md",
+    "overall_weighted": 8.435,
+    "overall_rounded": 8.4,
+    "scalability": 7.5,
+    "other_aspects": "Each exceeds 8; judgment with limits, not a measured percentage"
+  },
+  "finding_status": {
+    "code_repairs": "All identified code repairs implemented",
+    "C3-04": "Partial: device runtime scale evidence pending",
+    "C3-08": "Partial: current-build device, remote CI and delivered acceptance pending"
+  },
+  "pending": [
+    "Current-build device timing, frame and memory measurements",
+    "AR/EN light/dark large-text narrow/landscape and TalkBack acceptance",
+    "OEM/API real permissions/Settings/network transitions and lifecycle acceptance",
+    "Remote CI and configured API 30 emulator execution",
+    "Signed/delivered update, backup/transfer and release acceptance",
+    "Participant study and original planning PDF traceability"
+  ],
+  "failed_attempts": [
+    "Bootstrap native SQLite path too long; short temp root used and real migration passed",
+    "Missing initial locks; generated complete state and strict LockState validated",
+    "Disk exhaustion in APK cache packing; retry passed when space available",
+    "Incomplete up-to-date test classpath lock; explicit resolution gate added",
+    "Interrupted final release has no pass claim; resumed final gate recorded above"
+  ],
+  "limits": "No device/emulator run, model evaluation, universal bug-freedom, signed delivery or release approval is claimed"
+}

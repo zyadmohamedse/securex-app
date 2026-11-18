@@ -14,9 +14,8 @@ import org.junit.runner.Description
  * This JUnit rule replaces it with a test dispatcher that the test controls.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
-class MainDispatcherRule(
-    val testDispatcher: TestDispatcher = StandardTestDispatcher(),
-) : TestWatcher() {
+class MainDispatcherRule(val testDispatcher: TestDispatcher = StandardTestDispatcher()) :
+    TestWatcher() {
     override fun starting(description: Description) = Dispatchers.setMain(testDispatcher)
 
     override fun finished(description: Description) = Dispatchers.resetMain()

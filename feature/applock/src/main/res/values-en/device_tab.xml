@@ -1,0 +1,22 @@
+<resources>
+    <string name="lock_methods_heading">Unlock method</string>
+    <string name="lock_methods_caption">Applies to all locked apps</string>
+    <string name="lock_method_current">Current method</string>
+    <string name="lock_method_change">Change unlock method</string>
+    <string name="lock_filter_all">All</string>
+    <string name="lock_filter_locked">Locked</string>
+    <string name="lock_filter_unlocked">Unlocked</string>
+    <string name="lock_app_locked">Locked</string>
+    <string name="lock_app_unlocked">Unlocked</string>
+    <string name="device_lock_title">App Lock</string>
+    <string name="device_lock_loading">Loading App Lock settings…</string>
+    <string name="device_lock_read_failed">Could not read App Lock settings</string>
+    <string name="device_lock_setup">Set up App Lock to choose apps</string>
+    <string name="device_lock_disconnected">App Lock service disconnected</string>
+    <string name="device_lock_access_off">App Lock service is off in Android</string>
+    <string name="device_lock_choose">Choose apps</string>
+    <plurals name="device_locked_count">
+        <item quantity="one">%d app locked</item>
+        <item quantity="other">%d apps locked</item>
+    </plurals>
+</resources>

@@ -1,0 +1,78 @@
+{
+  "Date": "2026-10-16",
+  "Scope": "Existing device/settings, passive default-network, transient app/permission inspection, shared health presentation/storage and validation gates",
+  "FindingsFixed": 12,
+  "PreFixFailingRegressionCases": 8,
+  "DebugBuild": "passed",
+  "Tests": {
+    "Suites": 57,
+    "Tests": 200.0,
+    "Failures": 0.0,
+    "Errors": 0.0,
+    "Skipped": 0.0,
+    "Limit": "Some unchanged tasks were up-to-date or cached; no coverage percentage is claimed"
+  },
+  "AndroidLint": {
+    "Reports": 15,
+    "Issues": 0
+  },
+  "KotlinStyle": "passed without changing baseline",
+  "ConfigurationCache": {
+    "Stored": "passed",
+    "Reused": "passed",
+    "VerifiedHostSeconds": 31,
+    "ReuseSeconds": 12
+  },
+  "Release": {
+    "Status": "passed",
+    "Shrinking": "R8 executed successfully",
+    "Signed": false,
+    "Duration": "4m 5s",
+    "InvocationHeapMB": 1536,
+    "ApkSha256": "8949b2d51a7b3d2f6ed45041a69f5b25530b21621efe6d2207d1007d259f36be",
+    "DebugApkSha256": "8b81f6de115637550bf671e207699889416414e9fcc624759215646eb092dc28"
+  },
+  "Privacy": {
+    "SelectedStaticInvariants": "passed",
+    "NegativeProbesPassed": 6,
+    "Limit": "Manifest/schema/backup/logging/mapping checks, not device or MASVS certification"
+  },
+  "ApiDoubles": [
+    26,
+    28,
+    31
+  ],
+  "Device": {
+    "Connected": false,
+    "NewDeviceTestsRun": false,
+    "Limit": "ADB server started successfully; no connected device/emulator. Historical results do not validate this build."
+  },
+  "PreservedAttempts": [
+    "Sandbox denied external Gradle cache lock; approved retry used existing cache",
+    "Network test initially used hidden setter; corrected to Robolectric shadow API",
+    "Initial style gate included audit source snapshots; preserved copies renamed with .before suffix",
+    "Initial combined release saturated 768 MB heap; stopped only verified audit daemon and retried separately",
+    "Style gate exposed configuration-cache script capture; repaired and verified storage/reuse"
+  ],
+  "SourceHashManifest": "output/platform-audit-final-source-hashes.csv",
+  "Logs": [
+    "output/platform-audit-baseline.log",
+    "output/platform-audit-reproductions.log",
+    "output/platform-audit-reproductions-extra.log",
+    "output/platform-audit-network-reproduction.log",
+    "output/platform-audit-validation.log",
+    "output/platform-audit-final-host.log",
+    "output/platform-audit-final-host-verified.log",
+    "output/platform-audit-cache-reuse.log",
+    "output/platform-audit-final-release.log",
+    "output/platform-audit-privacy-tests.log",
+    "output/platform-audit-privacy.log"
+  ],
+  "PendingEvidence": [
+    "Real OEM/API/work-profile observations and Settings routing",
+    "Repaired-build Arabic/English, themes, large text, narrow/landscape and TalkBack matrix",
+    "Real network transitions and refresh/delete lifecycle checks",
+    "Repaired-build rotation/process death and permission sessions",
+    "Participant comprehension and release acceptance"
+  ]
+}

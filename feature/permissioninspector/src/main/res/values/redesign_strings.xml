@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inspector_review_count">للمراجعة</string>
+    <string name="inspector_visible_count">تطبيقات ظاهرة</string>
+    <string name="inspector_search">بحث عن تطبيق</string>
+    <string name="inspector_review_filter">للمراجعة</string>
+    <string name="inspector_all_filter">كل التطبيقات</string>
+    <string name="inspector_grant_note">وجود إذن لا يثبت إساءة الاستخدام. راجع الحاجة إلى الميزة.</string>
+    <string name="inspector_no_review">لا تطبيقات تطابق هذا العرض. قد تظل معلومات الوصول غير متاحة.</string>
+    <string name="inspector_review_app">مراجعة الوصول</string>
+    <string name="inspector_guidance">افتح إعدادات التطبيق، ثم الأذونات، واختر الوصول المناسب. قد يؤثر التغيير على الميزة.</string>
+    <string name="inspector_observation_details">المصدر والتفاصيل</string>
+    <string name="inspector_special_section">وصول خاص</string>
+    <string name="inspector_back_list">العودة للقائمة</string>
+    <string name="inspector_enabled_short">وصول مفعّل مرصود: %1$s</string>
+    <string name="inspector_declared_short">قدرات معلنة: %1$s</string>
+    <string name="inspector_step_permissions">1 · افتح الأذونات</string>
+    <string name="inspector_step_cluster">2 · اختر %1$s</string>
+    <string name="inspector_step_choice">3 · اختر أحد خيارات الوصول المتاحة</string>
+    <string name="inspector_change_impact">قد يؤثر تغيير الوصول على ميزات التطبيق. لا يغيّر SecureX الأذونات بنفسه. أعد الفحص للتحقق من الملاحظة.</string>
+    <string name="inspector_purpose_camera">قد تحتاج الصور أو مسح المستندات إلى الكاميرا. راجع ما إذا كنت تستخدم هذه الميزات.</string>
+    <string name="inspector_purpose_microphone">قد تحتاج المكالمات أو التسجيل إلى الميكروفون. راجع ما إذا كنت تستخدم هذه الميزات.</string>
+    <string name="inspector_purpose_location">قد تحتاج الخرائط أو الخدمات القريبة إلى الموقع. راجع الحاجة ومستوى الوصول في أندرويد.</string>
+    <string name="inspector_purpose_contacts">قد تحتاج ميزات اختيار جهات الاتصال أو مزامنتها إلى هذا الوصول. راجع الحاجة.</string>
+    <string name="inspector_purpose_calendar">قد تحتاج ميزات عرض المواعيد أو إضافتها إلى التقويم. راجع الحاجة.</string>
+    <string name="inspector_purpose_messages">قد تحتاج وظيفة مراسلة إلى هذا الوصول. لا يثبت الإذن قراءة الرسائل أو إساءة الاستخدام.</string>
+    <string name="inspector_purpose_phone">قد تحتاج وظيفة اتصال إلى هذا الوصول. راجع ما تحتاجه من التطبيق.</string>
+    <string name="inspector_purpose_media">قد تحتاج مشاركة الصور أو الوسائط إلى هذا الوصول. خيارات الوصول المحدود تختلف حسب أندرويد.</string>
+</resources>

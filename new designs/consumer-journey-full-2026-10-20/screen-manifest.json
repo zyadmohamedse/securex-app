@@ -1,0 +1,725 @@
+{
+  "screens": [
+    {
+      "id": "welcome",
+      "ar": "ابدأ بقرار أوضح",
+      "en": "Welcome",
+      "root": "home",
+      "chapter": 0,
+      "purpose": "A short illustrated welcome introduces a useful job before a report.",
+      "change": "Original character artwork, generous composition and one start action.",
+      "limit": "No promise of antivirus, automatic protection or a proven usability advantage.",
+      "number": 1
+    },
+    {
+      "id": "three-jobs",
+      "ar": "ثلاثة فحوص مفيدة",
+      "en": "Three useful jobs",
+      "root": "home",
+      "chapter": 0,
+      "purpose": "A novice learns what can be done in one glance.",
+      "change": "Three recognizable objects and short verbs replace feature paragraphs.",
+      "limit": "No inbox scan, live web protection or new detection capability.",
+      "number": 2
+    },
+    {
+      "id": "access-intro",
+      "ar": "اختر مَن يصل",
+      "en": "Access introduction",
+      "root": "home",
+      "chapter": 0,
+      "purpose": "Introduce permission review as a choice about access.",
+      "change": "One illustration explains camera, microphone and location together.",
+      "limit": "A grant is not proof of use, necessity or misuse.",
+      "number": 3
+    },
+    {
+      "id": "privacy-intro",
+      "ar": "بياناتك تبقى معك",
+      "en": "Privacy by design",
+      "root": "home",
+      "chapter": 0,
+      "purpose": "Explain data handling visually before any explicit health check.",
+      "change": "Three small data blocks distinguish transient input and optional history.",
+      "limit": "No account, new runtime permission or default history opt-in.",
+      "number": 4
+    },
+    {
+      "id": "startup-loading",
+      "ar": "جارٍ بدء SecureX",
+      "en": "Startup loading",
+      "chapter": 0,
+      "root": "home",
+      "purpose": "Preference loading is visible before routing; no automatic assessment.",
+      "change": "A focused state with a clear next action.",
+      "limit": "Synthetic visual reference; no device operation takes place.",
+      "number": 5
+    },
+    {
+      "id": "startup-error",
+      "ar": "تعذر تحميل خياراتك",
+      "en": "Startup recovery",
+      "chapter": 0,
+      "root": "home",
+      "purpose": "No silent preference reset or inferred storage consent on unreadable data.",
+      "change": "A focused state with a clear next action.",
+      "limit": "Synthetic visual reference; no device operation takes place.",
+      "number": 6
+    },
+    {
+      "id": "home",
+      "ar": "الرئيسية",
+      "en": "Home",
+      "root": "home",
+      "chapter": 1,
+      "purpose": "See device, app privacy, connection and content tools together.",
+      "change": "Integrated scan hub, prominent content tools and compact visual area states; title belongs in the app bar.",
+      "limit": "No score before assessment and no implicit scan.",
+      "number": 7
+    },
+    {
+      "id": "device",
+      "ar": "الجهاز",
+      "en": "Device",
+      "root": "device",
+      "chapter": 1,
+      "purpose": "Give device tasks distinct entry points.",
+      "change": "Protection, permission groups and special access lead to the promised content.",
+      "limit": "Presentation categories do not replace stored health domains.",
+      "number": 8
+    },
+    {
+      "id": "checking",
+      "ar": "جارٍ الفحص",
+      "en": "Explicit check",
+      "root": "device",
+      "chapter": 1,
+      "purpose": "Show actual work state without artificial completion percentages.",
+      "change": "Readable check stages, cancellation and local-save scope.",
+      "limit": "Fixture does not execute checks; a real implementation completes only after save.",
+      "number": 9
+    },
+    {
+      "id": "device-result",
+      "ar": "نتيجة فحص الجهاز",
+      "en": "Device findings",
+      "root": "device",
+      "chapter": 1,
+      "purpose": "Turn a result into one understandable action.",
+      "change": "Lock and debugging review are distinct from unavailable checks and information.",
+      "limit": "No overall safety verdict or invented patch-age threshold.",
+      "number": 10
+    },
+    {
+      "id": "check-save-error",
+      "ar": "تعذر حفظ الملخص",
+      "en": "Check save failed",
+      "chapter": 1,
+      "root": "device",
+      "purpose": "A failed save cannot present a newly successful recorded check.",
+      "change": "A focused state with a clear next action.",
+      "limit": "Synthetic visual reference; no device operation takes place.",
+      "number": 11
+    },
+    {
+      "id": "home-assessed",
+      "ar": "ملخص آخر فحص",
+      "en": "Home after a check",
+      "chapter": 1,
+      "root": "home",
+      "purpose": "See device, app privacy, connection and content tools together.",
+      "change": "Integrated scan hub, prominent content tools and compact visual area states; title belongs in the app bar.",
+      "limit": "Synthetic visual reference; no device operation takes place.",
+      "number": 12
+    },
+    {
+      "id": "device-apps-open",
+      "ar": "معلومات التطبيقات في مكانها",
+      "en": "Application facts expanded",
+      "root": "device",
+      "chapter": 1,
+      "purpose": "Expanded state on the same page, not another navigation destination.",
+      "change": "Information opens in place without adding to the Back stack.",
+      "limit": "Synthetic design state.",
+      "number": 13
+    },
+    {
+      "id": "home-checks-clear",
+      "ar": "الملخص: دون ملاحظات ضمن المقيم",
+      "en": "Overview: assessed checks have no findings",
+      "root": "home",
+      "chapter": 1,
+      "purpose": "A scoped positive device observation, without a whole-phone safety claim.",
+      "change": "Green applies only to the assessed Device checks; partial and on-demand areas retain their own states.",
+      "limit": "Synthetic illustration; no actual assessment or overall-safe verdict.",
+      "number": 14
+    },
+    {
+      "id": "app-lock",
+      "ar": "قفل التطبيقات: الإعداد",
+      "en": "App Lock: setup",
+      "root": "device",
+      "chapter": 1,
+      "purpose": "Proposed App Lock flow for review before Android capability implementation.",
+      "change": "Methods, app choices and recovery stay in one App Lock workspace; authentication views are alternate states.",
+      "limit": "Design preview only. No apps locked, credentials stored, system prompt or privileges requested.",
+      "number": 15
+    },
+    {
+      "id": "app-lock-pattern-setup",
+      "ar": "اختيار النمط",
+      "en": "Choose pattern",
+      "root": "device",
+      "chapter": 1,
+      "purpose": "Proposed App Lock flow for review before Android capability implementation.",
+      "change": "Methods, app choices and recovery stay in one App Lock workspace; authentication views are alternate states.",
+      "limit": "Design preview only. No apps locked, credentials stored, system prompt or privileges requested.",
+      "number": 16
+    },
+    {
+      "id": "app-lock-apps",
+      "ar": "اختيار التطبيقات",
+      "en": "Choose applications",
+      "root": "device",
+      "chapter": 1,
+      "purpose": "Proposed App Lock flow for review before Android capability implementation.",
+      "change": "Methods, app choices and recovery stay in one App Lock workspace; authentication views are alternate states.",
+      "limit": "Design preview only. No apps locked, credentials stored, system prompt or privileges requested.",
+      "number": 17
+    },
+    {
+      "id": "app-lock-capability",
+      "ar": "جاهزية القفل",
+      "en": "Lock capability",
+      "root": "device",
+      "chapter": 1,
+      "purpose": "Proposed App Lock flow for review before Android capability implementation.",
+      "change": "Methods, app choices and recovery stay in one App Lock workspace; authentication views are alternate states.",
+      "limit": "Design preview only. No apps locked, credentials stored, system prompt or privileges requested.",
+      "number": 18
+    },
+    {
+      "id": "app-lock-pin",
+      "ar": "معاينة قفل PIN",
+      "en": "PIN lock preview",
+      "root": "device",
+      "chapter": 1,
+      "purpose": "Proposed App Lock flow for review before Android capability implementation.",
+      "change": "Methods, app choices and recovery stay in one App Lock workspace; authentication views are alternate states.",
+      "limit": "Design preview only. No apps locked, credentials stored, system prompt or privileges requested.",
+      "number": 19
+    },
+    {
+      "id": "app-lock-pattern",
+      "ar": "معاينة قفل النمط",
+      "en": "Pattern lock preview",
+      "root": "device",
+      "chapter": 1,
+      "purpose": "Proposed App Lock flow for review before Android capability implementation.",
+      "change": "Methods, app choices and recovery stay in one App Lock workspace; authentication views are alternate states.",
+      "limit": "Design preview only. No apps locked, credentials stored, system prompt or privileges requested.",
+      "number": 20
+    },
+    {
+      "id": "app-lock-biometric",
+      "ar": "المصادقة بالنظام",
+      "en": "System authentication",
+      "root": "device",
+      "chapter": 1,
+      "purpose": "Proposed App Lock flow for review before Android capability implementation.",
+      "change": "Methods, app choices and recovery stay in one App Lock workspace; authentication views are alternate states.",
+      "limit": "Design preview only. No apps locked, credentials stored, system prompt or privileges requested.",
+      "number": 21
+    },
+    {
+      "id": "app-lock-retry",
+      "ar": "قفل مؤقت بعد المحاولات",
+      "en": "Attempt lockout",
+      "root": "device",
+      "chapter": 1,
+      "purpose": "Proposed App Lock flow for review before Android capability implementation.",
+      "change": "Methods, app choices and recovery stay in one App Lock workspace; authentication views are alternate states.",
+      "limit": "Design preview only. No apps locked, credentials stored, system prompt or privileges requested.",
+      "number": 22
+    },
+    {
+      "id": "app-lock-recovery",
+      "ar": "استعادة الوصول",
+      "en": "Access recovery",
+      "root": "device",
+      "chapter": 1,
+      "purpose": "Proposed App Lock flow for review before Android capability implementation.",
+      "change": "Methods, app choices and recovery stay in one App Lock workspace; authentication views are alternate states.",
+      "limit": "Design preview only. No apps locked, credentials stored, system prompt or privileges requested.",
+      "number": 23
+    },
+    {
+      "id": "app-lock-confirm",
+      "ar": "تأكيد الرمز",
+      "en": "Confirm credential",
+      "root": "device",
+      "chapter": 1,
+      "purpose": "An in-place state of the App Lock workspace.",
+      "change": "Explicit confirmation, local reset, selection and disable states complete the interaction design.",
+      "limit": "Browser fixture only; native enforcement and OS authentication execute only in the Android build.",
+      "number": 24
+    },
+    {
+      "id": "app-lock-mismatch",
+      "ar": "عدم تطابق التأكيد",
+      "en": "Confirmation mismatch",
+      "root": "device",
+      "chapter": 1,
+      "purpose": "An in-place state of the App Lock workspace.",
+      "change": "Explicit confirmation, local reset, selection and disable states complete the interaction design.",
+      "limit": "Browser fixture only; native enforcement and OS authentication execute only in the Android build.",
+      "number": 25
+    },
+    {
+      "id": "app-lock-manage",
+      "ar": "إدارة قفل التطبيقات",
+      "en": "Manage App Lock",
+      "root": "device",
+      "chapter": 1,
+      "purpose": "An in-place state of the App Lock workspace.",
+      "change": "Explicit confirmation, local reset, selection and disable states complete the interaction design.",
+      "limit": "Browser fixture only; native enforcement and OS authentication execute only in the Android build.",
+      "number": 26
+    },
+    {
+      "id": "app-lock-reset-confirm",
+      "ar": "قرار إعادة التعيين",
+      "en": "Reset decision",
+      "root": "device",
+      "chapter": 1,
+      "purpose": "An in-place state of the App Lock workspace.",
+      "change": "Explicit confirmation, local reset, selection and disable states complete the interaction design.",
+      "limit": "Browser fixture only; native enforcement and OS authentication execute only in the Android build.",
+      "number": 27
+    },
+    {
+      "id": "app-lock-reset-system",
+      "ar": "تأكيد هوية الجهاز",
+      "en": "Device credential confirmation",
+      "root": "device",
+      "chapter": 1,
+      "purpose": "An in-place state of the App Lock workspace.",
+      "change": "Explicit confirmation, local reset, selection and disable states complete the interaction design.",
+      "limit": "Browser fixture only; native enforcement and OS authentication execute only in the Android build.",
+      "number": 28
+    },
+    {
+      "id": "app-lock-reset-done",
+      "ar": "بعد إعادة التعيين",
+      "en": "After reset",
+      "root": "device",
+      "chapter": 1,
+      "purpose": "An in-place state of the App Lock workspace.",
+      "change": "Explicit confirmation, local reset, selection and disable states complete the interaction design.",
+      "limit": "Browser fixture only; native enforcement and OS authentication execute only in the Android build.",
+      "number": 29
+    },
+    {
+      "id": "app-lock-disable",
+      "ar": "تعطيل القفل",
+      "en": "Disable App Lock",
+      "root": "device",
+      "chapter": 1,
+      "purpose": "An in-place state of the App Lock workspace.",
+      "change": "Explicit confirmation, local reset, selection and disable states complete the interaction design.",
+      "limit": "Browser fixture only; native enforcement and OS authentication execute only in the Android build.",
+      "number": 30
+    },
+    {
+      "id": "app-lock-unlocked",
+      "ar": "نجاح المصادقة",
+      "en": "Authentication success",
+      "root": "device",
+      "chapter": 1,
+      "purpose": "An in-place state of the App Lock workspace.",
+      "change": "Explicit confirmation, local reset, selection and disable states complete the interaction design.",
+      "limit": "Browser fixture only; native enforcement and OS authentication execute only in the Android build.",
+      "number": 31
+    },
+    {
+      "id": "permissions",
+      "ar": "أذونات التطبيقات",
+      "en": "Permission groups",
+      "root": "device",
+      "chapter": 2,
+      "purpose": "Choose one sensitive-access type before looking at apps.",
+      "change": "Categories expand inline into app lists; Manage remains direct.",
+      "limit": "Synthetic memberships only; category counts cannot be added as unique apps.",
+      "number": 32
+    },
+    {
+      "id": "system-handoff",
+      "ar": "داخل إعدادات Android",
+      "en": "Android app-info handoff",
+      "chapter": 2,
+      "root": "device",
+      "purpose": "Illustrative external boundary: Android app info, then the user chooses Permissions.",
+      "change": "A focused state with a clear next action.",
+      "limit": "Synthetic visual reference; no device operation takes place.",
+      "number": 33
+    },
+    {
+      "id": "permissions-refresh",
+      "ar": "تحديث الوصول في مكانه",
+      "en": "Access refresh in place",
+      "chapter": 2,
+      "root": "device",
+      "purpose": "Activity stays on the access page.",
+      "change": "An inline status replaces a separate loading destination.",
+      "limit": "Synthetic state, no real inspection.",
+      "number": 34
+    },
+    {
+      "id": "permissions-mic-open",
+      "ar": "الميكروفون مفتوح في مكانه",
+      "en": "Microphone expanded in place",
+      "root": "device",
+      "chapter": 2,
+      "purpose": "Expanded state on the same page, not another navigation destination.",
+      "change": "Information opens in place without adding to the Back stack.",
+      "limit": "Synthetic design state.",
+      "number": 35
+    },
+    {
+      "id": "network",
+      "ar": "تفاصيل الاتصال",
+      "en": "Network facts",
+      "root": "network",
+      "chapter": 3,
+      "purpose": "Show each known connection fact once.",
+      "change": "Plain values, a timestamp and a separate missing-data entry.",
+      "limit": "Android validation is reachability; VPN/DNS observations are information.",
+      "number": 36
+    },
+    {
+      "id": "network-check",
+      "ar": "جارٍ قراءة الاتصال",
+      "en": "Network check in progress",
+      "chapter": 3,
+      "root": "network",
+      "purpose": "Visible activity follows the explicit refresh; no percentage or fake safety scan.",
+      "change": "A focused state with a clear next action.",
+      "limit": "Synthetic visual reference; no device operation takes place.",
+      "number": 37
+    },
+    {
+      "id": "network-info-open",
+      "ar": "توضيح الاتصال في مكانه",
+      "en": "Network explanation expanded",
+      "root": "network",
+      "chapter": 3,
+      "purpose": "Expanded state on the same page, not another navigation destination.",
+      "change": "Information opens in place without adding to the Back stack.",
+      "limit": "Synthetic design state.",
+      "number": 38
+    },
+    {
+      "id": "content",
+      "ar": "مساحة فحص المحتوى",
+      "en": "Content workspace",
+      "root": "content",
+      "chapter": 4,
+      "purpose": "Choose the item the user already has.",
+      "change": "Link, QR and Message tabs share one page; progress/results update in place.",
+      "limit": "Selected share/paste only; no automatic inbox or notification inspection.",
+      "number": 39
+    },
+    {
+      "id": "network-offline",
+      "ar": "لا اتصال افتراضي",
+      "en": "No default connection",
+      "chapter": 4,
+      "root": "network",
+      "purpose": "No default connection is missing coverage, with a useful return and refresh action.",
+      "change": "A focused state with a clear next action.",
+      "limit": "Synthetic visual reference; no device operation takes place.",
+      "number": 40
+    },
+    {
+      "id": "network-error",
+      "ar": "تعذرت قراءة الاتصال",
+      "en": "Network read failed",
+      "chapter": 4,
+      "root": "network",
+      "purpose": "A read failure preserves earlier findings and offers a deliberate retry.",
+      "change": "A focused state with a clear next action.",
+      "limit": "Synthetic visual reference; no device operation takes place.",
+      "number": 41
+    },
+    {
+      "id": "content-link-busy",
+      "ar": "الرابط: جارٍ العمل في مكانه",
+      "en": "Link: progress in place",
+      "root": "content",
+      "chapter": 4,
+      "purpose": "An alternate state of the same Content workspace, not a subpage.",
+      "change": "Tool selection, input, progress and result stay together.",
+      "limit": "Synthetic fixture; no scan, clipboard read or OS request.",
+      "number": 42
+    },
+    {
+      "id": "content-link-result",
+      "ar": "الرابط: نتيجة في مكانها",
+      "en": "Link: result in place",
+      "root": "content",
+      "chapter": 4,
+      "purpose": "An alternate state of the same Content workspace, not a subpage.",
+      "change": "Tool selection, input, progress and result stay together.",
+      "limit": "Synthetic fixture; no scan, clipboard read or OS request.",
+      "number": 43
+    },
+    {
+      "id": "content-input-error",
+      "ar": "تصحيح المدخل في مكانه",
+      "en": "Input correction in place",
+      "root": "content",
+      "chapter": 4,
+      "purpose": "An alternate state of the same Content workspace, not a subpage.",
+      "change": "Tool selection, input, progress and result stay together.",
+      "limit": "Synthetic fixture; no scan, clipboard read or OS request.",
+      "number": 44
+    },
+    {
+      "id": "content-message-input",
+      "ar": "الرسائل داخل مساحة المحتوى",
+      "en": "Message in Content workspace",
+      "root": "content",
+      "chapter": 5,
+      "purpose": "An alternate state of the same Content workspace, not a subpage.",
+      "change": "Tool selection, input, progress and result stay together.",
+      "limit": "Synthetic fixture; no scan, clipboard read or OS request.",
+      "number": 45
+    },
+    {
+      "id": "content-message-result",
+      "ar": "نتيجة الرسالة في مكانها",
+      "en": "Message result in place",
+      "root": "content",
+      "chapter": 5,
+      "purpose": "An alternate state of the same Content workspace, not a subpage.",
+      "change": "Tool selection, input, progress and result stay together.",
+      "limit": "Synthetic fixture; no scan, clipboard read or OS request.",
+      "number": 46
+    },
+    {
+      "id": "content-qr-permission",
+      "ar": "QR: إذن في سياق الأداة",
+      "en": "QR: contextual Camera choice",
+      "root": "content",
+      "chapter": 5,
+      "purpose": "An alternate state of the same Content workspace, not a subpage.",
+      "change": "Tool selection, input, progress and result stay together.",
+      "limit": "Synthetic fixture; no scan, clipboard read or OS request.",
+      "number": 47
+    },
+    {
+      "id": "content-qr-request",
+      "ar": "QR: نافذة النظام التوضيحية",
+      "en": "QR: illustrative system request",
+      "root": "content",
+      "chapter": 5,
+      "purpose": "An alternate state of the same Content workspace, not a subpage.",
+      "change": "Tool selection, input, progress and result stay together.",
+      "limit": "Synthetic fixture; no scan, clipboard read or OS request.",
+      "number": 48
+    },
+    {
+      "id": "content-qr-camera",
+      "ar": "QR: الكاميرا في مكانها",
+      "en": "QR: Camera in place",
+      "root": "content",
+      "chapter": 5,
+      "purpose": "An alternate state of the same Content workspace, not a subpage.",
+      "change": "Tool selection, input, progress and result stay together.",
+      "limit": "Synthetic fixture; no scan, clipboard read or OS request.",
+      "number": 49
+    },
+    {
+      "id": "content-qr-destination",
+      "ar": "QR: الوجهة في مكانها",
+      "en": "QR: destination in place",
+      "root": "content",
+      "chapter": 5,
+      "purpose": "An alternate state of the same Content workspace, not a subpage.",
+      "change": "Tool selection, input, progress and result stay together.",
+      "limit": "Synthetic fixture; no scan, clipboard read or OS request.",
+      "number": 50
+    },
+    {
+      "id": "content-qr-denied",
+      "ar": "QR: رفض الإذن في مكانه",
+      "en": "QR: declined permission in place",
+      "root": "content",
+      "chapter": 5,
+      "purpose": "An alternate state of the same Content workspace, not a subpage.",
+      "change": "Tool selection, input, progress and result stay together.",
+      "limit": "Synthetic fixture; no scan, clipboard read or OS request.",
+      "number": 51
+    },
+    {
+      "id": "awareness",
+      "ar": "توقّف لحظة",
+      "en": "Learning scenario",
+      "root": "home",
+      "chapter": 6,
+      "purpose": "Teach a small security decision through a visual example.",
+      "change": "Synthetic delivery-message scenario with two choices.",
+      "limit": "A manually authored exercise, not simulated detector evaluation.",
+      "number": 52
+    },
+    {
+      "id": "awareness-reveal",
+      "ar": "تحقّق من المصدر",
+      "en": "Learning reveal",
+      "root": "home",
+      "chapter": 6,
+      "purpose": "Explain the safe choice with one concrete behavior.",
+      "change": "Highlighted urgency cue and a short official-channel action.",
+      "limit": "No claim that a particular sender or URL was actually malicious.",
+      "number": 53
+    },
+    {
+      "id": "settings",
+      "ar": "الإعدادات والمراجعة",
+      "en": "Settings & review",
+      "root": "settings",
+      "chapter": 7,
+      "purpose": "Make preferences and data controls discoverable.",
+      "change": "Fifth navigation destination merges review actions, direct preferences and data controls.",
+      "limit": "New masthead placement is a concept requiring ADR/design-contract update.",
+      "number": 54
+    },
+    {
+      "id": "delete-confirm",
+      "ar": "حذف ملخصات الجهاز؟",
+      "en": "Health deletion confirmation",
+      "root": "settings",
+      "chapter": 7,
+      "purpose": "Confirm exactly what will be deleted.",
+      "change": "A bounded sheet names health snapshots/events and the preserved URL consent.",
+      "limit": "No actual deletion; app implementation must preserve serialization and atomicity.",
+      "number": 55
+    },
+    {
+      "id": "delete-urls",
+      "ar": "حذف سجل الروابط؟",
+      "en": "Link-history deletion",
+      "chapter": 7,
+      "root": "settings",
+      "purpose": "A separate deletion scope preserves device summaries and consent.",
+      "change": "A focused state with a clear next action.",
+      "limit": "Synthetic visual reference; no device operation takes place.",
+      "number": 56
+    },
+    {
+      "id": "preference-saving",
+      "ar": "جارٍ حفظ الاختيار",
+      "en": "Preference saving",
+      "chapter": 7,
+      "root": "settings",
+      "purpose": "Prevent duplicate writes and navigate only after a successful save.",
+      "change": "A focused state with a clear next action.",
+      "limit": "Synthetic visual reference; no device operation takes place.",
+      "number": 57
+    },
+    {
+      "id": "preference-error",
+      "ar": "لم يُحفظ الاختيار",
+      "en": "Preference save failed",
+      "chapter": 7,
+      "root": "settings",
+      "purpose": "A failed preference write leaves the original choice intact and offers retry.",
+      "change": "A focused state with a clear next action.",
+      "limit": "Synthetic visual reference; no device operation takes place.",
+      "number": 58
+    },
+    {
+      "id": "delete-busy",
+      "ar": "جارٍ الحذف",
+      "en": "Deletion in progress",
+      "chapter": 7,
+      "root": "settings",
+      "purpose": "Confirmed deletion has a busy state; repeated taps are guarded.",
+      "change": "A focused state with a clear next action.",
+      "limit": "Synthetic visual reference; no device operation takes place.",
+      "number": 59
+    },
+    {
+      "id": "delete-error",
+      "ar": "لم يكتمل الحذف",
+      "en": "Deletion failed",
+      "chapter": 7,
+      "root": "settings",
+      "purpose": "Deletion failure keeps scope and retry visible; no false success.",
+      "change": "A focused state with a clear next action.",
+      "limit": "Synthetic visual reference; no device operation takes place.",
+      "number": 60
+    },
+    {
+      "id": "settings-privacy-open",
+      "ar": "الخصوصية مفتوحة داخل الإعدادات",
+      "en": "Privacy expanded in Settings",
+      "root": "settings",
+      "chapter": 7,
+      "purpose": "Expanded state on the same page, not another navigation destination.",
+      "change": "Information opens in place without adding to the Back stack.",
+      "limit": "Synthetic design state.",
+      "number": 61
+    }
+  ],
+  "chapters": [
+    [
+      "Welcome",
+      "البداية",
+      "welcome",
+      "Short introduction and startup recovery."
+    ],
+    [
+      "Overview & device",
+      "نظرة عامة والجهاز",
+      "home",
+      "Overview first; observations, permissions and app facts expand where they belong."
+    ],
+    [
+      "App access",
+      "وصول التطبيقات",
+      "permissions",
+      "Open a category inline, then Manage directly."
+    ],
+    [
+      "Connection",
+      "الاتصال",
+      "network",
+      "Facts, limits and explanations on one page."
+    ],
+    [
+      "Content: links",
+      "المحتوى: الروابط",
+      "content",
+      "One workspace; input, progress, evidence and results are in-place states."
+    ],
+    [
+      "Content: QR & messages",
+      "المحتوى: QR والرسائل",
+      "content-message-input",
+      "QR permission and destination, plus selected-message review, stay on the same surface."
+    ],
+    [
+      "Learn",
+      "تعلّم",
+      "awareness",
+      "A small scenario with an in-place reveal."
+    ],
+    [
+      "Settings & review",
+      "الإعدادات والمراجعة",
+      "settings",
+      "Preferences, review actions and data controls together."
+    ]
+  ]
+}

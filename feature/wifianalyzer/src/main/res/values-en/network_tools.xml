@@ -1,0 +1,12 @@
+<resources>
+    <string name="network_checkup_vpn_scope">A VPN is active, so SecureX can’t read the Wi-Fi encryption. If it’s appropriate to disconnect the VPN, disconnect it and scan again.</string>
+    <string name="network_tools_title">Network tools</string>
+    <string name="network_tools_devices">Visible network devices</string>
+    <string name="network_tools_dns">DNS and network sign-in</string>
+    <string name="network_dns_copied">Hostname copied</string>
+    <string name="network_link_open_explanation">This Wi-Fi connection has no link encryption.</string>
+    <string name="network_link_wep_explanation">WEP is outdated. Switch to a different network if possible.</string>
+    <string name="network_link_owe_explanation">This link is encrypted, but the access point’s identity is unverified.</string>
+    <string name="network_link_generic_explanation">Encryption is reported. The exact version and strength are unavailable.</string>
+    <string name="network_link_wpa3_explanation">Android reports WPA3 encryption for this Wi-Fi connection.</string>
+</resources>

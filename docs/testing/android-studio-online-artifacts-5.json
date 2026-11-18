@@ -1,0 +1,20 @@
+{
+  "scope": "New IDE source/Javadoc downloads compared with official HTTPS repository hashes before adding checksums",
+  "previous_metadata_sha256": "f5defccd728530ced6120e249e5d067157e34d490ccfd0ba9142556bff5f8706",
+  "artifacts": 1,
+  "results": [
+    {
+      "group": "androidx.test",
+      "module": "runner",
+      "version": "1.5.0",
+      "artifact": "runner-1.5.0-javadoc.jar",
+      "expected_sha256": [
+        "3c147962648669cb3ce0746342fa2e48bbadead57338388766537f361d596b68"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/test/runner/1.5.0/runner-1.5.0-javadoc.jar",
+      "actual_sha256": "3c147962648669cb3ce0746342fa2e48bbadead57338388766537f361d596b68"
+    }
+  ],
+  "failures": 0
+}

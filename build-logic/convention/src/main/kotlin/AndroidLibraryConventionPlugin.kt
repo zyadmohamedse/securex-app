@@ -1,5 +1,6 @@
 import com.android.build.api.dsl.LibraryExtension
 import com.securex.buildlogic.SecureXBuildConfig
+import com.securex.buildlogic.installArchitectureGuard
 import com.securex.buildlogic.lib
 import com.securex.buildlogic.libs
 import org.gradle.api.Plugin
@@ -11,6 +12,7 @@ import org.gradle.kotlin.dsl.dependencies
 class AndroidLibraryConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
         pluginManager.apply("com.android.library")
+        installArchitectureGuard()
 
         extensions.configure<LibraryExtension> {
             compileSdk = SecureXBuildConfig.COMPILE_SDK

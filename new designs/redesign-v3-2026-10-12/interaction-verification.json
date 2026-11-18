@@ -1,0 +1,113 @@
+{
+  "scope": "Browser reference interactions only; not actual Android storage/camera/OS behavior",
+  "checks": [
+    {
+      "name": "Paired themes expand the same disclosure",
+      "pass": true
+    },
+    {
+      "name": "Language switch keeps route and disclosure state",
+      "pass": true
+    },
+    {
+      "name": "Theme switch preserves disclosure and route",
+      "pass": true
+    },
+    {
+      "name": "Locale choice keeps focus on selected choice",
+      "pass": true
+    },
+    {
+      "name": "Logo physical-left in Arabic",
+      "pass": true
+    },
+    {
+      "name": "Settings handoff Back returns to origin",
+      "pass": true
+    },
+    {
+      "name": "Consent is one labeled switch row",
+      "pass": true
+    },
+    {
+      "name": "Consent touch target is at least 48 logical units",
+      "pass": true
+    },
+    {
+      "name": "URL summary deletion has separate confirmation",
+      "pass": true
+    },
+    {
+      "name": "Health deletion has separate confirmation",
+      "pass": true
+    },
+    {
+      "name": "Adaptive menu retains current root",
+      "pass": true
+    },
+    {
+      "name": "Adaptive Back returns to owning root",
+      "pass": true
+    },
+    {
+      "name": "ar physical tab order",
+      "pass": true
+    },
+    {
+      "name": "ar root interactive targets at least 48 logical units",
+      "pass": true
+    },
+    {
+      "name": "en physical tab order",
+      "pass": true
+    },
+    {
+      "name": "en root interactive targets at least 48 logical units",
+      "pass": true
+    },
+    {
+      "name": "Home exposes guidance",
+      "pass": true
+    },
+    {
+      "name": "Settings exposes About",
+      "pass": true
+    },
+    {
+      "name": "Document reader opens camera-specific guidance",
+      "pass": true
+    },
+    {
+      "name": "url-input paired input IDs and label targets",
+      "pass": true
+    },
+    {
+      "name": "url-invalid paired input IDs and label targets",
+      "pass": true
+    },
+    {
+      "name": "sms-input paired input IDs and label targets",
+      "pass": true
+    },
+    {
+      "name": "apps paired input IDs and label targets",
+      "pass": true
+    },
+    {
+      "name": "Developer options opens its own explanation",
+      "pass": true
+    },
+    {
+      "name": "Action settings button routes directly to handoff",
+      "pass": true
+    },
+    {
+      "name": "Action explanation remains separately accessible",
+      "pass": true
+    },
+    {
+      "name": "All screen themes/locales have named 48-unit buttons and valid routes",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+<resources>
+    <string name="network_checkup_vpn_scope">اتصال VPN نشط. لا يمكن قراءة تشفير Wi-Fi من خلاله. إذا كان إيقافه مناسبًا، افصله وأعد الفحص.</string>
+    <string name="network_tools_title">أدوات الشبكة</string>
+    <string name="network_tools_devices">الأجهزة الظاهرة على الشبكة</string>
+    <string name="network_tools_dns">تشخيص DNS وتسجيل الدخول</string>
+    <string name="network_dns_copied">تم نسخ اسم المضيف</string>
+    <string name="network_link_open_explanation">اتصال Wi-Fi الحالي غير مشفّر.</string>
+    <string name="network_link_wep_explanation">تشفير WEP قديم. استخدم شبكة أخرى إن أمكن.</string>
+    <string name="network_link_owe_explanation">الاتصال مشفّر، لكن هوية نقطة الوصول غير مؤكدة.</string>
+    <string name="network_link_generic_explanation">أبلغ Android عن وجود تشفير. الإصدار الدقيق وقوة التشفير غير متاحين.</string>
+    <string name="network_link_wpa3_explanation">يبلغ Android عن تشفير WPA3 لهذا الاتصال.</string>
+</resources>

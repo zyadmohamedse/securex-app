@@ -1,0 +1,128 @@
+{
+  "scope": "New IDE source/Javadoc downloads compared with official HTTPS repository hashes before adding checksums",
+  "previous_metadata_sha256": "f93a404fa737a12bc2648159427260597400d95bc235b5d8759a06781a6c2d93",
+  "artifacts": 10,
+  "results": [
+    {
+      "group": "androidx.collection",
+      "module": "collection",
+      "version": "1.0.0",
+      "artifact": "collection-1.0.0-sources.jar",
+      "expected_sha256": [
+        "3dcefe7a84308582986dda5e2cf66fd3bd279f076e3a58c377e6ed66d5233b9d"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/collection/collection/1.0.0/collection-1.0.0-sources.jar",
+      "actual_sha256": "3dcefe7a84308582986dda5e2cf66fd3bd279f076e3a58c377e6ed66d5233b9d"
+    },
+    {
+      "group": "androidx.core",
+      "module": "core",
+      "version": "1.9.0",
+      "artifact": "core-1.9.0-sources.jar",
+      "expected_sha256": [
+        "e17a57b57bdc6c71fb8eb7cbf26e243115cf0b51ac82127494dc878d739e9ddd"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/core/core/1.9.0/core-1.9.0-sources.jar",
+      "actual_sha256": "e17a57b57bdc6c71fb8eb7cbf26e243115cf0b51ac82127494dc878d739e9ddd"
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "module": "kotlin-stdlib-jdk7",
+      "version": "1.8.0",
+      "artifact": "kotlin-stdlib-jdk7-1.8.0-sources.jar",
+      "expected_sha256": [
+        "ea10d3e5e6e695d8a5283cbf116321acae6ba42d0bdd3eda50f7c34a26fa25cb"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk7/1.8.0/kotlin-stdlib-jdk7-1.8.0-sources.jar",
+      "actual_sha256": "ea10d3e5e6e695d8a5283cbf116321acae6ba42d0bdd3eda50f7c34a26fa25cb"
+    },
+    {
+      "group": "org.jetbrains.kotlin",
+      "module": "kotlin-stdlib-jdk8",
+      "version": "1.8.0",
+      "artifact": "kotlin-stdlib-jdk8-1.8.0-sources.jar",
+      "expected_sha256": [
+        "40e9a80f6b953d12389623760d438e69914098d0c4d7053f70f90533ec041259"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/1.8.0/kotlin-stdlib-jdk8-1.8.0-sources.jar",
+      "actual_sha256": "40e9a80f6b953d12389623760d438e69914098d0c4d7053f70f90533ec041259"
+    },
+    {
+      "group": "androidx.lifecycle",
+      "module": "lifecycle-runtime",
+      "version": "2.3.1",
+      "artifact": "lifecycle-runtime-2.3.1-sources.jar",
+      "expected_sha256": [
+        "a1757f478939a9ae47e3a005f5c3ce051e50859d54478e3b931fdb06738269a9"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime/2.3.1/lifecycle-runtime-2.3.1-sources.jar",
+      "actual_sha256": "a1757f478939a9ae47e3a005f5c3ce051e50859d54478e3b931fdb06738269a9"
+    },
+    {
+      "group": "androidx.test",
+      "module": "rules",
+      "version": "1.5.0",
+      "artifact": "rules-1.5.0-sources.jar",
+      "expected_sha256": [
+        "0fe15fa7fa5586b8c90ec3f5281415a22ea0bebbcae0d80881ac183b9db9d438"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/test/rules/1.5.0/rules-1.5.0-sources.jar",
+      "actual_sha256": "0fe15fa7fa5586b8c90ec3f5281415a22ea0bebbcae0d80881ac183b9db9d438"
+    },
+    {
+      "group": "androidx.tracing",
+      "module": "tracing-ktx",
+      "version": "1.1.0",
+      "artifact": "tracing-ktx-1.1.0-sources.jar",
+      "expected_sha256": [
+        "cf07a2971dddd5915763036d8e201d4204e3ce133d02d0f56c1ea8f8910e1fcf"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/tracing/tracing-ktx/1.1.0/tracing-ktx-1.1.0-sources.jar",
+      "actual_sha256": "cf07a2971dddd5915763036d8e201d4204e3ce133d02d0f56c1ea8f8910e1fcf"
+    },
+    {
+      "group": "androidx.tracing",
+      "module": "tracing-perfetto",
+      "version": "1.0.0",
+      "artifact": "tracing-perfetto-1.0.0-sources.jar",
+      "expected_sha256": [
+        "78e1b18438b4f190612bdba68d833096fa8ac0774aec593e9a94c5ccf6bf2a55"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/tracing/tracing-perfetto/1.0.0/tracing-perfetto-1.0.0-sources.jar",
+      "actual_sha256": "78e1b18438b4f190612bdba68d833096fa8ac0774aec593e9a94c5ccf6bf2a55"
+    },
+    {
+      "group": "androidx.tracing",
+      "module": "tracing-perfetto-binary",
+      "version": "1.0.0",
+      "artifact": "tracing-perfetto-binary-1.0.0-sources.jar",
+      "expected_sha256": [
+        "c6deada2fac53b8ea6523dbda77597b128006674616f140f04df23264c6d1aa3"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/tracing/tracing-perfetto-binary/1.0.0/tracing-perfetto-binary-1.0.0-sources.jar",
+      "actual_sha256": "c6deada2fac53b8ea6523dbda77597b128006674616f140f04df23264c6d1aa3"
+    },
+    {
+      "group": "androidx.tracing",
+      "module": "tracing-perfetto-handshake",
+      "version": "1.0.0",
+      "artifact": "tracing-perfetto-handshake-1.0.0-sources.jar",
+      "expected_sha256": [
+        "cc81aab7ffa85c77ee982b24e60be67c3a0ed41f134548fb01854ec445cdce36"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/tracing/tracing-perfetto-handshake/1.0.0/tracing-perfetto-handshake-1.0.0-sources.jar",
+      "actual_sha256": "cc81aab7ffa85c77ee982b24e60be67c3a0ed41f134548fb01854ec445cdce36"
+    }
+  ],
+  "failures": 0
+}

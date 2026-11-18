@@ -1,14 +1,73 @@
 # SecureX
 
-Privacy-first, offline-first Android security-health companion (graduation project).
+**18 November repository snapshot:** current application source, tests, build tooling,
+architecture decisions, learning guides and authored design references are backed up
+in the private application repository. The bundled local E8 URL detector is wired
+through `core:ml`; live Web Risk and the server-backed URL workflow remain pending.
+See [the backup guide](docs/learning/github-backup-update-2026-11-18.md) for scope,
+verification and the separate ML/data backup limitations.
 
-- **Checks links and messages** for phishing on the device.
-- **Explains** device protection, privacy, network and app-trust findings in plain Arabic and English.
-- **No internet permission:** nothing leaves the phone.
+**17 November URL integration:** the [integration record](docs/learning/phase-url-e8-integration.md)
+records the local E8 detector, bundled assets and the focused Galaxy A15 scan-screen
+check. This integration does not establish the deployment recall/FPR target or complete
+Android latency, memory, battery and release acceptance.
+
+**Check an APK** in Content inspects one Android installer locally. It compares
+Signal website downloads with a published signing reference and explains declared
+accessibility and SMS access in readable APKs. See the
+[implementation and validation guide](docs/learning/phase-9-apk-inspection.md).
+
+14 November Network suite: the [implementation guide](docs/learning/phase-9-network-suite.md)
+describes the visible-device finder, Wi-Fi encryption details, DNS diagnostics, and
+the remaining prerequisites for traffic monitoring, speed and public IP.
+
+3 November Network field-test repair: [implementation and checks](docs/learning/phase-9-network-repair-2026-11-03.md).
+Explicit TUN stop replaces the destruction-only stop path. Active per-app edits, private
+saved firewall choices and normal-boot restoration amend ADR-0015. The owner selected a
+top scan action with a compact protection row. Results distinguish confirmed encrypted
+link presence, explicit port rejection, unrequested tests and genuinely incomplete work;
+no whole-network safety verdict or score is inferred.
+
+2 November Network implementation: [ADR-0015](docs/adr/0015-local-app-internet-firewall.md) and [learning/validation](docs/learning/phase-9-network-firewall.md) supersede the earlier no-filtering limitation. The live Network flow adds a user-started local discard VPN, an app allowlist (20 rows then 10 more), transient aggregate blocking activity, and bounded SSH/UPnP gateway checks. Device enforcement, VPN lifecycle and release acceptance are pending.
+
+29 October Network action repair: see [ADR-0014](docs/adr/0014-explicit-network-security-test.md) and [implementation/evidence](docs/learning/phase-9-network-actions.md). This supersedes the 28 October Network UI below. Optional session-only gateway service tests and a fixed Google HTTPS test now require INTERNET permission. Core analysis remains local; no monitoring, traffic filtering or numerical safety score is added. Current validation status is in the linked guide.
+
+28 October Network usability repair: [guide and remaining checks](docs/learning/phase-9-network-usability.md).
+Centered circular scan, concise Wi-Fi conclusions, visible warning actions and optional technical
+details; app display numbers use 0–9 in both languages. Owner-steered additions include a passive
+proxy-presence observation and six manual router-hardening topics. Coverage policy is version 4;
+there are no network probes or numerical risk scores. The new candidate was installed on 28 October,
+with matching APK checksum and a bounded Arabic/light/portrait scan-and-guide check. Full phone and
+usability acceptance remains pending. The 27 October record below describes the preceding version.
+Other page redesigns remain outside this change.
+
+25 October Phase 9 follow-up: [scan/result audit](docs/learning/phase-9-scan-usability-audit.md)
+and [visual scan feedback](docs/learning/phase-9-visual-scan-feedback.md) cover shared cross-tab
+progress/failure, retained findings, explicit saved-overview updates, plain result states and the
+revised Home cards. These are host-verified changes; phone acceptance and human comprehension
+checks remain pending. Network posture remains passive and URL/SMS models remain unavailable.
+
+27 October: the current candidate is installed on the owner's phone and the two postponed targeted
+lock-host/repository tests passed. [Device record](docs/testing/2026-10-27-device-acceptance.md).
+Actual selected-app biometric/rotation and scan-to-dashboard acceptance await owner feedback.
+
+The 22 October [fidelity correction](docs/learning/phase-9-consumer-fidelity-correction.md)
+records gaps found in the first port and fresh HTML/native comparison evidence.
+The 21 October consumer design port applies the approved dashboard, grouped app access,
+Content workspace and inline Settings to native Compose. See
+[the port and validation guide](docs/learning/phase-9-consumer-native-port.md).
+
+Privacy-first Android security-health companion (graduation project). User-initiated server-backed URL phishing detection is planned under [ADR-0016](docs/adr/0016-server-backed-url-phishing-detection.md).
+
+**21 October extension:** Device now includes local PIN/pattern App Lock with optional supported system biometrics, an opt-in Accessibility service, encrypted selected-app configuration and explicit biometric/recovery-code reset. Source/build verification and device/release acceptance are separate; see [the App Lock guide](docs/learning/phase-9-app-lock-extension.md) and [ADR-0013](docs/adr/0013-app-lock-capability-proposal.md). This is additional, bypassable privacy protection, not OS encryption or protection of notifications/recents.
+
+- **Checks URLs** with the bundled local E8 engine. SMS analysis remains limited to the implemented local rules; a real SMS model is not integrated.
+- **Explains** evidence and coverage limits in Arabic and English. Device settings, passive network posture and scoped app observations feed a coverage-first dashboard.
+- **Explicit network access:** optional consented gateway/HTTPS tests and a local app firewall; no user content is uploaded. Scope and local retention are disclosed in Settings → Privacy policy.
 
 | | |
 |---|---|
-| Status | Phase 2 (platform: onboarding, settings, language, dark mode, CI) complete. ML models are integrated later behind detector interfaces. |
+| Status | Phases 1–8 implemented; Phase 9 host hardening and release preparation implemented and checked, with device/release acceptance still open. Verification is recorded in each phase guide. Local E8 URL integration is present; remaining device/release acceptance, a real SMS model, live server/Web Risk integration and participant studies are pending. |
 | Stack | Kotlin · Jetpack Compose · Material 3 · MVVM · Clean Architecture · Hilt · Navigation Compose · Coroutines/Flow |
 | Plan | [docs/ROADMAP.md](docs/ROADMAP.md) |
 | Architecture decisions | [docs/adr/](docs/adr/) |
@@ -22,6 +81,65 @@ Requires Android Studio (bundled JDK) and Android SDK 37.
 ./gradlew assembleDebug        # debug APK → app/build/outputs/apk/debug/
 ./gradlew testDebugUnitTest :core:domain:test
 ./gradlew lintDebug
+./gradlew assembleRelease     # verifies release shrinking; does not publish
 ```
 
 The ML training work lives in a separate repository (`SecureX-ML`).
+
+Development rules: [AGENTS.md](AGENTS.md). Audit and repair records: [docs/audits/](docs/audits/).
+
+Health implementation: [Phase 5 guide](docs/learning/phase-5.md), [Phase 6 guide](docs/learning/phase-6.md).
+Application inspection: [Phase 7 guide](docs/learning/phase-7.md), [visibility decision](docs/adr/0010-scoped-application-inspection.md).
+Health snapshots and the latest 100 coded health changes are local, saved atomically only on explicit refresh
+and separately deletable in Data Controls. Health deletion preserves URL history and its consent.
+No overall security grade, network-attack detection, Wi-Fi scan or location/nearby-device permission is claimed.
+
+The 16 October device/permission/network audit and repairs are explained in the
+[walkthrough guide](docs/learning/platform-scan-audit-and-repairs.md) and
+[finding register](docs/audits/2026-10-16-platform-scan-audit.md). Device acceptance for the
+repaired build remains separate from host validation and earlier phone results.
+
+The deeper [second audit cycle](docs/learning/platform-scan-audit-cycle-2.md) explains five
+additional repairs, cross-layer regressions and the latest verification evidence.
+
+The [third-cycle engineering assessment](docs/audits/2026-10-16-engineering-audit-cycle-3.md)
+rates architecture, scalability, hygiene and technical debt. Its
+[learning guide and ordered repair plan](docs/learning/engineering-audit-cycle-3.md) explain the
+original 7.8/10 engineering judgment. The subsequent [repair review](docs/audits/2026-10-17-engineering-repair-review.md)
+and [repair learning guide](docs/learning/engineering-repairs-cycle-3.md) cover all nine findings,
+updated 8.4/10 overall judgment and explicit pending device/scalability evidence.
+
+Navigation and Actions: [Phase 8 learning guide](docs/learning/phase-8.md) explains every changed code area,
+design choice, migration and test. Home / Device / Network / Content / Actions share labeled navigation,
+with Settings on each primary destination. Overall scoring remains deferred under
+[ADR-0011](docs/adr/0011-security-navigation-and-action-center.md).
+
+The final-reference native UI refinement (14–15 October) is recorded in the
+[implementation guide](docs/learning/phase-9-ui-redesign.md) and
+[offline HTML guide](docs/learning/phase-9-ui-redesign.html). The old screenshot gallery is a
+pre-redesign baseline; device/participant validation must be repeated for the new UI.
+
+Phase 9 host hardening is implemented and checked: [learning guide](docs/learning/phase-9.md),
+[release gates](docs/release/phase-9-gates.md), [device evidence](docs/testing/phase-9-device-record.md).
+It adds real instrumentation, an external benchmark/profile harness, Kotlin style regression checks,
+privacy disclosure and release/signing preparation. Pending device/study/public-policy/signing gates
+are not release acceptance. Phase 10 has not started.
+Phone checks resumed on 11–12 October: seven final real-app tests, camera denial/recovery and real
+URL/SMS process death passed. The UI baseline has 760 local synthetic screenshot/element-bound
+pairs with explicit normal/stress scope. See [device evidence](docs/testing/phase-9-device-record.md),
+[UI findings](docs/audits/2026-10-12-ui-ux-audit.md) and the
+[follow-up learning guide](docs/learning/phase-9-ui-audit.md). The owner completed TalkBack and
+reports it works in the app. Broader accessibility coverage, recorded usability repairs, other
+devices and delivered/store release gates remain open.
+
+23 October installed-device repair: see [Phase 9 feedback repair](docs/learning/phase-9-device-feedback-repair.md). Source and device evidence are separate; pending acceptance checks are listed there.
+
+23 October App Lock follow-up: [latency, app selection and recovery](docs/learning/phase-9-app-lock-latency-recovery.md). Existing credentials migrate after one successful PIN/pattern verification; phone-PIN reset has been removed.
+
+Later 23 October lock-input refinement: [smooth pattern/error/motion feedback](docs/learning/phase-9-lock-input-feedback.md), with installation and physical haptic acceptance pending phone availability.
+
+
+24 October existing Phase 9 repair: owner accepted smoother lock input and service reconnection
+without toggling access. [Rotation continuity](docs/learning/phase-9-lock-rotation.md) and
+[shared default icon contrast](docs/learning/phase-9-default-icon-contrast.md) are computer-verified
+repairs awaiting phone installation/acceptance. No later phase or new biometric scanning mode started.

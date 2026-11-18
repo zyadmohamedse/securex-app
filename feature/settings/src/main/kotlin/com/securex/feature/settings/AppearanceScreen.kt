@@ -18,27 +18,64 @@ import com.securex.core.model.preferences.ThemeMode
 @Composable
 internal fun AppearanceRoute(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    AppearanceScreen(selected = state.themeMode, onSelect = viewModel::setThemeMode, onBack = onBack)
+    AppearanceScreen(
+        selected = state.themeMode,
+        onSelect = viewModel::setThemeMode,
+        onBack = onBack,
+        state = state,
+        onReload = viewModel::reload
+    )
 }
 
 /** Appearance choice (design: appearance.png). The whole app recolors immediately. */
 @Composable
-internal fun AppearanceScreen(selected: ThemeMode, onSelect: (ThemeMode) -> Unit, onBack: () -> Unit) {
+internal fun AppearanceScreen(
+    selected: ThemeMode,
+    onSelect: (ThemeMode) -> Unit,
+    onBack: () -> Unit,
+    state: SettingsUiState = SettingsUiState(loading = false),
+    onReload: () -> Unit = {}
+) {
     SettingsScaffold(
         title = stringResource(R.string.appearance_title),
         eyebrow = stringResource(R.string.appearance_eyebrow),
         subtitle = stringResource(R.string.appearance_subtitle),
-        onBack = onBack,
+        onBack = onBack
     ) {
+        SettingsStatus(state, onReload)
         SecureXSectionTitle(stringResource(R.string.appearance_choose))
-        ThemeOption(ThemeMode.SYSTEM, SecureXIcons.Settings, R.string.appearance_system_body, Tone.POSITIVE, selected, onSelect)
-        ThemeOption(ThemeMode.LIGHT, SecureXIcons.Sun, R.string.appearance_light_body, Tone.CAUTION, selected, onSelect)
-        ThemeOption(ThemeMode.DARK, SecureXIcons.Moon, R.string.appearance_dark_body, Tone.NEUTRAL, selected, onSelect)
+        ThemeOption(
+            ThemeMode.SYSTEM,
+            SecureXIcons.Settings,
+            R.string.appearance_system_body,
+            Tone.NEUTRAL,
+            selected,
+            onSelect,
+            state.canChange
+        )
+        ThemeOption(
+            ThemeMode.LIGHT,
+            SecureXIcons.Sun,
+            R.string.appearance_light_body,
+            Tone.NEUTRAL,
+            selected,
+            onSelect,
+            state.canChange
+        )
+        ThemeOption(
+            ThemeMode.DARK,
+            SecureXIcons.Moon,
+            R.string.appearance_dark_body,
+            Tone.NEUTRAL,
+            selected,
+            onSelect,
+            state.canChange
+        )
         SecureXNote(
             icon = SecureXIcons.Eye,
             title = stringResource(R.string.appearance_accessibility_title),
             body = stringResource(R.string.appearance_accessibility_body),
-            tone = Tone.INFO,
+            tone = Tone.INFO
         )
         SecureXPrimaryButton(stringResource(R.string.settings_back_to_settings), onClick = onBack)
     }
@@ -52,6 +89,7 @@ private fun ThemeOption(
     tone: Tone,
     selected: ThemeMode,
     onSelect: (ThemeMode) -> Unit,
+    enabled: Boolean
 ) {
     SecureXChoiceCard(
         icon = icon,
@@ -60,6 +98,7 @@ private fun ThemeOption(
         selected = mode == selected,
         onSelect = { onSelect(mode) },
         tone = tone,
+        enabled = enabled
     )
 }
 

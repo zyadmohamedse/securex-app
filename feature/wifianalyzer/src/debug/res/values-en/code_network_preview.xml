@@ -1,0 +1,27 @@
+<resources>
+    <string name="code_network_open_title">Wi-Fi has no encryption</string>
+    <string name="code_network_open_action">Choose another connection before entering sensitive information.</string>
+    <string name="code_network_wep_title">Wi-Fi encryption is weak</string>
+    <string name="code_network_encrypted_title">Modern encryption reported</string>
+    <string name="code_network_limited_title">Limited Wi-Fi protection reading</string>
+    <string name="code_network_ready">Check your connection protection</string>
+    <string name="code_network_scope">Wi-Fi encryption, gateway services and HTTPS verification.</string>
+    <string name="code_network_options">Test options</string>
+    <string name="code_network_consent">Router and HTTPS tests require your consent</string>
+    <string name="code_network_real_work">Running the tests</string>
+    <string name="code_network_choose">Choose another connection</string>
+    <string name="code_network_https">HTTPS connection verified</string>
+    <string name="code_network_https_scope">For the tested destination only; other phone traffic is not assessed.</string>
+    <string name="code_network_additional">Additional security</string>
+    <string name="code_network_manual">Do it yourself · Optional steps</string>
+    <string name="code_network_encryption">Strengthen Wi-Fi encryption</string>
+    <string name="code_network_step_one">1  Open the router manufacturer app.</string>
+    <string name="code_network_step_two">2  Open Wi-Fi settings.</string>
+    <string name="code_network_step_three">3  Choose WPA3 when available.</string>
+    <string name="code_network_fallback">Or WPA2-AES if WPA3 is unavailable.</string>
+    <string name="code_network_manual_scope">Steps vary by router. These manual steps do not contribute to scan results.</string>
+    <string name="code_network_home">Home</string>
+    <string name="code_network_device">Device</string>
+    <string name="code_network_content">Content</string>
+    <string name="code_network_settings">Settings</string>
+</resources>

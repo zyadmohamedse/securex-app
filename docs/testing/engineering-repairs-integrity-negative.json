@@ -1,0 +1,6 @@
+{
+  "ProductionMetadataChanged": false,
+  "ExpectedRejection": true,
+  "Fixture": "isolated junit checksum changed to zeros",
+  "ExitCode": 1
+}

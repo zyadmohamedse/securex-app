@@ -1,0 +1,4 @@
+<resources>
+    <string name="device_app_lock">App Lock</string>
+    <string name="device_app_lock_body">PIN or pattern with optional biometrics</string>
+</resources>

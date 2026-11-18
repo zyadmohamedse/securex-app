@@ -1,0 +1,110 @@
+{
+  "date": "2026-10-21",
+  "gates": {
+    "host": {
+      "Gate": "Host",
+      "Tasks": [
+        "assembleDebug",
+        "testDebugUnitTest",
+        ":core:domain:test",
+        ":core:model:test",
+        ":core:testing:test",
+        ":core:security:test",
+        ":build-logic:convention:test",
+        ":core:domain:jacocoTestReport",
+        "lintDebug",
+        "ktlintCheck"
+      ],
+      "ExitCode": 0,
+      "StartedUtc": "2026-10-21T19:32:32.4731859+00:00",
+      "FinishedUtc": "2026-10-21T19:35:38.6935944+00:00",
+      "HeapMB": 768,
+      "Offline": true,
+      "WriteLocks": false,
+      "BootstrapVerification": false,
+      "Log": "Host.log"
+    },
+    "dependencies": {
+      "Gate": "LockState",
+      "Tasks": [
+        "resolveLockedClasspaths",
+        ":build-logic:resolveLockedClasspaths"
+      ],
+      "ExitCode": 0,
+      "StartedUtc": "2026-10-21T19:36:56.3438887+00:00",
+      "FinishedUtc": "2026-10-21T19:37:21.2471470+00:00",
+      "HeapMB": 768,
+      "Offline": true,
+      "WriteLocks": true,
+      "BootstrapVerification": false,
+      "Log": "LockState.log"
+    },
+    "delivery": {
+      "Gate": "Focused",
+      "Tasks": [
+        ":feature:applock:kspDebugKotlin",
+        "--rerun",
+        ":feature:applock:compileDebugKotlin",
+        "--rerun",
+        ":app:kspDebugKotlin",
+        "--rerun",
+        ":app:compileDebugKotlin",
+        "--rerun",
+        "assembleDebug",
+        ":core:data:testDebugUnitTest",
+        ":feature:applock:testDebugUnitTest",
+        ":feature:settings:testDebugUnitTest",
+        ":app:testDebugUnitTest",
+        ":app:lintDebug",
+        ":core:data:lintDebug",
+        ":feature:applock:lintDebug",
+        ":feature:settings:lintDebug",
+        "ktlintCheck",
+        ":app:assembleRelease",
+        "--no-build-cache"
+      ],
+      "ExitCode": 0,
+      "StartedUtc": "2026-10-21T20:19:52.1823764+00:00",
+      "FinishedUtc": "2026-10-21T20:25:39.4593877+00:00",
+      "HeapMB": 1536,
+      "Offline": true,
+      "WriteLocks": false,
+      "BootstrapVerification": false,
+      "Log": "Focused.log"
+    }
+  },
+  "tests": {
+    "tests": 261,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": 71,
+  "browser": {
+    "designs": 61,
+    "variantPNGs": 244,
+    "boards": 92,
+    "themePairs": 122,
+    "themeFailures": 0,
+    "baseFailures": 0,
+    "stressCases": 108,
+    "stressFailures": 0,
+    "interactionChecks": 35,
+    "interactionFailures": 0,
+    "httpRequests": 0,
+    "pageErrors": 0
+  },
+  "apks": {
+    "debug": {
+      "path": "app\\build\\outputs\\apk\\debug\\app-debug.apk",
+      "bytes": 18218173,
+      "sha256": "6d403d90110b001df3b52e57974974796a497f5220fe843ad0e0959fa52a27ac"
+    },
+    "release": {
+      "path": "app\\build\\outputs\\apk\\release\\app-release-unsigned.apk",
+      "bytes": 3332800,
+      "sha256": "b8d2b80f25718d1b9b0c06ee565f60f22cc820ffbf8b23acbff00dc3133f41f4"
+    }
+  },
+  "limits": "Current JVM reports include cached/up-to-date tasks; gate logs distinguish execution. No new device/OEM/biometric enforcement result."
+}

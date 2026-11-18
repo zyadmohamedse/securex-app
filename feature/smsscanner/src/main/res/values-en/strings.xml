@@ -1,7 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="smsscanner_eyebrow">Suspicious text</string>
-    <string name="smsscanner_title">Understand a message before replying</string>
+    <string name="smsscanner_title">Check message</string>
     <string name="smsscanner_subtitle">Paste the message text or share it with SecureX.</string>
     <string name="smsscanner_planned">Analyzes suspicious messages in Arabic and English: urgency, data requests and embedded links, without reading your inbox.</string>
+    <string name="sms_result">Message result</string>
+    <string name="sms_input">Message text</string>
+    <string name="sms_paste">Paste message</string>
+    <string name="sms_analyze">Review message</string>
+    <string name="sms_edit">Edit message</string>
+    <string name="sms_clear">Clear text and result</string>
+    <string name="sms_clipboard_empty">No plain text in the clipboard.</string>
+    <string name="sms_empty">Enter a message first.</string>
+    <string name="sms_too_long">Use at most 6000 characters. The message was not analyzed.</string>
+    <string name="sms_invalid_text">Unsupported control characters. Check the message text.</string>
+    <string name="sms_share_invalid">Only plain text up to 6000 characters can be shared here.</string>
+    <string name="sms_coverage">The SMS model is not integrated. Limited phrase rules can misread negation, quotes or context. Sender identity is not verified. Link checks are shown separately.</string>
+    <string name="sms_privacy">Private, on-device analysis</string>
+    <string name="sms_privacy_body">SecureX does not read your inbox or save this text or its links. Text stays in this screen memory until cleared or the screen is removed. Clipboard contents are not erased.</string>
+    <string name="sms_links">Links in the message</string>
+    <string name="sms_no_links">No supported links were extracted. This does not establish that the message is trustworthy.</string>
+    <string name="sms_link_invalid">Link was not assessed: invalid or unsupported web URL.</string>
+    <string name="sms_link_failed">Link analysis failed. This link is not a passing check.</string>
+    <plurals name="sms_links_omitted">
+        <item quantity="one">%1$d additional link was not assessed (limit: 5 distinct links).</item>
+        <item quantity="other">%1$d additional links were not assessed (limit: 5 distinct links).</item>
+    </plurals>
+    <string name="sms_detector_failed">The SMS detector failed. Only local evidence and available link checks remain.</string>
 </resources>

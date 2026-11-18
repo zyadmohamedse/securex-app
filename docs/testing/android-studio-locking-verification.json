@@ -1,0 +1,81 @@
+{
+  "scope": "Android Studio copied-classpath lock repair; Windows host checks only",
+  "policy_sha256": "e8cb0320987aebdd3f8102baa054fe0b515d7991ce1ed53e368199cf1f81da97",
+  "regression_modes": [
+    {
+      "mode": "cli-strict",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "mode": "ide-v2",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "mode": "ide-v1",
+      "passed": true,
+      "exit_code": 0
+    }
+  ],
+  "real_agp_models": {
+    "passed": true,
+    "requests": [
+      "debug ProjectGraph twice",
+      "debug VariantDependencies"
+    ],
+    "ide_flag": "android.injected.build.model.v2=true",
+    "log": "output/ide-lock-model-check.log"
+  },
+  "host_gate": {
+    "Gate": "Focused",
+    "Tasks": [
+      "assembleDebug",
+      "testDebugUnitTest",
+      ":core:domain:test",
+      ":core:model:test",
+      ":core:testing:test",
+      "lintDebug",
+      "ktlintCheck"
+    ],
+    "ExitCode": 1,
+    "StartedUtc": "2026-10-18T17:53:28.2810947+00:00",
+    "FinishedUtc": "2026-10-18T17:54:24.5236898+00:00",
+    "HeapMB": 512,
+    "Offline": true,
+    "WriteLocks": false,
+    "BootstrapVerification": false,
+    "Log": "Focused.log"
+  },
+  "host_gate_limits": "Only ktlintCheck failed; build/unit-test/lint tasks passed, mostly cached. Wrapped build-script line then reran style successfully.",
+  "style_retry": {
+    "Gate": "Focused",
+    "Tasks": [
+      "ktlintCheck"
+    ],
+    "ExitCode": 0,
+    "StartedUtc": "2026-10-18T17:54:34.3065813+00:00",
+    "FinishedUtc": "2026-10-18T17:55:10.1187583+00:00",
+    "HeapMB": 512,
+    "Offline": true,
+    "WriteLocks": false,
+    "BootstrapVerification": false,
+    "Log": "Focused.log"
+  },
+  "strict_lock_completeness": {
+    "Gate": "LockState",
+    "Tasks": [
+      "resolveLockedClasspaths",
+      ":build-logic:resolveLockedClasspaths"
+    ],
+    "ExitCode": 0,
+    "StartedUtc": "2026-10-18T17:55:21.2437550+00:00",
+    "FinishedUtc": "2026-10-18T17:55:44.1609751+00:00",
+    "HeapMB": 512,
+    "Offline": true,
+    "WriteLocks": false,
+    "BootstrapVerification": false,
+    "Log": "LockState.log"
+  },
+  "limits": "No Android Studio UI completion, device launch, Linux regression execution or freshly rerun cached-test/lint claim."
+}

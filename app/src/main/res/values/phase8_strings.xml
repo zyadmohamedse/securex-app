@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_device">الجهاز</string>
+    <string name="nav_network">الشبكة</string>
+    <string name="nav_content">المحتوى</string>
+    <string name="nav_actions">الإجراءات</string>
+    <string name="nav_settings">الإعدادات</string>
+</resources>

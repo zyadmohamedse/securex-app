@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-11",
+  "device": "Samsung SM-A155F",
+  "android": "14 / API 34",
+  "language": "Arabic",
+  "target": "nondebuggable nonminified benchmark APK, debug test certificate",
+  "compilation": "None",
+  "startupSamples": 5,
+  "navigationIterations": 5,
+  "startupResult": "passed",
+  "navigationResult": "passed",
+  "aggregates": {
+    "time_to_initial_display_millis_median": 1070.999692,
+    "time_to_initial_display_millis_min": 1054.779769,
+    "time_to_initial_display_millis_stddev": 27.836200357387476,
+    "frame_count_median": 70.0,
+    "frame_count_min": 64.0,
+    "frame_count_stddev": 4.324349662087931,
+    "frame_duration_cpu_millis_p50": 9.329423,
+    "frame_duration_cpu_millis_p90": 17.8418845,
+    "frame_duration_cpu_millis_p95": 24.39861525,
+    "frame_duration_cpu_millis_p99": 52.40604560000002,
+    "frame_overrun_millis_p50": -2.843358,
+    "frame_overrun_millis_p90": 7.6362315,
+    "frame_overrun_millis_p95": 15.994581,
+    "frame_overrun_millis_p99": 42.466564000000055
+  },
+  "limits": "Single device; benchmark target is not shrunk delivered release. No profile gain comparison. Thermal/battery/background conditions not controlled; host release build running concurrently. Upper-percentile positive frame overruns remain a finding."
+}

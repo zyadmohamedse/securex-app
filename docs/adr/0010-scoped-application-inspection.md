@@ -1,0 +1,113 @@
+# ADR-0010 — Scoped application inspection without a stored inventory
+
+**21 October 2026 amendment:** [ADR-0013](0013-app-lock-capability-proposal.md) authorizes a separate opt-in App Lock capability: bounded encrypted selected-package choices and transient foreground package events. The inspection feature itself still persists no inventory and keeps all requested/granted/declaration/observation distinctions below.
+
+Date: 2026-10-08. Phase 7. This deliberately limits the original roadmap scope.
+
+Phase 9 UI refinement, 15 October: an optional bounded OS display label accompanies the transient
+package identity for readable cards/search. It is never stored in health/history/navigation/logs.
+Review-only filtering projects grants, reported enabled access and declarations; it is not a threat
+or unnecessary-permission classifier. Individual cluster guidance describes possible feature uses,
+then links to the selected app Settings with fallback steps. No new visibility or privileges.
+
+## Decision
+
+Declare only a MAIN/LAUNCHER intent in `<queries>`, in the platform adapter module.
+Inspect visible launchable packages, including system launchers where returned, in the current
+profile. Do not request QUERY_ALL_PACKAGES. Broad visibility is sensitive and Play eligibility
+requires a separate justification and release review; describing SecureX as a security app alone
+does not establish approval. This release makes no whole-device inventory or malware claims.
+
+Read metadata on Dispatchers.IO, at most 200 distinct packages, in stable package-name order.
+Check cancellation between reads. Missing/uninstalled/denied packages mark the report partial;
+top-level failures fail the inspection and allow retry. Android may filter packages without an
+error, so every report is explicitly scoped even when all returned packages were readable.
+The platform query itself returns a system-allocated list; the application bounds subsequent
+metadata work and presentation, not that system allocation. Binder reads cannot be forcibly
+cancelled mid-call; coroutine timeout bounds cooperative work only.
+
+## Meaning of observations
+
+- Permission clusters use an explicit allowlist and REQUESTED_PERMISSION_GRANTED bits. Requested
+  but ungranted permissions are excluded. A grant is not evidence of use or misuse; permission
+  flags cannot describe all one-time, approximate, selected-media, AppOps and foreground scopes.
+- Accessibility and notification-listener services, device-admin receivers, overlay permission
+  and installation permission are **declared capabilities** only. They do not establish enabled
+  special access. Separately read positive enabled-service observations from AccessibilityManager,
+  active administrators from DevicePolicyManager, and reported listener packages from a fresh read
+  of the secure-setting backend used by AndroidX (see the 16 October amendment below).
+  Intersect these transient results with inspected launcher
+  packages; never display or persist an extra inventory from these APIs. Missing/denied/unsupported
+  observations do not establish disabled access. APIs may filter or restrict observations;
+  reported state is not a whole-device guarantee. Public overlay/install checks apply to the caller;
+  SecureX does not create another application's context or infer other apps' grants from these APIs.
+  All five categories
+  have manual Settings actions. Device administrators uses the public security Settings landing
+  page rather than an undocumented intent. OEMs may lack an action; show a recoverable fallback message.
+- API 30+ installingPackageName is shown as reported metadata, not provider trust. Missing,
+  invisible, removed or unsupported installer metadata is unknown. No store allowlist or score.
+- Android firstInstallTime is shown as a timestamp, without an invented recency cutoff.
+  A successful session-to-session comparison detects newly **visible** packages only. It does
+  not prove installation: visibility, profiles and enabled launcher components can change.
+  No baseline survives process death or screen closure. No background monitoring, receiver,
+  WorkManager dependency or notification is justified for this explicit foreground workflow.
+
+## Storage and health
+
+Detailed reports/package IDs/installer IDs/timestamps stay in the destination ViewModel's memory,
+never SavedStateHandle, Room, DataStore, logs or analytics. Opening the screen does not scan.
+Its explicit inspection does not save health. The separate existing explicit health refresh
+performs its own read and saves only aggregate counts and coded findings: permission-grant
+review in Privacy, declared/reported-enabled capability review in Application Trust, installer count informational.
+Zero observations never pass because visibility is partial. Positive review counts do not imply
+compromise. Previous findings survive an unknown/empty observation rather than silently resolving.
+The health detail explains these limits; it offers generic system Settings, not a stored app target.
+
+Policy becomes health-coverage-3. Old snapshots retain their recorded policy/time; new missing
+checks are unassessed. Room tables/schema do not change; no destructive migration. Refresh/delete
+serialization and URL consent remain intact. No new sensitive/runtime permission or INTERNET.
+
+## Release gates and primary references
+
+- [Android package visibility](https://developer.android.com/training/package-visibility)
+- [Scoped queries](https://developer.android.com/training/package-visibility/declaring)
+- [Play broad visibility policy](https://support.google.com/googleplay/android-developer/answer/10158779)
+- [PackageManager permission flags and caller-only installation check](https://developer.android.com/reference/android/content/pm/PackageManager)
+- [InstallSourceInfo](https://developer.android.com/reference/android/content/pm/InstallSourceInfo)
+- [Settings and caller-only overlay check](https://developer.android.com/reference/android/provider/Settings)
+- [Enabled accessibility services](https://developer.android.com/reference/android/view/accessibility/AccessibilityManager)
+- [Active administrators](https://developer.android.com/reference/android/app/admin/DevicePolicyManager)
+- [AndroidX enabled listener packages](https://developer.android.com/reference/androidx/core/app/NotificationManagerCompat)
+
+Before release, verify actual package filtering, installer behavior and Settings routing on API
+26/28, 30 and 31+ devices, including OEMs and a work profile. Play/privacy review must describe
+scoped visibility accurately. Comprehensive enabled-special-access detection and durable new-install
+monitoring remain explicitly deferred capabilities, not completed security checks.
+
+## Second audit amendment — 16 October 2026
+
+The installed AndroidX Core 1.19.1 helper caches listener packages process-wide and retains
+that older set when the secure setting becomes null. A regression reproduced a stale positive
+observation after the current setting was removed. This also retained an inventory beyond
+the explicit destination session. The owner authorized a deeper repair audit; this implementation
+adjustment was disclosed before coding and preserves the existing capability/privacy boundary.
+
+Read the same `enabled_notification_listeners` secure-setting backend afresh on each explicit
+inspection. Parse component names transiently and intersect package observations with the same
+bounded launcher report. The key is an AndroidX compatibility detail, not a guaranteed SDK
+capability. Missing, denied, unsupported or malformed data produces no positive observation;
+it never establishes disabled access. SecureX keeps no parsed process-wide package cache and
+does not persist the raw setting; this does not make a claim about Android's internal caches.
+
+The public framework `NotificationManager.isNotificationListenerAccessGranted` is caller-only
+and must not be used to certify another app's state. No reflection, another-app Context, extra
+permission, broader visibility or background observation is introduced. Manual notification
+Settings review remains available. Real OEM/profile behavior still needs device validation.
+See the second-cycle learning guide and regression `SecondCyclePlatformFaultTest`.
+
+Public API constraint:
+[NotificationManager](https://developer.android.com/reference/android/app/NotificationManager#isNotificationListenerAccessGranted(android.content.ComponentName)).
+
+## Session continuity repair — 23 October 2026
+
+The permission UI may share its explicitly refreshed, bounded report in process memory across Device and app-access routes. Process death discards it. The platform inspector and health provider still perform fresh reads on explicit refresh; this is presentation session reuse, not a durable inventory or background cache. Show partial scope and direct users to refresh after changing permissions. Do not serialize identities into navigation or disk storage.

@@ -1,0 +1,116 @@
+{
+  "scope": "New IDE source/Javadoc downloads compared with official HTTPS repository hashes before adding checksums",
+  "previous_metadata_sha256": "fe4ed7051d84a48a27363c1c77b700ac87565f1ec8bf0c6beae317fa49f5b8e6",
+  "artifacts": 9,
+  "results": [
+    {
+      "group": "androidx.lifecycle",
+      "module": "lifecycle-common-jvm",
+      "version": "2.10.0",
+      "artifact": "lifecycle-common-jvm-2.10.0-sources.jar",
+      "expected_sha256": [
+        "7f3dd285e49950c7b4e8b493ce397ba08d672455577143509d5218f314b3dc62"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-common-jvm/2.10.0/lifecycle-common-jvm-2.10.0-sources.jar",
+      "actual_sha256": "7f3dd285e49950c7b4e8b493ce397ba08d672455577143509d5218f314b3dc62"
+    },
+    {
+      "group": "androidx.lifecycle",
+      "module": "lifecycle-livedata-core",
+      "version": "2.10.0",
+      "artifact": "lifecycle-livedata-core-2.10.0-sources.jar",
+      "expected_sha256": [
+        "2a7e7f5ac6c3716d214cbeb2b6459c3d9de74e4fa169f99c198210626c701cba"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-livedata-core/2.10.0/lifecycle-livedata-core-2.10.0-sources.jar",
+      "actual_sha256": "2a7e7f5ac6c3716d214cbeb2b6459c3d9de74e4fa169f99c198210626c701cba"
+    },
+    {
+      "group": "androidx.lifecycle",
+      "module": "lifecycle-livedata-core-ktx",
+      "version": "2.10.0",
+      "artifact": "lifecycle-livedata-core-ktx-2.10.0-sources.jar",
+      "expected_sha256": [
+        "20e0447343b348bc66275a8601ee4fc95bd83624620155e6ac7b2f80fe0aeafd"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-livedata-core-ktx/2.10.0/lifecycle-livedata-core-ktx-2.10.0-sources.jar",
+      "actual_sha256": "20e0447343b348bc66275a8601ee4fc95bd83624620155e6ac7b2f80fe0aeafd"
+    },
+    {
+      "group": "androidx.lifecycle",
+      "module": "lifecycle-runtime-android",
+      "version": "2.10.0",
+      "artifact": "lifecycle-runtime-android-2.10.0-sources.jar",
+      "expected_sha256": [
+        "d231316b84e92d179c4fc2bce85b560fe00f32b36bd4b5bde901a6ded60ca7b5"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-android/2.10.0/lifecycle-runtime-android-2.10.0-sources.jar",
+      "actual_sha256": "d231316b84e92d179c4fc2bce85b560fe00f32b36bd4b5bde901a6ded60ca7b5"
+    },
+    {
+      "group": "androidx.lifecycle",
+      "module": "lifecycle-viewmodel-android",
+      "version": "2.10.0",
+      "artifact": "lifecycle-viewmodel-android-2.10.0-sources.jar",
+      "expected_sha256": [
+        "7a544326f5a98a7091e33a4d0b78ab54db56feb1bfdac88382423200d4ada3c9"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-android/2.10.0/lifecycle-viewmodel-android-2.10.0-sources.jar",
+      "actual_sha256": "7a544326f5a98a7091e33a4d0b78ab54db56feb1bfdac88382423200d4ada3c9"
+    },
+    {
+      "group": "androidx.lifecycle",
+      "module": "lifecycle-viewmodel-savedstate-android",
+      "version": "2.10.0",
+      "artifact": "lifecycle-viewmodel-savedstate-2.10.0-samples-sources.jar",
+      "expected_sha256": [
+        "db875f4851cbc4a6c89085aa0acc8b9517c9df7ad2c987da1c9111c2121247bb"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-savedstate-android/2.10.0/lifecycle-viewmodel-savedstate-android-2.10.0-samples-sources.jar",
+      "actual_sha256": "db875f4851cbc4a6c89085aa0acc8b9517c9df7ad2c987da1c9111c2121247bb"
+    },
+    {
+      "group": "androidx.lifecycle",
+      "module": "lifecycle-viewmodel-savedstate-android",
+      "version": "2.10.0",
+      "artifact": "lifecycle-viewmodel-savedstate-android-2.10.0-sources.jar",
+      "expected_sha256": [
+        "87ceec2affc9837225454b3db5abc4f3ed71db354edaccae12648823e88e6e29"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-savedstate-android/2.10.0/lifecycle-viewmodel-savedstate-android-2.10.0-sources.jar",
+      "actual_sha256": "87ceec2affc9837225454b3db5abc4f3ed71db354edaccae12648823e88e6e29"
+    },
+    {
+      "group": "androidx.savedstate",
+      "module": "savedstate-android",
+      "version": "1.4.0",
+      "artifact": "savedstate-1.4.0-samples-sources.jar",
+      "expected_sha256": [
+        "55d183dec7a7b59cfc754f1fde95262298a33ae1abc9a2554d7640ee1360ee1e"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate-android/1.4.0/savedstate-android-1.4.0-samples-sources.jar",
+      "actual_sha256": "55d183dec7a7b59cfc754f1fde95262298a33ae1abc9a2554d7640ee1360ee1e"
+    },
+    {
+      "group": "androidx.savedstate",
+      "module": "savedstate-android",
+      "version": "1.4.0",
+      "artifact": "savedstate-android-1.4.0-sources.jar",
+      "expected_sha256": [
+        "ab5ddfcea3cf8507428183cac36144629aa9a5cd8631afdfbb762e844c8785d9"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate-android/1.4.0/savedstate-android-1.4.0-sources.jar",
+      "actual_sha256": "ab5ddfcea3cf8507428183cac36144629aa9a5cd8631afdfbb762e844c8785d9"
+    }
+  ],
+  "failures": 0
+}

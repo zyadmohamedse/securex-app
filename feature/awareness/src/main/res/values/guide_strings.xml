@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="awareness_local">دليل مضمّن يعمل دون اتصال. تشرح النصائح حدود الأدوات الحالية؛ ليست موجز أخبار مباشر.</string>
+    <string name="awareness_link_title">اقرأ اسم مضيف الوجهة</string>
+    <string name="awareness_link_body">وجود اسم مألوف في المسار أو قبل @ لا يحدّد الوجهة. راجع المضيف المعروض والأسباب. النتيجة غير المؤكدة تحتاج إلى تحقّق قبل الفتح.</string>
+    <string name="awareness_message_title">تأنّ قبل الاستجابة للرسائل العاجلة</string>
+    <string name="awareness_message_body">تحقّق عبر قناة معروفة قبل مشاركة رمز أو دفع مال. يفحص SecureX النص الذي تلصقه أو تشاركه؛ لا يقرأ صندوق الرسائل، وقد تفوت القواعد المحلية بعض التهديدات.</string>
+    <string name="awareness_health_title">التغطية جزء من النتيجة</string>
+    <string name="awareness_health_body">الفحوص غير المُقيّمة ليست فحوصاً ناجحة. فتح الإعدادات لا يزيل المؤشر؛ اطلب تقييماً يؤكّد الحالة بعد مراجعة الإعدادات.</string>
+    <string name="awareness_apps_title">الإذن ليس دليلاً على إساءة الاستخدام</string>
+    <string name="awareness_apps_body">راجع حاجة التطبيقات الظاهرة إلى الأذونات الملحوظة. القدرة المعلنة لا تعني وصولاً مفعّلاً. غياب الملاحظات وبيانات المثبّت لا يثبت الثقة.</string>
+    <string name="awareness_network_title">لملاحظة الشبكة حدود</string>
+    <string name="awareness_network_body">معلومات التشفير وVPN وDNS الخاص لا تثبت هوية الشبكة أو حماية كل تطبيق. قد تخص المؤشرات السابقة شبكة أخرى؛ حدّث التقييم بنفسك.</string>
+</resources>

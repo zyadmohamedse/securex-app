@@ -1,0 +1,17 @@
+[
+  {
+    "file": "Almarai-Regular.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/almarai/Almarai-Regular.ttf",
+    "sha256": "5b5cad33c8e5922083728d271cdcda91f96ba291f1307eccc4f4ef732dc19622"
+  },
+  {
+    "file": "Almarai-Bold.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/almarai/Almarai-Bold.ttf",
+    "sha256": "06401391b5b39fbcf2bc0c6a6e03faf992435e7b011183a1861737e913af8613"
+  },
+  {
+    "file": "OFL.txt",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/almarai/OFL.txt",
+    "sha256": "142e053c374dd465a92bd7378116b517e344dbc662361308130fc2566db30c2a"
+  }
+]

@@ -13,5 +13,5 @@ enum class InvalidUrlReason {
     EMPTY,
     TOO_LONG,
     NOT_A_URL,
-    UNSUPPORTED_SCHEME,
+    UNSUPPORTED_SCHEME
 }

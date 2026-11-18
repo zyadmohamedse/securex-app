@@ -1,0 +1,6 @@
+<resources>
+<string name="device_fidelity_access">App access</string>
+<string name="device_fidelity_access_caption">Sensitive access grouped together</string>
+<string name="device_fidelity_visible">Visible applications</string>
+<string name="device_fidelity_facts">Device facts &amp; check coverage</string>
+</resources>

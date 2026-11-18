@@ -1,0 +1,20 @@
+{
+  "scope": "New IDE source/Javadoc downloads compared with official HTTPS repository hashes before adding checksums",
+  "previous_metadata_sha256": "6ed2b6030f48056649da9086114d641659f9aed5bfba799afe6a4b7bdd773003",
+  "artifacts": 1,
+  "results": [
+    {
+      "group": "androidx.lifecycle",
+      "module": "lifecycle-process",
+      "version": "2.10.0",
+      "artifact": "lifecycle-process-2.10.0-sources.jar",
+      "expected_sha256": [
+        "c6b0698468374c6f26b817726d85f32ff8b3a4068d7872a9fe88bf85ed856aa4"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-process/2.10.0/lifecycle-process-2.10.0-sources.jar",
+      "actual_sha256": "c6b0698468374c6f26b817726d85f32ff8b3a4068d7872a9fe88bf85ed856aa4"
+    }
+  ],
+  "failures": 0
+}

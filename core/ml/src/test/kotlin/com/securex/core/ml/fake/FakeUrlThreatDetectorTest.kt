@@ -21,13 +21,21 @@ class FakeUrlThreatDetectorTest {
     @Test
     fun `trigger words reach every verdict`() = runTest {
         assertEquals(Verdict.PHISHING, detector.analyze("https://test-phishing.example").verdict)
-        assertEquals(Verdict.SUSPICIOUS, detector.analyze("https://test-suspicious.example").verdict)
-        assertEquals(Verdict.NO_SIGNIFICANT_RISK, detector.analyze("https://test-clean.example").verdict)
+        assertEquals(
+            Verdict.SUSPICIOUS,
+            detector.analyze("https://test-suspicious.example").verdict
+        )
+        assertEquals(
+            Verdict.NO_SIGNIFICANT_RISK,
+            detector.analyze("https://test-clean.example").verdict
+        )
     }
 
     @Test
     fun `error trigger simulates a detector failure`() = runTest {
-        val failure = runCatching { detector.analyze("https://test-error.example") }.exceptionOrNull()
+        val failure = runCatching {
+            detector.analyze("https://test-error.example")
+        }.exceptionOrNull()
         assertTrue(failure is IllegalStateException)
     }
 }

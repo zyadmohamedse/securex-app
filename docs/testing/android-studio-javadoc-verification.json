@@ -1,0 +1,383 @@
+{
+  "scope": "Cached Javadoc archives for known dependency versions, including all nine reported benchmark IDE artifacts, compared with official HTTPS repository hashes",
+  "previous_metadata_sha256": "8603e97bbe744b1223055fd077102fe2c3fe3e9ac9c16ab833202658697e92d5",
+  "artifacts": 28,
+  "results": [
+    {
+      "group": "org.jetbrains",
+      "module": "annotations",
+      "version": "23.0.0",
+      "artifact": "annotations-23.0.0-javadoc.jar",
+      "expected_sha256": [
+        "631038d3c232e65f0f427885c397a9ea13a368b2e67a2748d6f874781cb884a2"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/23.0.0/annotations-23.0.0-javadoc.jar",
+      "actual_sha256": "631038d3c232e65f0f427885c397a9ea13a368b2e67a2748d6f874781cb884a2"
+    },
+    {
+      "group": "com.google.dagger",
+      "module": "dagger",
+      "version": "2.60.1",
+      "artifact": "dagger-2.60.1-javadoc.jar",
+      "expected_sha256": [
+        "42710ee607a3a01dd78ffb92a5375afdf6274999632f657d833a2fe85ec554d0"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/dagger/dagger/2.60.1/dagger-2.60.1-javadoc.jar",
+      "actual_sha256": "42710ee607a3a01dd78ffb92a5375afdf6274999632f657d833a2fe85ec554d0"
+    },
+    {
+      "group": "com.google.dagger",
+      "module": "hilt-android",
+      "version": "2.60.1",
+      "artifact": "hilt-android-2.60.1-javadoc.jar",
+      "expected_sha256": [
+        "24ef3aa33e70f77338da4ff5b7e74c6fcb47c85f4c8df64895a628dc5875c190"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/dagger/hilt-android/2.60.1/hilt-android-2.60.1-javadoc.jar",
+      "actual_sha256": "24ef3aa33e70f77338da4ff5b7e74c6fcb47c85f4c8df64895a628dc5875c190"
+    },
+    {
+      "group": "com.google.dagger",
+      "module": "hilt-core",
+      "version": "2.60.1",
+      "artifact": "hilt-core-2.60.1-javadoc.jar",
+      "expected_sha256": [
+        "4f92c6fe3f910a7ac9eb10ebffcb16e12c0bc1502f419f280b25e07eb255e968"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/dagger/hilt-core/2.60.1/hilt-core-2.60.1-javadoc.jar",
+      "actual_sha256": "4f92c6fe3f910a7ac9eb10ebffcb16e12c0bc1502f419f280b25e07eb255e968"
+    },
+    {
+      "group": "jakarta.inject",
+      "module": "jakarta.inject-api",
+      "version": "2.0.1",
+      "artifact": "jakarta.inject-api-2.0.1-javadoc.jar",
+      "expected_sha256": [
+        "846348f27e60e4aa1d12b200a3b07d7a026ae1048933e48c0db142f32bcf4be8"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/jakarta/inject/jakarta.inject-api/2.0.1/jakarta.inject-api-2.0.1-javadoc.jar",
+      "actual_sha256": "846348f27e60e4aa1d12b200a3b07d7a026ae1048933e48c0db142f32bcf4be8"
+    },
+    {
+      "group": "javax.inject",
+      "module": "javax.inject",
+      "version": "1",
+      "artifact": "javax.inject-1-javadoc.jar",
+      "expected_sha256": [
+        "f938e8eb481314d7306ae16ad91998409c8c8056bf336bc0732b4a07ad4a4f44"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/javax/inject/javax.inject/1/javax.inject-1-javadoc.jar",
+      "actual_sha256": "f938e8eb481314d7306ae16ad91998409c8c8056bf336bc0732b4a07ad4a4f44"
+    },
+    {
+      "group": "org.jspecify",
+      "module": "jspecify",
+      "version": "1.0.0",
+      "artifact": "jspecify-1.0.0-javadoc.jar",
+      "expected_sha256": [
+        "c9e92e607ea8ab965451e5f0fc8f9b2881e0d8908920c557d97389c78b877e7a"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0-javadoc.jar",
+      "actual_sha256": "c9e92e607ea8ab965451e5f0fc8f9b2881e0d8908920c557d97389c78b877e7a"
+    },
+    {
+      "group": "com.google.code.findbugs",
+      "module": "jsr305",
+      "version": "3.0.2",
+      "artifact": "jsr305-3.0.2-javadoc.jar",
+      "expected_sha256": [
+        "3791d601c8757344a5b9714a1122e2f852743114a9d55c1b1fed64b13116c353"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2-javadoc.jar",
+      "actual_sha256": "3791d601c8757344a5b9714a1122e2f852743114a9d55c1b1fed64b13116c353"
+    },
+    {
+      "group": "com.google.guava",
+      "module": "listenablefuture",
+      "version": "1.0",
+      "artifact": "listenablefuture-1.0-javadoc.jar",
+      "expected_sha256": [
+        "21830fbbd412cc2876c990a816e78280c8f85359494a3373b44bce58d2a05b02"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/1.0/listenablefuture-1.0-javadoc.jar",
+      "actual_sha256": "21830fbbd412cc2876c990a816e78280c8f85359494a3373b44bce58d2a05b02"
+    },
+    {
+      "group": "com.almworks.sqlite4java",
+      "module": "sqlite4java",
+      "version": "1.0.392",
+      "artifact": "sqlite4java-1.0.392-javadoc.jar",
+      "expected_sha256": [
+        "ca8b2face1fc29691a5f13c1df01055382fd2291b7fc8211231ed225feed359f"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/almworks/sqlite4java/sqlite4java/1.0.392/sqlite4java-1.0.392-javadoc.jar",
+      "actual_sha256": "ca8b2face1fc29691a5f13c1df01055382fd2291b7fc8211231ed225feed359f"
+    },
+    {
+      "group": "com.google.auto.value",
+      "module": "auto-value-annotations",
+      "version": "1.11.1",
+      "artifact": "auto-value-annotations-1.11.1-javadoc.jar",
+      "expected_sha256": [
+        "0a5bc170f0214927de0d476de5cd075222b3e5bec47d68fb1f26c85e6609b984"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value-annotations/1.11.1/auto-value-annotations-1.11.1-javadoc.jar",
+      "actual_sha256": "0a5bc170f0214927de0d476de5cd075222b3e5bec47d68fb1f26c85e6609b984"
+    },
+    {
+      "group": "com.google.auto.value",
+      "module": "auto-value-annotations",
+      "version": "1.6.3",
+      "artifact": "auto-value-annotations-1.6.3-javadoc.jar",
+      "expected_sha256": [
+        "b4ac9ec0b90eaec5834c37d42dca17e7013c3ae9f49b604ba808e04311f96baa"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value-annotations/1.6.3/auto-value-annotations-1.6.3-javadoc.jar",
+      "actual_sha256": "b4ac9ec0b90eaec5834c37d42dca17e7013c3ae9f49b604ba808e04311f96baa"
+    },
+    {
+      "group": "com.google.errorprone",
+      "module": "error_prone_annotations",
+      "version": "2.47.0",
+      "artifact": "error_prone_annotations-2.47.0-javadoc.jar",
+      "expected_sha256": [
+        "79d0a98ab3da979d1d1b40581c07a46298ebab76e38f5517f7d48679280a1d63"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.47.0/error_prone_annotations-2.47.0-javadoc.jar",
+      "actual_sha256": "79d0a98ab3da979d1d1b40581c07a46298ebab76e38f5517f7d48679280a1d63"
+    },
+    {
+      "group": "com.google.guava",
+      "module": "failureaccess",
+      "version": "1.0.3",
+      "artifact": "failureaccess-1.0.3-javadoc.jar",
+      "expected_sha256": [
+        "ccd756daa5c8a057b3d997958807df5dfe194546c247d3d9b36422c610ebf004"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3-javadoc.jar",
+      "actual_sha256": "ccd756daa5c8a057b3d997958807df5dfe194546c247d3d9b36422c610ebf004"
+    },
+    {
+      "group": "com.google.j2objc",
+      "module": "j2objc-annotations",
+      "version": "3.1",
+      "artifact": "j2objc-annotations-3.1-javadoc.jar",
+      "expected_sha256": [
+        "3c2d7d6937a6ba2da49554d2be20e091e1513aa2679cf41c0996240d5d12ecf1"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1-javadoc.jar",
+      "actual_sha256": "3c2d7d6937a6ba2da49554d2be20e091e1513aa2679cf41c0996240d5d12ecf1"
+    },
+    {
+      "group": "com.google.zxing",
+      "module": "core",
+      "version": "3.5.4",
+      "artifact": "core-3.5.4-javadoc.jar",
+      "expected_sha256": [
+        "b45555b43a243ad17fd733b4551675ad2441c72b5d0a8d4ba8f9e2e37c7c6404"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/zxing/core/3.5.4/core-3.5.4-javadoc.jar",
+      "actual_sha256": "b45555b43a243ad17fd733b4551675ad2441c72b5d0a8d4ba8f9e2e37c7c6404"
+    },
+    {
+      "group": "com.ibm.icu",
+      "module": "icu4j",
+      "version": "78.3",
+      "artifact": "icu4j-78.3-javadoc.jar",
+      "expected_sha256": [
+        "d5c96dda3dc611a3df515aa126dbc84be5a35d90bc1146f568fa996afbfd3b3d"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/com/ibm/icu/icu4j/78.3/icu4j-78.3-javadoc.jar",
+      "actual_sha256": "d5c96dda3dc611a3df515aa126dbc84be5a35d90bc1146f568fa996afbfd3b3d"
+    },
+    {
+      "group": "javax.annotation",
+      "module": "javax.annotation-api",
+      "version": "1.3.2",
+      "artifact": "javax.annotation-api-1.3.2-javadoc.jar",
+      "expected_sha256": [
+        "58b24f21a237175c1fa3063d5469bfddfcbb92154fdf73194b8b3c21a0535b1a"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2-javadoc.jar",
+      "actual_sha256": "58b24f21a237175c1fa3063d5469bfddfcbb92154fdf73194b8b3c21a0535b1a"
+    },
+    {
+      "group": "junit",
+      "module": "junit",
+      "version": "4.13.2",
+      "artifact": "junit-4.13.2-javadoc.jar",
+      "expected_sha256": [
+        "9607be074b0200ce78f544a52ecae544b1ba559f430ba5b6c4ff110e30db0b8c"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/junit/junit/4.13.2/junit-4.13.2-javadoc.jar",
+      "actual_sha256": "9607be074b0200ce78f544a52ecae544b1ba559f430ba5b6c4ff110e30db0b8c"
+    },
+    {
+      "group": "org.bouncycastle",
+      "module": "bcprov-jdk18on",
+      "version": "1.85",
+      "artifact": "bcprov-jdk18on-1.85-javadoc.jar",
+      "expected_sha256": [
+        "38698fd856012af76e736fe973494b0d096a1e23c15cc01fa28c87b5135cd03d"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.85/bcprov-jdk18on-1.85-javadoc.jar",
+      "actual_sha256": "38698fd856012af76e736fe973494b0d096a1e23c15cc01fa28c87b5135cd03d"
+    },
+    {
+      "group": "org.conscrypt",
+      "module": "conscrypt-openjdk-uber",
+      "version": "2.6.2",
+      "artifact": "conscrypt-openjdk-uber-2.6.2-javadoc.jar",
+      "expected_sha256": [
+        "2081d0fae7e977c48dd25e5e1b37e8b621716bb830dfdeab455f86042e4aad47"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/conscrypt/conscrypt-openjdk-uber/2.6.2/conscrypt-openjdk-uber-2.6.2-javadoc.jar",
+      "actual_sha256": "2081d0fae7e977c48dd25e5e1b37e8b621716bb830dfdeab455f86042e4aad47"
+    },
+    {
+      "group": "org.hamcrest",
+      "module": "hamcrest-core",
+      "version": "1.3",
+      "artifact": "hamcrest-core-1.3-javadoc.jar",
+      "expected_sha256": [
+        "27f7327aee87324952da2405b02094df40a4e772b48dae7e419d8b50067ca745"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3-javadoc.jar",
+      "actual_sha256": "27f7327aee87324952da2405b02094df40a4e772b48dae7e419d8b50067ca745"
+    },
+    {
+      "group": "org.ow2.asm",
+      "module": "asm",
+      "version": "9.10.1",
+      "artifact": "asm-9.10.1-javadoc.jar",
+      "expected_sha256": [
+        "05684ed698d980c9a4b489ba42799a2f8f45f8fa19d36f8304652085bcfa3dae"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.10.1/asm-9.10.1-javadoc.jar",
+      "actual_sha256": "05684ed698d980c9a4b489ba42799a2f8f45f8fa19d36f8304652085bcfa3dae"
+    },
+    {
+      "group": "org.ow2.asm",
+      "module": "asm-commons",
+      "version": "9.10.1",
+      "artifact": "asm-commons-9.10.1-javadoc.jar",
+      "expected_sha256": [
+        "060e5f4ffea37333a58463f650a8d7404b0221c549579893104414f4a4b4bbdb"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.10.1/asm-commons-9.10.1-javadoc.jar",
+      "actual_sha256": "060e5f4ffea37333a58463f650a8d7404b0221c549579893104414f4a4b4bbdb"
+    },
+    {
+      "group": "org.ow2.asm",
+      "module": "asm-tree",
+      "version": "9.10.1",
+      "artifact": "asm-tree-9.10.1-javadoc.jar",
+      "expected_sha256": [
+        "d343447fd5eb04315e03fe8c7ef7412a68ef6239919ed2683f5aea555de9f512"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.10.1/asm-tree-9.10.1-javadoc.jar",
+      "actual_sha256": "d343447fd5eb04315e03fe8c7ef7412a68ef6239919ed2683f5aea555de9f512"
+    },
+    {
+      "group": "org.robolectric",
+      "module": "plugins-maven-dependency-resolver",
+      "version": "4.17",
+      "artifact": "plugins-maven-dependency-resolver-4.17-javadoc.jar",
+      "expected_sha256": [
+        "81381b5069a898b6d92e69b778aeb6b31b518ed8c5f3ea7a525ae69169771181"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/robolectric/plugins-maven-dependency-resolver/4.17/plugins-maven-dependency-resolver-4.17-javadoc.jar",
+      "actual_sha256": "81381b5069a898b6d92e69b778aeb6b31b518ed8c5f3ea7a525ae69169771181"
+    },
+    {
+      "group": "org.robolectric",
+      "module": "utils",
+      "version": "4.17",
+      "artifact": "utils-4.17-javadoc.jar",
+      "expected_sha256": [
+        "98dfc59d1f32678c622d70bc48d206b1d3a2051750819853bac4cc192474554f"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/robolectric/utils/4.17/utils-4.17-javadoc.jar",
+      "actual_sha256": "98dfc59d1f32678c622d70bc48d206b1d3a2051750819853bac4cc192474554f"
+    },
+    {
+      "group": "org.yaml",
+      "module": "snakeyaml",
+      "version": "2.6",
+      "artifact": "snakeyaml-2.6-javadoc.jar",
+      "expected_sha256": [
+        "2fb7db58b52daf0cca7c1677b0329303695e6faa49b860640db9c5c3ce966702"
+      ],
+      "status": "verified",
+      "origin": "https://repo.maven.apache.org/maven2/org/yaml/snakeyaml/2.6/snakeyaml-2.6-javadoc.jar",
+      "actual_sha256": "2fb7db58b52daf0cca7c1677b0329303695e6faa49b860640db9c5c3ce966702"
+    }
+  ],
+  "metadata_sha256": "e86ad108d9eddfe3a42cf4ba66a746ee1deac442c9141220a906669b106cdea6",
+  "previous_artifacts_preserved": 1689,
+  "failures": 0,
+  "validation": {
+    "ide_models": {
+      "module_variant_pairs": 32,
+      "documentation_requested": true,
+      "project_jvm_worker_defaults": true,
+      "offline": true,
+      "strict_checksums": true,
+      "log": "output/ide-all-models-javadoc.log",
+      "passed": true
+    },
+    "project_properties_sha256": "1b479848a9c4bb928ef80c69380023299896c3e2a2c0690b106c781e4d47251a",
+    "host_gate": {
+      "Gate": "Focused",
+      "Tasks": [
+        "assembleDebug",
+        "testDebugUnitTest",
+        ":core:domain:test",
+        ":core:model:test",
+        ":core:testing:test",
+        "lintDebug",
+        "ktlintCheck"
+      ],
+      "ExitCode": 0,
+      "StartedUtc": "2026-10-18T20:03:15.0968433+00:00",
+      "FinishedUtc": "2026-10-18T20:04:19.3581161+00:00",
+      "HeapMB": 512,
+      "Offline": true,
+      "WriteLocks": false,
+      "BootstrapVerification": false,
+      "Log": "Focused.log"
+    },
+    "integrity_checker_tests": {
+      "tests": 8,
+      "failures": 0
+    },
+    "limits": "884 host tasks up-to-date. Offline models cover cached documentation; no guarantee of optional archive availability, future downloads, Android Studio UI completion or emulator/phone launch."
+  }
+}

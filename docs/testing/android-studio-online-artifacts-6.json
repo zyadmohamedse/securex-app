@@ -1,0 +1,32 @@
+{
+  "scope": "New IDE source/Javadoc downloads compared with official HTTPS repository hashes before adding checksums",
+  "previous_metadata_sha256": "e3257d5d3e2150a0e8f4162957a3acaff4ddf416051c77b347d89b3f3b59569c",
+  "artifacts": 2,
+  "results": [
+    {
+      "group": "androidx.test.espresso",
+      "module": "espresso-idling-resource",
+      "version": "3.7.0",
+      "artifact": "espresso-idling-resource-3.7.0-sources.jar",
+      "expected_sha256": [
+        "10e9624e0a914be14668c0276e0819296ffab3c012c8cdb726667fe73111620c"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/test/espresso/espresso-idling-resource/3.7.0/espresso-idling-resource-3.7.0-sources.jar",
+      "actual_sha256": "10e9624e0a914be14668c0276e0819296ffab3c012c8cdb726667fe73111620c"
+    },
+    {
+      "group": "androidx.test",
+      "module": "runner",
+      "version": "1.5.0",
+      "artifact": "runner-1.5.0-sources.jar",
+      "expected_sha256": [
+        "4b4eb1f9fea0568b4f0e3328c6a5507f5ad31835a26c7296b9a035edf1064e40"
+      ],
+      "status": "verified",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/test/runner/1.5.0/runner-1.5.0-sources.jar",
+      "actual_sha256": "4b4eb1f9fea0568b4f0e3328c6a5507f5ad31835a26c7296b9a035edf1064e40"
+    }
+  ],
+  "failures": 0
+}

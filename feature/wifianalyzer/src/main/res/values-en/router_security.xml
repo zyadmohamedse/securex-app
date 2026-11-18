@@ -1,0 +1,20 @@
+<resources>
+    <string name="network_scan_proxy_step">Web proxy configuration</string>
+    <string name="network_scan_proxy_review">Review your web proxy</string>
+    <string name="network_scan_proxy_advice">A proxy is configured. If you did not set it up or do not recognize the reason, check with the network administrator or review connection settings. This does not prove compromise.</string>
+    <string name="network_router_title">Strengthen router protection</string>
+    <string name="network_router_subtitle">6 security settings to review yourself</string>
+    <string name="network_router_manual">Manual guidance for a router you own or manage. The app does not read these settings or count them as passed checks.</string>
+    <string name="network_router_encryption">Choose modern encryption</string>
+    <string name="network_router_encryption_body">In router Wi-Fi settings, use WPA3 Personal if supported, or WPA2 with AES. Avoid Open, WEP and legacy WPA. Choose a long, unique Wi-Fi password.</string>
+    <string name="network_router_admin">Change the router admin password</string>
+    <string name="network_router_admin_body">Open router management through the official app or manual. Replace the default admin password with a unique one; it differs from the Wi-Fi password. Never enter a password in SecureX.</string>
+    <string name="network_router_updates">Update router firmware</string>
+    <string name="network_router_updates_body">Check the manufacturer or internet provider for firmware updates and enable automatic updates if offered. Follow instructions for your model and use trusted sources.</string>
+    <string name="network_router_wps">Turn off unused WPS</string>
+    <string name="network_router_wps_body">If you do not need WPS pairing, disable it in router settings and use the Wi-Fi password instead. Check the official manual before changing settings.</string>
+    <string name="network_router_remote">Review remote administration and UPnP</string>
+    <string name="network_router_remote_body">Disable internet administration if unused. Review UPnP and disable it unless needed; some games or devices may be affected. Consult your provider before changing settings it manages.</string>
+    <string name="network_router_devices">Review connected devices</string>
+    <string name="network_router_devices_body">Review devices in the router app or management page. Verify unfamiliar entries first; your own phones may use unfamiliar names or randomized addresses. Use a guest network for visitors and smart devices if offered.</string>
+</resources>

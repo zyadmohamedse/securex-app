@@ -1,0 +1,657 @@
+{
+  "scope": "Existing local reports; use gate logs to establish execution freshness",
+  "tests": {
+    "tests": 238,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "path": "app/build/test-results/testDebugUnitTest/TEST-com.securex.MainActivityViewModelTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "app/build/test-results/testDebugUnitTest/TEST-com.securex.navigation.HealthSettingsNavigatorTest.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "app/build/test-results/testDebugUnitTest/TEST-com.securex.navigation.InspectorSettingsNavigatorTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "app/build/test-results/testDebugUnitTest/TEST-com.securex.SharedAnalysisIntakeTest.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "app/build/test-results/testDebugUnitTest/TEST-com.securex.SharedUrlIntakeTest.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "app/build/test-results/testDebugUnitTest/TEST-com.securex.ui.NavigationShellTest.xml",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/data/build/test-results/testDebugUnitTest/TEST-com.securex.core.data.health.AppInspectionRaceTest.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/data/build/test-results/testDebugUnitTest/TEST-com.securex.core.data.health.AppInspectorProviderTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/data/build/test-results/testDebugUnitTest/TEST-com.securex.core.data.health.DeviceProtectionProviderTest.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/data/build/test-results/testDebugUnitTest/TEST-com.securex.core.data.health.HealthSecondCycleStorageTest.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/data/build/test-results/testDebugUnitTest/TEST-com.securex.core.data.health.HealthStorageTest.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/data/build/test-results/testDebugUnitTest/TEST-com.securex.core.data.health.HealthTimelineStorageTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/data/build/test-results/testDebugUnitTest/TEST-com.securex.core.data.health.InspectionLabelBoundaryTest.xml",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/data/build/test-results/testDebugUnitTest/TEST-com.securex.core.data.health.NetworkFactIsolationTest.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/data/build/test-results/testDebugUnitTest/TEST-com.securex.core.data.health.NetworkPostureProviderTest.xml",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/data/build/test-results/testDebugUnitTest/TEST-com.securex.core.data.health.PermissionClassificationTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/data/build/test-results/testDebugUnitTest/TEST-com.securex.core.data.health.SecondCyclePlatformFaultTest.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/data/build/test-results/testDebugUnitTest/TEST-com.securex.core.data.health.SpecialAccessReaderTest.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/data/build/test-results/testDebugUnitTest/TEST-com.securex.core.data.health.StoredCodeCompatibilityTest.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/data/build/test-results/testDebugUnitTest/TEST-com.securex.core.data.health.WifiSecurityMappingTest.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/data/build/test-results/testDebugUnitTest/TEST-com.securex.core.data.history.RoomUrlHistoryRepositoryTest.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/data/build/test-results/testDebugUnitTest/TEST-com.securex.core.data.preferences.DataStoreUserPreferencesRepositoryTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/designsystem/build/test-results/testDebugUnitTest/TEST-com.securex.core.designsystem.component.ToneContrastTest.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/domain/build/test-results/test/TEST-com.securex.core.domain.health.AppInspectionPolicyTest.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/domain/build/test-results/test/TEST-com.securex.core.domain.health.HealthConstructionTest.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/domain/build/test-results/test/TEST-com.securex.core.domain.health.HealthEvidenceConsistencyTest.xml",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/domain/build/test-results/test/TEST-com.securex.core.domain.health.HealthPolicyTest.xml",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/domain/build/test-results/test/TEST-com.securex.core.domain.health.HealthRefreshBudgetTest.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/domain/build/test-results/test/TEST-com.securex.core.domain.health.HealthRefreshIntegrityTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/domain/build/test-results/test/TEST-com.securex.core.domain.health.HealthTimelineChangesTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/domain/build/test-results/test/TEST-com.securex.core.domain.health.NetworkPosturePolicyTest.xml",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/domain/build/test-results/test/TEST-com.securex.core.domain.health.Phase8ProjectionTest.xml",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/domain/build/test-results/test/TEST-com.securex.core.domain.policy.RiskVerdictPolicyTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/domain/build/test-results/test/TEST-com.securex.core.domain.policy.UrlRiskPolicyTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/domain/build/test-results/test/TEST-com.securex.core.domain.sms.SmsAnalysisTest.xml",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/domain/build/test-results/test/TEST-com.securex.core.domain.sms.SmsUrlExtractorTest.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/domain/build/test-results/test/TEST-com.securex.core.domain.url.AnalyzeUrlUseCaseTest.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/domain/build/test-results/test/TEST-com.securex.core.domain.url.UrlParserAndRulesTest.xml",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/ml/build/test-results/testDebugUnitTest/TEST-com.securex.core.ml.fake.FakeUrlThreatDetectorTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/security/build/test-results/test/TEST-com.securex.core.security.UrlRedactorTest.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "core/ui/build/test-results/testDebugUnitTest/TEST-com.securex.core.ui.health.HealthStateControllerTest.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/home/build/test-results/testDebugUnitTest/TEST-com.securex.feature.home.HomeScreenTest.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/home/build/test-results/testDebugUnitTest/TEST-com.securex.feature.home.HomeViewModelTest.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/onboarding/build/test-results/testDebugUnitTest/TEST-com.securex.feature.onboarding.OnboardingViewModelTest.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/permissioninspector/build/test-results/testDebugUnitTest/TEST-com.securex.feature.permissioninspector.PermissionInspectorScreenTest.xml",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/permissioninspector/build/test-results/testDebugUnitTest/TEST-com.securex.feature.permissioninspector.PermissionInspectorViewModelTest.xml",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/securityscore/build/test-results/testDebugUnitTest/TEST-com.securex.feature.securityscore.ActionCenterScreenTest.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/securityscore/build/test-results/testDebugUnitTest/TEST-com.securex.feature.securityscore.ActionCenterViewModelTest.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/securityscore/build/test-results/testDebugUnitTest/TEST-com.securex.feature.securityscore.HealthScreenTest.xml",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/securityscore/build/test-results/testDebugUnitTest/TEST-com.securex.feature.securityscore.SecurityHealthViewModelTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/settings/build/test-results/testDebugUnitTest/TEST-com.securex.feature.settings.DataControlsScreenTest.xml",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/settings/build/test-results/testDebugUnitTest/TEST-com.securex.feature.settings.HealthDataControlsTest.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/settings/build/test-results/testDebugUnitTest/TEST-com.securex.feature.settings.HealthDataViewModelTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/settings/build/test-results/testDebugUnitTest/TEST-com.securex.feature.settings.HistoryViewModelTest.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/settings/build/test-results/testDebugUnitTest/TEST-com.securex.feature.settings.PrivacyScreenTest.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/settings/build/test-results/testDebugUnitTest/TEST-com.securex.feature.settings.SettingsViewModelTest.xml",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/smsscanner/build/test-results/testDebugUnitTest/TEST-com.securex.feature.smsscanner.SmsScannerScreenTest.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/smsscanner/build/test-results/testDebugUnitTest/TEST-com.securex.feature.smsscanner.SmsScannerViewModelTest.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/urlscanner/build/test-results/testDebugUnitTest/TEST-com.securex.feature.urlscanner.LuminancePlaneTest.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/urlscanner/build/test-results/testDebugUnitTest/TEST-com.securex.feature.urlscanner.QrFrameDecoderTest.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/urlscanner/build/test-results/testDebugUnitTest/TEST-com.securex.feature.urlscanner.QrScannerScreenTest.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/urlscanner/build/test-results/testDebugUnitTest/TEST-com.securex.feature.urlscanner.UrlScannerScreenTest.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/urlscanner/build/test-results/testDebugUnitTest/TEST-com.securex.feature.urlscanner.UrlScannerViewModelTest.xml",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/wifianalyzer/build/test-results/testDebugUnitTest/TEST-com.securex.feature.wifianalyzer.NetworkPostureViewModelTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "feature/wifianalyzer/build/test-results/testDebugUnitTest/TEST-com.securex.feature.wifianalyzer.NetworkScreenTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "build-logic/convention/build/test-results/test/TEST-ArchitectureGuardTest.xml",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "lint": [
+    {
+      "path": "app/build/reports/lint-results-debug.xml",
+      "issues": 9,
+      "errors": 0,
+      "warnings": 9,
+      "findings": [
+        {
+          "id": "AndroidGradlePluginVersion",
+          "severity": "Warning",
+          "message": "A newer version of Gradle than 9.8.0 is available: 9.8.1"
+        },
+        {
+          "id": "GradleDependency",
+          "severity": "Warning",
+          "message": "A newer version of androidx.camera:camera-camera2 than 1.5.2 is available: 1.6.2"
+        },
+        {
+          "id": "GradleDependency",
+          "severity": "Warning",
+          "message": "A newer version of androidx.camera:camera-lifecycle than 1.5.2 is available: 1.6.2"
+        },
+        {
+          "id": "GradleDependency",
+          "severity": "Warning",
+          "message": "A newer version of androidx.camera:camera-view than 1.5.2 is available: 1.6.2"
+        },
+        {
+          "id": "GradleDependency",
+          "severity": "Warning",
+          "message": "A newer version of androidx.benchmark:benchmark-macro-junit4 than 1.4.1 is available: 1.5.0"
+        },
+        {
+          "id": "GradleDependency",
+          "severity": "Warning",
+          "message": "A newer version of androidx.test.uiautomator:uiautomator than 2.3.0 is available: 2.4.0"
+        },
+        {
+          "id": "NewerVersionAvailable",
+          "severity": "Warning",
+          "message": "A newer version of org.jetbrains.kotlin.jvm than 2.4.20 is available: 2.4.21"
+        },
+        {
+          "id": "NewerVersionAvailable",
+          "severity": "Warning",
+          "message": "A newer version of org.jetbrains.kotlin.plugin.compose than 2.4.20 is available: 2.4.21"
+        },
+        {
+          "id": "NewerVersionAvailable",
+          "severity": "Warning",
+          "message": "A newer version of org.jetbrains.kotlin.plugin.serialization than 2.4.20 is available: 2.4.21"
+        }
+      ]
+    },
+    {
+      "path": "core/data/build/reports/lint-results-debug.xml",
+      "issues": 0,
+      "errors": 0,
+      "warnings": 0,
+      "findings": []
+    },
+    {
+      "path": "core/designsystem/build/reports/lint-results-debug.xml",
+      "issues": 0,
+      "errors": 0,
+      "warnings": 0,
+      "findings": []
+    },
+    {
+      "path": "core/ml/build/reports/lint-results-debug.xml",
+      "issues": 0,
+      "errors": 0,
+      "warnings": 0,
+      "findings": []
+    },
+    {
+      "path": "core/ui/build/reports/lint-results-debug.xml",
+      "issues": 0,
+      "errors": 0,
+      "warnings": 0,
+      "findings": []
+    },
+    {
+      "path": "feature/analyze/build/reports/lint-results-debug.xml",
+      "issues": 0,
+      "errors": 0,
+      "warnings": 0,
+      "findings": []
+    },
+    {
+      "path": "feature/awareness/build/reports/lint-results-debug.xml",
+      "issues": 0,
+      "errors": 0,
+      "warnings": 0,
+      "findings": []
+    },
+    {
+      "path": "feature/home/build/reports/lint-results-debug.xml",
+      "issues": 0,
+      "errors": 0,
+      "warnings": 0,
+      "findings": []
+    },
+    {
+      "path": "feature/onboarding/build/reports/lint-results-debug.xml",
+      "issues": 0,
+      "errors": 0,
+      "warnings": 0,
+      "findings": []
+    },
+    {
+      "path": "feature/permissioninspector/build/reports/lint-results-debug.xml",
+      "issues": 0,
+      "errors": 0,
+      "warnings": 0,
+      "findings": []
+    },
+    {
+      "path": "feature/securityscore/build/reports/lint-results-debug.xml",
+      "issues": 0,
+      "errors": 0,
+      "warnings": 0,
+      "findings": []
+    },
+    {
+      "path": "feature/settings/build/reports/lint-results-debug.xml",
+      "issues": 0,
+      "errors": 0,
+      "warnings": 0,
+      "findings": []
+    },
+    {
+      "path": "feature/smsscanner/build/reports/lint-results-debug.xml",
+      "issues": 0,
+      "errors": 0,
+      "warnings": 0,
+      "findings": []
+    },
+    {
+      "path": "feature/urlscanner/build/reports/lint-results-debug.xml",
+      "issues": 0,
+      "errors": 0,
+      "warnings": 0,
+      "findings": []
+    },
+    {
+      "path": "feature/wifianalyzer/build/reports/lint-results-debug.xml",
+      "issues": 0,
+      "errors": 0,
+      "warnings": 0,
+      "findings": []
+    }
+  ],
+  "domain_coverage": {
+    "INSTRUCTION": {
+      "covered": 4168,
+      "missed": 127
+    },
+    "BRANCH": {
+      "covered": 510,
+      "missed": 78
+    },
+    "LINE": {
+      "covered": 663,
+      "missed": 14
+    },
+    "COMPLEXITY": {
+      "covered": 318,
+      "missed": 67
+    },
+    "METHOD": {
+      "covered": 106,
+      "missed": 2
+    },
+    "CLASS": {
+      "covered": 36,
+      "missed": 0
+    }
+  },
+  "apk_sha256": {
+    "debug": "987271454326fc815897ce90d5b88c3ebf3a735d01a83ecd038a980af5b56578",
+    "release": "9734b0dce9954ce62f360be9418c37382ac748774e6fb240d20ede2b112bae18"
+  },
+  "limits": "Host only. No device, signed-delivery, performance or whole-app coverage claim."
+}

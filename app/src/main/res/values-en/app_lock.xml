@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_lock_service_name">SecureX · App Lock</string>
+    <string name="app_lock_service_description">Observes foreground app names to lock apps you select. Does not read screen content or messages or record usage. You can disable it at any time.</string>
+</resources>

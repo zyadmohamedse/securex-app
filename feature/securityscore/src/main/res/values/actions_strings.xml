@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timeline_policy">سياسة التقييم المسجّلة: %1$s</string>
+    <string name="actions_title">الإجراءات</string>
+    <string name="actions_all">الكل</string>
+    <string name="actions_device">الجهاز</string>
+    <string name="actions_network">الشبكة</string>
+    <string name="actions_verify">فتح الإعدادات لا يعالج المؤشر تلقائياً. تحقّق يدوياً، ثم حدّث التقييم بنفسك.</string>
+    <string name="actions_empty">لا توجد مؤشرات مفتوحة مسجّلة في هذا العرض. التغطية غير المكتملة ليست ضماناً لأمان الجهاز.</string>
+    <string name="actions_reconfirmed">لوحظ مجدداً في آخر تقييم مسجّل.</string>
+    <string name="actions_previous">لوحظ سابقاً؛ لم يُؤكّد مجدداً في آخر تقييم.</string>
+    <string name="actions_network_history">ملاحظة سابقة عن الشبكة: لا تحدّد شبكتك الحالية ولا تصفها. حدّث التقييم بعد تغيير الشبكة.</string>
+    <string name="actions_details">راجع التفاصيل والخطوة التالية المناسبة</string>
+    <string name="actions_severity">الشدة: %1$s</string>
+    <string name="actions_severity_none">لا توجد</string>
+    <string name="actions_severity_low">منخفضة</string>
+    <string name="actions_severity_medium">متوسطة</string>
+    <string name="actions_severity_high">مرتفعة</string>
+    <string name="actions_severity_critical">حرجة</string>
+    <string name="actions_missing">فرص لاستكمال التقييم</string>
+    <string name="actions_unassessed">لم يُقيّم ضمن التغطية الحالية؛ ليس مؤشراً جديداً على تهديد.</string>
+    <string name="actions_assessment">افتح التقييم وخيارات التحديث</string>
+    <string name="actions_content_title">إرشادات المحتوى المؤقتة</string>
+    <string name="actions_content_body">تظل نصائح الروابط وQR والرسائل مع نتيجة الأداة. أدخل المحتوى مجدداً للحصول على إرشادات حالية؛ لا يغيّر صحة الجهاز. لا نستعيد إرشادات المحتوى هنا من سجل الروابط.</string>
+    <string name="actions_content_open">افتح الروابط وQR والرسائل</string>
+    <string name="timeline_title">تغيّرات التقييم الأخيرة</string>
+    <string name="timeline_limits">آخر 100 تغيّر مرمّز بين تقييمات ناجحة تطلبها بنفسك، محفوظة محلياً. التقييم الأول خط أساس؛ القراءة المجهولة لا تزيل المؤشرات. الأوقات تخص التقييمات، لا وقت تغيير الإعداد الفعلي. احذفها من الإعدادات ← إدارة البيانات.</string>
+    <string name="timeline_loading">جارٍ تحميل تغيّرات التقييم المحلية…</string>
+    <string name="timeline_empty">لا توجد تغيّرات مسجّلة. التقييم الأول يحدّد خط الأساس؛ التحديث دون تغيير لا يضيف أحداثاً.</string>
+    <string name="timeline_opened">مؤشر لوحظ للمرة الأولى منذ التقييم السابق</string>
+    <string name="timeline_cleared">أُزيل مؤشر سابق بتقييم يؤكّد ذلك</string>
+    <string name="timeline_changed">تغيّرت ملاحظة مُقيّمة بين تقييمين مسجّلين</string>
+</resources>

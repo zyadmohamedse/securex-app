@@ -1,0 +1,39 @@
+{
+  "collected": "2026-10-11",
+  "device": "Samsung SM-A155F",
+  "android": "14",
+  "api": 34,
+  "language": "Arabic",
+  "tool": "androidx.benchmark.macro 1.4.1",
+  "target": "nondebuggable nonminified benchmark variant, existing debug certificate",
+  "targetSha256": "693980C17BF1AD842DBC601BDB34D839EC91777A35DF77AF358A179FAE16DBE7",
+  "startupTest": "BaselineProfileGenerator#startup",
+  "navigationTest": "BaselineProfileGenerator#navigation",
+  "navigationRules": 20725,
+  "startupRules": 18481,
+  "mergedBaselineRules": 23758,
+  "navigationSha256": "BED8554530CE5F6250EEB07FFD22B7C2C36BE8B1A395852916FB657231E67F20",
+  "startupSha256": "D170B07EE4141D1BF23E71A1A0EFC53232EA17964136F0451B3547BD00157904",
+  "baselineSha256": "5752BAC557820D4F0D98D62457B7EF5D35EE154270E235DF208A554EC3BBB000",
+  "merge": "Exact line union, sorted and deduplicated; no invented rules",
+  "scope": "Cold launch plus five fixed destinations; no Refresh, Analyze, camera, consent write or inventory read",
+  "limits": "One device; packaged-profile verification separate; no performance improvement claimed",
+  "releasePackaging": {
+    "result": "R8 build passed",
+    "apk": "unsigned release",
+    "sha256": "EC0B77B5BB939C44F23764307525EC99DD3606E8CE984C4AAF46EE2A5543DA19",
+    "baselineProfBytes": 9969,
+    "baselineProfmBytes": 1105,
+    "limits": "Packaged assets verified; no signed delivery, install-time compilation or speedup evidence"
+  },
+  "latestReleasePackaging": {
+    "date": "2026-10-12",
+    "result": "R8 and unsigned AAB successful; static gate passed",
+    "sha256": "824207529fc9a163632a928fd766bf587f63dd726cd1648bfa144f9b9195c4f1",
+    "profilesBytes": {
+      "assets/dexopt/baseline.prof": 9959,
+      "assets/dexopt/baseline.profm": 1096
+    },
+    "limits": "Original collected rules unchanged; packaging changed after bounded UI repairs. No new collection or matched speedup claim."
+  }
+}

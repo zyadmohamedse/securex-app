@@ -1,0 +1,1086 @@
+{
+  "date": "2026-10-19",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Norton Android product",
+      "url": "https://us.norton.com/products/mobile-security-for-android",
+      "type": "vendor product",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S02",
+      "title": "Norton iOS product",
+      "url": "https://us.norton.com/products/mobile-security-for-ios",
+      "type": "vendor product",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S03",
+      "title": "Bitdefender Android features and cloud requirement",
+      "url": "https://www.bitdefender.com/consumer/support/answer/2503/",
+      "type": "vendor help",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S04",
+      "title": "Bitdefender Android Scam Protection setup",
+      "url": "https://www.bitdefender.com/consumer/support/answer/42907/",
+      "type": "vendor help + inspected screenshot",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S05",
+      "title": "Bitdefender iOS Scam Protection setup",
+      "url": "https://www.bitdefender.com/consumer/support/answer/106015/",
+      "type": "vendor help",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S06",
+      "title": "Bitdefender iOS Web Protection",
+      "url": "https://www.bitdefender.com/consumer/support/answer/2059/",
+      "type": "vendor help",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S07",
+      "title": "New Avast One Android/iOS getting started",
+      "url": "https://support.avast.com/en-en/article/4270/",
+      "type": "vendor help; updated 9 September 2026",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S08",
+      "title": "Avast Mobile Security legacy transition",
+      "url": "https://support.avast.com/en-eu/article/Mobile-Security-FAQ/",
+      "type": "vendor help; legacy/version warning",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S09",
+      "title": "AVG Android FAQ",
+      "url": "https://support.avg.com/SupportArticleView?l=en&urlName=android-avg-antivirus-faq",
+      "type": "vendor help",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S10",
+      "title": "AVG Android flow",
+      "url": "https://support.avg.com/SupportArticleView?l=en&urlName=use-android-avg-antivirus",
+      "type": "vendor help",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S11",
+      "title": "AVG iOS product",
+      "url": "https://www.avg.com/en-us/mobile-security-for-iphone-ipad",
+      "type": "vendor product; broad marketing claims not independently verified",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S12",
+      "title": "Avira Android product",
+      "url": "https://www.avira.com/en/free-antivirus-android/",
+      "type": "indexed vendor product; direct web-reader open failed",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S13",
+      "title": "ESET Android v12 features",
+      "url": "https://help.eset.com/ems/12/en-US/",
+      "type": "vendor help + inspected screenshot",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S14",
+      "title": "ESET Application Audit v11",
+      "url": "https://help.eset.com/ems/11/en-US/security_audit_application_audit.html",
+      "type": "vendor help; version-specific",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S15",
+      "title": "Kaspersky My Apps v11.85",
+      "url": "https://support.kaspersky.com/kisa/android_11.85/en-US/211815.htm",
+      "type": "historical vendor help; Android 5–12 limitation",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S16",
+      "title": "Kaspersky Android installation v11.122",
+      "url": "https://support.kaspersky.com/help/Kaspersky/Android_11.122/en-US/95086.htm",
+      "type": "vendor help; distribution-specific",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S17",
+      "title": "Malwarebytes mobile product",
+      "url": "https://www.malwarebytes.com/mobile",
+      "type": "vendor product",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S18",
+      "title": "Malwarebytes Android/iOS quick start",
+      "url": "https://help.malwarebytes.com/hc/en-us/articles/31589740920731-Malwarebytes-for-Android-and-iOS-Quick-Start-Guide",
+      "type": "vendor help + inspected iOS screenshot",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S19",
+      "title": "Malwarebytes Scam Guard",
+      "url": "https://www.malwarebytes.com/solutions/scam-guard",
+      "type": "vendor product",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S20",
+      "title": "Malwarebytes July 2026 mobile release",
+      "url": "https://www.malwarebytes.com/press/2026/07/28/malwarebytes-mobile-security-reimagines-scam-protection-to-tackle-todays-threats",
+      "type": "vendor announcement",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S21",
+      "title": "McAfee mobile product",
+      "url": "https://www.mcafee.com/en-us/antivirus/mobile.html",
+      "type": "vendor product",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S22",
+      "title": "Trend Micro consumer mobile product",
+      "url": "https://www.trendmicro.com/en_us/forHome/products/mobile-security.html",
+      "type": "vendor product; separate Android/iOS descriptions",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S23",
+      "title": "F-Secure Total",
+      "url": "https://www.f-secure.com/us-en/total",
+      "type": "vendor product",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S24",
+      "title": "Panda Android privacy auditor",
+      "url": "https://www.pandasecurity.com/homeusers/downloads/docs/product/help/pd/en/043.htm",
+      "type": "vendor help; category grouping documented",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S25",
+      "title": "Panda Android scan workflow",
+      "url": "https://www.pandasecurity.com/homeusers/downloads/docs/product/help/pd/en/042.htm",
+      "type": "vendor help",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S26",
+      "title": "Dr.Web Android v12.9 manual",
+      "url": "https://cdn-download.drweb.com/pub/drweb/android/pro/HTML/en/hmcontent.htm",
+      "type": "vendor manual; 7 May 2026",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S27",
+      "title": "Quick Heal v24 changes",
+      "url": "https://docs.quickheal.com/docs/quick-heal-mobile-security-24/whats-new/",
+      "type": "vendor help; version-specific",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S28",
+      "title": "Quick Heal Android product",
+      "url": "https://us.quickheal.com/android-mobile",
+      "type": "vendor product",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S29",
+      "title": "G DATA Android product",
+      "url": "https://www.gdata-software.com/mobile-security-android",
+      "type": "vendor product",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S30",
+      "title": "G DATA mobile privacy policy",
+      "url": "https://www.gdata-software.com/privacy/mobile",
+      "type": "vendor privacy documentation",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S31",
+      "title": "TotalAV Android product",
+      "url": "https://www.totalav.com/app/android?forceLang=en",
+      "type": "vendor product",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S32",
+      "title": "TotalAV iOS product",
+      "url": "https://www.totalav.com/app/ios?forceLang=en",
+      "type": "vendor product",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S33",
+      "title": "Sophos Android overview",
+      "url": "https://docs.sophos.com/esg/sixm-android/help/en-us/index.html",
+      "type": "vendor help",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S34",
+      "title": "Sophos unmanaged vs managed editions",
+      "url": "https://support.home.sophos.com/hc/en-us/articles/360041259751-Sophos-Intercept-X-For-Mobile-Guide-for-Sophos-Home-customers",
+      "type": "vendor help; updated 18 October 2026",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S35",
+      "title": "Sophos iOS tools",
+      "url": "https://www.sophos.com/en-gb/free-tools/ios-security-app",
+      "type": "vendor product; verify current compatibility on device",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S36",
+      "title": "iVerify Android launch",
+      "url": "https://www.iverify.com/blog/iverify-basic-is-now-on-android",
+      "type": "vendor announcement + inspected 2024 screenshot",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S37",
+      "title": "iVerify Basic iOS listing",
+      "url": "https://apps.apple.com/us/app/iverify-basic/id1466120520",
+      "type": "developer store listing",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S38",
+      "title": "Certo Android/iPhone scan paths",
+      "url": "https://www.certosoftware.com/insights/can-someone-spy-on-me-through-my-phone-camera/",
+      "type": "vendor guide; not independent spyware evaluation",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S39",
+      "title": "Certo permission review",
+      "url": "https://www.certosoftware.com/insights/i-clicked-on-a-phishing-link-now-what/",
+      "type": "vendor guide",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S40",
+      "title": "Certo current help center",
+      "url": "https://www.certosoftware.com/support/",
+      "type": "vendor help; product naming may vary",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S41",
+      "title": "TrackerControl",
+      "url": "https://trackercontrol.org/",
+      "type": "maintainer product + inspected screenshot",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S42",
+      "title": "Rethink DNS + Firewall",
+      "url": "https://rethinkdns.com/app",
+      "type": "maintainer product + inspected screenshot",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S43",
+      "title": "Rethink FAQ",
+      "url": "https://www.rethinkdns.com/faq",
+      "type": "maintainer help; some descriptions may reflect older versions",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S44",
+      "title": "NetGuard",
+      "url": "https://netguard.me/",
+      "type": "maintainer product + inspected repository screenshot",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S45",
+      "title": "NetGuard privacy",
+      "url": "https://www.netguard.me/privacy/",
+      "type": "maintainer privacy statement",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S46",
+      "title": "PCAPdroid quick start",
+      "url": "https://emanuele-f.github.io/PCAPdroid/quick_start.html",
+      "type": "maintainer guide",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S47",
+      "title": "PCAPdroid limits",
+      "url": "https://emanuele-f.github.io/PCAPdroid/faq.html",
+      "type": "maintainer guide",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S48",
+      "title": "DuckDuckGo tracking protection",
+      "url": "https://duckduckgo.com/duckduckgo-help-pages/p-app-tracking-protection/is-app-tracking-protection-a-vpn",
+      "type": "vendor help",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S49",
+      "title": "DuckDuckGo VPN coexistence",
+      "url": "https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/vpn/app-tracking-protection",
+      "type": "vendor help",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S50",
+      "title": "Lockdown Privacy",
+      "url": "https://lockdownprivacy.com/",
+      "type": "maintainer product",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S51",
+      "title": "Lockdown firewall explanation",
+      "url": "https://lockdownprivacy.com/firewall",
+      "type": "maintainer product",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S52",
+      "title": "Exodus report platform",
+      "url": "https://reports.exodus-privacy.eu.org/en/",
+      "type": "maintainer website; static-analysis reports",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S53",
+      "title": "Privacy Dashboard app listing",
+      "url": "https://play.google.com/store/apps/details?id=rk.android.app.privacydashboard",
+      "type": "developer store listing",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S54",
+      "title": "Sam Ruston portfolio / Bouncer",
+      "url": "https://samruston.com/",
+      "type": "developer statement; current store availability not verified",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S55",
+      "title": "Lookout consumer-business acquisition announcement",
+      "url": "https://security.lookout.com/news-release/lookout-announces-acquisition-of-its-consumer-mobile-security-business-segment",
+      "type": "historical 25 April 2023 announcement; not current feature parity",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S56",
+      "title": "Android Privacy Dashboard",
+      "url": "https://support.google.com/android/answer/13530434?hl=en",
+      "type": "platform help",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S57",
+      "title": "Android permission choices",
+      "url": "https://support.google.com/android/answer/9431959?hl=en",
+      "type": "platform help",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S58",
+      "title": "Samsung Security and Privacy",
+      "url": "https://www.samsung.com/us/support/answer/ANS10002544/",
+      "type": "OEM help",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S59",
+      "title": "Apple App Privacy Report",
+      "url": "https://support.apple.com/en-ie/102188",
+      "type": "platform help + inspected screenshot",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S60",
+      "title": "Apple Safety Check",
+      "url": "https://support.apple.com/en-euro/guide/personal-safety/-ips2aad835e1/web",
+      "type": "platform help",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S61",
+      "title": "Android public Settings actions",
+      "url": "https://developer.android.com/reference/android/provider/Settings",
+      "type": "platform API",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S62",
+      "title": "DevicePolicyManager permission authority",
+      "url": "https://developer.android.com/reference/android/app/admin/DevicePolicyManager#setPermissionGrantState(android.content.ComponentName,%20java.lang.String,%20java.lang.String,%20int)",
+      "type": "platform API",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S63",
+      "title": "AOSP permission-management intents",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/master/core/java/android/content/Intent.java",
+      "type": "platform source; hidden/SystemApi is not public SDK support",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S64",
+      "title": "Play sensitive APIs and Accessibility policy",
+      "url": "https://support.google.com/googleplay/android-developer/answer/16558241",
+      "type": "store policy; future-effective changes require date checking",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S65",
+      "title": "Android contextual runtime permissions",
+      "url": "https://developer.android.com/training/permissions/requesting",
+      "type": "platform guidance",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S66",
+      "title": "WifiInfo security type",
+      "url": "https://developer.android.com/reference/android/net/wifi/WifiInfo.html#getCurrentSecurityType()",
+      "type": "platform API; API 31+",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S67",
+      "title": "Apple runtime sandbox",
+      "url": "https://support.apple.com/en-au/guide/security/sec15bfe098e/web",
+      "type": "platform security documentation",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S68",
+      "title": "Compose performance",
+      "url": "https://developer.android.com/develop/ui/compose/performance",
+      "type": "platform guidance",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S69",
+      "title": "Macrobenchmark",
+      "url": "https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview",
+      "type": "platform guidance",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S70",
+      "title": "AV-TEST Android product cohort",
+      "url": "https://www.av-test.org/en/antivirus/mobile-devices/",
+      "type": "lab sampling context; no score copied or transferred to SecureX",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S71",
+      "title": "Android package visibility",
+      "url": "https://developer.android.com/training/package-visibility",
+      "type": "platform API guidance",
+      "accessed": "2026-10-19"
+    },
+    {
+      "id": "S72",
+      "title": "Android passive network state",
+      "url": "https://developer.android.com/develop/connectivity/network-ops/reading-network-state",
+      "type": "platform API guidance",
+      "accessed": "2026-10-19"
+    }
+  ],
+  "competitors": [
+    {
+      "id": "norton",
+      "name": "Norton Mobile Security / 360",
+      "platform": "Android + iOS",
+      "category": "Security suite",
+      "evidence": "Documented",
+      "sources": [
+        "S01",
+        "S02"
+      ],
+      "features": "Android: App Advisor, malware/web checks, Wi-Fi alerts, reports and scam tools. iOS: web, Wi-Fi, device and scam protections; feature parity is not assumed.",
+      "flow": "Published feature descriptions organize protection into named modules and a report card. Exact current dashboard layout was not visually audited.",
+      "implementation": "App reputation and scam services exceed SecureX's passive, offline scope. Public descriptions do not reveal the complete detection algorithm.",
+      "borrow": "Make the next action identifiable by task and show a concise observation summary.",
+      "limits": "Do not copy broad protection language, report-card scores or cloud-backed results. Tier, region and OS affect availability."
+    },
+    {
+      "id": "bitdefender",
+      "name": "Bitdefender Mobile Security",
+      "platform": "Android + iOS",
+      "category": "Security suite",
+      "evidence": "Visual + documented",
+      "sources": [
+        "S03",
+        "S04",
+        "S05",
+        "S06"
+      ],
+      "features": "Android combines malware checks, web/scam protection, app anomaly detection and account privacy. iOS has web/scam setup using platform configuration.",
+      "flow": "Inspected Android activation screenshot: one OFF state, one Turn On button, three illustrated benefits and labeled bottom navigation. Help describes warning → detail → practical advice.",
+      "implementation": "Android help explicitly requires connectivity for activation/cloud malware scanning. Scam setup uses sensitive access; iOS Web Protection uses VPN configuration.",
+      "borrow": "Teach one action at a time; use a small alert summary with one meaningful next step.",
+      "limits": "Warning history and automatic SMS/notification inspection are outside current SecureX. A VPN configuration is not evidence that every app is protected."
+    },
+    {
+      "id": "avast",
+      "name": "Avast One / legacy Mobile Security",
+      "platform": "Android + iOS",
+      "category": "Security suite",
+      "evidence": "Documented; transition checked",
+      "sources": [
+        "S07",
+        "S08"
+      ],
+      "features": "New Avast One documents Smart Scan, scam tools, VPN, breach alerts and vault functions. Android additionally documents App Lock and cleanup.",
+      "flow": "Current help uses Explore → named feature and feature-specific setup. Legacy Mobile Security references must be marked historical; new installs are being transitioned.",
+      "implementation": "Docs distinguish a local VPN for Web Guard from the separately configured VPN product. Availability is rolling out; paid features differ.",
+      "borrow": "Separate available features from features needing setup, and explain the benefit at activation time.",
+      "limits": "Do not inflate disabled optional features into device-danger findings. Legacy screenshots cannot establish today's navigation."
+    },
+    {
+      "id": "avg",
+      "name": "AVG AntiVirus / Mobile Security",
+      "platform": "Android + iOS",
+      "category": "Security suite",
+      "evidence": "Documented",
+      "sources": [
+        "S09",
+        "S10",
+        "S11"
+      ],
+      "features": "Android: scanning, web controls, App Lock, breach-related and photo features. iOS product emphasizes network/privacy tools, VPN and protected photos.",
+      "flow": "Help describes named feature entry, explicit setup and per-app App Lock sliders. These sliders control AVG's lock feature, not Android camera grants.",
+      "implementation": "App locking and web protection have their own mechanisms and permission requirements. Their visual switches are not proof of OS privilege.",
+      "borrow": "Show state at the object the user recognizes: an app row with a clearly named action.",
+      "limits": "Marketing references to iPhone malware removal do not establish cross-app antivirus access; verify the actual mechanism against the iOS sandbox."
+    },
+    {
+      "id": "avira",
+      "name": "Avira Antivirus Security",
+      "platform": "Android; iOS offering needs separate recheck",
+      "category": "Security suite",
+      "evidence": "Indexed vendor evidence",
+      "sources": [
+        "S12"
+      ],
+      "features": "Android product lists antivirus, privacy advisor and VPN-related protection.",
+      "flow": "The product positions Security, Privacy and Performance as broad tool areas. The current app's exact screen geometry and routing were not inspected.",
+      "implementation": "A permission advisor can display metadata; that alone cannot determine necessity or misuse. Published feature presence is not a performance measurement.",
+      "borrow": "Keep privacy tasks discoverable as a category with concise summaries.",
+      "limits": "Direct web-reader access failed. Do not rely on old anti-theft lists or assume Android/iOS parity; hands-on review remains open."
+    },
+    {
+      "id": "eset",
+      "name": "ESET Mobile Security",
+      "platform": "Android",
+      "category": "Security suite",
+      "evidence": "Visual + documented",
+      "sources": [
+        "S13",
+        "S14"
+      ],
+      "features": "v12 lists antivirus, anti-phishing, audit/report, App Lock, payments and anti-theft. Network Inspector is explicitly limited to Android 12 or older.",
+      "flow": "Inspected dashboard: dominant scan action; modules grouped under Security, Privacy and Device. v11 Application Audit documents category → app → permission detail.",
+      "implementation": "Audit can organize permission observations without being a revocation API. Network capability support changes with Android versions.",
+      "borrow": "Use categories to reduce a long decision list; expose one clear primary task.",
+      "limits": "Do not copy 'protected' as a whole-device guarantee or advertise an older network feature as universally available."
+    },
+    {
+      "id": "kaspersky",
+      "name": "Kaspersky for Android",
+      "platform": "Android; other-platform scope not established here",
+      "category": "Security suite",
+      "evidence": "Version-limited documentation",
+      "sources": [
+        "S15",
+        "S16"
+      ],
+      "features": "Historical My Apps documentation covers app permissions and unused-app review. Newer installation help describes alternative app stores and sensitive setup.",
+      "flow": "My Apps splits Permissions from Apps. The inspected v11.85 text restricts that feature to Android 5–12; no current permission-control screen was validated.",
+      "implementation": "Product documentation about managing permissions is not proof of direct cross-app API access; system routing or privileged configurations need verification.",
+      "borrow": "Permission-first and app-first views can coexist without one giant queue.",
+      "limits": "Availability depends on country/distribution/version. Treat this as a historical pattern until a current supported build is verified."
+    },
+    {
+      "id": "malwarebytes",
+      "name": "Malwarebytes Mobile Security",
+      "platform": "Android + iOS",
+      "category": "Security suite",
+      "evidence": "Visual + documented",
+      "sources": [
+        "S17",
+        "S18",
+        "S19",
+        "S20"
+      ],
+      "features": "Current mobile offering includes Scam Guard, web/text protections, VPN and identity-related tools; Android adds threat scanning.",
+      "flow": "Inspected iOS dashboard: compact security rows, recognizable icons and an Activate/Chat action per row. Quick-start describes feature slides and contextual activation.",
+      "implementation": "Scam Guard accepts submitted text, URLs or screenshots. That is a data-processing capability and must not be assumed offline; full internals are not public.",
+      "borrow": "Use small task rows and contextual guidance; accept user-shared content instead of demanding inbox access.",
+      "limits": "Do not reproduce its score or VPN upsell as a SecureX health finding. Feature and identity-service availability vary by platform and plan."
+    },
+    {
+      "id": "mcafee",
+      "name": "McAfee Mobile Security",
+      "platform": "Android + iOS",
+      "category": "Security suite",
+      "evidence": "Vendor product",
+      "sources": [
+        "S21"
+      ],
+      "features": "Mobile product advertises scam defenses for messages/email/video, VPN, identity monitoring and personal-data services.",
+      "flow": "Product is organized around personal information and scam outcomes. Current in-app navigation and deepfake flow were not visually inspected.",
+      "implementation": "Identity/dark-web monitoring requires service infrastructure and user identity data; no equivalent exists in SecureX.",
+      "borrow": "Describe the user problem before the technology: suspicious message, exposed account, changed setting.",
+      "limits": "Do not interpret cross-platform product copy as identical functionality on every phone or as evidence of accuracy."
+    },
+    {
+      "id": "trend",
+      "name": "Trend Micro Mobile Security",
+      "platform": "Android + iOS",
+      "category": "Security suite",
+      "evidence": "Vendor product",
+      "sources": [
+        "S22"
+      ],
+      "features": "Android description includes app, web and Wi-Fi protection. iOS description includes harmful-site blocking, ad/tracker blocking and network guidance.",
+      "flow": "Consumer page separates Android and iOS use cases. A full current feature journey and settings route were not visually inspected.",
+      "implementation": "Network and web protection need mechanisms beyond SecureX's passive OS snapshot; implementation details require a dedicated capability review.",
+      "borrow": "Use recognizable everyday outcomes; keep platform limitations local to the relevant tool.",
+      "limits": "Enterprise feature matrices were excluded from consumer parity claims. Cleaner/optimizer features do not automatically belong in SecureX."
+    },
+    {
+      "id": "fsecure",
+      "name": "F-Secure Total",
+      "platform": "Android + iOS",
+      "category": "Security suite",
+      "evidence": "Vendor product",
+      "sources": [
+        "S23"
+      ],
+      "features": "One suite groups device, privacy, identity and scam protection. Android privacy advisor is explicitly listed.",
+      "flow": "Product taxonomy separates related concerns; exact current mobile dashboard was not inspected.",
+      "implementation": "VPN, breach monitoring and scam services introduce network/service dependencies. Android-only permission features do not imply iOS permission inventory.",
+      "borrow": "Keep a permission-review destination near other device privacy tasks.",
+      "limits": "Do not import a subscription bundle wholesale or imply that installing the app changes permissions."
+    },
+    {
+      "id": "panda",
+      "name": "Panda Dome for Android",
+      "platform": "Android",
+      "category": "Security suite",
+      "evidence": "Documented interaction",
+      "sources": [
+        "S24",
+        "S25"
+      ],
+      "features": "Privacy Auditor groups apps by access such as location, accounts, camera or microphone; app removal is documented. Scan flow is separate.",
+      "flow": "Privacy Auditor → permission group → app. This directly supports the owner's requested category-first direction; no current screenshot was inspected.",
+      "implementation": "Help's Delete action concerns app removal, not a native per-permission toggle. SecureX can group its already observed grants without broader visibility.",
+      "borrow": "Make Camera/Microphone/Location the entry points, then show recognizable app identities.",
+      "limits": "Category membership is not proof of malicious behavior. Do not copy a destructive Delete default or whole-device scanning promise."
+    },
+    {
+      "id": "drweb",
+      "name": "Dr.Web Security Space",
+      "platform": "Android",
+      "category": "Security suite",
+      "evidence": "Versioned manual",
+      "sources": [
+        "S26"
+      ],
+      "features": "v12.9 manual separates scanner, ongoing protection, firewall, filtering, anti-theft and Security Auditor.",
+      "flow": "Feature-based manual structure provides a reference for keeping different jobs distinct. Current app screens were not visually audited.",
+      "implementation": "Firewall/filtering controls are separate security engines and services; their presence cannot be replicated by restyling passive facts.",
+      "borrow": "Keep an audit observation distinct from a protection service and from a remediation action.",
+      "limits": "Manual features vary by version and distribution. Do not confuse desktop or Android TV feature lists with phone behavior."
+    },
+    {
+      "id": "quickheal",
+      "name": "Quick Heal Mobile / Total Security",
+      "platform": "Android",
+      "category": "Security suite",
+      "evidence": "Versioned docs + product",
+      "sources": [
+        "S27",
+        "S28"
+      ],
+      "features": "Docs distinguish free Mobile Security from premium Total Security and list privacy advisor, anti-spyware, reports and additional tools.",
+      "flow": "v24 release notes document a redesign and security/privacy score. Exact current UI was not visually inspected.",
+      "implementation": "The suite includes capabilities with substantial runtime access and service requirements; score policy is vendor-specific.",
+      "borrow": "Separate available, setup-needed and premium/planned capabilities clearly.",
+      "limits": "A vendor score is not a calibrated SecureX policy. Do not add cleaners or battery savers to make the app appear more powerful."
+    },
+    {
+      "id": "gdata",
+      "name": "G DATA Mobile Security",
+      "platform": "Android",
+      "category": "Security suite",
+      "evidence": "Product + privacy documentation",
+      "sources": [
+        "S29",
+        "S30"
+      ],
+      "features": "Android protection includes malware scanning, phishing defense and permission analysis; privacy documentation breaks down processing by component.",
+      "flow": "Feature modules are the documented entry structure; no current screenshot flow was inspected.",
+      "implementation": "Permission analysis, scanning and web defenses are different capabilities with distinct data-processing boundaries.",
+      "borrow": "Explain each tool's scope with a small visual summary and a specific action.",
+      "limits": "Do not assume installer reputation, app safety or minimal data collection merely from a permission list."
+    },
+    {
+      "id": "totalav",
+      "name": "TotalAV mobile apps",
+      "platform": "Android + iOS",
+      "category": "Security suite",
+      "evidence": "Vendor product",
+      "sources": [
+        "S31",
+        "S32"
+      ],
+      "features": "Android product covers app threat checks and privacy tools. iOS page separately advertises VPN, dangerous-site blocking and security checks.",
+      "flow": "Platform-specific product descriptions show why one 'scan' label can conceal different operations. Exact current UI was not inspected.",
+      "implementation": "iOS security checks are not evidence of access to arbitrary app files; interpret against Apple's sandbox.",
+      "borrow": "Use precise action names such as Check link or Review settings.",
+      "limits": "Exclude promotional rankings and anonymity absolutes. Current subscriptions and exact scan contents require device review."
+    },
+    {
+      "id": "sophos",
+      "name": "Sophos Intercept X for Mobile",
+      "platform": "Android + iOS",
+      "category": "Security suite",
+      "evidence": "Edition-specific documentation",
+      "sources": [
+        "S33",
+        "S34",
+        "S35"
+      ],
+      "features": "Unmanaged consumer and managed enterprise editions are distinct. Android documents malware checking; iOS tools include OS advice, authenticator and QR checking.",
+      "flow": "Named tools and advisor functions keep separate jobs discoverable. Current screens were not visually inspected.",
+      "implementation": "Enterprise enrollment, remote management and consumer tools do not share the same authority or capabilities.",
+      "borrow": "A small toolkit can deliver value without pretending every platform has the same scanner.",
+      "limits": "Do not import managed-device remediation privileges into a consumer application. Compatibility copy on older pages needs fresh device checks."
+    },
+    {
+      "id": "iverify",
+      "name": "iVerify Basic",
+      "platform": "Android + iOS",
+      "category": "Guided security",
+      "evidence": "Visual + documented",
+      "sources": [
+        "S36",
+        "S37"
+      ],
+      "features": "Consumer toolkit offers security guidance and device checking; enterprise threat-hunting claims are a separate scope.",
+      "flow": "Inspected 2024 Android image: issue state, concrete fixes, scan action and health rows. iOS store listing confirms the consumer product exists.",
+      "implementation": "Threat-hunting and forensic capabilities cannot be inferred from the Basic screenshot; advanced services are separate.",
+      "borrow": "Connect an observed problem to a short fix row and contextual guide.",
+      "limits": "Screenshot is dated 2024, not a 2026 live session. Do not copy 'Device Secure/Compromised' labels without corresponding evidence."
+    },
+    {
+      "id": "certo",
+      "name": "Certo Mobile Security / AntiSpy",
+      "platform": "Android; iPhone workflow differs",
+      "category": "Guided security",
+      "evidence": "Vendor guide; naming caveat",
+      "sources": [
+        "S38",
+        "S39",
+        "S40"
+      ],
+      "features": "Guides describe Android spyware checks, system advice and camera/microphone/location permission review. iPhone deep scans can involve a computer.",
+      "flow": "Permission review starts with privacy-sensitive capabilities; device and computer-assisted workflows must be distinguished.",
+      "implementation": "A computer-assisted iPhone scan is not an iOS app accessing all other apps. Current branding and scan types need confirmation.",
+      "borrow": "Use app identity and sensitive capability as the review unit.",
+      "limits": "Do not promise spyware detection from SecureX grant metadata or treat generic phone symptoms as a diagnosis."
+    },
+    {
+      "id": "trackercontrol",
+      "name": "TrackerControl",
+      "platform": "Android app; separate iOS research reports",
+      "category": "Network privacy",
+      "evidence": "Visual + maintainer docs",
+      "sources": [
+        "S41"
+      ],
+      "features": "Monitors/blocks app tracker connections; full and Play Slim editions differ. iOS reports identify embedded SDK signatures.",
+      "flow": "Inspected timeline: app icons, recent activity and blocked/allowed destinations; drill-down sits behind a concise summary.",
+      "implementation": "Android uses a local VPN interface; static SDK presence is different from observed transmission. Full blocking is edition-specific.",
+      "borrow": "Recognizable app rows and layered drill-down are useful interaction references.",
+      "limits": "Traffic logging, maps and background monitoring conflict with today's SecureX scope. A company country is not proof of a data transfer."
+    },
+    {
+      "id": "rethink",
+      "name": "Rethink DNS + Firewall",
+      "platform": "Android",
+      "category": "Network privacy",
+      "evidence": "Visual + maintainer docs",
+      "sources": [
+        "S42",
+        "S43"
+      ],
+      "features": "DNS controls, per-app firewall rules and connection monitoring; additional routing options depend on version.",
+      "flow": "Inspected published dark home image groups Apps, DNS and Firewall with log access. Image is dim; not evidence of real-device contrast quality.",
+      "implementation": "Android VPN-based networking and resolver configuration enable controls; they are not ordinary runtime permission toggles.",
+      "borrow": "Separate connection facts from active controls and advanced logs.",
+      "limits": "Needs network access, VPN lifecycle and a privacy/ADR decision. The FAQ may lag current routing modes; no implementation-parity claim."
+    },
+    {
+      "id": "netguard",
+      "name": "NetGuard",
+      "platform": "Android",
+      "category": "Network privacy",
+      "evidence": "Visual + maintainer docs",
+      "sources": [
+        "S44",
+        "S45"
+      ],
+      "features": "Per-app Wi-Fi/mobile-data allow/deny controls with optional connection logs; no root required.",
+      "flow": "Inspected repository screenshot: real app icons, compact list, separate network icons and expandable app rows.",
+      "implementation": "Local VPN forwarding makes its network switches real. They do not revoke Camera/Microphone or authenticate a network.",
+      "borrow": "Real icons improve recognition; controls need clear labels and an explicit controlled object.",
+      "limits": "Published screenshot uses an older Android style. Icon-only controls need accessibility review; VPN occupancy and feature-edition differences matter."
+    },
+    {
+      "id": "pcapdroid",
+      "name": "PCAPdroid",
+      "platform": "Android",
+      "category": "Network privacy",
+      "evidence": "Maintainer guide",
+      "sources": [
+        "S46",
+        "S47"
+      ],
+      "features": "No-root connection capture/monitoring and PCAP export; advanced TLS analysis has extra requirements.",
+      "flow": "Guide documents Play button → Android VPN confirmation → running capture. Current full screen layout was not visually audited.",
+      "implementation": "VpnService receives app traffic locally. HTTPS content remains encrypted without additional interception setup; app attribution can be unknown.",
+      "borrow": "Make session start/stop and scope explicit for any future advanced tool.",
+      "limits": "Expert packet analysis is a poor novice default. Raw traffic, logs and TLS interception are outside SecureX's current privacy contract."
+    },
+    {
+      "id": "duckduckgo",
+      "name": "DuckDuckGo App Tracking Protection",
+      "platform": "Android feature; browser available on iOS",
+      "category": "Network privacy",
+      "evidence": "Vendor help",
+      "sources": [
+        "S48",
+        "S49"
+      ],
+      "features": "Android app-tracker blocking inside the browser app; separate VPN privacy product.",
+      "flow": "Documented flow distinguishes tracker blocking from the VPN feature. Current activity screen was not visually inspected.",
+      "implementation": "Uses Android's VPN interface locally; only DuckDuckGo's own VPN shares that interface according to its help.",
+      "borrow": "Explain what a privacy control actually blocks and show an understandable scope.",
+      "limits": "Do not label a local VPN interface as an encrypted remote tunnel, or assume another VPN can run alongside it."
+    },
+    {
+      "id": "lockdown",
+      "name": "Lockdown Privacy",
+      "platform": "iOS; separate Mac app",
+      "category": "Network privacy",
+      "evidence": "Maintainer product",
+      "sources": [
+        "S50",
+        "S51"
+      ],
+      "features": "On-device tracker/ad/badware blocking and a separate Secure Tunnel VPN product.",
+      "flow": "Two distinct protection modes are central to the product explanation. Current iPhone settings flow was not visually audited.",
+      "implementation": "Local blocking and a remote encrypted tunnel solve different problems; mobile extension/system configuration is required.",
+      "borrow": "Keep observed VPN presence, local filtering and remote privacy distinct in copy.",
+      "limits": "Neither mode proves whole-device safety. Current extension internals and compatibility require hands-on verification."
+    },
+    {
+      "id": "exodus",
+      "name": "Exodus Privacy",
+      "platform": "Android report ecosystem / web",
+      "category": "App privacy research",
+      "evidence": "Maintainer website",
+      "sources": [
+        "S52"
+      ],
+      "features": "Searchable APK-analysis reports expose known embedded tracker signatures and permission declarations.",
+      "flow": "Search app → version-specific report → trackers/permissions. Website organization is visible in the retrieved page; mobile app layout was not audited.",
+      "implementation": "Static analysis describes code ingredients; it does not prove runtime collection, granted permission or maliciousness.",
+      "borrow": "Version/scope labels prevent an app report from sounding timeless or definitive.",
+      "limits": "An offline static-signature feature would require data provenance, updates and separate scope approval; don't equate tracker count with a risk score."
+    },
+    {
+      "id": "privacydashboard",
+      "name": "Privacy Dashboard by Rushikesh Kamewar",
+      "platform": "Android",
+      "category": "App privacy research",
+      "evidence": "Developer listing",
+      "sources": [
+        "S53"
+      ],
+      "features": "Developer describes camera/microphone/location indicators, access timelines and a 24-hour dashboard, especially for older Android devices.",
+      "flow": "Listing describes permission/app detail and a timeline. No current app screenshot was visually inspected.",
+      "implementation": "Access history requires observation mechanisms beyond a one-time grant snapshot; the listing alone does not validate their accuracy.",
+      "borrow": "Permission categories are a strong mental model; access time must be labeled only if truly observed.",
+      "limits": "Do not fabricate 'used camera recently' from a grant. Android's native dashboard already serves supported devices; extra monitoring needs justification."
+    },
+    {
+      "id": "android",
+      "name": "Android Privacy Dashboard / Permission Manager",
+      "platform": "Android system",
+      "category": "Platform reference",
+      "evidence": "Platform help",
+      "sources": [
+        "S56",
+        "S57"
+      ],
+      "features": "System-level permission review includes category views and access history on supported versions; choices include foreground/one-time/deny where supported.",
+      "flow": "Permission type → app → platform choice. Android 12 and 13+ history windows differ in the referenced guide.",
+      "implementation": "System UI has authority a regular third-party app lacks. OEM routes and names vary.",
+      "borrow": "Adopt category-first review and hand users to the system for authoritative choices.",
+      "limits": "Do not promise these exact screens on every API/OEM or duplicate their privileged access history."
+    },
+    {
+      "id": "samsung",
+      "name": "Samsung Security and Privacy",
+      "platform": "Galaxy system",
+      "category": "Platform reference",
+      "evidence": "OEM help",
+      "sources": [
+        "S58"
+      ],
+      "features": "Security/privacy settings consolidate permission manager and camera/microphone/clipboard controls.",
+      "flow": "OEM documents grouped privacy settings and permission-manager entry; exact user's current One UI route was not exercised.",
+      "implementation": "Preinstalled system components have a different trust/privilege context than SecureX.",
+      "borrow": "Provide short OEM-aware navigation guidance backed by tested devices.",
+      "limits": "A Galaxy shortcut does not establish a public intent for Pixel/other OEMs. Test fallback behavior rather than guess components."
+    },
+    {
+      "id": "apple",
+      "name": "Apple App Privacy Report + Safety Check",
+      "platform": "iOS system",
+      "category": "Platform reference",
+      "evidence": "Visual + platform help",
+      "sources": [
+        "S59",
+        "S60",
+        "S67"
+      ],
+      "features": "App Privacy Report shows sensor/data and network activity; Safety Check reviews sharing and can reset privacy access.",
+      "flow": "Inspected report: real app icons, last access, grouped sensor/network sections and progressive detail. Safety Check is a separate guided system workflow.",
+      "implementation": "System-level authority and first-party observability cannot be reproduced by an arbitrary iOS app.",
+      "borrow": "Use recognizable objects, grouped access and one-step-at-a-time remediation guidance.",
+      "limits": "Do not copy network bars into SecureX without network observations, or imply an Android app can perform Safety Check's account actions."
+    },
+    {
+      "id": "bouncer",
+      "name": "Bouncer — historical permission-control reference",
+      "platform": "Android; current availability unverified",
+      "category": "Historical",
+      "evidence": "Developer statement only",
+      "sources": [
+        "S54"
+      ],
+      "features": "Developer portfolio describes changing the permission experience with simpler temporary-permission behavior.",
+      "flow": "Current app flow was not validated; included because it resembles the owner's toggle expectation.",
+      "implementation": "This source does not establish which mechanism, OS versions or privileges support current revocation.",
+      "borrow": "Investigate the intended interaction, then verify its mechanism before promising parity.",
+      "limits": "Not a verified current competitor or justification for Accessibility/ADB/root access. Unrelated apps named Bouncer were excluded."
+    },
+    {
+      "id": "lookout",
+      "name": "Lookout consumer business — historical reference",
+      "platform": "Historical Android/iOS business",
+      "category": "Historical",
+      "evidence": "Acquisition announcement",
+      "sources": [
+        "S55"
+      ],
+      "features": "2023 announcement describes sale of the consumer mobile-security business to F-Secure.",
+      "flow": "Historical brand recognition is not evidence of a current standalone feature set or UI.",
+      "implementation": "Consumer and enterprise products must not be mixed in a parity matrix.",
+      "borrow": "Track ownership/version changes before copying a competitor list.",
+      "limits": "Current Lookout Life availability, migrations and features were not established. Excluded from current-product counts."
+    }
+  ],
+  "images": [
+    {
+      "id": "eset",
+      "title": "ESET Android dashboard",
+      "url": "https://help.eset.com/ems/12/en-US/images/intro.png",
+      "source": "S13",
+      "lesson": "Dominant scan action and labeled feature clusters; no SecureX whole-device protection claim.",
+      "evidence": "Visually inspected published image, 19 October 2026; no hands-on app test"
+    },
+    {
+      "id": "malwarebytes",
+      "title": "Malwarebytes iOS activation rows",
+      "url": "https://help.malwarebytes.com/hc/article_attachments/34789321535387",
+      "source": "S18",
+      "lesson": "Recognizable feature rows with local Activate/Chat actions; source screenshot can lag the current app.",
+      "evidence": "Visually inspected published image, 19 October 2026; no hands-on app test"
+    },
+    {
+      "id": "bitdefender",
+      "title": "Bitdefender Android activation",
+      "url": "https://www.bitdefender.com/media/uploads/2021/11/1-Turn-on-Scam-Protection-Android.png",
+      "source": "S04",
+      "lesson": "One activation action with three illustrated benefits; enabling this requires access SecureX does not request.",
+      "evidence": "Visually inspected published image, 19 October 2026; no hands-on app test"
+    },
+    {
+      "id": "netguard",
+      "title": "NetGuard Android per-app firewall",
+      "url": "https://raw.githubusercontent.com/M66B/NetGuard/master/screenshots/101-main.png",
+      "source": "S44",
+      "lesson": "Real app icons and actual network controls; these do not change Android camera grants.",
+      "evidence": "Visually inspected published image, 19 October 2026; no hands-on app test"
+    },
+    {
+      "id": "apple",
+      "title": "Apple App Privacy Report",
+      "url": "https://cdsassets.apple.com/live/7WUAS350/images/ios/ios-26-iphone-16-pro-settings-privacy-and-security-app-privacy-report-overview.png",
+      "source": "S59",
+      "lesson": "App identity plus recent-access context; privileged system observations unavailable to SecureX.",
+      "evidence": "Visually inspected published image, 19 October 2026; no hands-on app test"
+    },
+    {
+      "id": "iverify",
+      "title": "iVerify Android 2024 concept in launch article",
+      "url": "https://framerusercontent.com/images/3MUYbhoO3tzrh7glXmdTPrvNjkc.png?width=1920&height=1080",
+      "source": "S36",
+      "lesson": "Issue → concrete action rows. Dated vendor image, not a 2026 test.",
+      "evidence": "Visually inspected published image, 19 October 2026; no hands-on app test"
+    },
+    {
+      "id": "trackercontrol",
+      "title": "TrackerControl activity timeline",
+      "url": "https://trackercontrol.org/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+      "source": "S41",
+      "lesson": "App icons and drill-down; activity monitoring would require a separate SecureX capability.",
+      "evidence": "Visually inspected published image, 19 October 2026; no hands-on app test"
+    },
+    {
+      "id": "rethink",
+      "title": "Rethink published dark home",
+      "url": "https://www.rethinkdns.com/img/screens/app-home-Dark.jpeg",
+      "source": "S42",
+      "lesson": "Apps/DNS/Firewall separation. Source is dim; unsuitable for judging actual screen contrast.",
+      "evidence": "Visually inspected published image, 19 October 2026; no hands-on app test"
+    }
+  ]
+}

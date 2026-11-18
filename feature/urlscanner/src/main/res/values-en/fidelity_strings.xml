@@ -1,0 +1,5 @@
+<resources>
+<string name="qr_fidelity_title">Camera reads the code</string>
+<string name="qr_fidelity_body">See the destination before checking. You can also paste a link.</string>
+<string name="qr_fidelity_limits">No Location or Microphone request.</string>
+</resources>

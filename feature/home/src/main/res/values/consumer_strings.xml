@@ -1,0 +1,12 @@
+<resources>
+    <string name="consumer_device_check">فحص الجهاز</string>
+    <string name="consumer_scan_scope">إعدادات · تطبيقات · اتصال</string>
+    <string name="consumer_app_privacy">خصوصية التطبيقات</string>
+    <string name="consumer_content">المحتوى</string>
+    <string name="consumer_on_demand">فحص عند الطلب</string>
+    <string name="consumer_content_scope">روابط ورسائل وQR</string>
+    <string name="consumer_review_count">%1$d للمراجعة</string>
+    <string name="consumer_no_findings">لا ملاحظات ضمن المقيّم</string>
+    <string name="consumer_visible_only">التطبيقات الظاهرة فقط</string>
+    <string name="consumer_recorded_scope">ضمن آخر تقييم مسجل</string>
+<string name="consumer_overview">ملخصك</string><string name="home_tool_link">رابط</string><string name="home_tool_qr">رمز QR</string><string name="home_tool_message">رسالة</string><string name="home_consumer_working">جارٍ فحص الجهاز…</string><string name="consumer_start">ابدأ الفحص</string></resources>

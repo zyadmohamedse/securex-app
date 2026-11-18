@@ -9,5 +9,5 @@ package com.securex.core.model
 enum class Confidence {
     LOW,
     MEDIUM,
-    HIGH,
+    HIGH
 }

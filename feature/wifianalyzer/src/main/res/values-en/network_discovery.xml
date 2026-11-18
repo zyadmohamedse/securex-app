@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discovery_title">Network devices</string>
+    <string name="discovery_scope">Shows devices advertising services on Wi-Fi. Some devices may be missing.</string>
+    <string name="discovery_start">Find devices</string>
+    <string name="discovery_running">Discovering…</string>
+    <string name="discovery_cancel">Cancel</string>
+    <string name="discovery_unavailable">Discovery is unavailable on this device or connection. Try a direct Wi-Fi connection without a VPN.</string>
+    <string name="discovery_changed">The network changed. Start a new search.</string>
+    <string name="discovery_partial">Discovery coverage was partial.</string>
+    <string name="discovery_empty">No devices advertised supported services during this search.</string>
+    <string name="discovery_consent">Continue only if you own the current Wi-Fi network or have permission to inspect it.</string>
+</resources>

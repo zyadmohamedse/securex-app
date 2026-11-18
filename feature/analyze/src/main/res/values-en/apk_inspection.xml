@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="apk_check_title">Check an APK</string>
+    <string name="apk_entry_body">Review an Android installer before installing it</string>
+    <string name="apk_intro">Choose the app you expect, then select a downloaded Android installer (.apk).</string>
+    <string name="apk_expected_app">Expected app and source</string>
+    <string name="apk_reference_none">Other app or source</string>
+    <string name="apk_reference_signal">Signal · website download</string>
+    <string name="apk_choose">Choose APK</string>
+    <string name="apk_choose_another">Choose another APK</string>
+    <string name="apk_checking">Checking the selected file…</string>
+    <string name="apk_cancel">Cancel check</string>
+    <string name="apk_too_large">This APK exceeds the 256 MB limit</string>
+    <string name="apk_unreadable">Couldn’t read this file. Choose a readable Android APK.</string>
+    <string name="apk_picker_unavailable">Couldn’t open the Android file picker</string>
+    <string name="apk_local_scope">SecureX checks one file on this phone. It does not install or upload the file.</string>
+    <string name="apk_match">Signer matches</string>
+    <string name="apk_match_body">The package and verified signer match our reference for the selected source.</string>
+    <string name="apk_different_package">Package differs</string>
+    <string name="apk_different_signer">Signer differs</string>
+    <string name="apk_mismatch_body">Get a fresh copy from the publisher’s official source if you plan to install it.</string>
+    <string name="apk_no_reference">Publisher unverified</string>
+    <string name="apk_no_reference_body">SecureX has no signing reference for this choice. Get the app from its official source.</string>
+    <string name="apk_signature_unavailable">Couldn’t verify the signature</string>
+    <string name="apk_official_source">Open official Signal source</string>
+    <string name="apk_browser_unavailable">Couldn’t open the browser. Visit signal.org to get Signal.</string>
+    <string name="apk_package">Package ID: %1$s</string>
+    <string name="apk_version">Version code: %1$s</string>
+    <string name="apk_access_title">Sensitive access declared by this APK</string>
+    <string name="apk_access_empty">No accessibility service or read/receive SMS requests were found in this APK.</string>
+    <string name="apk_accessibility">Accessibility service · If enabled and configured for it, the service could read on-screen content or perform actions.</string>
+    <string name="apk_read_sms">Read texts · If granted, the app could read stored text messages, including verification codes.</string>
+    <string name="apk_receive_sms">Receive texts · If granted, the app could receive information from incoming texts.</string>
+    <string name="apk_result_scope">The access shown here comes from the file’s declarations. Android grants or enables access separately. Malware was not assessed.</string>
+</resources>
