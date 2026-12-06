@@ -16,15 +16,11 @@ import androidx.camera.view.PreviewView
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -32,11 +28,14 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -46,20 +45,23 @@ import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.securex.core.designsystem.component.SecureXNavRow
-import com.securex.core.designsystem.component.SecureXNote
-import com.securex.core.designsystem.component.SecureXPage
-import com.securex.core.designsystem.component.SecureXPrimaryButton
 import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXShapes
-import com.securex.core.designsystem.theme.SecureXSpacing
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.designsystem.theme.contentHighlight
+import com.securex.core.ui.content.ContentArt
+import com.securex.core.ui.content.ContentButton
+import com.securex.core.ui.content.ContentButtonStyle
+import com.securex.core.ui.content.ContentIllustration
+import com.securex.core.ui.content.ContentNote
+import com.securex.core.ui.content.ContentResultHero
+import com.securex.core.ui.content.ContentToolPage
 import com.securex.core.ui.R as UiR
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 @Composable
-internal fun QrScannerRoute(onDecoded: (String) -> Unit, onBack: () -> Unit) {
+internal fun QrScannerRoute(onDecoded: (String) -> Unit, onBack: () -> Unit, onManual: () -> Unit) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     var granted by remember {
@@ -71,10 +73,11 @@ internal fun QrScannerRoute(onDecoded: (String) -> Unit, onBack: () -> Unit) {
     var failed by remember { mutableStateOf(false) }
     var settingsFailed by remember { mutableStateOf(false) }
     var attempt by remember { mutableIntStateOf(0) }
+    var requested by rememberSaveable { mutableStateOf(false) }
     val permission =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-            granted =
-                it
+            granted = it
+            requested = true
         }
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -115,7 +118,9 @@ internal fun QrScannerRoute(onDecoded: (String) -> Unit, onBack: () -> Unit) {
         },
         onBack = onBack,
         preview = { key(attempt) { QrCameraPreview(onDecoded, onError = { failed = true }) } },
-        settingsFailed = settingsFailed
+        settingsFailed = settingsFailed,
+        onManual = onManual,
+        permissionRequested = requested
     )
 }
 
@@ -128,99 +133,80 @@ internal fun QrScannerScreen(
     onRetry: () -> Unit,
     onBack: () -> Unit,
     preview: @Composable () -> Unit,
-    settingsFailed: Boolean = false
+    settingsFailed: Boolean = false,
+    onManual: () -> Unit = onBack,
+    permissionRequested: Boolean = false
 ) {
-    SecureXPage(stringResource(R.string.qr_title), onBack) {
-        if (settingsFailed) {
-            SecureXNote(
-                SecureXIcons.Alert,
-                stringResource(UiR.string.health_settings_failed)
+    ContentToolPage(
+        title = stringResource(R.string.qr_title),
+        onBack = onBack,
+        actions = {
+            if (!granted) {
+                ContentButton(stringResource(R.string.qr_allow), SecureXIcons.Camera, onAllow)
+            } else if (failed) {
+                ContentButton(stringResource(R.string.qr_retry), SecureXIcons.Retry, onRetry)
+            }
+            ContentButton(
+                stringResource(R.string.content_qr_manually), SecureXIcons.Link, onManual, ContentButtonStyle.OUTLINE
             )
+        }
+    ) {
+        if (settingsFailed) {
+            ContentNote(SecureXIcons.Alert, stringResource(UiR.string.health_settings_failed), Tone.CAUTION)
         }
         if (!granted) {
-            QrPermissionRationale()
-            SecureXPrimaryButton(stringResource(R.string.qr_allow), onAllow)
-            androidx.compose.material3.TextButton(onClick = onSettings) {
-                Text(stringResource(R.string.qr_settings))
+            Box(
+                Modifier.fillMaxWidth().heightIn(min = 196.dp)
+                    .background(SecureXTheme.colors.contentHighlight, SecureXShapes.card),
+                contentAlignment = Alignment.Center
+            ) {
+                ContentIllustration(ContentArt.QR, Modifier.size(190.dp, 165.dp))
+            }
+            ContentResultHero(
+                SecureXIcons.Camera, stringResource(R.string.content_qr_permission_title),
+                stringResource(R.string.content_qr_permission_body), Tone.NEUTRAL, cameraRationale = true
+            )
+            if (permissionRequested || settingsFailed) {
+                ContentButton(
+                    stringResource(R.string.qr_settings), SecureXIcons.SettingsGear, onSettings, ContentButtonStyle.TEXT
+                )
             }
         } else if (failed) {
-            SecureXNote(
-                SecureXIcons.Camera,
-                stringResource(R.string.qr_error),
-                tone = Tone.CAUTION
+            ContentResultHero(
+                SecureXIcons.Camera, stringResource(R.string.content_qr_error_title),
+                stringResource(R.string.qr_error), Tone.CAUTION
             )
-            SecureXPrimaryButton(stringResource(R.string.qr_retry), onRetry)
         } else {
-            Box(Modifier.fillMaxWidth().clip(SecureXShapes.card)) {
-                preview()
-                val gold = SecureXTheme.colors.gold
-                Canvas(Modifier.matchParentSize()) {
-                    val left = size.width * .18f
-                    val top = size.height * .18f
-                    val right = size.width * .82f
-                    val bottom = size.height * .82f
-                    val edge = 24.dp.toPx()
-                    val stroke = 3.dp.toPx()
-                    for ((x, y) in listOf(
-                        left to top,
-                        right to top,
-                        right to bottom,
-                        left to bottom
-                    )) {
-                        drawLine(
-                            gold,
-                            Offset(x, y),
-                            Offset(
-                                x + if (x ==
-                                    left
-                                ) {
-                                    edge
-                                } else {
-                                    -edge
-                                },
-                                y
-                            ),
-                            stroke
-                        )
-                        drawLine(
-                            gold,
-                            Offset(x, y),
-                            Offset(
-                                x,
-                                y + if (y ==
-                                    top
-                                ) {
-                                    edge
-                                } else {
-                                    -edge
-                                }
-                            ),
-                            stroke
-                        )
-                    }
+            CameraFrame(preview)
+            ContentNote(SecureXIcons.Qr, stringResource(R.string.content_qr_frame), filled = true)
+        }
+    }
+}
+
+@Composable
+private fun CameraFrame(preview: @Composable () -> Unit) {
+    val colors = SecureXTheme.colors
+    Box(
+        Modifier.fillMaxWidth().heightIn(max = 342.dp).aspectRatio(352f / 342f)
+            .clip(SecureXShapes.card).background(colors.deep)
+    ) {
+        preview()
+        Canvas(Modifier.matchParentSize()) {
+            val guide = minOf(167.dp.toPx(), size.minDimension * .62f) / 2f
+            val edge = guide * .45f
+            listOf(-1, 1).forEach { horizontal ->
+                listOf(-1, 1).forEach { vertical ->
+                    val start = center + Offset(horizontal * guide, vertical * guide)
+                    val endX = start - Offset(horizontal * edge, 0f)
+                    val endY = start - Offset(0f, vertical * edge)
+                    val shadow = Offset(0f, 1.5.dp.toPx())
+                    drawLine(colors.onGold.copy(alpha = .4f), start + shadow, endX + shadow, 6.dp.toPx(), StrokeCap.Round)
+                    drawLine(colors.onGold.copy(alpha = .4f), start + shadow, endY + shadow, 6.dp.toPx(), StrokeCap.Round)
+                    drawLine(colors.gold, start, endX, 5.dp.toPx(), StrokeCap.Round)
+                    drawLine(colors.gold, start, endY, 5.dp.toPx(), StrokeCap.Round)
                 }
             }
-            Box(
-                Modifier.fillMaxWidth().background(
-                    SecureXTheme.colors.deep,
-                    SecureXShapes.control
-                )
-                    .padding(12.dp)
-            ) {
-                Text(
-                    stringResource(R.string.redesign_qr_instruction),
-                    color = SecureXTheme.colors.onDeep
-                )
-            }
         }
-        com.securex.core.designsystem.component.SecureXSecondaryButton(
-            stringResource(R.string.qr_return),
-            onBack
-        )
-        com.securex.core.designsystem.component.SecureXScopeCaption(
-            SecureXIcons.Info,
-            stringResource(R.string.qr_fidelity_limits)
-        )
     }
 }
 
@@ -238,7 +224,7 @@ private fun QrCameraPreview(onDecoded: (String) -> Unit, onError: () -> Unit) {
     }
     AndroidView(factory = {
         previewView
-    }, modifier = Modifier.fillMaxWidth().heightIn(max = 340.dp).aspectRatio(1f))
+    }, modifier = Modifier.fillMaxSize())
     DisposableEffect(lifecycleOwner, previewView) {
         val executor = Executors.newSingleThreadExecutor()
         val main = ContextCompat.getMainExecutor(context)

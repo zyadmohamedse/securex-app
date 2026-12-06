@@ -2,35 +2,27 @@ package com.securex.core.designsystem.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.securex.core.designsystem.theme.MinTouchTarget
 import com.securex.core.designsystem.theme.SecureXSpacing
 import com.securex.core.designsystem.theme.SecureXTheme
 /**
@@ -68,16 +60,17 @@ fun RowScope.SecureXBottomBarItem(
             .weight(1f)
             .heightIn(min = 80.dp)
             .semantics(mergeDescendants = true) {}
-            .selectable(selected = selected, onClick = onClick, role = Role.Tab),
-        horizontalAlignment = Alignment.CenterHorizontally
+            .selectable(selected = selected, onClick = onClick, role = Role.Tab)
+            .padding(top = SecureXSpacing.sm, bottom = SecureXSpacing.xs),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Box(Modifier.padding(top = 8.dp)) { SecureXNavigationIndicator(selected, icon) }
+        SecureXNavigationIndicator(selected, icon)
         Text(
             label,
             style = MaterialTheme.typography.labelMedium,
             color = contentColor,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 2.dp, bottom = SecureXSpacing.xs)
+            textAlign = TextAlign.Center
         )
     }
 }

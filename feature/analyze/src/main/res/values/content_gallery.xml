@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="content_other_tools">أدوات أخرى</string>
+    <string name="content_apk_before_install">قبل التثبيت</string>
+    <string name="content_apk_choose_title">اختر ملف تثبيت Android</string>
+    <string name="content_apk_signal">نسخة الموقع الرسمي</string>
+    <string name="content_apk_selected">الملف المحدّد</string>
+    <string name="content_apk_read">قراءة الملف</string>
+    <string name="content_apk_read_body">فتح ملف التثبيت المحدّد</string>
+    <string name="content_apk_fingerprint">مقارنة البصمة</string>
+    <string name="content_apk_fingerprint_body">مقارنة محلية ببصمات ملفات معروفة</string>
+    <string name="content_apk_declarations">قراءة التصريحات</string>
+    <string name="content_apk_declarations_body">الأذونات والخدمات المذكورة في الملف</string>
+    <string name="content_apk_result">نتيجة ملف APK</string>
+    <string name="content_apk_unreadable">تعذّرت قراءة الملف</string>
+    <string name="content_apk_unreadable_body">اختر ملف APK يمكن الوصول إليه.</string>
+    <string name="content_apk_unfinished">لم يكتمل فحص الملف.</string>
+    <string name="content_apk_match_summary">تطابقت بصمة الملف مع بصمة معروفة.</string>
+    <string name="content_apk_match_details">دليل التطابق</string>
+    <string name="content_apk_full_match">تطابق كامل لبصمة الملف</string>
+    <string name="content_apk_catalog_limit">قد تفوت المقارنة ملفات ضارة جديدة أو معدّلة.</string>
+    <string name="content_apk_match_source">المصدر المرجعي · %1$s</string>
+    <string name="content_apk_no_publisher">لم يُحدّد مصدر مرجعي.</string>
+    <string name="content_apk_permissions">الأذونات المعلنة</string>
+    <string name="content_apk_declarations_title">الوصول المعلن</string>
+    <string name="content_apk_declared_scope">خدمات تسهيل الاستخدام وطلبات الرسائل النصية</string>
+    <string name="content_apk_declared_read">قراءة الرسائل · إذا مُنح الإذن</string>
+    <string name="content_apk_declared_receive">تلقّي الرسائل · إذا مُنح الإذن</string>
+    <string name="content_apk_declared_service">خدمة تسهيل الاستخدام · إذا فُعّلت</string>
+    <string name="content_apk_scope_short">يُفحص الملف على الهاتف دون رفعه أو تثبيته.</string>
+    <string name="content_apk_source_droidware" translatable="false">Droidware v2</string>
+    <string name="content_apk_source_zimperium" translatable="false">Zimperium zLabs</string>
+</resources>

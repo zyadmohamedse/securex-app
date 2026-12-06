@@ -2,14 +2,13 @@ package com.securex.feature.smsscanner
 
 import android.content.ClipboardManager
 import android.content.Context
-import androidx.compose.foundation.background
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,55 +17,51 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
-import com.securex.core.designsystem.component.SecureXDisclosure
-import com.securex.core.designsystem.component.SecureXMasthead
-import com.securex.core.designsystem.component.SecureXNavRow
-import com.securex.core.designsystem.component.SecureXNote
-import com.securex.core.designsystem.component.SecureXPage
-import com.securex.core.designsystem.component.SecureXPrimaryButton
-import com.securex.core.designsystem.component.SecureXSectionTitle
-import com.securex.core.designsystem.component.SecureXTextField
 import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
-import com.securex.core.designsystem.theme.SecureXSpacing
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.domain.sms.InvalidSmsReason
 import com.securex.core.domain.sms.SmsTextNormalizer
-import com.securex.core.model.SmsLinkStatus
-import com.securex.core.ui.R as UiR
-import com.securex.core.ui.verdict.RiskVerdictView
-import com.securex.core.ui.verdict.UrlDestinationView
+import com.securex.core.ui.content.ContentArt
+import com.securex.core.ui.content.ContentButton
+import com.securex.core.ui.content.ContentButtonStyle
+import com.securex.core.ui.content.ContentCheckProgress
+import com.securex.core.ui.content.ContentCheckStep
+import com.securex.core.ui.content.ContentDivider
+import com.securex.core.ui.content.ContentField
+import com.securex.core.ui.content.ContentIllustration
+import com.securex.core.ui.content.ContentNote
+import com.securex.core.ui.content.ContentToolPage
 import kotlinx.serialization.Serializable
-/** Type-safe route of this feature. */
+
 @Serializable
 data object SmsScannerDestination
 
-fun NavController.navigateToSmsScanner() = navigate(SmsScannerDestination)
+fun NavController.navigateToSmsScanner() = navigate(SmsScannerDestination) { launchSingleTop = true }
 
 data class SharedSmsInput(val id: Long, val text: String?)
 
 fun NavGraphBuilder.smsScannerScreen(
     onBack: () -> Unit,
     sharedInput: SharedSmsInput? = null,
-    onShareConsumed: () -> Unit = {
-    }
+    onShareConsumed: () -> Unit = {}
 ) {
     composable<SmsScannerDestination> { SmsScannerRoute(onBack, sharedInput, onShareConsumed) }
 }
 
 @Composable
-internal fun SmsScannerRoute(
+private fun SmsScannerRoute(
     onBack: () -> Unit,
     sharedInput: SharedSmsInput?,
     onShareConsumed: () -> Unit,
@@ -74,20 +69,35 @@ internal fun SmsScannerRoute(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val input by viewModel.input.collectAsStateWithLifecycle()
+    val focus = LocalFocusManager.current
     val context = LocalContext.current
     var clipboardEmpty by remember { mutableStateOf(false) }
     LaunchedEffect(sharedInput) {
         if (sharedInput != null) {
+            clipboardEmpty = false
             viewModel.acceptExternal(sharedInput.text)
             onShareConsumed()
         }
     }
+    val localBack = when (val current = state) {
+        is SmsScannerUiState.Success -> if (current.selectedLink != null) {
+            { viewModel.selectLink(null) }
+        } else {
+            { viewModel.onInputChanged(input) }
+        }
+        is SmsScannerUiState.Loading -> { { viewModel.onInputChanged(input) } }
+        else -> null
+    }
+    BackHandler(enabled = localBack != null, onBack = localBack ?: onBack)
     SmsScannerScreen(
-        state,
-        input,
-        clipboardEmpty,
-        viewModel::analyze,
-        {
+        state = state,
+        input = input,
+        clipboardEmpty = clipboardEmpty,
+        onAnalyze = {
+            focus.clearFocus()
+            viewModel.analyze()
+        },
+        onInputChanged = {
             clipboardEmpty = false
             viewModel.onInputChanged(it)
         },
@@ -95,25 +105,22 @@ internal fun SmsScannerRoute(
             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             val text = try {
                 clipboard.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text
-            } catch (
-                _: SecurityException
-            ) {
+            } catch (_: SecurityException) {
                 null
             }
             clipboardEmpty = text.isNullOrEmpty()
-            if (!clipboardEmpty) {
-                viewModel.onInputChanged(text!!.take(SmsTextNormalizer.MAX_LENGTH + 1).toString())
-            }
+            if (!text.isNullOrEmpty()) viewModel.onInputChanged(text.take(SmsTextNormalizer.MAX_LENGTH + 1).toString())
         },
         onClear = {
             clipboardEmpty = false
             viewModel.clear()
         },
-        onBack = onBack
+        onBack = localBack ?: onBack,
+        onSelectLink = viewModel::selectLink
     )
 }
 
-/** Stateless presentation. Sensitive strings never enter saved state or route arguments. */
+/** Sensitive input and selected link state come exclusively from the active session. */
 @Composable
 internal fun SmsScannerScreen(
     state: SmsScannerUiState,
@@ -123,167 +130,87 @@ internal fun SmsScannerScreen(
     onInputChanged: (String) -> Unit,
     onPaste: () -> Unit,
     onClear: () -> Unit,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onSelectLink: (Int) -> Unit = {},
+    animateScan: Boolean = true
 ) {
-    SecureXPage(
-        stringResource(
-            if (state is SmsScannerUiState.Success) {
-                R.string.sms_result
-            } else {
-                R.string.smsscanner_title
-            }
-        ),
-        onBack
-    ) {
-        if (state is SmsScannerUiState.Loading) {
-            SecureXNavRow(
-                SecureXIcons.ArrowBack,
-                stringResource(android.R.string.cancel),
-                onClick = { onInputChanged(input) }
-            )
-        }
-        if (state is SmsScannerUiState.Success) {
-            RiskVerdictView(
-                state.result.verdict,
-                rulesCoverage = stringResource(R.string.sms_coverage)
-            )
-            var messageExpanded by remember(state.result) { mutableStateOf(false) }
-            SecureXDisclosure(
-                stringResource(R.string.redesign_message),
-                messageExpanded,
-                {
-                    messageExpanded =
-                        !messageExpanded
-                },
-                stringResource(
-                    if (messageExpanded) {
-                        UiR.string.redesign_expanded
-                    } else {
-                        UiR.string.redesign_collapsed
-                    }
-                )
-            ) {
-                Text(
-                    state.result.message,
-                    style = MaterialTheme.typography.bodyMedium.merge(
-                        TextStyle(textDirection = TextDirection.Content)
-                    ),
-                    color = SecureXTheme.colors.ink
-                )
-            }
-            if (state.result.detectorFailed) {
-                SecureXNote(
-                    SecureXIcons.Alert,
-                    stringResource(R.string.sms_detector_failed),
-                    tone = Tone.CAUTION
-                )
-            }
-            SecureXSectionTitle(stringResource(R.string.sms_links))
-            if (state.result.links.isEmpty()) {
-                SecureXNote(
-                    SecureXIcons.Info,
-                    stringResource(R.string.sms_no_links),
-                    tone = Tone.NEUTRAL
-                )
-            }
-            state.result.links.forEach { link ->
-                val linkResult = link.result
-                if (linkResult != null) {
-                    UrlDestinationView(linkResult)
-                    RiskVerdictView(linkResult.verdict, compact = true)
-                } else {
-                    Text(
-                        link.url,
-                        style = MaterialTheme.typography.bodyMedium.merge(
-                            TextStyle(textDirection = TextDirection.Ltr)
-                        ),
-                        color = SecureXTheme.colors.ink
-                    )
-                    SecureXNote(
-                        SecureXIcons.Alert,
-                        stringResource(
-                            if (link.status ==
-                                SmsLinkStatus.INVALID
-                            ) {
-                                R.string.sms_link_invalid
-                            } else {
-                                R.string.sms_link_failed
-                            }
-                        ),
-                        tone = Tone.CAUTION
-                    )
-                }
-            }
-            if (state.result.omittedLinkCount > 0) {
-                SecureXNote(
-                    SecureXIcons.Info,
-                    pluralStringResource(
-                        R.plurals.sms_links_omitted,
-                        state.result.omittedLinkCount,
-                        state.result.omittedLinkCount
-                    ),
-                    tone = Tone.CAUTION
-                )
-            }
-            SecureXPrimaryButton(stringResource(R.string.sms_edit), { onInputChanged(input) })
-        } else {
-            SecureXTextField(
-                input,
-                onInputChanged,
-                stringResource(R.string.sms_input),
-                singleLine = false,
-                minLines = 5,
-                enabled = state !is SmsScannerUiState.Loading,
-                errorText = (state as? SmsScannerUiState.Error)?.let {
-                    stringResource(it.messageRes)
-                }
-            )
-            com.securex.core.designsystem.component.SecureXInputActions(
-                stringResource(R.string.sms_paste),
-                stringResource(R.string.sms_clear),
-                onPaste,
-                onClear,
-                enabled = state !is SmsScannerUiState.Loading
-            )
-            if (clipboardEmpty) {
-                SecureXNote(
-                    SecureXIcons.Info,
-                    stringResource(R.string.sms_clipboard_empty),
-                    tone = Tone.NEUTRAL
-                )
-            }
-            com.securex.core.designsystem.component.SecureXScanButton(
-                stringResource(R.string.sms_analyze),
-                onAnalyze,
-                enabled = state !is SmsScannerUiState.Loading,
-                busy = state is SmsScannerUiState.Loading,
-                icon = SecureXIcons.Message
-            )
-            if (state is SmsScannerUiState.Loading) {
-                com.securex.core.designsystem.component.SecureXWorkIndicator(
-                    stringResource(UiR.string.health_visual_message_working),
-                    SecureXIcons.Message
-                )
-            }
-        }
-        if (state is SmsScannerUiState.Success) {
-            SecureXNavRow(SecureXIcons.Trash, stringResource(R.string.sms_clear), onClick = onClear)
-        }
-        com.securex.core.designsystem.component.SecureXScopeCaption(
-            SecureXIcons.Lock,
-            stringResource(R.string.sms_privacy) + " " +
-                stringResource(R.string.sms_privacy_body)
-        )
+    when (state) {
+        is SmsScannerUiState.Loading -> SmsProgressPage(state, onBack, animateScan)
+        is SmsScannerUiState.Success -> SmsResultPage(state, onSelectLink, onClear, onBack)
+        else -> SmsInputPage(input, state as? SmsScannerUiState.Error, clipboardEmpty, onInputChanged, onAnalyze, onPaste, onBack)
     }
 }
 
-private val SmsScannerUiState.Error.messageRes: Int get() = if (invalidShare) {
-    R.string.sms_share_invalid
-} else {
-    when (reason) {
-        InvalidSmsReason.EMPTY -> R.string.sms_empty
-        InvalidSmsReason.TOO_LONG -> R.string.sms_too_long
-        InvalidSmsReason.INVALID_TEXT -> R.string.sms_invalid_text
-        null -> R.string.sms_invalid_text
+@Composable
+private fun SmsInputPage(
+    input: String,
+    error: SmsScannerUiState.Error?,
+    clipboardEmpty: Boolean,
+    onInputChanged: (String) -> Unit,
+    onAnalyze: () -> Unit,
+    onPaste: () -> Unit,
+    onBack: () -> Unit
+) {
+    ContentToolPage(
+        title = stringResource(R.string.smsscanner_title),
+        onBack = onBack,
+        actions = {
+            ContentButton(
+                stringResource(R.string.sms_analyze), SecureXIcons.Search, onAnalyze, enabled = input.isNotBlank()
+            )
+        }
+    ) {
+        val colors = SecureXTheme.colors
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 127.dp),
+            horizontalArrangement = Arrangement.spacedBy(11.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.content_message_prompt), style = MaterialTheme.typography.titleLarge, color = colors.ink)
+                Text(stringResource(R.string.smsscanner_subtitle), style = MaterialTheme.typography.bodySmall, color = colors.ink)
+            }
+            ContentIllustration(ContentArt.MESSAGE, Modifier.size(105.dp, 100.dp))
+        }
+        ContentDivider()
+        ContentField(
+            value = input,
+            onValueChange = onInputChanged,
+            label = stringResource(R.string.sms_input),
+            placeholder = stringResource(R.string.content_message_hint),
+            errorMessage = error?.let { stringResource(it.messageRes) }
+        )
+        if (input.isBlank()) {
+            ContentButton(stringResource(R.string.sms_paste), SecureXIcons.Clipboard, onPaste, ContentButtonStyle.OUTLINE)
+        }
+        if (clipboardEmpty) ContentNote(SecureXIcons.Info, stringResource(R.string.sms_clipboard_empty), Tone.CAUTION)
+        ContentNote(SecureXIcons.Lock, stringResource(R.string.content_message_scope))
     }
 }
+
+@Composable
+private fun SmsProgressPage(state: SmsScannerUiState.Loading, onBack: () -> Unit, animate: Boolean) {
+    ContentToolPage(title = stringResource(R.string.smsscanner_title), onBack = onBack) {
+        ContentCheckProgress(
+            art = ContentArt.MESSAGE,
+            subject = stringResource(R.string.content_message_subject),
+            subjectIcon = SecureXIcons.Message,
+            steps = listOf(
+                ContentCheckStep(SecureXIcons.Message, stringResource(R.string.content_message_check_text),
+                    stringResource(R.string.content_message_check_text_body)),
+                ContentCheckStep(SecureXIcons.Link, stringResource(R.string.content_message_check_links),
+                    stringResource(R.string.content_message_check_links_body))
+            ),
+            activeIndex = state.stage.ordinal,
+            animate = animate
+        )
+        ContentNote(SecureXIcons.Info, stringResource(R.string.content_message_on_phone))
+    }
+}
+
+private val SmsScannerUiState.Error.messageRes: Int
+    get() = if (invalidShare) R.string.sms_share_invalid else when (reason) {
+        InvalidSmsReason.EMPTY -> R.string.sms_empty
+        InvalidSmsReason.TOO_LONG -> R.string.sms_too_long
+        InvalidSmsReason.INVALID_TEXT, null -> R.string.sms_invalid_text
+    }

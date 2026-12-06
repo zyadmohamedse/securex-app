@@ -2,6 +2,11 @@ package com.securex.feature.wifianalyzer
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.AbsoluteAlignment
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,16 +18,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -70,50 +72,46 @@ internal fun InternetAccessScreen(
         Box(Modifier.weight(1f)) {
             SecureXLazyPage(
                 title = stringResource(R.string.network_ref_manage_apps),
-                onBack = onBack
+                onBack = onBack,
+                quietBack = true,
+                itemSpacing = 0.dp
             ) {
                 item(key = "mode") {
-                    Column {
-                        for (blocksSelection in listOf(true, false)) {
-                            val selected = ui.blocksSelection == blocksSelection
-                            Row(
-                                Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(
-                                    selected = selected,
-                                    enabled = !active && !busy && ui.loaded && !ui.failed,
-                                    role = Role.RadioButton,
-                                    onClick = { if (!selected) onModeChange() }
-                                ),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(12.dp)
-                            ) {
-                                RadioButton(selected = selected, onClick = null)
-                                Text(
-                                    stringResource(
-                                        if (blocksSelection) R.string.firewall_block_selected
-                                        else R.string.network_ref_default_deny
-                                    ),
-                                    color = c.ink
-                                )
+                    Column(Modifier.padding(bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        val statusColor = if (active) c.greenText else c.muted
+                        Row(
+                            Modifier.fillMaxWidth().background(if (active) c.mint else c.line.copy(alpha = .38f), SecureXShapes.control)
+                                .border(1.dp, if (active) c.greenText.copy(alpha = .35f) else c.line, SecureXShapes.control)
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(painterResource(SecureXIcons.Shield), null, tint = statusColor)
+                            val label = when (firewall.status) {
+                                FirewallStatus.ACTIVE -> R.string.firewall_active
+                                FirewallStatus.STARTING -> R.string.firewall_starting
+                                FirewallStatus.UPDATING, FirewallStatus.STOPPING -> R.string.firewall_changing
+                                FirewallStatus.OFF, FirewallStatus.FAILED -> R.string.firewall_inactive
+                            }
+                            Text(stringResource(label), color = statusColor, style = MaterialTheme.typography.titleSmall)
+                        }
+                        Row(Modifier.fillMaxWidth().selectableGroup().border(1.dp, c.line, SecureXShapes.control)) {
+                            for (blocksSelection in listOf(true, false)) {
+                                val selected = ui.blocksSelection == blocksSelection
+                                Row(Modifier.weight(1f).clip(SecureXShapes.control)
+                                    .background(if (selected) c.gold else c.paper).selectable(
+                                        selected = selected, enabled = !active && !busy && ui.loaded && !ui.failed,
+                                        role = Role.RadioButton, onClick = { if (!selected) onModeChange() }
+                                    ).heightIn(min = 48.dp).padding(6.dp), verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.Center) {
+                                    if (selected) {
+                                        Icon(painterResource(SecureXIcons.Check), null, Modifier.padding(end = 4.dp).size(18.dp), tint = c.onGold)
+                                    }
+                                    Text(stringResource(if (blocksSelection) R.string.firewall_mode_block else R.string.firewall_mode_allow),
+                                        style = MaterialTheme.typography.labelLarge, color = if (selected) c.onGold else c.ink,
+                                        textAlign = TextAlign.Center)
+                                }
                             }
                         }
-                    }
-                }
-                item(key = "count") {
-                    Box(Modifier.fillMaxWidth(), Alignment.CenterEnd) {
-                        NetworkBadge(
-                            stringResource(
-                                if (active) {
-                                    if (ui.blocksSelection) {
-                                        R.string.firewall_blocked_count
-                                    } else {
-                                        R.string.network_ref_allowed_count
-                                    }
-                                } else {
-                                    R.string.network_repair_list_count
-                                },
-                                ui.selection.size.toString()
-                            )
-                        )
                     }
                 }
                 item(key = "search") {
@@ -121,9 +119,9 @@ internal fun InternetAccessScreen(
                         value = ui.query,
                         onValueChange = onQuery,
                         singleLine = true,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp),
                         shape = SecureXShapes.control,
-                        label = { Text(stringResource(R.string.firewall_search)) },
+                        placeholder = { Text(stringResource(R.string.firewall_search)) },
                         leadingIcon = { Icon(painterResource(R.drawable.network_ic_search), null) },
                         colors = OutlinedTextFieldDefaults.colors(
                             unfocusedContainerColor = c.paper,
@@ -132,7 +130,14 @@ internal fun InternetAccessScreen(
                     )
                 }
                 item(key = "filters") {
-                    InternetAccessFilters(ui.filter, active, ui.blocksSelection, onFilter)
+                    InternetAccessFilters(ui.filter, ui.blocksSelection, onFilter)
+                }
+                if (ui.loaded && !ui.failed) item(key = "count") {
+                    val allowed = ui.apps.count { (it.packageName in ui.selection) != ui.blocksSelection }
+                    Box(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, bottom = 9.dp), Alignment.CenterStart) {
+                        Text(stringResource(R.string.firewall_rule_counts, allowed.toString(), (ui.apps.size - allowed).toString()),
+                            color = c.muted, style = MaterialTheme.typography.labelMedium)
+                    }
                 }
                 if (busy) item(key = "busy") { CircularProgressIndicator() }
                 if (firewall.status == FirewallStatus.FAILED || firewall.configurationError ||
@@ -169,6 +174,7 @@ internal fun InternetAccessScreen(
 
                     else -> {
                         items(ui.matching.take(ui.limit), key = { it.packageName }) { app ->
+                            HorizontalDivider(color = c.line)
                             InternetAccessAppRow(
                                 app,
                                 app.packageName in ui.selection,
@@ -211,13 +217,14 @@ internal fun InternetAccessScreen(
                 }
             }
         }
-        Column(Modifier.fillMaxWidth().background(c.paper).padding(16.dp)) {
+        Column(Modifier.fillMaxWidth().background(c.paper).padding(horizontal = 16.dp, vertical = 12.dp)) {
             if (active && !ui.canStart) {
                 Text(stringResource(R.string.firewall_keep_one_blocked), color = c.muted)
             }
             SecureXPrimaryButton(
                 stringResource(R.string.firewall_save_rules),
                 onClick = onSave,
+                containerColor = c.gold, contentColor = c.onGold,
                 enabled = ui.loaded && !ui.failed && !busy && (!active || ui.canStart) &&
                     (ui.mode != firewall.mode || ui.selection != firewall.selectedPackages)
             )
@@ -228,54 +235,33 @@ internal fun InternetAccessScreen(
 @Composable
 private fun InternetAccessFilters(
     filter: InternetAppFilter,
-    active: Boolean,
     blocksSelection: Boolean,
     onFilter: (InternetAppFilter) -> Unit
 ) {
     val c = SecureXTheme.colors
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        InternetAppFilter.entries.forEach { item ->
+    val allowed = if (blocksSelection) InternetAppFilter.BLOCKED else InternetAppFilter.ALLOWED
+    val blocked = if (blocksSelection) InternetAppFilter.ALLOWED else InternetAppFilter.BLOCKED
+    Row(
+        Modifier.fillMaxWidth().selectableGroup().padding(horizontal = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        for ((item, label) in listOf(
+            InternetAppFilter.ALL to R.string.network_ref_all,
+            allowed to R.string.firewall_allowed,
+            blocked to R.string.network_ref_blocked
+        )) {
             val selected = item == filter
-            Surface(
-                color = if (selected) c.gold else c.paper,
-                contentColor = if (selected) c.onGold else c.ink,
-                shape = SecureXShapes.control,
-                modifier = Modifier.weight(1f).selectable(
-                    selected = selected,
-                    role = Role.Tab,
-                    onClick = { onFilter(item) }
-                ).heightIn(min = 48.dp)
+            Box(
+                Modifier.weight(1f).selectable(selected, role = Role.Tab, onClick = { onFilter(item) }).heightIn(min = 48.dp),
+                contentAlignment = Alignment.Center
             ) {
-                Box(Modifier.padding(8.dp), Alignment.Center) {
-                    Text(
-                        stringResource(
-                            when (item) {
-                                InternetAppFilter.ALL -> R.string.network_ref_all
-
-                                InternetAppFilter.ALLOWED -> if (active) {
-                                    if (blocksSelection) {
-                                        R.string.network_ref_blocked
-                                    } else {
-                                        R.string.firewall_allowed
-                                    }
-                                } else {
-                                    R.string.network_repair_in_list
-                                }
-
-                                InternetAppFilter.BLOCKED -> if (active) {
-                                    if (blocksSelection) {
-                                        R.string.firewall_allowed
-                                    } else {
-                                        R.string.network_ref_blocked
-                                    }
-                                } else {
-                                    R.string.network_repair_outside_list
-                                }
-                            }
-                        ),
-                        style = MaterialTheme.typography.labelLarge
-                    )
-                }
+                Text(
+                    stringResource(label),
+                    Modifier.fillMaxWidth().background(if (selected) c.gold else c.line.copy(alpha = .42f), CircleShape)
+                        .padding(horizontal = 4.dp, vertical = 7.dp),
+                    style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center,
+                    color = if (selected) c.onGold else c.ink
+                )
             }
         }
     }
@@ -301,66 +287,27 @@ private fun InternetAccessAppRow(
         }
     )
     Row(
-        Modifier.fillMaxWidth().clip(SecureXShapes.control).background(c.paper)
-            .border(1.dp, c.line, SecureXShapes.control)
+        Modifier.fillMaxWidth().background(c.paper)
             .semantics { stateDescription = status }
             .toggleable(selected, enabled = enabled, role = Role.Switch, onValueChange = onChange)
-            .heightIn(min = 58.dp).padding(horizontal = 12.dp, vertical = 6.dp),
+            .heightIn(min = 48.dp).padding(horizontal = 8.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        InstalledAppIcon(app.packageName)
+        InstalledAppIcon(app.packageName, Modifier.size(28.dp))
         Text(
             app.label,
             Modifier.weight(1f),
-            style = MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
             color = c.ink
         )
-        Text(
-            status,
-            style = MaterialTheme.typography.labelMedium,
-            color = if (allowed && active) {
-                c.greenText
-            } else if (active) {
-                c.coralText
-            } else if (selected) {
-                c.goldText
-            } else {
-                c.muted
-            }
-        )
-        Switch(
-            checked = selected,
-            onCheckedChange = null,
-            enabled = enabled,
-            colors = SwitchDefaults.colors(
-                checkedTrackColor = if (active &&
-                    blocksSelection
-                ) {
-                    c.coral
-                } else if (active) {
-                    c.green
-                } else {
-                    c.gold
-                },
-                checkedThumbColor = c.paper,
-                uncheckedTrackColor = c.line,
-                uncheckedThumbColor = c.paper,
-                uncheckedBorderColor = c.muted,
-                disabledCheckedTrackColor = if (active &&
-                    blocksSelection
-                ) {
-                    c.coral
-                } else if (active) {
-                    c.green
-                } else {
-                    c.gold
-                },
-                disabledCheckedThumbColor = c.paper,
-                disabledUncheckedTrackColor = c.line,
-                disabledUncheckedThumbColor = c.paper,
-                disabledUncheckedBorderColor = c.muted
-            )
-        )
+        val track = if (selected) c.gold else androidx.compose.ui.graphics.lerp(c.line, c.muted, .30f)
+        Box(
+            Modifier.size(width = 44.dp, height = 25.dp).background(track, CircleShape)
+                .border(1.dp, if (selected) c.gold else c.line, CircleShape).padding(horizontal = 3.dp),
+            contentAlignment = if (selected) AbsoluteAlignment.CenterRight else AbsoluteAlignment.CenterLeft
+        ) {
+            Box(Modifier.size(19.dp).background(c.paper, CircleShape))
+        }
     }
 }

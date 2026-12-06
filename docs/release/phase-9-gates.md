@@ -1,5 +1,11 @@
 # Phase 9 release gate ledger
 
+4 December cross-tab visual polish. The current debug APK signature, 176 focused
+Android host tests, full-app debug lint and the unsigned R8 APK build verified.
+The static privacy gate still flags the URL pilot's debug logging in the main
+source set. Current-build handset acceptance and Play signing and declarations
+remain open. [Visual review and verification](../learning/phase-3-gallery-device.md)
+
 3 November Network field repair: [field observations and current receipts](../learning/phase-9-network-repair-2026-11-03.md).
 The Samsung API 34 stop/live-edit/search observations supersede the earlier no-device
 evidence statement for those narrow cases only. Normal reboot restoration, complete

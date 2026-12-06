@@ -40,12 +40,13 @@ fun SecureXCard(
     modifier: Modifier = Modifier,
     containerColor: androidx.compose.ui.graphics.Color = SecureXTheme.colors.paper,
     contentPadding: androidx.compose.ui.unit.Dp = SecureXSpacing.md,
+    itemSpacing: androidx.compose.ui.unit.Dp = SecureXSpacing.sm,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Column(
         modifier.fillMaxWidth().background(containerColor, SecureXShapes.card)
             .border(1.dp, SecureXTheme.colors.line, SecureXShapes.card).padding(contentPadding),
-        verticalArrangement = Arrangement.spacedBy(SecureXSpacing.sm),
+        verticalArrangement = Arrangement.spacedBy(itemSpacing),
         content = content
     )
 }
@@ -99,16 +100,20 @@ fun SecureXDisclosure(
     supporting: String? = null,
     leading: (@Composable () -> Unit)? = null,
     compact: Boolean = false,
+    trailing: (@Composable () -> Unit)? = null,
+    insetSurface: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val colors = SecureXTheme.colors
+    val shape = if (insetSurface) SecureXShapes.control else SecureXShapes.card
     val turn = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -90f else 90f
     Column(
-        Modifier.fillMaxWidth().clip(SecureXShapes.card)
-            .background(colors.paper).border(1.dp, colors.line, SecureXShapes.card)
+        Modifier.fillMaxWidth().clip(shape)
+            .background(if (insetSurface) colors.line.copy(alpha = 0.48f) else colors.paper)
+            .then(if (insetSurface) Modifier else Modifier.border(1.dp, colors.line, shape))
     ) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = if (compact) 52.dp else 64.dp)
+            Modifier.fillMaxWidth().heightIn(min = if (insetSurface) 48.dp else if (compact) 52.dp else 64.dp)
                 .semantics { stateDescription = stateLabel }
                 .clickable(role = Role.Button, onClick = onToggle)
                 .padding(horizontal = if (compact) 12.dp else 14.dp, vertical = if (compact) 8.dp else 14.dp),
@@ -125,7 +130,7 @@ fun SecureXDisclosure(
                     tint = colors.blueText
                 )
             }
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(title, style = MaterialTheme.typography.titleSmall, color = colors.ink)
                 if (supporting != null) {
                     Text(
@@ -135,6 +140,7 @@ fun SecureXDisclosure(
                     )
                 }
             }
+            trailing?.invoke()
             Icon(
                 painterResource(SecureXIcons.ChevronForward),
                 null,

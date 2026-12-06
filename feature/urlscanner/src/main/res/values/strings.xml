@@ -5,7 +5,7 @@
     <string name="urlscanner_subtitle">الصقه هنا. لن نزوره أثناء التحليل.</string>
     <string name="urlscanner_input_label">الرابط</string>
     <string name="urlscanner_privacy_title">لن نفتح الرابط نيابة عنك.</string>
-    <string name="urlscanner_privacy_body">يُفحص الرابط على جهازك ولا يُرسل إلى أي خادم.</string>
+    <string name="urlscanner_privacy_body">يفحص خيار الفحص المحلي الرابط على جهازك.</string>
     <string name="urlscanner_analyze">افحص الرابط</string>
 
     <string name="urlscanner_error_empty">الصق رابطاً أولاً.</string>
@@ -23,7 +23,7 @@
     <string name="urlscanner_result">نتيجة التحليل</string>
     <string name="urlscanner_edit">فحص رابط آخر</string>
     <string name="urlscanner_history_failed">النتيجة متاحة؛ تعذر حفظ السجل.</string>
-    <string name="qr_title">مسح QR</string>
+    <string name="qr_title">مسح رمز QR</string>
     <string name="qr_permission">نحتاج إذن الكاميرا للمسح. يمكنك أيضاً لصق رابط.</string>
     <string name="qr_allow">السماح بالكاميرا</string>
     <string name="qr_settings">فتح إعدادات الكاميرا</string>
@@ -33,4 +33,8 @@
     <string name="qr_return">العودة إلى إدخال الرابط</string>
     <string name="qr_preview">معاينة الكاميرا</string>
     <string name="share_invalid">يجب أن يكون المحتوى المشترك رابط ويب واحداً مدعوماً لا يتجاوز 2048 حرفاً.</string>
+    <string name="urlscanner_online_remaining">بقي %1$d من %2$d فحصاً عبر الإنترنت اليوم</string>
+    <string name="urlscanner_online_limit">بلغت الحد اليومي. تستند هذه النتيجة إلى الفحوص المتاحة على جهازك.</string>
+    <string name="urlscanner_online_unavailable">تعذّر فحص السمعة عبر الإنترنت.</string>
+    <string name="urlscanner_combined_disclosure">تشارك الفحوص عبر الإنترنت الرابط ومعلمات الاستعلام مع SecureX وGoogle.</string>
 </resources>

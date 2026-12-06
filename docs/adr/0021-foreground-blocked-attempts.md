@@ -1,0 +1,7 @@
+# ADR-0021 — Foreground blocked attempts
+
+26 November 2026. The owner requested per-app blocked connection history for the Network gallery. Android 10 and newer can attribute some TCP and UDP connections while SecureX owns the VPN. When a user explicitly starts watching one app on its Blocked page, read the IP and transport headers of packets the existing firewall has discarded. Parse only complete, unfragmented IPv4 and basic IPv6 TCP/UDP headers. Record a destination IP, port, transport and time only when Android returns the watched app's UID. Skip ambiguous package mappings and missing UIDs.
+
+Keep at most 30 distinct destinations and limit attribution to eight attempts per second. The list clears when the user stops watching, leaves the page, backgrounds the app or disables the app's rule. Skip older Android versions. The firewall keeps its existing routing and enforcement. The observer discards payloads and does not resolve names, send packets, log or persist addresses.
+
+Connections outside the discard VPN are outside this feature's visibility. Allowed connection history needs a separately validated forwarding engine with pre-egress enforcement. A successful host test covers parsing and UI only. Validate attribution with a blocked test app on a handset before claiming device coverage. [Android Connection Owner UID](https://developer.android.com/reference/android/net/ConnectivityManager#getConnectionOwnerUid(int,java.net.InetSocketAddress,java.net.InetSocketAddress)).

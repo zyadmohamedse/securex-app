@@ -12,10 +12,18 @@ records the local E8 detector, bundled assets and the focused Galaxy A15 scan-sc
 check. This integration does not establish the deployment recall/FPR target or complete
 Android latency, memory, battery and release acceptance.
 
-**Check an APK** in Content inspects one Android installer locally. It compares
-Signal website downloads with a published signing reference and explains declared
-accessibility and SMS access in readable APKs. See the
-[implementation and validation guide](docs/learning/phase-9-apk-inspection.md).
+**Check an APK** in Content compares one Android installer with 124,770 bundled
+APK fingerprints, checks Signal website signing identity when
+selected, and explains declared accessibility and SMS access in readable APKs.
+[Catalog, Version 3 index, and benchmark](docs/learning/phase-9-apk-malware.md).
+
+26 November Network update: Settings is a bottom destination. Network includes on-demand
+diagnostic screens for an approved HTTPS deployment and a local foreground view of
+attributed firewall drops. See [the Network gallery learning guide](docs/learning/phase-1-gallery-network.md).
+
+25 November Network gallery update: Overview and Activity show device-wide download
+and upload rates. Activity can display local per-app byte totals after the user enables
+Android Usage Access. See [the Network gallery learning guide](docs/learning/phase-1-gallery-network.md).
 
 14 November Network suite: the [implementation guide](docs/learning/phase-9-network-suite.md)
 describes the visible-device finder, Wi-Fi encryption details, DNS diagnostics, and
@@ -118,6 +126,12 @@ The final-reference native UI refinement (14–15 October) is recorded in the
 [implementation guide](docs/learning/phase-9-ui-redesign.md) and
 [offline HTML guide](docs/learning/phase-9-ui-redesign.html). The old screenshot gallery is a
 pre-redesign baseline; device/participant validation must be repeated for the new UI.
+
+The November gallery redesign begins with Network and Home. Home reflects the latest saved phone
+check and opens the featured recorded finding directly. The five destinations are Home, Device,
+Network, Content and Settings. [Gallery plan](docs/learning/gallery-redesign-plan.md) ·
+[Home redesign](docs/learning/phase-2-gallery-home.md). The [Content redesign](docs/learning/phase-4-gallery-content.md)
+covers the Link, QR, Message and APK tools and their results.
 
 Phase 9 host hardening is implemented and checked: [learning guide](docs/learning/phase-9.md),
 [release gates](docs/release/phase-9-gates.md), [device evidence](docs/testing/phase-9-device-record.md).

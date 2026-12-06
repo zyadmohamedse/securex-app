@@ -54,6 +54,8 @@ class PermissionInspectorViewModelTest {
         val vm = createViewModel(inspector)
         vm.refresh()
         advanceUntilIdle()
+        assertEquals(3, vm.state.value.visibleApps().size)
+        vm.filter(true)
         assertEquals(listOf(camera, declared), vm.state.value.visibleApps())
         assertTrue(declared.reportedEnabledSpecialAccess.isEmpty())
         vm.search("DOCUMENT")

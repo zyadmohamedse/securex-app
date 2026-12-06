@@ -14,10 +14,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
 import com.securex.core.designsystem.theme.SecureXSpacing
 import com.securex.core.designsystem.theme.SecureXTheme
+val LocalSecureXCompactPage = staticCompositionLocalOf { false }
+
 val LocalSecureXInlineContent = staticCompositionLocalOf { false }
 
 val LocalSecureXWorkspaceHeader = staticCompositionLocalOf<(@Composable () -> Unit)?> {
@@ -32,24 +35,29 @@ fun SecureXPage(
     itemSpacing: Dp = 14.dp,
     footer: @Composable (() -> Unit)? = null,
     titleIcon: Int? = null,
+    showWordmark: Boolean = false,
+    horizontalPadding: Dp? = null,
+    containerColor: Color = SecureXTheme.colors.canvas,
     content: @Composable ColumnScope.() -> Unit
 ) {
     if (LocalSecureXInlineContent.current) {
         Column(verticalArrangement = Arrangement.spacedBy(SecureXSpacing.sm), content = content)
         return
     }
-    Column(Modifier.fillMaxSize().background(SecureXTheme.colors.canvas)) {
+    val compact = LocalSecureXCompactPage.current
+    val gutter = horizontalPadding ?: if (compact) 16.dp else SecureXSpacing.page
+    Column(Modifier.fillMaxSize().background(containerColor)) {
         val workspace = LocalSecureXWorkspaceHeader.current
         if (workspace != null) workspace()
-        else SecureXMasthead(title = title, onBack = onBack, titleIcon = titleIcon)
+        else SecureXMasthead(title = title, onBack = onBack, titleIcon = titleIcon, showWordmark = showWordmark)
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(
-                start = SecureXSpacing.page,
-                end = SecureXSpacing.page,
+                start = gutter,
+                end = gutter,
                 top = 5.dp,
                 bottom = 20.dp
             ),
-            verticalArrangement = Arrangement.spacedBy(itemSpacing),
+            verticalArrangement = Arrangement.spacedBy(if (compact) minOf(itemSpacing, 10.dp) else itemSpacing),
             content = content
         )
         footer?.invoke()
@@ -62,16 +70,21 @@ fun SecureXLazyPage(
     onBack: (() -> Unit)? = null,
     itemSpacing: Dp = 14.dp,
     quietBack: Boolean = false,
+    horizontalPadding: Dp? = null,
+    footer: @Composable (() -> Unit)? = null,
     content: LazyListScope.() -> Unit
 ) {
+    val compact = LocalSecureXCompactPage.current
+    val gutter = horizontalPadding ?: if (compact) 16.dp else SecureXSpacing.page
     Column(Modifier.fillMaxSize().background(SecureXTheme.colors.canvas)) {
         val workspace = LocalSecureXWorkspaceHeader.current
         if (workspace != null) workspace() else SecureXMasthead(title = title, onBack = onBack, quietBack = quietBack)
         LazyColumn(
             Modifier.weight(1f),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 5.dp, bottom = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(itemSpacing),
+            contentPadding = PaddingValues(start = gutter, end = gutter, top = 5.dp, bottom = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(if (compact) minOf(itemSpacing, 10.dp) else itemSpacing),
             content = content
         )
+        footer?.invoke()
     }
 }

@@ -3,7 +3,6 @@
     <string name="onboarding_brand" translatable="false">SecureX</string>
     <string name="welcome_title">افهم هاتفك. وتصرّف بثقة.</string>
     <string name="welcome_body">فحوص واضحة لروابطك ورسائلك وأمان جهازك.</string>
-    <string name="welcome_start">ابدأ الآن</string>
     <string name="welcome_footer">يعمل على جهازك، وبياناتك تبقى معك.</string>
 
     <string name="setup_eyebrow">الخطوة الأولى</string>
@@ -21,7 +20,6 @@
     <string name="setup_continue">متابعة إلى الرئيسية</string>
     <string name="setup_save_failed">تعذر حفظ الإعداد الأولي. أعد المحاولة بالضغط على متابعة.</string>
     <string name="setup_access_optional">يمكنك إعداد الوصول الآن أو المتابعة والسماح به عند الحاجة.</string>
-    <string name="setup_allow_camera">السماح بالكاميرا لفحص رموز QR</string>
     <string name="setup_camera_allowed">تم السماح بالكاميرا لفحص رموز QR</string>
     <string name="setup_camera_reason">اقرأ رموز QR بالكاميرا. يمكنك أيضًا إدخال الرابط يدويًا.</string>
     <string name="setup_firewall_access">قواعد الوصول إلى الإنترنت</string>

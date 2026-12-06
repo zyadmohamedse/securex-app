@@ -2,20 +2,27 @@ package com.securex.feature.analyze.apk
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.securex.core.domain.apk.ApkInspectionStage
 import com.securex.core.domain.apk.ApkInspector
 import com.securex.core.model.apk.ApkInspection
 import com.securex.core.model.apk.ApkReference
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 internal data class ApkUiState(
     val reference: ApkReference? = null,
     val picking: Boolean = false,
     val working: Boolean = false,
+    val stage: ApkInspectionStage = ApkInspectionStage.READING,
+    val displayName: String? = null,
     val result: ApkInspection? = null,
     val pickerUnavailable: Boolean = false,
     val officialSourceUnavailable: Boolean = false
@@ -54,8 +61,13 @@ class ApkInspectionViewModel @Inject constructor(private val inspector: ApkInspe
         }
         mutableState.value = ApkUiState(reference = current.reference, working = true)
         job = viewModelScope.launch {
-            val result = inspector.inspect(documentUri, current.reference)
-            mutableState.value = ApkUiState(reference = current.reference, result = result)
+            val result = inspector.inspect(documentUri, current.reference) { stage, name ->
+                withContext(Dispatchers.Main.immediate) {
+                    mutableState.value = mutableState.value.copy(stage = stage, displayName = name)
+                }
+            }
+            currentCoroutineContext().ensureActive()
+            mutableState.value = mutableState.value.copy(working = false, result = result)
         }
     }
 

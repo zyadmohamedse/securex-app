@@ -3,14 +3,17 @@ package com.securex.core.designsystem.component
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -34,7 +37,8 @@ fun SecureXTextField(
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     textDirection: TextDirection = TextDirection.Content,
-    showLabel: Boolean = true
+    showLabel: Boolean = true,
+    leadingIcon: Int? = null
 ) {
     val colors = SecureXTheme.colors
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -49,6 +53,9 @@ fun SecureXTextField(
             value = value,
             onValueChange = onValueChange,
             placeholder = placeholder?.let { { Text(it) } },
+            leadingIcon = leadingIcon?.let { icon ->
+                { Icon(painterResource(icon), null, Modifier.size(20.dp), tint = colors.muted) }
+            },
             isError = errorText != null,
             supportingText = errorText?.let { { Text(it) } },
             singleLine = singleLine,

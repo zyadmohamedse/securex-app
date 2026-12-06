@@ -2,8 +2,9 @@ package com.securex.feature.onboarding
 
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.assertHasNoClickAction
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -20,29 +21,30 @@ import org.robolectric.annotation.Config
 class ConsumerOnboardingTest {
     @get:Rule val compose = createComposeRule()
 
-    @Test fun introductionStepsStayInPlaceAndOnlyTheFinalActionCompletesSetup() {
+    @Test fun theAccessOverviewCanBeSkippedWithOneContinueAction() {
         var saved = 0
         compose.setContent { SecureXTheme { SetupScreen({ saved++ }, {}) } }
-        compose.onNodeWithText("What can you do?").assertExists()
-        compose.onNodeWithText("Next").performClick()
-        compose.onNodeWithText("Choose who can\naccess your data").assertExists()
-        compose.onNodeWithText("Next").performClick()
-        compose.onNodeWithText("Your data stays with you").assertExists()
+        compose.onNodeWithText("Set up access").assertExists()
+        compose.onNodeWithText("App traffic totals").assertExists()
+        compose.onNodeWithText("App internet blocking").assertExists()
+        compose.onNodeWithText("App Lock").assertExists()
         compose.runOnIdle { assertEquals(0, saved) }
-        compose.onNodeWithText("Continue to home").performClick()
+        compose.onNodeWithText("Continue to Home").performClick()
         compose.runOnIdle { assertEquals(1, saved) }
     }
 
-    @Test fun skipAndContinueAreDisabledDuringSaveAndFailureAllowsRetry() {
-        val state = mutableStateOf(OnboardingUiState(busy = true))
+    @Test fun finishingAndGoingBackAreDisabledDuringSaveAndFailureAllowsRetry() {
+        val state = mutableStateOf(OnboardingUiState())
         var saves = 0
         compose.setContent { SecureXTheme { SetupScreen({ saves++ }, {}, state.value) } }
-        compose.onNodeWithText("Skip").assertIsNotEnabled()
-        compose.onNodeWithText("Next").assertIsNotEnabled()
+        compose.onNodeWithText("Continue to Home").performClick()
+        compose.runOnIdle { state.value = OnboardingUiState(busy = true) }
+        compose.onNodeWithContentDescription("Previous").assertIsNotEnabled()
+        compose.onNodeWithText("Continue to Home").assertIsNotEnabled()
         compose.runOnIdle { state.value = OnboardingUiState(failed = true) }
         compose.onNodeWithText("Could not save your choice. Try again.").assertExists()
-        compose.onNodeWithText("Skip").performClick()
-        compose.runOnIdle { assertEquals(1, saves) }
+        compose.onNodeWithText("Continue to Home").performClick()
+        compose.runOnIdle { assertEquals(2, saves) }
     }
 
     @Test fun largeTextKeepsIntroductionActionsReachable() {
@@ -52,31 +54,28 @@ class ConsumerOnboardingTest {
                     androidx.compose.ui.unit.Density(1f, 2f)
             ) { SecureXTheme { SetupScreen({}, {}) } }
         }
-        compose.onNodeWithText("Next").performScrollTo().performClick()
-        compose.onNodeWithText("Choose who can\naccess your data").assertExists()
+        compose.onNodeWithText("Continue to Home").performScrollTo().assertIsDisplayed()
     }
 
-    @Test fun cameraRequestIsOptionalAndGrantedStateRemovesTheRequestAction() {
-        val cameraGranted = mutableStateOf(false)
-        var requests = 0
+    @Test fun welcomeCanContinueDirectlyAndExploreSetupSeparately() {
+        val state = mutableStateOf(OnboardingUiState())
+        val actions = mutableListOf<String>()
         compose.setContent {
             SecureXTheme {
-                SetupScreen(
-                    onContinue = {},
-                    onBack = {},
-                    cameraGranted = cameraGranted.value,
-                    onAllowCamera = { requests++ }
+                WelcomeScreen(
+                    onContinue = { actions += "home" },
+                    onExploreSetup = { actions += "setup" },
+                    state = state.value
                 )
             }
         }
-        compose.onNodeWithText("Next").performClick()
-        compose.onNodeWithText("Allow camera for QR scanning").performScrollTo().performClick()
+        compose.onNodeWithText("Continue to Home").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Explore optional setup").assertIsDisplayed().performClick()
         compose.runOnIdle {
-            assertEquals(1, requests)
-            cameraGranted.value = true
+            assertEquals(listOf("home", "setup"), actions)
+            state.value = OnboardingUiState(busy = true)
         }
-        compose.onNodeWithText("QR camera access allowed").assertHasNoClickAction()
-        compose.onNodeWithText("Next").performClick()
-        compose.onNodeWithText("Your data stays with you").assertExists()
+        compose.onNodeWithText("Continue to Home").assertIsNotEnabled()
+        compose.onNodeWithText("Explore optional setup").assertIsNotEnabled()
     }
 }

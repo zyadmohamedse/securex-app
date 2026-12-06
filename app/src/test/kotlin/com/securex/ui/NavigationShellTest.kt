@@ -4,7 +4,6 @@ import android.content.pm.ActivityInfo
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
@@ -45,6 +44,7 @@ import com.securex.feature.settings.navigation.SettingsDestination
 import com.securex.feature.smsscanner.SmsScannerDestination
 import com.securex.feature.urlscanner.navigation.UrlScannerDestination
 import com.securex.feature.wifianalyzer.WifiAnalyzerDestination
+import com.securex.navigation.TopLevelDestination
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -82,6 +82,7 @@ class NavigationShellTest {
     @Test fun brandingAndIndicatorKeepTheirGeometryAcrossThemesAndDirections() {
         val dark = mutableStateOf(false)
         val rtl = mutableStateOf(false)
+        val branded = mutableStateOf(true)
         var backs = 0
         compose.setContent {
             CompositionLocalProvider(
@@ -92,7 +93,7 @@ class NavigationShellTest {
                     Column {
                         SecureXMasthead("Review", onBack = {
                             backs++
-                        })
+                        }, showWordmark = branded.value)
                         SecureXNavigationIndicator(
                             true,
                             SecureXIcons.Home
@@ -120,6 +121,10 @@ class NavigationShellTest {
             }
         }
         compose.runOnIdle { assertEquals(4, backs) }
+        compose.runOnIdle { branded.value = false }
+        compose.onNodeWithContentDescription("SecureX").assertDoesNotExist()
+        compose.onNodeWithText("Review").assertExists()
+        compose.onNodeWithContentDescription("Back").assertExists()
     }
 
     @Test fun focusedNetworkWorkspaceHidesRootBarAndRestoresNetworkSelection() {
@@ -132,19 +137,24 @@ class NavigationShellTest {
         compose.onNodeWithText("Settings").assertDoesNotExist()
         compose.runOnIdle { focused.value = false }
         compose.onNodeWithText("Network").assertIsSelected()
-        compose.onNodeWithText("Settings").assertDoesNotExist()
+        compose.onNodeWithText("Settings").assertExists()
     }
 
     private fun showShell() = compose.setContent { TestShell() }
 
     @Composable
-    private fun TestShell(startOnboarding: Boolean = false, networkFocused: Boolean = false) {
+    private fun TestShell(
+        startOnboarding: Boolean = false,
+        networkFocused: Boolean = false,
+        contentFocused: Boolean = false
+    ) {
         SecureXTheme {
             controller = rememberNavController()
             SecureXNavigationShell(
                 controller,
                 shared.value,
-                networkFocused = networkFocused
+                networkFocused = networkFocused,
+                contentFocused = contentFocused
             ) { modifier ->
                 NavHost(
                     controller,
@@ -155,14 +165,7 @@ class NavigationShellTest {
                     navigation<OnboardingGraph>(startDestination = AwarenessDestination) {
                         composable<AwarenessDestination> { Text("setup body") }
                     }
-                    composable<HomeDestination> {
-                        Column {
-                            Text("home body")
-                            TextButton(onClick = { controller.navigate(SettingsDestination) }) {
-                                Text("Settings and Data Controls")
-                            }
-                        }
-                    }
+                    composable<HomeDestination> { Text("home body") }
                     composable<DeviceDestination> { Text("device body") }
                     composable<PermissionInspectorDestination> {
                         Text("permission workspace")
@@ -178,18 +181,30 @@ class NavigationShellTest {
         }
     }
 
-    @Test fun fourLabeledTabsAndHomeSettingsRemainDiscoverableAndBackReturnsHome() {
+    @Test fun fiveLabeledTabsAndHomeSettingsReturnToHome() {
+        assertEquals(listOf("HOME", "DEVICE", "NETWORK", "CONTENT", "SETTINGS"), TopLevelDestination.visible.map { it.name })
         showShell()
-        for (label in listOf("Home", "Device", "Network", "Content")) {
+        for (label in listOf("Home", "Device", "Network", "Content", "Settings")) {
             compose.onNodeWithText(label).performClick().assertIsSelected()
-            compose.onNodeWithText("Settings").assertDoesNotExist()
+            compose.onNodeWithText("Settings").assertExists()
         }
         compose.onNodeWithText("Home").performClick().assertIsSelected()
-        compose.onNodeWithText("Settings and Data Controls").performClick()
+        compose.onNodeWithText("Settings").performClick().assertIsSelected()
         compose.onNodeWithText("settings body").assertExists()
         compose.runOnIdle { controller.popBackStack() }
         compose.onNodeWithText("home body").assertExists()
         compose.onNodeWithText("Home").assertIsSelected()
+    }
+
+    @Test fun contentCheckTemporarilyHidesRootNavigation() {
+        val focused = mutableStateOf(false)
+        compose.setContent { TestShell(contentFocused = focused.value) }
+        compose.onNodeWithText("Content").performClick().assertIsSelected()
+        compose.runOnIdle { focused.value = true }
+        compose.onNodeWithText("Content").assertDoesNotExist()
+        compose.onNodeWithText("content body").assertExists()
+        compose.runOnIdle { focused.value = false }
+        compose.onNodeWithText("Content").assertIsSelected()
     }
 
     @Test fun shareAndRepeatedShareBelongToContentWithoutDuplicateToolsOrRawArguments() {
@@ -198,7 +213,7 @@ class NavigationShellTest {
             shared.value =
                 SharedAnalysisInput(1, SharedAnalysisKind.URL, "https://example.com/?private=1")
         }
-        compose.onNodeWithText("Content").assertIsSelected()
+        compose.onNodeWithText("Content").assertDoesNotExist()
         compose.onNodeWithText("url body").assertExists()
         compose.runOnIdle {
             assertEquals(false, controller.currentBackStackEntry!!.arguments!!.getBoolean("scanQr"))
@@ -216,11 +231,12 @@ class NavigationShellTest {
             controller.popBackStack()
         }
         compose.onNodeWithText("content body").assertExists()
+        compose.onNodeWithText("Content").assertIsSelected()
         compose.runOnIdle {
             shared.value =
                 SharedAnalysisInput(3, SharedAnalysisKind.SMS, "synthetic message")
         }
-        compose.onNodeWithText("Content").assertIsSelected()
+        compose.onNodeWithText("Content").assertDoesNotExist()
         compose.onNodeWithText("sms body").assertExists()
     }
 
@@ -250,12 +266,12 @@ class NavigationShellTest {
                 }
             }
         }
-        for (label in listOf("الرئيسية", "الجهاز", "الشبكة", "المحتوى")) {
+        for (label in listOf("الرئيسية", "الجهاز", "الشبكة", "المحتوى", "الإعدادات")) {
             compose.onNodeWithText("التنقل").performClick()
             compose.onNodeWithText(label).performClick()
             compose.onNodeWithText("التنقل").performClick()
             compose.onNodeWithText(label).assertIsSelected()
-            compose.onNodeWithText("الإعدادات").assertDoesNotExist()
+            compose.onNodeWithText("الإعدادات").assertExists()
             compose.onNodeWithText("إغلاق").performClick()
         }
     }
@@ -271,7 +287,7 @@ class NavigationShellTest {
         compose.runOnIdle { shared.value = null }
         restoration.emulateSavedInstanceStateRestore()
         compose.onNodeWithText("url body").assertExists()
-        compose.onNodeWithText("Content").assertIsSelected()
+        compose.onNodeWithText("Content").assertDoesNotExist()
         compose.runOnIdle {
             val arguments = controller.currentBackStackEntry!!.arguments!!
             val routeIntentKey = "android-support-nav:controller:deepLinkIntent"
@@ -293,7 +309,7 @@ class NavigationShellTest {
             controller.navigate(HomeDestination) { popUpTo<OnboardingGraph> { inclusive = true } }
         }
         compose.onNodeWithText("url body").assertExists()
-        compose.onNodeWithText("Content").assertIsSelected()
+        compose.onNodeWithText("Content").assertDoesNotExist()
         compose.runOnIdle {
             shared.value = null
             controller.popBackStack()
@@ -304,17 +320,17 @@ class NavigationShellTest {
 
     @Test
     @Config(qualifiers = "en-w840dp-h800dp")
-    fun wideLayoutUsesTheSameFourLabeledDestinations() {
+    fun wideLayoutUsesTheSameFiveLabeledDestinations() {
         showShell()
-        for (label in listOf("Home", "Device", "Network", "Content")) {
+        for (label in listOf("Settings", "Home", "Device", "Network", "Content")) {
             compose.onNodeWithText(label).performClick().assertIsSelected()
         }
-        compose.onNodeWithText("Settings").assertDoesNotExist()
+        compose.onNodeWithText("Settings").assertExists()
     }
 
     @Test fun replayingTheIntroductionReturnsToOneHome() {
         showShell()
-        compose.onNodeWithText("Settings and Data Controls").performClick()
+        compose.onNodeWithText("Settings").performClick()
         compose.runOnIdle { controller.navigate(OnboardingGraph) }
         compose.onNodeWithText("setup body").assertExists()
         compose.runOnIdle { com.securex.navigation.finishIntroduction(controller) }
@@ -332,7 +348,7 @@ class NavigationShellTest {
         }
         compose.onNodeWithText("permission workspace").assertExists()
         compose.onNodeWithText("Device").assertIsSelected()
-        compose.onNodeWithText("Settings").assertDoesNotExist()
+        compose.onNodeWithText("Settings").assertExists()
         compose.runOnIdle { controller.popBackStack() }
         compose.onNodeWithText("device body").assertExists()
         compose.onNodeWithText("Device").assertIsSelected()

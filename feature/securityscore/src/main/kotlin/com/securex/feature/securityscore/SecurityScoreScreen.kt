@@ -4,7 +4,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
@@ -14,7 +18,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -31,7 +34,6 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.securex.core.designsystem.component.SecureXCard
-import com.securex.core.designsystem.component.SecureXManualSteps
 import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXNote
 import com.securex.core.designsystem.component.SecureXPrimaryButton
@@ -40,6 +42,7 @@ import com.securex.core.designsystem.component.SecureXScopeCaption
 import com.securex.core.designsystem.component.SecureXSecondaryButton
 import com.securex.core.designsystem.component.SecureXSectionTitle
 import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.secureXDateTime
 import com.securex.core.model.health.CheckOutcome
@@ -67,8 +70,7 @@ fun NavController.navigateToDeviceProtection() =
 
 fun NavGraphBuilder.securityScoreScreen(
     onBack: () -> Unit,
-    onIssue: (String) -> Unit,
-    onAction: (HealthAction) -> Boolean = { false }
+    onIssue: (String) -> Unit
 ) {
     composable<SecurityScoreDestination> { entry ->
         val viewModel: SecurityHealthViewModel = hiltViewModel()
@@ -83,8 +85,7 @@ fun NavGraphBuilder.securityScoreScreen(
                 SecurityDomain.DEVICE_PROTECTION
             } else {
                 null
-            },
-            onAction = onAction
+            }
         )
     }
 }
@@ -97,20 +98,16 @@ internal fun SecurityScoreScreen(
     onRefresh: () -> Unit,
     onRetry: () -> Unit,
     onIssue: (String) -> Unit,
-    domain: SecurityDomain? = null,
-    onAction: (HealthAction) -> Boolean = { false }
+    domain: SecurityDomain? = null
 ) {
+    if (domain == SecurityDomain.DEVICE_PROTECTION) {
+        DeviceProtectionGallery(state, onBack, onRefresh, onRetry, onIssue)
+        return
+    }
     HealthScaffold(
-        title = stringResource(
-            if (domain == SecurityDomain.DEVICE_PROTECTION) R.string.device_assessment_details
-            else HealthR.string.health_breakdown
-        ),
+        title = stringResource(HealthR.string.health_breakdown),
         onBack = onBack
     ) {
-        if (domain == SecurityDomain.DEVICE_PROTECTION) {
-            val usb = state.snapshot?.checks?.firstOrNull { it.id == HealthCheckId.USB_DEBUGGING }
-            if (usb?.outcome == CheckOutcome.WARNING) DeviceUsbGuidance(onAction)
-        }
         com.securex.core.ui.health.HealthCoverageStrip(state, domain)
         SecureXNote(SecureXIcons.Info, stringResource(HealthR.string.health_storage))
         com.securex.core.designsystem.component.SecureXScanButton(
@@ -163,24 +160,14 @@ internal fun SecurityScoreScreen(
 }
 
 @Composable
-private fun DeviceUsbGuidance(onAction: (HealthAction) -> Boolean) {
-    var failed by androidx.compose.runtime.saveable.rememberSaveable {
-        androidx.compose.runtime.mutableStateOf(false)
-    }
-    SecureXCard(containerColor = SecureXTheme.colors.amberSoft) {
-        SecureXSectionTitle(stringResource(HealthR.string.health_adb))
-        Text(stringResource(R.string.device_usb_advice), color = SecureXTheme.colors.ink)
-        SecureXManualSteps(
-            listOf(
-                stringResource(R.string.device_usb_open),
-                stringResource(R.string.device_usb_disable),
-                stringResource(R.string.device_usb_recheck)
-            )
-        )
-        SecureXPrimaryButton(stringResource(R.string.device_usb_open), {
-            failed = !onAction(HealthAction.DEVELOPER_SETTINGS)
-        })
-        if (failed) SecureXNote(SecureXIcons.Alert, stringResource(HealthR.string.health_settings_failed))
+internal fun DeveloperSettingsActions(onAction: (HealthAction) -> Unit) {
+    SecureXPrimaryButton(
+        stringResource(R.string.device_usb_open),
+        { onAction(HealthAction.DEVELOPER_SETTINGS) },
+        icon = SecureXIcons.External
+    )
+    TextButton(onClick = { onAction(HealthAction.SYSTEM_SETTINGS) }) {
+        Text(stringResource(R.string.device_usb_phone_settings))
     }
 }
 
@@ -226,10 +213,19 @@ fun DeviceProtectionContent(state: HealthUiState, onIssue: (String) -> Unit) {
 
 /** Visible even while every Device category is collapsed. */
 @Composable
-fun DeviceRefreshControl(onDetails: () -> Unit) {
+fun DeviceRefreshControl(onDetails: () -> Unit, onAssessment: () -> Unit) {
     val viewModel: SecurityHealthViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
-    DeviceAssessmentCard(state, viewModel::refresh, viewModel::reload, onDetails)
+    DeviceAssessmentCard(
+        state,
+        onRefresh = {
+            viewModel.refresh()
+            onAssessment()
+        },
+        onRetry = viewModel::reload,
+        onDetails = onDetails,
+        onProgress = onAssessment
+    )
 }
 
 @Composable
@@ -256,7 +252,8 @@ internal fun DeviceAssessmentCard(
     state: HealthUiState,
     onRefresh: () -> Unit,
     onRetry: () -> Unit,
-    onDetails: (() -> Unit)? = null
+    onDetails: (() -> Unit)? = null,
+    onProgress: (() -> Unit)? = null
 ) {
     val colors = SecureXTheme.colors
     val snapshot = state.snapshot
@@ -294,6 +291,9 @@ internal fun DeviceAssessmentCard(
                     ),
                     style = MaterialTheme.typography.titleSmall
                 )
+            }
+            if (state.busy && onProgress != null) {
+                SecureXSecondaryButton(stringResource(R.string.gallery_device_scan), onProgress)
             }
             return@SecureXCard
         }
@@ -365,6 +365,26 @@ internal fun DeviceAssessmentCard(
         } else if (state.failed && snapshot == null) {
             SecureXNote(SecureXIcons.Alert, stringResource(state.failureMessageRes))
         } else {
+            if (snapshot == null && !state.failed) {
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 96.dp)
+                        .background(colors.amberSoft, SecureXShapes.control).padding(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.gallery_device_scan), style = MaterialTheme.typography.titleLarge)
+                    }
+                    Box(contentAlignment = Alignment.BottomEnd) {
+                        Icon(painterResource(SecureXIcons.DevicePhone), null, Modifier.size(58.dp), tint = colors.ink)
+                        Icon(
+                            painterResource(SecureXIcons.Scan), null,
+                            Modifier.size(28.dp).background(colors.gold, SecureXShapes.control).padding(5.dp),
+                            tint = colors.onGold
+                        )
+                    }
+                }
+            }
             HealthCoverageStrip(state, SecurityDomain.DEVICE_PROTECTION)
         }
         if (snapshot == null && !state.failed) {

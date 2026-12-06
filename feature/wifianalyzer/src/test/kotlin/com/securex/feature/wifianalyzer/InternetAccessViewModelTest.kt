@@ -17,6 +17,26 @@ import org.junit.Test
 class InternetAccessViewModelTest {
     @get:Rule val dispatcher = MainDispatcherRule()
 
+    @Test fun blockingOneAppFromTrafficSavesJustThatAppBeforeRequestingActivation() = runTest {
+        val fake = FakeInternetFirewall().apply { apps = listOf(FirewallApp("a", "Alpha"), FirewallApp("b", "Beta")) }
+        val model = InternetAccessViewModel(fake)
+        model.load()
+        advanceUntilIdle()
+        var prompts = 0
+        model.blockApp("missing") { prompts++ }
+        model.blockApp("a") { prompts++ }
+        advanceUntilIdle()
+        assertEquals(1, prompts)
+        assertEquals(0, fake.starts)
+        assertEquals(FirewallMode.BLOCK_SELECTED, fake.state.value.mode)
+        assertEquals(setOf("a"), fake.state.value.selectedPackages)
+        fake.failure = IllegalStateException()
+        model.blockApp("b") { prompts++ }
+        advanceUntilIdle()
+        assertEquals(1, prompts)
+        assertTrue(model.ui.value.saveFailed)
+    }
+
     @Test fun modeSwitchClearsDraftAndRequiresAnExplicitBlockedApp() = runTest {
         val fake = FakeInternetFirewall().apply {
             apps = listOf(FirewallApp("test.game", "Game"))

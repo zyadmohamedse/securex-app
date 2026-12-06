@@ -1,0 +1,31 @@
+<resources>
+    <string name="lock_gallery_create">Create a lock</string>
+    <string name="lock_gallery_create_pattern">Create a pattern</string>
+    <string name="lock_gallery_manage">Manage App Lock</string>
+    <string name="lock_gallery_before_enabling">Before turning it on</string>
+    <string name="lock_gallery_recover">Recover App Lock</string>
+    <string name="lock_gallery_draw">Draw the unlock pattern</string>
+    <string name="lock_gallery_choose_pin">Choose a six-digit PIN</string>
+    <string name="lock_gallery_repeat">Enter the credential again</string>
+    <string name="lock_gallery_enter_pin">Enter your PIN</string>
+    <string name="lock_gallery_restore">Restore access</string>
+    <string name="lock_gallery_restore_scope">Use biometrics or a recovery code</string>
+    <string name="lock_gallery_keep_code">Keep the code outside this phone</string>
+    <string name="lock_gallery_code_warning">The code appears once. Anyone with it can remove App Lock.</string>
+    <string name="lock_gallery_confirm">Confirm the lock</string>
+    <string name="lock_gallery_unlock">Unlock apps</string>
+    <string name="lock_gallery_disable">Disable App Lock?</string>
+    <string name="lock_gallery_disable_title">Disable App Lock</string>
+    <string name="lock_gallery_disable_confirm">Disable and delete lock data</string>
+    <string name="lock_gallery_disable_entry">Disable App Lock</string>
+    <string name="lock_gallery_access">Recognizes the open app</string>
+    <string name="lock_gallery_access_scope">Accessibility identifies the open app without reading the screen or messages.</string>
+    <string name="lock_gallery_local">Stored on this phone</string>
+    <string name="lock_gallery_local_scope">Your lock settings are encrypted on this phone.</string>
+    <string name="lock_gallery_limits">Notifications and previews stay visible. The lock stops if you turn off the service or remove SecureX.</string>
+    <string name="lock_gallery_auth_required">Recent authentication is required.</string>
+    <string name="lock_gallery_disable_apps">Selected apps will no longer be locked.</string>
+    <string name="lock_gallery_disable_data">The credential and app selections will be deleted.</string>
+    <string name="lock_gallery_keep">Keep App Lock enabled</string>
+    <string name="lock_gallery_method">Unlock method · %1$s</string>
+</resources>

@@ -57,7 +57,9 @@ fun RiskVerdictView(
     verdict: RiskVerdict,
     modifier: Modifier = Modifier,
     rulesCoverage: String? = null,
-    compact: Boolean = false
+    compact: Boolean = false,
+    showUrlCoverage: Boolean = true,
+    urlCoverageNote: String? = null
 ) {
     var expanded by remember(verdict, compact) { mutableStateOf(false) }
     var technicalDetails by remember(verdict) { mutableStateOf(false) }
@@ -75,8 +77,11 @@ fun RiskVerdictView(
         }
 
         VerdictHeadline(verdict)
+        urlCoverageNote?.let {
+            Text(it, style = MaterialTheme.typography.bodySmall, color = SecureXTheme.colors.muted)
+        }
 
-        if (verdict.engine.kind == EngineKind.LOCAL_RULES) {
+        if (showUrlCoverage && verdict.engine.kind == EngineKind.LOCAL_RULES) {
             SecureXNote(
                 icon = SecureXIcons.Info,
                 title = stringResource(R.string.ui_rules_title),
@@ -85,8 +90,8 @@ fun RiskVerdictView(
             )
         }
 
-        if (verdict.engine.kind == EngineKind.ON_DEVICE_MODEL &&
-            verdict.engine.version == "url-local-1"
+        if (showUrlCoverage && verdict.engine.kind == EngineKind.ON_DEVICE_MODEL &&
+            verdict.engine.version in setOf("url-local-1", "url-local-2")
         ) {
             SecureXNote(
                 icon = SecureXIcons.Info,
@@ -138,7 +143,7 @@ fun RiskVerdictView(
                     icon = SecureXIcons.Info,
                     title = stringResource(R.string.ui_no_indicators),
                     body = stringResource(
-                        if (verdict.engine.version == "url-local-1") {
+                        if (verdict.engine.version in setOf("url-local-1", "url-local-2")) {
                             R.string.ui_url_model_no_indicators_body
                         } else {
                             R.string.ui_no_indicators_body

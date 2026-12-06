@@ -1,6 +1,6 @@
 <resources>
-<string name="onboarding_fidelity_welcome_title">Security starts\nwith a clear choice</string>
-<string name="onboarding_fidelity_welcome_body">Links, messages and app access.\nUnderstand them one step at a time.</string>
+<string name="onboarding_fidelity_welcome_title">Welcome to SecureX</string>
+<string name="onboarding_fidelity_welcome_body">Review security settings and see where links lead before opening them.</string>
 <string name="onboarding_fidelity_jobs">What can you do?</string>
 <string name="onboarding_fidelity_link">Check a link</string>
 <string name="onboarding_fidelity_link_hint">See the destination before opening</string>

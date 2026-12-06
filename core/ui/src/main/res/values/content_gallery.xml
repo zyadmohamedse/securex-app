@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="content_stage_number">المرحلة %1$s من %2$s</string>
+    <string name="content_stage_working">جارٍ الفحص</string>
+    <string name="content_stage_complete">اكتملت</string>
+    <string name="content_stage_waiting">في الانتظار</string>
+    <string name="content_saving">جارٍ حفظ النتيجة</string>
+    <string name="content_check_details">تفاصيل الفحص</string>
+    <string name="content_warning_reason">سبب التحذير</string>
+    <string name="content_link_avoid">تجنّب فتح الرابط أو إدخال بياناتك. استخدم التطبيق الرسمي.</string>
+    <string name="content_verify_message">افتح تطبيق الجهة الرسمي للتحقق من الطلب.</string>
+    <string name="content_urgency_title">طلب عاجل</string>
+    <string name="content_urgency_body">تتضمن الرسالة عبارات تدفع للتصرف بسرعة.</string>
+</resources>

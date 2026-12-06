@@ -38,6 +38,7 @@ enum class LockMessage {
     WAIT,
     STORAGE_ERROR,
     AUTH_REQUIRED,
+    SERVICE_SETTINGS_FAILED,
     RESET_DONE,
     RECOVERY_WRONG,
     EMPTY,
@@ -270,6 +271,12 @@ class AppLockViewModel @Inject constructor(
     }
     fun platformAuthFailed() {
         mutable.update { it.copy(message = LockMessage.AUTH_REQUIRED) }
+    }
+
+    fun serviceSettingsResult(opened: Boolean) {
+        mutable.update { current ->
+            current.copy(message = if (opened) LockMessage.NONE else LockMessage.SERVICE_SETTINGS_FAILED)
+        }
     }
     fun resetScreen() {
         if (mutable.value.busy) return

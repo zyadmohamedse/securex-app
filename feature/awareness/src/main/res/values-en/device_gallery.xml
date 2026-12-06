@@ -1,0 +1,15 @@
+<resources>
+    <string name="gallery_safety_guide">Safety guide</string>
+    <string name="gallery_link_where">Where does the link go?</string>
+    <string name="gallery_link_explain">Read the site name first. The part after the slash is the page path.</string>
+    <string name="gallery_link_host">Site name</string>
+    <string name="gallery_daily_situations">Everyday situations</string>
+    <string name="gallery_urgent_title">A message asks you to act urgently</string>
+    <string name="gallery_device_change_title">You changed a phone setting</string>
+    <string name="gallery_camera_title">An app asks to use your camera</string>
+    <string name="gallery_network_change_title">You switched networks</string>
+    <string name="gallery_urgent_message">Open the official app and verify the request there.</string>
+    <string name="gallery_device_change">Scan again to see what changed.</string>
+    <string name="gallery_permission_request">Review access if you rarely use the feature.</string>
+    <string name="gallery_network_change">Check the new connection when needed.</string>
+</resources>

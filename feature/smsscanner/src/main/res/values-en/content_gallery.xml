@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="content_message_prompt">Review the message text</string>
+    <string name="content_message_scope">The text is checked on your phone without reading your inbox or saving it.</string>
+    <string name="content_message_hint">Paste the message here</string>
+    <string name="content_message_check_text">Analyze text</string>
+    <string name="content_message_check_text_body">Check for signs of deception in the message</string>
+    <string name="content_message_check_links">Extract links</string>
+    <string name="content_message_check_links_body">Identify and check web addresses in the text</string>
+    <string name="content_message_subject">Selected text</string>
+    <string name="content_message_on_phone">The text is checked on your phone.</string>
+    <string name="content_message_review">Message worth reviewing</string>
+    <string name="content_message_sender">The sender’s identity is unverified.</string>
+    <string name="content_message_link">Link in the message</string>
+    <string name="content_message_link_subject">Destination extracted from the message text</string>
+    <string name="content_message_link_details">Link details</string>
+    <string name="content_message_link_return">Return to message</string>
+    <string name="content_message_no_host">Website name unavailable</string>
+</resources>

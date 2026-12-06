@@ -10,26 +10,25 @@ import com.securex.feature.analyze.DeviceDestination
 import com.securex.feature.home.HomeDestination
 import com.securex.feature.wifianalyzer.WifiAnalyzerDestination
 
-/** ADR-0011: four labeled destinations. In Arabic, HOME sits on the right. */
+/** ADR-0011: five labeled destinations. In Arabic, Settings sits on the left. */
 enum class TopLevelDestination(
     val route: Any,
     @DrawableRes val icon: Int,
     @StringRes val label: Int
 ) {
     HOME(HomeDestination, SecureXIcons.Home, R.string.nav_home),
-    DEVICE(DeviceDestination, SecureXIcons.Shield, R.string.nav_device),
+    DEVICE(DeviceDestination, SecureXIcons.DevicePhone, R.string.nav_device),
     NETWORK(WifiAnalyzerDestination, SecureXIcons.Wifi, R.string.nav_network),
-    CONTENT(AnalyzeDestination, SecureXIcons.Scan, R.string.nav_content),
+    CONTENT(AnalyzeDestination, SecureXIcons.Layers, R.string.nav_content),
 
-    // Retain the enum constant for saved state from previous app versions.
     SETTINGS(
         com.securex.feature.settings.navigation.SettingsDestination,
-        SecureXIcons.Settings,
+        SecureXIcons.SettingsGear,
         R.string.nav_settings
     );
 
     companion object {
-        val visible = entries.filter { it != SETTINGS }
+        val visible = entries
     }
 }
 

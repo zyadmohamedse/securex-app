@@ -11,6 +11,8 @@ object SecureXIcons {
     val DevicePhone = R.drawable.sx_ic_device_phone
     val Scan = R.drawable.sx_ic_scan
     val Settings = R.drawable.sx_ic_settings
+    val SettingsGear = R.drawable.sx_ic_settings_gear
+    val Layers = R.drawable.sx_ic_layers
     val Link = R.drawable.sx_ic_link
     val Message = R.drawable.sx_ic_message
     val Wifi = R.drawable.sx_ic_wifi
@@ -25,6 +27,7 @@ object SecureXIcons {
     val Database = R.drawable.sx_ic_database
     val Fingerprint = R.drawable.sx_ic_fingerprint
     val Clock = R.drawable.sx_ic_clock
+    val External = R.drawable.sx_ic_external
     val Eye = R.drawable.sx_ic_eye
     val Globe = R.drawable.sx_ic_globe
     val Trash = R.drawable.sx_ic_trash
@@ -37,6 +40,13 @@ object SecureXIcons {
     val Media = R.drawable.sx_ic_media
     val Camera = R.drawable.sx_ic_camera
     val List = R.drawable.sx_ic_list
+    val Search = R.drawable.sx_ic_search
+    val File = R.drawable.sx_ic_file
+    val Box = R.drawable.sx_ic_box
+    val Clipboard = R.drawable.sx_ic_clipboard
+    val Retry = R.drawable.sx_ic_retry
+    val Stop = R.drawable.sx_ic_stop
+    val ChevronDown = R.drawable.sx_ic_chevron_down
     val Sun = R.drawable.sx_ic_sun
     val Moon = R.drawable.sx_ic_moon
 

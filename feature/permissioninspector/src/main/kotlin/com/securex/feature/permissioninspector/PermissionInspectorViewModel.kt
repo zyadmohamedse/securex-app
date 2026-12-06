@@ -22,7 +22,7 @@ data class InspectorUiState(
     val failed: Boolean = false,
     val newlyVisible: Set<String> = emptySet(),
     val query: String = "",
-    val reviewOnly: Boolean = true,
+    val reviewOnly: Boolean = false,
     val selectedPackage: String? = null,
     val focusedCluster: com.securex.core.model.PermissionCluster? = null
 )

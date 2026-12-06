@@ -5,7 +5,10 @@
 The Phase 9 Network workspace may offer a separate user-initiated discovery session, subject
 to real-device validation. The user confirms authorization for the current default Wi-Fi
 network before each run. Android NSD discovery and resolution use a request explicitly scoped
-to that Network. The initial implementation requires Android 14+ with T extension 22.
+to that Network. The initial implementation required Android 14+ with T extension 22.
+The November 28 implementation uses Android 14's network-scoped DNS-SD browse and
+per-service callbacks on that same network. It tracks up to 16 advertised services per
+search and reports partial coverage when the limit is reached.
 Cellular, VPN, unsupported and changed default networks do not qualify.
 
 Observe advertised HTTP, HTTPS, IPP and Google Cast services for up to eight seconds.

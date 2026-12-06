@@ -1,0 +1,18 @@
+<resources>
+    <string name="measure_start">Start speed test</string>
+    <string name="measure_refresh">Refresh public IP</string>
+    <string name="measure_running">Measuring…</string>
+    <string name="measure_failed">The measurement could not complete. Try a direct connection without a VPN, then retry.</string>
+    <string name="measure_speed_scope">Throughput and HTTPS response time to the test server.</string>
+    <string name="measure_egress_scope">The provider is the egress network. Location is a country estimate based on IP.</string>
+    <string name="measure_speed_consent">%1$s receives your public IP and connection metadata. The test transfers up to 32 MiB of test data.</string>
+    <string name="measure_ip_consent">%1$s receives your public IP to report the egress address, network, and approximate country.</string>
+    <string name="measure_ms">%1$s ms</string>
+    <string name="measure_copy">Copy IP address</string>
+    <string name="measure_blocked_start">Watch blocked connections</string>
+    <string name="measure_blocked_stop">Stop watching</string>
+    <string name="measure_blocked_scope">See IP addresses and ports for attempts Android attributes to this app while this page is open.</string>
+    <string name="measure_blocked_empty">No attributed blocked attempts since you started watching.</string>
+    <string name="measure_blocked_unavailable">Requires Android 10 or newer with blocking active for this app.</string>
+    <string name="measure_blocked_protocol">%1$s · %2$s</string>
+</resources>

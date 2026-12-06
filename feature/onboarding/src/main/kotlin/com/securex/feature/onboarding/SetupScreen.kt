@@ -1,151 +1,138 @@
 package com.securex.feature.onboarding
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.securex.core.designsystem.component.SecureXListDivider
+import com.securex.core.designsystem.component.SecureXListGroup
 import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXNote
-import com.securex.core.designsystem.component.SecureXPrimaryButton
 import com.securex.core.designsystem.component.SecureXScopeCaption
-import com.securex.core.designsystem.component.SecureXWorkIndicator
+import com.securex.core.designsystem.component.SecureXSecondaryButton
+import com.securex.core.designsystem.component.SecureXSectionTitle
+import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.ui.content.ContentArt
+import com.securex.core.ui.content.ContentIllustration
 
-/** Only the coded step is saved. Android owns the camera grant. */
 @Composable
 internal fun SetupScreen(
     onContinue: () -> Unit,
     onBack: () -> Unit,
     state: OnboardingUiState = OnboardingUiState(),
     cameraGranted: Boolean = false,
-    onAllowCamera: () -> Unit = {}
+    cameraDenied: Boolean = false,
+    usageGranted: Boolean = false,
+    usageSettingsFailed: Boolean = false,
+    onAllowCamera: () -> Unit = {},
+    onUsageSettings: () -> Unit = {},
+    onFirewallSetup: () -> Unit = {},
+    onAppLockSetup: () -> Unit = {}
 ) {
-    var step by rememberSaveable { mutableIntStateOf(0) }
     val enabled = !state.busy && !state.completed
-    val back: () -> Unit = { if (step > 0) step-- else onBack() }
-    BackHandler(enabled = step > 0) { if (enabled) step-- }
-    OnboardingFrame(step + 1, onContinue, enabled, footer = {
-        if (state.failed) {
-            SecureXNote(
-                SecureXIcons.Alert,
-                stringResource(R.string.consumer_save_failed)
+    BackHandler { if (enabled) onBack() }
+
+    OnboardingFrame(
+        enabled = enabled,
+        onBack = onBack,
+        footer = { ContinueToHome(state, onContinue, enabled) }
+    ) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                stringResource(R.string.intro_access_title),
+                style = MaterialTheme.typography.headlineLarge,
+                color = SecureXTheme.colors.ink,
+                modifier = Modifier.semantics { heading() }
+            )
+            Text(
+                stringResource(R.string.intro_access_optional),
+                style = MaterialTheme.typography.bodyMedium,
+                color = SecureXTheme.colors.muted
             )
         }
-        if (state.busy) SecureXWorkIndicator(stringResource(R.string.consumer_saving))
-        SecureXPrimaryButton(
-            stringResource(
-                if (step <
-                    2
-                ) {
-                    R.string.consumer_next
-                } else {
-                    R.string.setup_continue
-                }
-            ),
-            { if (step < 2) step++ else onContinue() },
-            enabled = enabled
-        )
-        TextButton(onClick = back, enabled = enabled) {
-            Text(stringResource(R.string.consumer_previous), color = SecureXTheme.colors.muted)
-        }
-    }) {
-        when (step) {
-            0 -> {
-                OnboardingArtwork(R.drawable.consumer_welcome)
-                IntroductionTitle(R.string.onboarding_fidelity_jobs)
+        CameraAccess(cameraGranted, cameraDenied, enabled, onAllowCamera)
+
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            SecureXSectionTitle(stringResource(R.string.intro_other_access))
+            SecureXListGroup(framed = false) {
                 SecureXNavRow(
-                    SecureXIcons.Link,
-                    stringResource(R.string.onboarding_fidelity_link),
-                    supporting = stringResource(R.string.onboarding_fidelity_link_hint)
+                    icon = if (usageGranted) SecureXIcons.Check else SecureXIcons.Wifi,
+                    title = stringResource(R.string.intro_usage),
+                    supporting = stringResource(
+                        if (usageGranted) R.string.intro_access_granted else R.string.intro_usage_detail
+                    ),
+                    tone = if (usageGranted) Tone.POSITIVE else Tone.NEUTRAL,
+                    onClick = onUsageSettings.takeUnless { usageGranted },
+                    enabled = enabled,
+                    compact = true
                 )
+                SecureXListDivider()
                 SecureXNavRow(
-                    SecureXIcons.Message,
-                    stringResource(R.string.onboarding_fidelity_message),
-                    supporting = stringResource(R.string.onboarding_fidelity_message_hint)
+                    icon = SecureXIcons.Shield,
+                    title = stringResource(R.string.intro_firewall),
+                    supporting = stringResource(R.string.intro_firewall_detail),
+                    onClick = onFirewallSetup,
+                    enabled = enabled,
+                    compact = true
                 )
+                SecureXListDivider()
                 SecureXNavRow(
-                    SecureXIcons.Qr,
-                    stringResource(R.string.onboarding_fidelity_qr),
-                    supporting = stringResource(R.string.onboarding_fidelity_qr_hint)
+                    icon = SecureXIcons.Lock,
+                    title = stringResource(R.string.intro_app_lock),
+                    supporting = stringResource(R.string.intro_app_lock_detail),
+                    onClick = onAppLockSetup,
+                    enabled = enabled,
+                    compact = true
                 )
             }
-
-            1 -> {
-                IntroductionTitle(R.string.onboarding_fidelity_access)
-                Text(
-                    stringResource(R.string.setup_access_optional),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = SecureXTheme.colors.muted,
-                    textAlign = TextAlign.Center
-                )
-                SecureXNavRow(
-                    if (cameraGranted) SecureXIcons.Check else SecureXIcons.Camera,
-                    stringResource(if (cameraGranted) R.string.setup_camera_allowed else R.string.setup_allow_camera),
-                    supporting = stringResource(R.string.setup_camera_reason),
-                    onClick = onAllowCamera.takeUnless { cameraGranted },
-                    enabled = enabled
-                )
-                SecureXNavRow(
-                    SecureXIcons.Shield,
-                    stringResource(R.string.setup_firewall_access),
-                    supporting = stringResource(R.string.setup_firewall_reason)
-                )
-                SecureXNavRow(
-                    SecureXIcons.Lock,
-                    stringResource(R.string.setup_applock_access),
-                    supporting = stringResource(R.string.setup_applock_reason)
-                )
-            }
-
-            else -> {
-                IntroductionTitle(R.string.onboarding_fidelity_privacy)
-                Text(
-                    stringResource(R.string.onboarding_fidelity_privacy_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = SecureXTheme.colors.muted,
-                    textAlign = TextAlign.Center
-                )
-                SecureXNavRow(
-                    SecureXIcons.Message,
-                    stringResource(R.string.onboarding_fidelity_memory),
-                    supporting = stringResource(R.string.onboarding_fidelity_memory_hint)
-                )
-                SecureXNavRow(
-                    SecureXIcons.Database,
-                    stringResource(R.string.onboarding_fidelity_summary),
-                    supporting = stringResource(R.string.onboarding_fidelity_summary_hint)
-                )
-                SecureXNavRow(
-                    SecureXIcons.Clock,
-                    stringResource(R.string.onboarding_fidelity_history),
-                    supporting = stringResource(R.string.onboarding_fidelity_history_hint)
-                )
-                SecureXScopeCaption(SecureXIcons.Camera, stringResource(R.string.consumer_context))
+            if (usageSettingsFailed) {
+                SecureXNote(SecureXIcons.Alert, stringResource(R.string.intro_settings_failed))
             }
         }
+        SecureXScopeCaption(SecureXIcons.Info, stringResource(R.string.intro_privacy_detail))
     }
 }
 
 @Composable
-private fun IntroductionTitle(resource: Int) {
-    Text(
-        stringResource(resource),
-        style = MaterialTheme.typography.headlineSmall.copy(fontSize = 26.sp),
-        color = SecureXTheme.colors.ink,
-        textAlign = TextAlign.Center,
-        modifier = Modifier.semantics { heading() }
-    )
+private fun CameraAccess(granted: Boolean, denied: Boolean, enabled: Boolean, onRequest: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.intro_camera), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.intro_camera_detail),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = SecureXTheme.colors.muted
+                )
+            }
+            ContentIllustration(ContentArt.QR, Modifier.size(86.dp, 70.dp))
+        }
+        if (granted) {
+            SecureXNote(SecureXIcons.Check, stringResource(R.string.intro_access_granted), tone = Tone.POSITIVE)
+        } else {
+            SecureXSecondaryButton(
+                stringResource(R.string.intro_allow_camera), onRequest, enabled, SecureXIcons.Camera
+            )
+            if (denied) {
+                SecureXScopeCaption(SecureXIcons.Info, stringResource(R.string.intro_camera_denied))
+            }
+        }
+    }
 }

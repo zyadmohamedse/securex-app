@@ -1,6 +1,5 @@
 package com.securex.feature.settings.navigation
 
-import androidx.compose.runtime.Composable
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
@@ -39,10 +38,8 @@ data object SettingsDestination
  */
 fun NavGraphBuilder.settingsSection(
     navController: NavController,
-    onOpenActions: () -> Unit = {},
     onReplayIntroduction: () -> Unit = {},
-    reviewContent: @Composable () -> Unit = {},
-    timelineContent: @Composable () -> Unit = {}
+    onOpenTimeline: () -> Unit = {}
 ) {
     val back: () -> Unit = { navController.popBackStack() }
 
@@ -56,12 +53,9 @@ fun NavGraphBuilder.settingsSection(
                 onOpenCapabilities = { navController.navigate(CapabilitiesDestination) },
                 onOpenAbout = { navController.navigate(AboutDestination) },
                 onOpenPrivacy = { navController.navigate(PrivacyDestination) },
-                onOpenActions = onOpenActions,
+                onOpenTimeline = onOpenTimeline,
                 onReplayIntroduction = onReplayIntroduction
-            ),
-            reviewContent = reviewContent,
-            timelineContent = timelineContent,
-            onBack = back
+            )
         )
     }
     composable<LanguageDestination> { LanguageRoute(onBack = back) }

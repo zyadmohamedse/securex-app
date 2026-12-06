@@ -19,7 +19,7 @@ import com.securex.core.ui.health.NetworkFacts
 internal fun NetworkScanDetails(state: HealthUiState) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     SecureXDisclosure(
-        title = stringResource(R.string.network_scan_details),
+        title = stringResource(R.string.network_connection_facts),
         expanded = expanded,
         onToggle = { expanded = !expanded },
         stateLabel = stringResource(

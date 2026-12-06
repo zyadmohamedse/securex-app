@@ -1,0 +1,32 @@
+<resources>
+    <string name="gallery_apps_visible">Visible apps</string>
+    <string name="gallery_apps_review">To review</string>
+    <string name="gallery_apps_all">All</string>
+    <string name="gallery_apps_no_match">No apps match this view.</string>
+    <string name="gallery_apps_groups">Browse by permission</string>
+    <string name="gallery_app_permissions">%1$s permissions</string>
+    <string name="gallery_special_title">Special access</string>
+    <string name="gallery_special_heading">What can apps do?</string>
+    <string name="gallery_special_intro">Choose an access type to see which apps can use it in Android settings.</string>
+    <string name="gallery_accessibility">Help control your phone</string>
+    <string name="gallery_special_scope">An app can declare access without having it enabled.</string>
+    <string name="gallery_permission_edit">Change permission</string>
+    <string name="gallery_permission_granted">Granted</string>
+    <string name="gallery_permission_open_app">Open the app’s Android settings.</string>
+    <string name="gallery_permission_choose">Choose Permissions, then %1$s.</string>
+    <string name="gallery_permission_choice">Choose when to allow access.</string>
+    <string name="gallery_visible_scope">Shows apps Android makes visible.</string>
+    <string name="gallery_notification_scope">See apps that can read notifications</string>
+    <string name="gallery_admin_scope">Device administrator apps</string>
+    <string name="gallery_review_permission">Review access</string>
+    <string name="gallery_app_information">App information</string>
+    <string name="gallery_android_source">Reported by Android</string>
+    <string name="gallery_permission_use">%1$s access</string>
+    <string name="gallery_permission_title">%1$s permission</string>
+    <string name="gallery_permission_can_use">Can use %1$s</string>
+    <string name="gallery_permission_impact">Changing access can affect app features.</string>
+    <string name="gallery_camera_uses">Photos and video calls</string>
+    <string name="gallery_mic_uses">Voice messages and calls</string>
+    <string name="gallery_open_app_settings">Open %1$s settings</string>
+    <string name="gallery_install_source">Installation source</string>
+</resources>

@@ -12,14 +12,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -35,11 +33,11 @@ import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.component.SecureXCard
 import com.securex.core.designsystem.component.SecureXPrimaryButton
 import com.securex.core.designsystem.component.SecureXSecondaryButton
+import com.securex.core.designsystem.component.SecureXWorkIndicator
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.secureXDateTime
-import com.securex.core.domain.health.SecureConnectionResult
 import com.securex.core.model.health.HealthCheckId
 import com.securex.core.model.health.HealthObservation
 import com.securex.core.ui.R as HealthR
@@ -54,21 +52,30 @@ internal fun NetworkScanVisuals(
     working: Boolean,
     onScan: () -> Unit,
     onSettings: () -> Unit,
-    onCancel: () -> Unit,
     canScan: Boolean = true,
     onRouterAdvice: (() -> Unit)? = null
 ) {
     val c = SecureXTheme.colors
+    if (state.loading && !session.busy && !state.busy) {
+        SecureXWorkIndicator(stringResource(R.string.network_scan_loading))
+        return
+    }
     if (working || state.snapshot == null || state.failed) {
         Column(
             Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            NetworkScanEmblem(working, onScan, canScan)
+            val steps = buildList {
+                add(NetworkWork.LOCAL to R.string.network_action_local_stage)
+                if (session.busy && session.routerAuthorized) add(NetworkWork.ROUTER to R.string.network_ref_router_services)
+                if (session.busy && session.consented) add(NetworkWork.HTTPS to R.string.network_action_https)
+            }
+            val stage = steps.indexOfFirst { it.first == session.work }.coerceAtLeast(0)
+            if (working) NetworkWorkDial(stage, steps.size) else NetworkScanEmblem(false, onScan, canScan)
             Text(
                 stringResource(
-                    if (working) R.string.network_ref_scanning else R.string.network_action_ready
+                    if (working) steps[stage].second else R.string.network_action_ready
                 ),
                 Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
@@ -77,7 +84,7 @@ internal fun NetworkScanVisuals(
             )
             if (working) {
                 Text(
-                    stringResource(R.string.network_ref_testing_scope),
+                    stringResource(R.string.gallery_step, (stage + 1).toString(), steps.size.toString()),
                     style = MaterialTheme.typography.bodyMedium,
                     color = c.muted,
                     textAlign = TextAlign.Center
@@ -86,12 +93,6 @@ internal fun NetworkScanVisuals(
         }
         if (working) {
             NetworkActionProgress(state, session)
-            if (session.busy) {
-                SecureXSecondaryButton(
-                    stringResource(R.string.network_action_cancel),
-                    onCancel
-                )
-            }
         }
         return
     }
@@ -107,7 +108,7 @@ internal fun NetworkScanVisuals(
         R.string.network_action_wep -> R.string.network_ref_wep
 
         null -> when (checkup) {
-            NetworkCheckup.OK -> HealthR.string.network_checkup_ok
+            NetworkCheckup.OK -> R.string.network_checks_complete
             NetworkCheckup.REVIEW -> R.string.network_scan_review
             else -> HealthR.string.network_checkup_incomplete
         }
@@ -115,29 +116,7 @@ internal fun NetworkScanVisuals(
         else -> first?.title ?: R.string.network_ref_completed
     }
     Column(
-        Modifier.fillMaxWidth().background(
-            Brush.verticalGradient(
-                if (first !=
-                    null
-                ) {
-                    listOf(c.paper, c.amberSoft)
-                } else {
-                    listOf(c.paper, c.paper)
-                }
-            ),
-            SecureXShapes.card
-        )
-            .border(
-                1.dp,
-                if (first !=
-                    null
-                ) {
-                    c.amber
-                } else {
-                    c.line
-                },
-                SecureXShapes.card
-            ).padding(20.dp),
+        Modifier.fillMaxWidth().padding(vertical = 18.dp, horizontal = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
@@ -161,11 +140,11 @@ internal fun NetworkScanVisuals(
         Text(
             stringResource(title),
             Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            style = MaterialTheme.typography.headlineSmall,
+            style = MaterialTheme.typography.headlineMedium,
             textAlign = TextAlign.Center,
             color = c.ink
         )
-        Text(
+        if (!clear) Text(
             stringResource(
                 when (first?.detail) {
                     R.string.network_action_open, R.string.network_action_wep -> {

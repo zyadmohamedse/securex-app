@@ -46,7 +46,7 @@ class SmsScannerViewModelTest {
         assertTrue(detector.inputs.isEmpty())
         vm.analyze()
         runCurrent()
-        assertEquals(SmsScannerUiState.Loading, vm.uiState.value)
+        assertEquals(SmsScannerUiState.Loading(), vm.uiState.value)
         advanceUntilIdle()
         assertTrue(vm.uiState.value is SmsScannerUiState.Success)
     }

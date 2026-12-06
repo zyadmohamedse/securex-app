@@ -14,12 +14,7 @@ internal data class OverviewProjection(
 )
 
 /** Presentation of existing coverage only; no score, risk-policy change or new persisted truth. */
-internal fun HealthUiState.overview(domain: SecurityDomain): OverviewProjection {
-    val domains = if (domain == SecurityDomain.PRIVACY) {
-        setOf(SecurityDomain.PRIVACY, SecurityDomain.APPLICATION_TRUST)
-    } else {
-        setOf(domain)
-    }
+internal fun HealthUiState.overview(vararg domains: SecurityDomain): OverviewProjection {
     val coverage = summary?.domains.orEmpty().filter { it.domain in domains }
     val assessed = coverage.sumOf { it.assessed }
     val total = coverage.sumOf { it.total }
@@ -32,7 +27,7 @@ internal fun HealthUiState.overview(domain: SecurityDomain): OverviewProjection 
 
         assessed == 0 -> OverviewStatus.UNASSESSED
 
-        domain == SecurityDomain.DEVICE_PROTECTION && total > 0 &&
+        SecurityDomain.DEVICE_PROTECTION in domains &&
             assessed == total && passed == total ->
             OverviewStatus.COMPLETE_PASS
 

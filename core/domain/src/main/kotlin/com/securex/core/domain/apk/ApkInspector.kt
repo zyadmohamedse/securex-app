@@ -4,8 +4,16 @@ import com.securex.core.model.apk.ApkInspection
 import com.securex.core.model.apk.ApkPublisherCheck
 import com.securex.core.model.apk.ApkReference
 
+enum class ApkInspectionStage { READING, FINGERPRINT, DECLARATIONS }
+
 interface ApkInspector {
     suspend fun inspect(documentUri: String, reference: ApkReference?): ApkInspection
+
+    suspend fun inspect(
+        documentUri: String,
+        reference: ApkReference?,
+        onProgress: suspend (ApkInspectionStage, String?) -> Unit
+    ): ApkInspection = inspect(documentUri, reference)
 }
 
 /** A null signer set means the platform did not establish a verified identity. */

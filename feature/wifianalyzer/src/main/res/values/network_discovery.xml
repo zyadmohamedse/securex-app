@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="discovery_title">أجهزة الشبكة</string>
-    <string name="discovery_scope">يعرض الأجهزة التي تعلن عن خدمات على شبكة Wi-Fi. قد لا تظهر جميع الأجهزة.</string>
+    <string name="discovery_scope">قد لا تظهر كل الأجهزة.</string>
     <string name="discovery_start">البحث عن الأجهزة</string>
     <string name="discovery_running">جارٍ البحث…</string>
     <string name="discovery_cancel">إلغاء</string>

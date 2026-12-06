@@ -23,7 +23,9 @@ fun NavGraphBuilder.deviceScreen(
     lockContent: (@Composable () -> Unit)? = null,
     permissionIcons: @Composable () -> Unit = {},
     permissionCaption: (@Composable () -> Unit)? = null,
-    onAdditional: (() -> Unit)? = null
+    onAdditional: (() -> Unit)? = null,
+    onFindings: (() -> Unit)? = null,
+    onGuide: (() -> Unit)? = null
 ) {
     composable<DeviceDestination> {
         DeviceScreen(
@@ -33,7 +35,9 @@ fun NavGraphBuilder.deviceScreen(
             lockContent = lockContent,
             permissionIcons = permissionIcons,
             permissionCaption = permissionCaption,
-            onAdditional = onAdditional
+            onAdditional = onAdditional,
+            onFindings = onFindings,
+            onGuide = onGuide
         )
     }
 }
@@ -47,10 +51,15 @@ fun DeviceScreen(
     lockContent: (@Composable () -> Unit)? = null,
     permissionIcons: @Composable () -> Unit = {},
     permissionCaption: (@Composable () -> Unit)? = null,
-    onAdditional: (() -> Unit)? = null
+    onAdditional: (() -> Unit)? = null,
+    onFindings: (() -> Unit)? = null,
+    onGuide: (() -> Unit)? = null
 ) {
-    SecureXPage(stringResource(R.string.device_title), itemSpacing = 10.dp) {
+    SecureXPage(stringResource(R.string.device_title), itemSpacing = 10.dp, showWordmark = true) {
         refreshContent()
+        onFindings?.let {
+            SecureXNavRow(SecureXIcons.List, stringResource(R.string.device_findings), onClick = it)
+        }
         if (lockContent != null) {
             lockContent()
         } else {
@@ -81,5 +90,8 @@ fun DeviceScreen(
             tone = Tone.CAUTION,
             onClick = onAdditional
         )
+        onGuide?.let {
+            SecureXNavRow(SecureXIcons.Book, stringResource(R.string.device_guide), onClick = it)
+        }
     }
 }

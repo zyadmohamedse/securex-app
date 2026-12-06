@@ -2,7 +2,6 @@
 <resources>
     <string name="welcome_title">Understand your phone. Act with confidence.</string>
     <string name="welcome_body">Clear checks for your links, messages and device security.</string>
-    <string name="welcome_start">Get started</string>
     <string name="welcome_footer">Runs on your device, and your data stays with you.</string>
 
     <string name="setup_eyebrow">First step</string>
@@ -17,10 +16,9 @@
     <string name="setup_qr_body">We ask for the camera only when scanning.</string>
     <string name="setup_no_account_title">No account needed</string>
     <string name="setup_no_account_body">Core checks run on your device without a connection.</string>
-    <string name="setup_continue">Continue to home</string>
+    <string name="setup_continue">Continue to Home</string>
     <string name="setup_save_failed">Could not save setup. Tap Continue to retry.</string>
     <string name="setup_access_optional">Set up access now or continue and allow it when you need it.</string>
-    <string name="setup_allow_camera">Allow camera for QR scanning</string>
     <string name="setup_camera_allowed">QR camera access allowed</string>
     <string name="setup_camera_reason">Read QR codes with your camera. You can also enter a link by hand.</string>
     <string name="setup_firewall_access">Internet access rules</string>

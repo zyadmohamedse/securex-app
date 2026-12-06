@@ -19,6 +19,8 @@ PERMISSIONS = {
     "android.permission.CAMERA",
     "android.permission.ACCESS_NETWORK_STATE",
     "android.permission.USE_BIOMETRIC",
+    # ADR-0019: Android Usage Access for user-requested traffic totals.
+    "android.permission.PACKAGE_USAGE_STATS",
     # ADR-0015: user-started local VPN with an ongoing notification.
     "android.permission.FOREGROUND_SERVICE",
     "android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED",

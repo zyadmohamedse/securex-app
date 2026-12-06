@@ -38,6 +38,21 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 abstract class DataModule {
     @Binds
+    abstract fun bindNetworkDiagnostics(
+        impl: com.securex.core.data.network.AndroidNetworkDiagnostics
+    ): com.securex.core.domain.network.NetworkDiagnostics
+
+    @Binds
+    abstract fun bindTrafficReadings(
+        impl: com.securex.core.data.network.AndroidTrafficReadings
+    ): com.securex.core.domain.network.TrafficReadings
+
+    @Binds
+    abstract fun bindUrlReputationLookup(
+        impl: com.securex.core.data.network.LocalPilotUrlReputationLookup
+    ): com.securex.core.domain.url.UrlReputationLookup
+
+    @Binds
     abstract fun bindInternetFirewall(
         impl: com.securex.core.data.network.AndroidInternetFirewall
     ): com.securex.core.domain.network.InternetFirewall

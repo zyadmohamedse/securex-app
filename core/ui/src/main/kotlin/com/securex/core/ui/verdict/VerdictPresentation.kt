@@ -62,6 +62,7 @@ internal val EvidenceType.titleRes: Int
     get() = when (this) {
         EvidenceType.DEVELOPMENT_PLACEHOLDER -> R.string.ui_evidence_development_placeholder_title
         EvidenceType.URL_MODEL_WARNING -> R.string.ui_evidence_url_model_title
+        EvidenceType.URL_REPUTATION_MATCH -> R.string.ui_evidence_url_reputation_title
         EvidenceType.IP_ADDRESS_HOST -> R.string.ui_evidence_ip_title
         EvidenceType.INTERNATIONALIZED_HOST -> R.string.ui_evidence_idn_title
         EvidenceType.MIXED_SCRIPT_HOST -> R.string.ui_evidence_mixed_title
@@ -83,6 +84,7 @@ internal val EvidenceType.bodyRes: Int
     get() = when (this) {
         EvidenceType.DEVELOPMENT_PLACEHOLDER -> R.string.ui_evidence_development_placeholder_body
         EvidenceType.URL_MODEL_WARNING -> R.string.ui_evidence_url_model_body
+        EvidenceType.URL_REPUTATION_MATCH -> R.string.ui_evidence_url_reputation_body
         EvidenceType.IP_ADDRESS_HOST -> R.string.ui_evidence_ip_body
         EvidenceType.INTERNATIONALIZED_HOST -> R.string.ui_evidence_idn_body
         EvidenceType.MIXED_SCRIPT_HOST -> R.string.ui_evidence_mixed_body

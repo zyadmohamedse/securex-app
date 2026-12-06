@@ -3,6 +3,8 @@ package com.securex.feature.urlscanner
 import com.securex.core.domain.detector.UrlThreatDetector
 import com.securex.core.domain.policy.RiskVerdictPolicy
 import com.securex.core.domain.url.AnalyzeUrlUseCase
+import com.securex.core.domain.url.UrlAnalysisProgress
+import com.securex.core.domain.url.UrlAnalysisStage
 import com.securex.core.testing.FakeUrlHistoryRepository
 import com.securex.core.testing.FakeUrlThreatDetector
 import com.securex.core.testing.MainDispatcherRule
@@ -31,7 +33,10 @@ class UrlScannerViewModelTest {
         assertEquals(UrlScannerUiState.Idle, vm.uiState.value)
         vm.analyze("https://example.com")
         runCurrent()
-        assertEquals(UrlScannerUiState.Loading, vm.uiState.value)
+        assertEquals(
+            UrlScannerUiState.Loading(UrlAnalysisProgress(UrlAnalysisStage.LOCAL_ANALYSIS, "example.com")),
+            vm.uiState.value
+        )
         advanceUntilIdle()
         assertTrue(vm.uiState.value is UrlScannerUiState.Success)
         assertTrue(history.recorded.isEmpty())
@@ -97,8 +102,15 @@ class UrlScannerViewModelTest {
         assertEquals("https://example.com", vm.input.value)
         assertTrue(detector.inputs.isEmpty())
         vm.acceptExternal("https://trusted.example@example.com/account", fromQr = true)
-        assertEquals(UrlScannerUiState.Decoded("example.com"), vm.uiState.value)
+        val decoded = vm.uiState.value as UrlScannerUiState.Decoded
+        assertEquals("example.com", decoded.host)
+        assertEquals("example.com", vm.inputHost.value)
         assertTrue(detector.inputs.isEmpty())
+        vm.analyze(vm.input.value)
+        runCurrent()
+        vm.returnToDraft()
+        advanceUntilIdle()
+        assertEquals(decoded, vm.uiState.value)
         vm.startQr()
         vm.acceptExternal("WIFI:T:WPA;S:test;;", fromQr = true)
         assertFalse(vm.scanning.value)

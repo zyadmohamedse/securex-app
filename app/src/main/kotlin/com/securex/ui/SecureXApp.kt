@@ -31,7 +31,6 @@ import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
 import com.securex.R
 import com.securex.SharedAnalysisInput
 import com.securex.SharedAnalysisKind
@@ -43,6 +42,7 @@ import com.securex.core.designsystem.component.SecureXNavigationRailItem
 import com.securex.core.designsystem.component.SecureXToolbarAction
 import com.securex.core.designsystem.component.SecureXUtilityRow
 import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.theme.SecureXContentTheme
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.feature.onboarding.navigation.OnboardingGraph
 import com.securex.feature.smsscanner.SmsScannerDestination
@@ -59,11 +59,13 @@ fun SecureXApp(
 ) {
     val navController = rememberNavController()
     var networkFocused by remember { mutableStateOf(false) }
+    var contentFocused by remember { mutableStateOf(false) }
     val showOnboarding by rememberSaveable { mutableStateOf(startWithOnboarding) }
     SecureXNavigationShell(
         navController,
         sharedInput,
-        networkFocused = networkFocused
+        networkFocused = networkFocused,
+        contentFocused = contentFocused
     ) { modifier ->
         SecureXNavHost(
             navController = navController,
@@ -71,7 +73,8 @@ fun SecureXApp(
             sharedInput = sharedInput,
             onShareConsumed = onShareConsumed,
             modifier = modifier,
-            onNetworkFocusChanged = { networkFocused = it }
+            onNetworkFocusChanged = { networkFocused = it },
+            onContentFocusChanged = { contentFocused = it }
         )
     }
 }
@@ -82,6 +85,7 @@ internal fun SecureXNavigationShell(
     navController: NavHostController,
     sharedInput: SharedAnalysisInput? = null,
     networkFocused: Boolean = false,
+    contentFocused: Boolean = false,
     content: @Composable (Modifier) -> Unit
 ) {
     val entry by navController.currentBackStackEntryAsState()
@@ -100,11 +104,7 @@ internal fun SecureXNavigationShell(
     val inDeviceTool = destination?.hasRoute(
         com.securex.feature.permissioninspector.PermissionInspectorDestination::class
     ) == true || destination?.hasRoute(com.securex.feature.analyze.DeviceAdditionalDestination::class) == true
-    androidx.activity.compose.BackHandler(enabled = inContentTool) {
-        navController.navigateToTopLevel(TopLevelDestination.HOME)
-    }
     LaunchedEffect(primary, inContentTool, inDeviceTool) {
-        if (selectedTab == TopLevelDestination.SETTINGS) selectedTab = TopLevelDestination.HOME
         if (inContentTool) {
             selectedTab = TopLevelDestination.CONTENT
         } else if (inDeviceTool) {
@@ -141,13 +141,13 @@ internal fun SecureXNavigationShell(
     BoxWithConstraints {
         val adaptive = maxWidth < 360.dp || LocalDensity.current.fontScale > 1.3f
         val showNavigation = !networkFocused && !inOnboarding &&
-            (primary != null || inContentTool || inDeviceTool)
+            (primary != null || inDeviceTool) && !(primary == TopLevelDestination.CONTENT && contentFocused)
         Scaffold(
             containerColor = SecureXTheme.colors.canvas,
             contentWindowInsets = WindowInsets(0),
             bottomBar = {
                 if (showNavigation) {
-                    Column {
+                    val navigation: @Composable () -> Unit = {
                         if (adaptive) {
                             SecureXUtilityRow(
                                 SecureXIcons.List,
@@ -162,7 +162,7 @@ internal fun SecureXNavigationShell(
                                 TopLevelDestination.visible.forEach { tab ->
                                     SecureXBottomBarItem(
                                         selected = tab == selectedTab,
-                                        onClick = { navController.navigateToTopLevel(tab) },
+                                        onClick = { if (tab != primary) navController.navigateToTopLevel(tab) },
                                         icon = tab.icon,
                                         label = stringResource(tab.label)
                                     )
@@ -170,50 +170,12 @@ internal fun SecureXNavigationShell(
                             }
                         }
                     }
+                    if (primary == TopLevelDestination.CONTENT) SecureXContentTheme(navigation) else navigation()
                 }
             }
         ) { padding ->
             Row(Modifier.padding(padding).consumeWindowInsets(padding).imePadding()) {
-                val workspace: (@Composable () -> Unit)? = if (inContentTool ||
-                    primary == TopLevelDestination.CONTENT
-                ) {
-                    {
-                        val mode = when {
-                            destination?.hasRoute(SmsScannerDestination::class) == true -> 2
-
-                            destination?.hasRoute(UrlScannerDestination::class) == true &&
-                                entry?.toRoute<UrlScannerDestination>()?.scanQr == true -> 1
-
-                            else -> 0
-                        }
-                        ContentWorkspaceHeader(mode) { selected ->
-                            navController.navigateToTopLevel(TopLevelDestination.CONTENT)
-                            when (selected) {
-                                1 -> navController.navigate(UrlScannerDestination(scanQr = true)) {
-                                    launchSingleTop =
-                                        true
-                                }
-
-                                2 -> navController.navigate(SmsScannerDestination) {
-                                    launchSingleTop =
-                                        true
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    null
-                }
-                androidx.compose.runtime.CompositionLocalProvider(
-                    com.securex.core.designsystem.component.LocalSecureXWorkspaceHeader provides
-                        workspace
-                ) {
-                    content(
-                        Modifier.weight(
-                            1f
-                        ).then(if (showNavigation) Modifier else Modifier.navigationBarsPadding())
-                    )
-                }
+                content(Modifier.weight(1f).then(if (showNavigation) Modifier else Modifier.navigationBarsPadding()))
             }
         }
         if (menuOpen && showNavigation) {

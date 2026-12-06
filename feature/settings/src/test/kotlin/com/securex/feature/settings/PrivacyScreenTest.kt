@@ -2,6 +2,7 @@ package com.securex.feature.settings
 
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.securex.core.designsystem.theme.SecureXTheme
 import org.junit.Rule
@@ -20,6 +21,9 @@ class PrivacyScreenTest {
     private fun verifyDisclosure(dark: Boolean) {
         val context = RuntimeEnvironment.getApplication()
         compose.setContent { SecureXTheme(darkTheme = dark) { PrivacyScreen(onBack = {}) } }
+        compose.onNodeWithText(context.getString(R.string.gallery_privacy_url_body)).performScrollTo().assertExists()
+        compose.onNodeWithText(context.getString(R.string.privacy_content_body)).assertDoesNotExist()
+        compose.onNodeWithText(context.getString(R.string.gallery_privacy_full)).performScrollTo().performClick()
         for (id in listOf(
             R.string.privacy_local_body,
             R.string.privacy_content_body,

@@ -1,0 +1,31 @@
+<resources>
+    <string name="lock_gallery_create">إنشاء قفل</string>
+    <string name="lock_gallery_create_pattern">إنشاء نمط</string>
+    <string name="lock_gallery_manage">إدارة قفل التطبيقات</string>
+    <string name="lock_gallery_before_enabling">قبل التفعيل</string>
+    <string name="lock_gallery_recover">استرداد قفل التطبيقات</string>
+    <string name="lock_gallery_draw">ارسم نمط الفتح</string>
+    <string name="lock_gallery_choose_pin">اختر رمزًا من 6 أرقام</string>
+    <string name="lock_gallery_repeat">أعد إدخال الرمز</string>
+    <string name="lock_gallery_enter_pin">أدخل رمز PIN</string>
+    <string name="lock_gallery_restore">استعادة الوصول</string>
+    <string name="lock_gallery_restore_scope">بالبصمة أو برمز الاسترداد</string>
+    <string name="lock_gallery_keep_code">احتفظ بالرمز خارج هذا الهاتف</string>
+    <string name="lock_gallery_code_warning">يظهر الرمز مرة واحدة. من يملكه يستطيع إزالة قفل التطبيقات.</string>
+    <string name="lock_gallery_confirm">تأكيد القفل</string>
+    <string name="lock_gallery_unlock">فتح قفل التطبيقات</string>
+    <string name="lock_gallery_disable">تعطيل قفل التطبيقات؟</string>
+    <string name="lock_gallery_disable_title">تعطيل القفل</string>
+    <string name="lock_gallery_disable_confirm">تعطيل القفل وحذف بياناته</string>
+    <string name="lock_gallery_disable_entry">تعطيل قفل التطبيقات</string>
+    <string name="lock_gallery_access">يتعرّف على التطبيق المفتوح</string>
+    <string name="lock_gallery_access_scope">عبر خدمة تسهيل الاستخدام، دون قراءة الشاشة أو الرسائل.</string>
+    <string name="lock_gallery_local">اختياراتك على هاتفك</string>
+    <string name="lock_gallery_local_scope">تُحفظ إعدادات القفل مشفّرة على هاتفك.</string>
+    <string name="lock_gallery_limits">تبقى الإشعارات والمعاينات ظاهرة. يتوقف القفل بإيقاف الخدمة أو حذف SecureX.</string>
+    <string name="lock_gallery_auth_required">يتطلب هذا الإجراء تأكيد هويتك مؤخرًا.</string>
+    <string name="lock_gallery_disable_apps">تتوقف حماية التطبيقات المحددة.</string>
+    <string name="lock_gallery_disable_data">يُحذف رمز القفل وقائمة التطبيقات.</string>
+    <string name="lock_gallery_keep">إبقاء القفل مفعّلًا</string>
+    <string name="lock_gallery_method">طريقة الفتح · %1$s</string>
+</resources>

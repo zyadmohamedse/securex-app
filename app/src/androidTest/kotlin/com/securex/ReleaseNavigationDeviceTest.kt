@@ -60,7 +60,7 @@ class ReleaseNavigationDeviceTest {
         val signal = label(com.securex.feature.analyze.R.string.apk_reference_signal)
         compose.onNodeWithText(signal).performScrollTo().performClick().assertIsSelected()
         compose.onNodeWithText(label(com.securex.feature.analyze.R.string.apk_choose))
-            .performScrollTo().assertIsEnabled()
+            .assertIsEnabled()
         compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         compose.onNodeWithText(title).assertExists()
     }
@@ -73,42 +73,48 @@ class ReleaseNavigationDeviceTest {
         )
         awaitHome()
         repeat(2) {
-            tab(R.string.nav_content).performClick()
-            compose.onNodeWithText(label(com.securex.feature.analyze.R.string.analyze_qr_title))
+            if (it == 0) tab(R.string.nav_content).performClick()
+            compose.onNodeWithText(label(com.securex.feature.urlscanner.R.string.content_segment_qr))
                 .performScrollTo().performClick()
             compose.onNodeWithText(label(com.securex.feature.urlscanner.R.string.qr_allow))
                 .assertDoesNotExist()
-            compose.onNodeWithText(label(com.securex.feature.urlscanner.R.string.qr_return))
+            compose.onNodeWithText(label(com.securex.feature.urlscanner.R.string.content_qr_manually))
                 .assertExists()
+            compose.activityRule.scenario.onActivity { activity -> activity.onBackPressedDispatcher.onBackPressed() }
+            tab(R.string.nav_content).assertIsSelected()
         }
     }
 
     @Test
-    fun fourTabsAndSettingsPrivacyFromHome() {
+    fun fiveTabsAndFocusedDataControlsRestoreToSettings() {
         awaitHome()
-        val privacySection = label(com.securex.feature.settings.R.string.settings_section_privacy)
+        val dataControls = label(com.securex.feature.settings.R.string.data_title)
+        val historyConsent = label(com.securex.feature.settings.R.string.history_enable)
         for (destination in listOf(
+            R.string.nav_settings,
             R.string.nav_device,
             R.string.nav_network,
             R.string.nav_content,
             R.string.nav_home
         )) {
             tab(destination).performClick().assertIsSelected()
-            tab(R.string.nav_settings).assertDoesNotExist()
+            tab(R.string.nav_settings).assertExists()
         }
-        compose.onNodeWithText(label(com.securex.feature.home.R.string.home_settings))
-            .performScrollTo().performClick()
-        compose.onNodeWithText(privacySection).performScrollTo().performClick()
-        compose.onNodeWithText(label(com.securex.feature.settings.R.string.data_on_device_title))
-            .performScrollTo().assertExists()
+        tab(R.string.nav_settings).performClick().assertIsSelected()
+        compose.onNodeWithText(dataControls).performScrollTo().performClick()
+        compose.onNodeWithText(historyConsent).performScrollTo().assertExists()
+        tab(R.string.nav_settings).assertDoesNotExist()
         compose.activityRule.scenario.recreate()
-        compose.onNodeWithText(privacySection).performScrollTo().assertExists()
+        compose.onNodeWithText(historyConsent).performScrollTo().assertExists()
+        compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        tab(R.string.nav_settings).assertIsSelected()
+        compose.onNodeWithText(dataControls).performScrollTo().assertExists()
     }
 
     @Test
     fun externalTextIsRemovedFromActivityIntentAndRepeatedSharesOwnContent() {
         awaitHome()
-        fun share(text: String) {
+        fun share(text: String, title: Int) {
             compose.activityRule.scenario.onActivity {
                 it.startActivity(
                     Intent(it, MainActivity::class.java).apply {
@@ -120,13 +126,15 @@ class ReleaseNavigationDeviceTest {
                 )
             }
             compose.waitForIdle()
-            compose.onNodeWithText(label(R.string.nav_content)).assertIsSelected()
+            compose.onAllNodesWithText(label(title))[0].assertExists()
+            tab(R.string.nav_content).assertDoesNotExist()
             compose.activityRule.scenario.onActivity {
                 assertNull(it.intent.getCharSequenceExtra(Intent.EXTRA_TEXT))
             }
         }
-        share("https://example.com/phase9?synthetic=one")
-        share("https://example.com/phase9?synthetic=two")
-        share("Synthetic message: inspect https://example.com/phase9")
+        val link = com.securex.feature.urlscanner.R.string.urlscanner_title
+        share("https://example.com/phase9?synthetic=one", link)
+        share("https://example.com/phase9?synthetic=two", link)
+        share("Synthetic message: inspect https://example.com/phase9", com.securex.feature.smsscanner.R.string.smsscanner_title)
     }
 }

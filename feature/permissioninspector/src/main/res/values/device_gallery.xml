@@ -1,0 +1,32 @@
+<resources>
+    <string name="gallery_apps_visible">تطبيقات ظاهرة</string>
+    <string name="gallery_apps_review">للمراجعة</string>
+    <string name="gallery_apps_all">الكل</string>
+    <string name="gallery_apps_no_match">لا توجد تطبيقات مطابقة.</string>
+    <string name="gallery_apps_groups">تصفّح حسب الإذن</string>
+    <string name="gallery_app_permissions">أذونات %1$s</string>
+    <string name="gallery_special_title">صلاحيات خاصة</string>
+    <string name="gallery_special_heading">ما الذي يمكن للتطبيقات فعله؟</string>
+    <string name="gallery_special_intro">اختر صلاحية لمراجعة التطبيقات المسموح لها في إعدادات Android.</string>
+    <string name="gallery_accessibility">المساعدة على التحكم في الهاتف</string>
+    <string name="gallery_special_scope">قد يعلن التطبيق عن صلاحية من دون أن تكون مفعّلة.</string>
+    <string name="gallery_permission_edit">تعديل الإذن</string>
+    <string name="gallery_permission_granted">ممنوح</string>
+    <string name="gallery_permission_open_app">افتح إعدادات التطبيق في Android.</string>
+    <string name="gallery_permission_choose">اختر الأذونات ثم %1$s.</string>
+    <string name="gallery_permission_choice">حدّد متى تسمح بالوصول.</string>
+    <string name="gallery_visible_scope">تظهر التطبيقات التي يتيح Android رؤيتها فقط.</string>
+    <string name="gallery_notification_scope">عرض التطبيقات المسموح لها</string>
+    <string name="gallery_admin_scope">تطبيقات مشرفي الجهاز</string>
+    <string name="gallery_review_permission">مراجعة إذن</string>
+    <string name="gallery_app_information">معلومات التطبيق</string>
+    <string name="gallery_android_source">حسب بيانات Android</string>
+    <string name="gallery_permission_use">استخدام %1$s</string>
+    <string name="gallery_permission_title">إذن %1$s</string>
+    <string name="gallery_permission_can_use">يمكنه استخدام %1$s</string>
+    <string name="gallery_permission_impact">قد يؤثر تغيير الإذن على ميزات التطبيق.</string>
+    <string name="gallery_camera_uses">صور ومكالمات فيديو</string>
+    <string name="gallery_mic_uses">رسائل صوتية ومكالمات</string>
+    <string name="gallery_open_app_settings">فتح إعدادات %1$s</string>
+    <string name="gallery_install_source">مصدر التثبيت</string>
+</resources>

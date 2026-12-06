@@ -3,34 +3,49 @@ import androidx.compose.runtime.Composable
 import com.securex.core.domain.health.CalculateSecurityHealth
 import com.securex.core.domain.health.ProjectHealthActions
 import com.securex.core.model.Severity
+import com.securex.core.model.health.CapabilityAvailability
+import com.securex.core.model.health.CheckOutcome
 import com.securex.core.model.health.HealthAction
+import com.securex.core.model.health.HealthChange
+import com.securex.core.model.health.HealthCheck
 import com.securex.core.model.health.HealthCheckId
+import com.securex.core.model.health.HealthObservation
 import com.securex.core.model.health.HealthSnapshot
+import com.securex.core.model.health.HealthTimelineEvent
 import com.securex.core.model.health.IssueStatus
 import com.securex.core.model.health.SecurityIssue
 import com.securex.core.ui.health.HealthUiState
 /** Debug-only synthetic UI fixtures. No detector, storage or platform assessment runs. */
 @Composable
 fun RenderSecurityscoreAudit(name: String) {
-    val id = HealthCheckId.SECURE_LOCK
+    val id = if (name == "issue-usb" || name == "actions-usb-finding") {
+        HealthCheckId.USB_DEBUGGING
+    } else {
+        HealthCheckId.SECURE_LOCK
+    }
+    val usb = id == HealthCheckId.USB_DEBUGGING
     val issue =
         SecurityIssue(
             id = id.name,
             domain = id.domain,
-            severity = Severity.HIGH,
+            severity = if (usb) Severity.LOW else Severity.HIGH,
             evidence = emptyList(),
             status = IssueStatus.OPEN,
             checkId = id,
             observedAtMillis = 1791763200000,
-            action = HealthAction.SECURITY_SETTINGS
+            action = if (usb) HealthAction.DEVELOPER_SETTINGS else HealthAction.SECURITY_SETTINGS
         )
     val snapshot = if (name.endsWith("finding") ||
-        name == "issue"
+        name.startsWith("issue")
     ) {
         HealthSnapshot(
             checkedAtMillis = 1791763200000,
             policyVersion = "ui-fixture",
-            checks = emptyList(),
+            checks = if (usb) {
+                listOf(HealthCheck(id, CapabilityAvailability.AVAILABLE, CheckOutcome.WARNING, HealthObservation.ENABLED))
+            } else {
+                emptyList()
+            },
             issues = listOf(issue)
         )
     } else {
@@ -55,20 +70,30 @@ fun RenderSecurityscoreAudit(name: String) {
             {},
             {},
             {},
-            {}
+            {},
+            onBack = if (usb) ({}) else null
         )
 
         name.startsWith("timeline") -> HealthTimelineScreen(
             HealthTimelineUiState(
                 loading =
                     name == "timeline-loading",
-                failed = name == "timeline-error"
+                failed = name == "timeline-error",
+                events = if (name == "timeline-sample") {
+                    listOf(
+                        HealthTimelineEvent(HealthCheckId.USB_DEBUGGING, HealthChange.FINDING_CLEARED, 1791763200000, "ui-fixture"),
+                        HealthTimelineEvent(HealthCheckId.SECURE_LOCK, HealthChange.CHECK_CHANGED, 1791763200000, "ui-fixture"),
+                        HealthTimelineEvent(HealthCheckId.USB_DEBUGGING, HealthChange.FINDING_OPENED, 1791676800000, "ui-fixture")
+                    )
+                } else {
+                    emptyList()
+                }
             ),
             {},
             {}
         )
 
-        name == "issue" -> IssueDetailScreen(id.name, health, {}, {})
+        name.startsWith("issue") -> IssueDetailScreen(id.name, health, {}, {})
 
         else -> SecurityScoreScreen(health, {}, {}, {}, {})
     }

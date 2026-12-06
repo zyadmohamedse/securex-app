@@ -4,11 +4,13 @@ import com.securex.core.model.Confidence
 import com.securex.core.model.EngineInfo
 import com.securex.core.model.EngineKind
 import com.securex.core.model.Evidence
+import com.securex.core.model.EvidenceSource
 import com.securex.core.model.EvidenceType
 import com.securex.core.model.RecommendedAction
 import com.securex.core.model.RiskVerdict
 import com.securex.core.model.Severity
 import com.securex.core.model.ThreatSignal
+import com.securex.core.model.UrlReputationStatus
 import com.securex.core.model.Verdict
 import javax.inject.Inject
 
@@ -21,7 +23,14 @@ import javax.inject.Inject
  */
 class RiskVerdictPolicy @Inject constructor() {
 
-    fun toUrlVerdict(signal: ThreatSignal, rules: List<Evidence>): RiskVerdict {
+    fun toUrlVerdict(
+        signal: ThreatSignal,
+        rules: List<Evidence>,
+        reputationStatus: UrlReputationStatus? = null
+    ): RiskVerdict {
+        val reputationMatch = reputationStatus == UrlReputationStatus.MATCH
+        val incomplete = reputationStatus == UrlReputationStatus.LIMIT_REACHED ||
+            reputationStatus == UrlReputationStatus.UNAVAILABLE
         val modelAvailable = signal.engine.kind == EngineKind.ON_DEVICE_MODEL
         val reviewIndicators =
             setOf(
@@ -31,11 +40,12 @@ class RiskVerdictPolicy @Inject constructor() {
             )
         val review = rules.any { it.type in reviewIndicators }
         val verdict = when {
-            modelAvailable && signal.verdict == Verdict.PHISHING -> Verdict.PHISHING
+            reputationMatch || (modelAvailable && signal.verdict == Verdict.PHISHING) -> Verdict.PHISHING
 
             review || (modelAvailable && signal.verdict == Verdict.SUSPICIOUS) -> Verdict.SUSPICIOUS
 
-            modelAvailable && signal.verdict == Verdict.NO_SIGNIFICANT_RISK && rules.isEmpty() -> {
+            !incomplete && modelAvailable && signal.verdict == Verdict.NO_SIGNIFICANT_RISK &&
+                rules.isEmpty() -> {
                 Verdict.NO_SIGNIFICANT_RISK
             }
 
@@ -48,11 +58,17 @@ class RiskVerdictPolicy @Inject constructor() {
         } else {
             Confidence.LOW
         }
+        val evidence = rules + (if (modelAvailable) signal.evidence else emptyList()) +
+            if (reputationMatch) {
+                listOf(Evidence(EvidenceType.URL_REPUTATION_MATCH, EvidenceSource.EXTERNAL_REPUTATION))
+            } else {
+                emptyList()
+            }
         return toVerdict(
             ThreatSignal(
                 verdict,
                 confidence,
-                (rules + if (modelAvailable) signal.evidence else emptyList()).distinct(),
+                evidence.distinct(),
                 if (modelAvailable) {
                     signal.engine
                 } else {
@@ -62,7 +78,7 @@ class RiskVerdictPolicy @Inject constructor() {
                     )
                 }
             )
-        )
+        ).let { if (reputationStatus != null) it.copy(policyVersion = "1.3") else it }
     }
 
     fun toVerdict(signal: ThreatSignal): RiskVerdict = RiskVerdict(

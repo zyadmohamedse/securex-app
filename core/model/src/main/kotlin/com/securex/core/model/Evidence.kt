@@ -12,6 +12,7 @@ enum class EvidenceType {
     /** Produced by a development stub. Proves the flow works; says nothing about the input. */
     DEVELOPMENT_PLACEHOLDER,
     URL_MODEL_WARNING,
+    URL_REPUTATION_MATCH,
     IP_ADDRESS_HOST,
     INTERNATIONALIZED_HOST,
     MIXED_SCRIPT_HOST,

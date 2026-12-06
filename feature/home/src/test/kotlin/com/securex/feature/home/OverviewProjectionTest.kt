@@ -82,7 +82,7 @@ class OverviewProjectionTest {
             ),
             snapshot = HealthSnapshot(200, "test", emptyList(), listOf(issue))
         )
-        val tile = source.overview(SecurityDomain.PRIVACY)
+        val tile = source.overview(SecurityDomain.PRIVACY, SecurityDomain.APPLICATION_TRUST)
         assertEquals(OverviewStatus.REVIEW, tile.status)
         assertEquals(1, tile.assessed)
         assertEquals(3, tile.total)
@@ -95,7 +95,11 @@ class OverviewProjectionTest {
                 issues = listOf(issue.copy(status = IssueStatus.RESOLVED))
             )
         )
-        assertEquals(OverviewStatus.UNASSESSED, resolved.overview(SecurityDomain.PRIVACY).status)
-        assertEquals(0, resolved.overview(SecurityDomain.PRIVACY).review)
+        val resolvedTile = resolved.overview(
+            SecurityDomain.PRIVACY,
+            SecurityDomain.APPLICATION_TRUST
+        )
+        assertEquals(OverviewStatus.UNASSESSED, resolvedTile.status)
+        assertEquals(0, resolvedTile.review)
     }
 }

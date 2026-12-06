@@ -1,42 +1,38 @@
-package com.securex.feature.settings
+﻿package com.securex.feature.settings
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.securex.core.designsystem.component.SecureXListDivider
-import com.securex.core.designsystem.component.SecureXListGroup
-import com.securex.core.designsystem.component.SecureXNavRow
-import com.securex.core.designsystem.component.SecureXNote
-import com.securex.core.designsystem.component.SecureXSectionTitle
-import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.model.preferences.AppLanguage
 import com.securex.core.model.preferences.ThemeMode
+import com.securex.core.ui.R as UiR
 
-/** Callbacks for every Settings destination, wired in navigation/SettingsNavigation.kt. */
 internal data class SettingsActions(
-    val onOpenLanguage: () -> Unit,
-    val onOpenAppearance: () -> Unit,
-    val onOpenHistory: () -> Unit,
-    val onOpenDataControls: () -> Unit,
-    val onOpenCapabilities: () -> Unit,
-    val onOpenAbout: () -> Unit,
+    val onOpenLanguage: () -> Unit = {},
+    val onOpenAppearance: () -> Unit = {},
+    val onOpenHistory: () -> Unit = {},
+    val onOpenDataControls: () -> Unit = {},
+    val onOpenCapabilities: () -> Unit = {},
+    val onOpenAbout: () -> Unit = {},
     val onOpenPrivacy: () -> Unit = {},
-    val onOpenActions: () -> Unit = {},
+    val onOpenTimeline: () -> Unit = {},
     val onReplayIntroduction: () -> Unit = {}
 )
 
 @Composable
 internal fun SettingsRoute(
     actions: SettingsActions,
-    onBack: (() -> Unit)? = null,
-    reviewContent: @Composable () -> Unit = {},
-    timelineContent: @Composable () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -44,163 +40,126 @@ internal fun SettingsRoute(
         state,
         actions,
         onReload = viewModel::reload,
-        onBack = onBack,
         onTheme = viewModel::setThemeMode,
-        onLanguage = viewModel::setLanguage,
-        reviewContent = reviewContent,
-        timelineContent = timelineContent,
-        dataContent = { DataControlsRoute(onBack = {}) },
-        historyContent = { HistoryRoute(onBack = {}) }
+        onLanguage = viewModel::setLanguage
     )
 }
 
-/** The Settings tab (design: settings.png). */
 @Composable
 internal fun SettingsScreen(
     state: SettingsUiState,
     actions: SettingsActions,
     onReload: () -> Unit = {},
-    onBack: (() -> Unit)? = null,
     onTheme: (ThemeMode) -> Unit = {},
-    onLanguage: (AppLanguage) -> Unit = {},
-    reviewContent: @Composable () -> Unit = {},
-    dataContent: @Composable () -> Unit = {},
-    historyContent: @Composable () -> Unit = {},
-    timelineContent: @Composable () -> Unit = {}
+    onLanguage: (AppLanguage) -> Unit = {}
 ) {
-    SettingsScaffold(
-        title = stringResource(R.string.consumer_settings_title),
-        eyebrow = stringResource(R.string.settings_eyebrow),
-        subtitle = stringResource(R.string.settings_subtitle),
-        onBack = onBack
-    ) {
-        SettingsStatus(state, onReload)
-        com.securex.core.designsystem.component.SecureXCard {
-            androidx.compose.material3.Text(
-                stringResource(R.string.settings_fidelity_appearance),
-                style = androidx.compose.material3.MaterialTheme.typography.titleSmall,
-                color = SecureXTheme.colors.ink
+    SettingsScaffold(stringResource(R.string.consumer_settings_title)) {
+        if (state.error == SettingsError.WRITE_FAILED) {
+            AppearanceFailure(state, onTheme)
+        } else {
+            SettingsStatus(state, onReload)
+            SettingsSectionTitle(stringResource(R.string.settings_language), actions.onOpenLanguage)
+            val languages = listOf(AppLanguage.ARABIC, AppLanguage.ENGLISH)
+            SettingsSegments(
+                labels = languages.map { stringResource(it.labelRes) },
+                selected = languages.indexOf(effectiveLanguage(state.selectedLanguage)),
+                enabled = state.canChange,
+                onSelect = { onLanguage(languages[it]) }
             )
-            androidx.compose.material3.Text(
-                stringResource(R.string.settings_fidelity_change_here),
-                style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
-                color = SecureXTheme.colors.muted
-            )
-            com.securex.core.designsystem.component.SecureXSegments(
-                listOf(ThemeMode.LIGHT, ThemeMode.DARK, ThemeMode.SYSTEM).map { mode ->
-                    com.securex.core.designsystem.component.SecureXSegment(
-                        stringResource(
-                            if (mode ==
-                                ThemeMode.SYSTEM
-                            ) {
-                                R.string.consumer_system
-                            } else {
-                                mode.labelRes
-                            }
-                        ),
-                        when (mode) {
-                            ThemeMode.LIGHT -> SecureXIcons.Sun
-                            ThemeMode.DARK -> SecureXIcons.Moon
-                            ThemeMode.SYSTEM -> SecureXIcons.DevicePhone
-                        }
-                    )
-                },
-                listOf(ThemeMode.LIGHT, ThemeMode.DARK, ThemeMode.SYSTEM).indexOf(state.themeMode),
-                { onTheme(listOf(ThemeMode.LIGHT, ThemeMode.DARK, ThemeMode.SYSTEM)[it]) },
-                enabled = state.canChange
-            )
-            androidx.compose.material3.HorizontalDivider(color = SecureXTheme.colors.line)
-            SettingsLanguageRow {
-                com.securex.core.designsystem.component.SecureXSegments(
-                    listOf(
-                        com.securex.core.designsystem.component.SecureXSegment(
-                            stringResource(R.string.settings_language_arabic)
-                        ),
-                        com.securex.core.designsystem.component.SecureXSegment(
-                            stringResource(R.string.settings_language_english)
-                        )
-                    ),
-                    if (effectiveLanguage(state.selectedLanguage) == AppLanguage.ARABIC) 0 else 1,
-                    { onLanguage(if (it == 0) AppLanguage.ARABIC else AppLanguage.ENGLISH) },
-                    enabled = state.canChange
+            SettingsSectionTitle(stringResource(R.string.settings_appearance), actions.onOpenAppearance)
+            ThemeSegments(state, onTheme)
+            SettingsSectionTitle(stringResource(R.string.settings_section_privacy))
+            Column {
+                SettingsRow(
+                    SecureXIcons.Clock, stringResource(R.string.history_title),
+                    onClick = actions.onOpenHistory
+                )
+                SettingsDivider()
+                SettingsRow(
+                    SecureXIcons.Database, stringResource(R.string.data_title),
+                    onClick = actions.onOpenDataControls
+                )
+                SettingsDivider()
+                SettingsRow(
+                    SecureXIcons.Clock, stringResource(R.string.settings_fidelity_changes),
+                    onClick = actions.onOpenTimeline
                 )
             }
+            SettingsSectionTitle(stringResource(R.string.gallery_about_section))
+            SettingsHelp(actions)
         }
-        InlineSettingsSection(
-            stringResource(R.string.settings_section_privacy),
-            icon = SecureXIcons.Database
-        ) {
-            dataContent()
-            InlineSettingsSection(
-                stringResource(R.string.settings_history),
-                icon = SecureXIcons.Clock
-            ) {
-                historyContent()
+    }
+}
+
+@Composable
+private fun SettingsHelp(actions: SettingsActions) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    val expansion = stringResource(
+        if (expanded) UiR.string.redesign_expanded else UiR.string.redesign_collapsed
+    )
+    Column {
+        SettingsRow(
+            SecureXIcons.Book,
+            stringResource(R.string.gallery_help_title),
+            stringResource(R.string.gallery_help_caption),
+            modifier = Modifier.semantics { stateDescription = expansion },
+            onClick = { expanded = !expanded },
+            trailing = {
+                SettingsEndIcon(if (expanded) SecureXIcons.ChevronForward else SecureXIcons.ChevronDown)
             }
-        }
-        InlineSettingsSection(
-            stringResource(R.string.settings_fidelity_changes),
-            icon = SecureXIcons.Clock
-        ) {
-            timelineContent()
-        }
-        InlineSettingsSection(stringResource(R.string.consumer_help)) {
-            SecureXNavRow(
-                SecureXIcons.Book,
-                stringResource(R.string.consumer_replay_intro),
-                onClick = actions.onReplayIntroduction
-            )
-            SecureXNavRow(
-                SecureXIcons.Shield,
-                stringResource(R.string.settings_capabilities),
+        )
+        if (expanded) {
+            SettingsDivider()
+            SettingsRow(
+                SecureXIcons.Shield, stringResource(R.string.capabilities_title),
                 onClick = actions.onOpenCapabilities
             )
-            SecureXNavRow(
-                SecureXIcons.Info,
-                stringResource(R.string.settings_about),
+            SettingsDivider()
+            SettingsRow(
+                SecureXIcons.Info, stringResource(R.string.about_title),
                 onClick = actions.onOpenAbout
             )
-            SecureXNavRow(
-                SecureXIcons.Lock,
-                stringResource(R.string.privacy_title),
+            SettingsDivider()
+            SettingsRow(
+                SecureXIcons.Lock, stringResource(R.string.privacy_title),
                 onClick = actions.onOpenPrivacy
             )
-            SecureXNote(
-                SecureXIcons.Alert,
-                stringResource(R.string.settings_engine_title),
-                body = stringResource(R.string.settings_engine_body),
-                tone = Tone.CAUTION
+            SettingsDivider()
+            SettingsRow(
+                SecureXIcons.Book, stringResource(R.string.consumer_replay_intro),
+                onClick = actions.onReplayIntroduction
             )
         }
     }
 }
 
 @Composable
-private fun InlineSettingsSection(
-    title: String,
-    icon: Int = SecureXIcons.Info,
-    content: @Composable () -> Unit
-) {
-    var expanded by androidx.compose.runtime.saveable.rememberSaveable {
-        androidx.compose.runtime.mutableStateOf(false)
-    }
-    com.securex.core.designsystem.component.SecureXDisclosure(
-        title,
-        expanded,
-        { expanded = !expanded },
-        stringResource(
-            if (expanded) {
-                com.securex.core.ui.R.string.redesign_expanded
-            } else {
-                com.securex.core.ui.R.string.redesign_collapsed
-            }
-        ),
-        icon = icon
-    ) {
-        androidx.compose.runtime.CompositionLocalProvider(LocalInlineSettings provides true) {
-            content()
-        }
-    }
+internal fun ThemeSegments(state: SettingsUiState, onTheme: (ThemeMode) -> Unit) {
+    val modes = listOf(ThemeMode.LIGHT, ThemeMode.DARK, ThemeMode.SYSTEM)
+    val selection = if (state.loading || state.error == SettingsError.READ_FAILED) -1
+    else modes.indexOf(state.themeMode)
+    SettingsSegments(
+        labels = modes.map { stringResource(it.labelRes) },
+        selected = selection,
+        enabled = state.canChange,
+        onSelect = { onTheme(modes[it]) }
+    )
+}
+
+@Composable
+internal fun AppearanceFailure(state: SettingsUiState, onTheme: (ThemeMode) -> Unit) {
+    val colors = SecureXTheme.colors
+    SettingsFeature(
+        stringResource(R.string.gallery_appearance_failed),
+        stringResource(R.string.gallery_appearance_previous),
+        SecureXIcons.SettingsGear
+    )
+    SettingsSwatches()
+    SettingsNote(
+        SecureXIcons.Info, stringResource(R.string.gallery_appearance_retry),
+        background = colors.amberSoft, foreground = colors.amberText
+    )
+    ThemeSegments(state, onTheme)
 }
 
 internal val AppLanguage.labelRes: Int
@@ -215,41 +174,3 @@ internal val ThemeMode.labelRes: Int
         ThemeMode.LIGHT -> R.string.settings_theme_light
         ThemeMode.DARK -> R.string.settings_theme_dark
     }
-
-@Preview(locale = "ar")
-@Composable
-private fun SettingsScreenPreview() {
-    SecureXTheme { SettingsScreen(SettingsUiState(), SettingsActions({}, {}, {}, {}, {}, {})) }
-}
-
-@Composable
-private fun SettingsLanguageRow(content: @Composable () -> Unit) {
-    val large = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f
-    androidx.compose.foundation.layout.BoxWithConstraints {
-        if (large || maxWidth < androidx.compose.ui.unit.Dp(300f)) {
-            androidx.compose.foundation.layout.Column {
-                androidx.compose.material3.Text(
-                    stringResource(R.string.settings_language),
-                    style = androidx.compose.material3.MaterialTheme.typography.titleSmall,
-                    color = SecureXTheme.colors.ink
-                )
-                content()
-            }
-        } else {
-            androidx.compose.foundation.layout.Row(
-                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
-            ) {
-                androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.weight(1f)) {
-                    androidx.compose.material3.Text(
-                        stringResource(R.string.settings_language),
-                        style = androidx.compose.material3.MaterialTheme.typography.titleSmall,
-                        color = SecureXTheme.colors.ink
-                    )
-                }
-                androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.weight(1.4f)) {
-                    content()
-                }
-            }
-        }
-    }
-}

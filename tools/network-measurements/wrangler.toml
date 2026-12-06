@@ -1,0 +1,17 @@
+name = "securex-network-measurements"
+main = "worker.mjs"
+compatibility_date = "2026-11-26"
+preview_urls = false
+
+[observability]
+enabled = false
+
+[[ratelimits]]
+name = "LOOKUPS"
+namespace_id = "1001"
+simple = { limit = 30, period = 60 }
+
+[[ratelimits]]
+name = "TRANSFERS"
+namespace_id = "1002"
+simple = { limit = 4, period = 60 }

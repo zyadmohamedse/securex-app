@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="discovery_title">Network devices</string>
-    <string name="discovery_scope">Shows devices advertising services on Wi-Fi. Some devices may be missing.</string>
+    <string name="discovery_scope">Some devices may be hidden.</string>
     <string name="discovery_start">Find devices</string>
     <string name="discovery_running">Discovering…</string>
     <string name="discovery_cancel">Cancel</string>

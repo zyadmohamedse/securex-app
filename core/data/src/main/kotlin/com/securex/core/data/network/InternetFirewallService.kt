@@ -31,7 +31,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 
-/** Local discard-only VPN. Never forwards, parses, logs or persists a packet. */
+/** Local discard-only VPN. Never forwards, logs or persists packets. */
 @AndroidEntryPoint
 class InternetFirewallService : VpnService() {
     @Inject lateinit var controller: AndroidInternetFirewall
@@ -146,12 +146,10 @@ class InternetFirewallService : VpnService() {
             while (current.running.get()) {
                 if (Os.poll(arrayOf(poll), 100) > 0) {
                     if (poll.revents.toInt() and OsConstants.POLLIN == 0) throw IOException()
-                    if (Os.read(current.descriptor.fileDescriptor, buffer, 0, buffer.size) <=
-                        0
-                    ) {
-                        throw IOException()
-                    }
+                    val count = Os.read(current.descriptor.fileDescriptor, buffer, 0, buffer.size)
+                    if (count <= 0) throw IOException()
                     packetCount.incrementAndGet()
+                    controller.recordBlocked(buffer, count, current.generation)
                 }
                 val now = SystemClock.elapsedRealtime()
                 if (now - lastPublished >= 500) {

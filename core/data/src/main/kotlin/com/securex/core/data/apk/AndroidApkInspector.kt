@@ -7,11 +7,16 @@ import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.provider.OpenableColumns
 import androidx.core.content.pm.PackageInfoCompat
 import com.securex.core.domain.apk.ApkInspector
+import com.securex.core.domain.apk.ApkInspectionStage
+import com.securex.core.domain.apk.ApkMalwareCatalog
 import com.securex.core.domain.apk.checkApkPublisher
 import com.securex.core.model.apk.ApkCapability
 import com.securex.core.model.apk.ApkInspection
+import com.securex.core.model.apk.ApkMalwareCheck
+import com.securex.core.model.apk.ApkManifestEvidence
 import com.securex.core.model.apk.ApkReference
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
@@ -31,8 +36,22 @@ import kotlinx.coroutines.withContext
 class AndroidApkInspector @Inject constructor(@ApplicationContext private val context: Context) :
     ApkInspector {
     private val cacheLock = Mutex()
+    private val malwareCatalog by lazy {
+        try {
+            context.assets.open("apk_malware/catalog.bin").use(ApkMalwareCatalog::read)
+        } catch (_: IOException) {
+            null
+        }
+    }
 
     override suspend fun inspect(documentUri: String, reference: ApkReference?): ApkInspection =
+        inspect(documentUri, reference) { _, _ -> }
+
+    override suspend fun inspect(
+        documentUri: String,
+        reference: ApkReference?,
+        onProgress: suspend (ApkInspectionStage, String?) -> Unit
+    ): ApkInspection =
         withContext(Dispatchers.IO) {
             cacheLock.withLock {
                 val uri = Uri.parse(documentUri)
@@ -53,8 +72,22 @@ class AndroidApkInspector @Inject constructor(@ApplicationContext private val co
                     }
                     if (!scratch.mkdir()) return@withLock ApkInspection.Unreadable
                     try {
-                        if (!copyWithinLimit(uri, file)) return@withLock ApkInspection.TooLarge
-                        readArchive(file, reference)
+                        val name = readDisplayName(uri)
+                        coroutineContext.ensureActive()
+                        onProgress(ApkInspectionStage.READING, name)
+                        val fileSha256 = copyWithinLimit(uri, file)
+                            ?: return@withLock ApkInspection.TooLarge
+                        coroutineContext.ensureActive()
+                        onProgress(ApkInspectionStage.FINGERPRINT, name)
+                        val malware =
+                            malwareCatalog?.check(fileSha256) ?: ApkMalwareCheck.Unavailable
+                        coroutineContext.ensureActive()
+                        onProgress(ApkInspectionStage.DECLARATIONS, name)
+                        val manifest = readArchiveEvidence(file, reference)
+                        if (manifest == null && malware !is ApkMalwareCheck.KnownMatch) {
+                            return@withLock ApkInspection.Unreadable
+                        }
+                        ApkInspection.Report(malware = malware, manifest = manifest)
                     } finally {
                         file.delete()
                         scratch.delete()
@@ -69,27 +102,34 @@ class AndroidApkInspector @Inject constructor(@ApplicationContext private val co
             }
         }
 
-    private suspend fun copyWithinLimit(uri: Uri, file: File): Boolean {
-        val input = context.contentResolver.openInputStream(uri) ?: throw IOException()
-        input.use { source ->
-            file.outputStream().use { target ->
-                val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-                var total = 0L
-                while (true) {
-                    coroutineContext.ensureActive()
-                    val count = source.read(buffer)
-                    if (count < 0) break
-                    if (count == 0) throw IOException()
-                    total += count
-                    if (total > MAX_APK_BYTES) return false
-                    target.write(buffer, 0, count)
-                }
+    /** Provider-supplied, transient label. Missing metadata does not prevent reading the APK. */
+    private fun readDisplayName(uri: Uri): String? = try {
+        context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+            ?.use { cursor ->
+                if (!cursor.moveToFirst()) return@use null
+                cursor.getString(0)?.take(160)?.filterNot {
+                    it.isISOControl() || Character.getType(it) == Character.FORMAT.toInt()
+                }?.trim()?.takeIf(String::isNotEmpty)
             }
-        }
-        return true
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: RuntimeException) {
+        null
     }
 
-    private suspend fun readArchive(file: File, reference: ApkReference?): ApkInspection {
+    private suspend fun copyWithinLimit(uri: Uri, file: File): String? {
+        val input = context.contentResolver.openInputStream(uri) ?: throw IOException()
+        return input.use { source ->
+            file.outputStream().use { target ->
+                copyApkAndFingerprint(source, target, MAX_APK_BYTES)
+            }
+        }
+    }
+
+    private suspend fun readArchiveEvidence(
+        file: File,
+        reference: ApkReference?
+    ): ApkManifestEvidence? {
         val packageManager = context.packageManager
         val signed = if (reference != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             readPackage(
@@ -102,15 +142,15 @@ class AndroidApkInspector @Inject constructor(@ApplicationContext private val co
         }
         coroutineContext.ensureActive()
         val info = signed ?: readPackage(packageManager, file, MANIFEST_FLAGS)
-            ?: return ApkInspection.Unreadable
+            ?: return null
         val fingerprints = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             signed?.signingInfo?.apkContentsSigners?.map {
-                sha256(it.toByteArray())
+                MessageDigest.getInstance("SHA-256").digest(it.toByteArray()).toHexString()
             }?.toSet()
         } else {
             null
         }
-        return ApkInspection.Report(
+        return ApkManifestEvidence(
             packageName = info.packageName,
             versionCode = PackageInfoCompat.getLongVersionCode(info),
             publisher = checkApkPublisher(reference, info.packageName, fingerprints),
@@ -119,7 +159,7 @@ class AndroidApkInspector @Inject constructor(@ApplicationContext private val co
     }
 
     @Suppress("DEPRECATION")
-    private fun readPackage(manager: PackageManager, file: File, flags: Int): PackageInfo? =
+    private fun readPackage(manager: PackageManager, file: File, flags: Int): PackageInfo? = try {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             manager.getPackageArchiveInfo(
                 file.absolutePath,
@@ -128,6 +168,11 @@ class AndroidApkInspector @Inject constructor(@ApplicationContext private val co
         } else {
             manager.getPackageArchiveInfo(file.absolutePath, flags)
         }
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: RuntimeException) {
+        null
+    }
 
     private fun declaredCapabilities(info: PackageInfo): Set<ApkCapability> = buildSet {
         if (info.services.orEmpty().any {
@@ -141,9 +186,6 @@ class AndroidApkInspector @Inject constructor(@ApplicationContext private val co
         if (Manifest.permission.READ_SMS in requests) add(ApkCapability.READ_SMS)
         if (Manifest.permission.RECEIVE_SMS in requests) add(ApkCapability.RECEIVE_SMS)
     }
-
-    private fun sha256(bytes: ByteArray): String =
-        MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
 
     private companion object {
         const val MANIFEST_FLAGS = PackageManager.GET_PERMISSIONS or

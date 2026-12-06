@@ -1,5 +1,60 @@
 # ADR-0011 — Security categories and a shared Action Center
 
+## Restored first-use access choices — 6 December 2026
+
+The optional Set up access screen restores the QR camera illustration, the original explanations,
+and the individual setup actions. Camera and Usage Access open Android controls on an explicit tap.
+App internet blocking and App Lock open their existing setup flows. Welcome and Set up access
+both offer Continue to Home, and the same access controls remain available from their features.
+This follows the owner's request to restore the earlier setup design and actions.
+
+## Contextual access on first launch — 6 December 2026
+
+Welcome leads directly to Home. A secondary action opens an optional overview of QR scanning,
+app traffic totals, app internet blocking and App Lock. Both pages can complete the introduction
+without opening Android permission controls. The overview describes what each feature enables.
+Camera access is requested in the QR scanner, Usage Access in Network Activity, VPN approval when
+starting internet blocking, and Accessibility access during App Lock setup. The existing feature
+disclosures and recovery paths remain in those flows. This supersedes the access actions on the
+5 December setup page.
+
+## First-use access choices — 5 December 2026
+
+First use explains Camera, Usage Access, the local firewall and App Lock on a single
+optional setup page. Each action is independent. Camera and Usage Access launch Android controls after an explicit tap.
+App Lock uses the existing native setup. The firewall setup opens a focused Network
+destination inside the introduction graph. Existing rule selection, disclosure and VPN
+authorization run there. Back returns to the introduction. Finishing or skipping still
+removes the introduction graph and opens Home.
+
+## Root wordmark — 4 December 2026
+
+The owner requested the standalone SecureX wordmark on Home, Device, Network, Content, and Settings. The wordmark stays on the physical left in both languages. Focused screens and first-run steps use their own page controls and titles. This updates the placement specified in the earlier gallery decisions below.
+
+## Content gallery — 3 December 2026
+
+The owner requested the November Content boards in Android. The Content root keeps the existing five labeled destinations and shows Link and QR above Message and APK. Link opened from Home or a share, QR, Message and APK are focused children with Back to Content. An in-place Link check temporarily uses the focused progress and result layout. Back from a result restores its draft, and Back from a nested Message link restores the Message result. Only the tool route is restorable. The Content boards use the physical-left wordmark above the page title and Back control. Settings continues to use its dedicated bottom destination.
+
+## Settings on Home — 30 November 2026
+
+Home provides Settings through the existing root navigation destination. The Home header contains the physical-left wordmark and the localized page title.
+
+## Settings at the end of the bottom bar — 27 November 2026
+
+The owner revised the order to Home, Device, Network, Content and Settings. Settings appears at the left edge in Arabic and the right edge in English. It uses an outlined gear.
+
+## Focused headers — 26 November 2026
+
+The owner approved the SecureX wordmark for Home and onboarding. Feature roots use their section title. Focused pages use the title and Back control. Home keeps the physical-left wordmark and gold X.
+
+## Settings restored to the bottom bar — 26 November 2026
+
+The owner requested Settings first in reading order, then Home, Device, Network and Content. In Arabic, Settings is at the right edge. Home remains the initial route and back-stack anchor. Network places its title opposite the wordmark and drops the redundant Settings gear. Existing Settings children use their established Back paths. Network subtabs retain the root bar, with focused tools using Back.
+
+## Network gallery implementation — 23 November 2026
+
+The owner requested a direct port of the approved November gallery with Network first. Overview, Activity and Tools share the Network root bar. The physical-left wordmark, Settings gear, Network title and three subtab labels follow the approved boards. Settings also remains reachable from Home. The Network gear opens the existing Settings route on the navigation stack. Focused Network children return to their originating subtab. The five redesign phases cover Home, Device, Network, Content and Settings independently of bottom-bar membership.
+
 ## Network suite navigation amendment — 14 November 2026
 
 The owner approved four primary destinations: Home, Device, Network and Content.

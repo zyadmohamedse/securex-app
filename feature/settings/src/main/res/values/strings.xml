@@ -32,7 +32,7 @@
 
     <!-- Language -->
     <string name="language_eyebrow">لغة التطبيق</string>
-    <string name="language_title">اختر لغتك</string>
+    <string name="language_title">لغة التطبيق</string>
     <string name="language_subtitle">العربية هي اللغة الافتراضية.</string>
     <string name="language_available">اللغات المتاحة</string>
     <string name="language_arabic_body">اتجاه من اليمين إلى اليسار</string>
@@ -42,7 +42,7 @@
 
     <!-- Appearance -->
     <string name="appearance_eyebrow">شكل التطبيق</string>
-    <string name="appearance_title">المظهر المريح لك</string>
+    <string name="appearance_title">مظهر التطبيق</string>
     <string name="appearance_subtitle">الألوان واضحة في الوضعين.</string>
     <string name="appearance_choose">اختر المظهر</string>
     <string name="appearance_system_body">يتبع إعدادات أندرويد</string>
@@ -53,7 +53,7 @@
 
     <!-- Capabilities -->
     <string name="capabilities_eyebrow">بشفافية</string>
-    <string name="capabilities_title">ما الذي يستطيع فحصه؟</string>
+    <string name="capabilities_title">الأذونات والإمكانات</string>
     <string name="capabilities_subtitle">تختلف الرؤية حسب إصدار أندرويد وأذوناته.</string>
     <string name="capabilities_when_needed">الأذونات عند الحاجة فقط</string>
     <string name="capabilities_camera">الكاميرا</string>
@@ -70,7 +70,7 @@
 
     <!-- About -->
     <string name="about_eyebrow">شرح مبسّط</string>
-    <string name="about_title">النتيجة ومعناها</string>
+    <string name="about_title">كيف تعمل النتائج؟</string>
     <string name="about_subtitle">نعرض الأدلة والحدود والخطوة التالية.</string>
     <string name="about_rule_label">القاعدة الأساسية</string>
     <string name="about_rule">لا يوجد فحص يضمن الأمان المطلق.</string>
@@ -86,7 +86,7 @@
 
     <!-- History -->
     <string name="history_eyebrow">محفوظ على جهازك</string>
-    <string name="history_title">سجلّك المحلي</string>
+    <string name="history_title">سجل الروابط</string>
     <string name="history_subtitle">ملخصات فقط، دون محتوى الرسائل.</string>
     <string name="history_empty_title">لا يوجد سجل بعد</string>
     <string name="history_empty_body">يُحفظ هنا تحليل الروابط القادم فقط بعد تفعيل سجل الروابط في ضوابط البيانات. فحوص الجهاز والشبكة وصلاحيات التطبيقات والرسائل لا تُضاف إلى هذا السجل. التفعيل لا يحفظ النتائج السابقة.</string>
@@ -95,11 +95,11 @@
 
     <!-- Data controls -->
     <string name="data_eyebrow">خصوصيتك</string>
-    <string name="data_title">بياناتك ملكك</string>
+    <string name="data_title">التحكم في البيانات</string>
     <string name="data_subtitle">اختر ما تريد الاحتفاظ به محلياً.</string>
     <string name="data_on_device_title">على جهازك فقط</string>
     <string name="data_on_device_body">لا يحتاج الفحص الأساسي إلى حساب، ولا تُنسخ بيانات التطبيق احتياطياً.</string>
-    <string name="data_stored">البيانات المحفوظة</string>
+    <string name="data_stored">بيانات محفوظة محليًا</string>
     <string name="data_results">سجل النتائج</string>
     <string name="data_results_body">سجل روابط اختياري: أحدث 100 ملخص بالنطاق فقط. لبيانات الصحة تحكم منفصل أدناه.</string>
     <string name="data_messages">نصوص الرسائل</string>
@@ -112,7 +112,7 @@
     <string name="data_delete_body">المسح يحذف الملخصات المحفوظة. إيقاف السجل يمنع الحفظ الجديد فقط.</string>
     <string name="history_enable">حفظ سجل الروابط</string>
     <string name="history_enable_body">متوقف افتراضياً. إيقافه يمنع الحفظ الجديد؛ امسح السجل لحذف النتائج السابقة.</string>
-    <string name="history_clear">مسح السجل</string>
+    <string name="history_clear">مسح سجل الروابط</string>
     <string name="history_clear_title">مسح سجل الروابط بالكامل؟</string>
     <string name="history_clear_body">يحذف ملخصات الروابط المحفوظة. تبقى اللغة والمظهر وتفضيل حفظ السجل.</string>
     <string name="history_cancel">إلغاء</string>

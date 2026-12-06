@@ -1,0 +1,25 @@
+<resources>
+    <string name="traffic_live_title">Live device traffic</string>
+    <string name="traffic_live_scope">All interfaces · sampled every 2 seconds</string>
+    <string name="traffic_live_wait">Measuring traffic…</string>
+    <string name="traffic_down_value">↓ %1$s</string>
+    <string name="traffic_up_value">↑ %1$s</string>
+    <string name="traffic_apps_title">Apps by activity</string>
+    <string name="traffic_read_apps">Show app data usage</string>
+    <string name="traffic_access">Open Usage Access settings</string>
+    <string name="traffic_access_scope">Grant Usage Access to show the download and upload totals recorded by Android. Readings stay on your phone.</string>
+    <string name="traffic_settings_failed">Couldn\'t open Usage Access settings.</string>
+    <string name="traffic_hours_day">Last 24 hours</string>
+    <string name="traffic_hours_one">Last hour</string>
+    <string name="traffic_scope_wifi">Approximate Android totals for Wi-Fi.</string>
+    <string name="traffic_scope_mobile">Approximate Android totals for Wi-Fi and mobile data.</string>
+    <string name="traffic_scope_shared">Android may combine usage for apps sharing a UID.</string>
+    <string name="traffic_no_activity">No traffic recorded in this period.</string>
+    <string name="traffic_no_connections">Android reports data volumes. Destination details are unavailable.</string>
+    <string name="traffic_no_app_blocks">Blocked counts are available for the whole session.</string>
+    <string name="traffic_reading">Reading app usage…</string>
+    <string name="traffic_retry">Refresh usage</string>
+    <string name="traffic_empty_rates">Rate unavailable</string>
+    <string name="traffic_chart">Download and upload chart for the last two minutes</string>
+    <string name="traffic_download_short">Download</string>
+</resources>

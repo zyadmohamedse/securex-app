@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_guide_title">Allow App Lock</string>
+    <string name="lock_guide_waiting">Waiting for permission from Android</string>
+    <string name="lock_guide_why">Why does App Lock need access?</string>
+    <string name="lock_guide_explanation">SecureX uses the foreground app name to show the lock when you open an app you selected. It does not read screen content or your messages.</string>
+    <string name="lock_guide_android">In Android settings</string>
+    <string name="lock_guide_step_1">Open Accessibility.</string>
+    <string name="lock_guide_step_2">Under installed apps, select SecureX.</string>
+    <string name="lock_guide_step_3">Review the permission and enable the service if you agree.</string>
+    <string name="lock_guide_open">Open Android settings to allow access</string>
+    <string name="lock_guide_launch_failed">Couldn’t open Android settings. Try again or follow the steps manually.</string>
+</resources>

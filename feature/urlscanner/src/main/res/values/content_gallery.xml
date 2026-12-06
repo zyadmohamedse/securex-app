@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="content_title">المحتوى</string>
+    <string name="content_segment_qr">رمز QR</string>
+    <string name="content_link_prompt">ما الرابط الذي تريد فحصه؟</string>
+    <string name="content_link_placeholder">https://</string>
+    <string name="content_read_destination">قراءة الوجهة</string>
+    <string name="content_read_destination_body">تحديد اسم الموقع من الرابط</string>
+    <string name="content_local_link">تحليل الرابط</string>
+    <string name="content_local_link_body">فحص بنية العنوان على الهاتف</string>
+    <string name="content_reputation">التحقق من السمعة</string>
+    <string name="content_reputation_body">التحقق عبر الخدمة المتاحة</string>
+    <string name="content_link_stays_closed">يبقى الرابط مغلقًا أثناء الفحص.</string>
+    <string name="content_link_result">نتيجة الرابط</string>
+    <string name="content_link_reputation_match">ظهر تطابق أثناء فحص السمعة.</string>
+    <string name="content_link_check_scope">ضمن الفحوص التي اكتملت لهذا الرابط.</string>
+    <string name="content_link_device_scope">اكتمل الفحص المتاح على الهاتف.</string>
+    <string name="content_link_local_completed">التحليل على الهاتف</string>
+    <string name="content_link_local_completed_body">اكتمل فحص إشارات الرابط على الهاتف.</string>
+    <string name="content_link_local_scope">يفحص التحليل المحلي عنوان الرابط فقط.</string>
+    <string name="content_link_no_match">لم يُعثر على تطابق.</string>
+    <string name="content_link_changeable">قد تتغيّر وجهة الرابط أو محتواه.</string>
+    <string name="content_retry_link">إعادة فحص الرابط</string>
+    <string name="content_qr_decoded_title">رابط من رمز QR</string>
+    <string name="content_qr_read">تمت قراءة الرمز</string>
+    <string name="content_qr_closed">الرابط لم يُفتح بعد.</string>
+    <string name="content_qr_another">مسح رمز آخر</string>
+    <string name="content_qr_unsupported_title">هذا الرمز لا يحتوي على رابط ويب</string>
+    <string name="content_qr_unsupported_body">لم يُفتح محتوى الرمز.</string>
+    <string name="content_qr_permission_title">السماح باستخدام الكاميرا</string>
+    <string name="content_qr_permission_body">تُقرأ الرموز على هاتفك دون حفظ صور الكاميرا.</string>
+    <string name="content_qr_frame">ضع الرمز داخل الإطار.</string>
+    <string name="content_qr_manually">إدخال رابط يدويًا</string>
+    <string name="content_qr_error_title">تعذّر فتح الكاميرا</string>
+    <string name="content_link_reputation_title">فحص السمعة</string>
+</resources>

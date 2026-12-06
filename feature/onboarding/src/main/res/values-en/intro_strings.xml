@@ -1,0 +1,20 @@
+<resources>
+    <string name="intro_welcome_headline">Check your phone and network</string>
+    <string name="intro_explore_setup">Explore optional setup</string>
+    <string name="intro_access_title">Set up access</string>
+    <string name="intro_access_optional">Choose what you need. You can set up the rest later.</string>
+    <string name="intro_other_access">Optional features</string>
+    <string name="intro_camera">Camera for QR codes</string>
+    <string name="intro_camera_detail">Scan QR codes when you open the camera. You can also paste a link.</string>
+    <string name="intro_allow_camera">Allow camera for QR scanning</string>
+    <string name="intro_usage">App traffic totals</string>
+    <string name="intro_usage_detail">See data used by each visible app. In Settings, choose SecureX.</string>
+    <string name="intro_firewall">App internet blocking</string>
+    <string name="intro_firewall_detail">Block apps with a local VPN. Android asks for approval when you turn it on.</string>
+    <string name="intro_app_lock">App Lock</string>
+    <string name="intro_app_lock_detail">Accessibility lets App Lock detect which app opens, without reading the screen.</string>
+    <string name="intro_privacy_detail">Device checks run on your phone. Optional online link checks send the link you choose.</string>
+    <string name="intro_access_granted">Access allowed</string>
+    <string name="intro_camera_denied">Camera access wasn’t granted. You can continue.</string>
+    <string name="intro_settings_failed">Couldn’t open settings. You can continue.</string>
+</resources>

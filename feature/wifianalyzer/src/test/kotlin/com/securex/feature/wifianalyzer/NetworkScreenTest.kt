@@ -14,15 +14,21 @@ import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.domain.health.RouterService
+import com.securex.core.domain.network.ResolverNetworkFacts
+import com.securex.core.domain.network.ResolverObservation
+import com.securex.core.domain.network.ResolverOutcome
 import com.securex.core.domain.health.RouterServiceCheck
 import com.securex.core.domain.health.RouterServiceResult
 import com.securex.core.domain.health.SecureConnectionResult
@@ -70,6 +76,36 @@ class NetworkScreenTest {
         compose.runOnIdle { assertEquals(1, scans) }
     }
 
+    @Test fun resolverRequiresConfirmationAndKeepsResultDistinct() {
+        val facts = ResolverNetworkFacts(connectionObserved = true, canTest = true)
+        val state = mutableStateOf(DnsDiagnosticsUiState(facts = facts, loading = false))
+        var tests = 0
+        compose.setContent {
+            SecureXTheme {
+                DnsDiagnosticsContent(state.value, {}, { false }, {}, {
+                    tests++
+                    state.value = state.value.copy(running = true)
+                }, { state.value = state.value.copy(running = false, observation = null) })
+            }
+        }
+        compose.onNodeWithText("Test DNS").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Run one DNS lookup?").assertIsDisplayed()
+        compose.runOnIdle { assertEquals(0, tests) }
+        compose.onNodeWithText("Cancel").performClick()
+        compose.onNodeWithText("Test DNS").performClick()
+        compose.onNodeWithText("Start test").performClick()
+        compose.runOnIdle { assertEquals(1, tests) }
+        compose.onNodeWithText("Cancel").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Test DNS").assertIsDisplayed()
+        compose.runOnIdle {
+            state.value = state.value.copy(observation = ResolverObservation(ResolverOutcome.ANSWERS, 2, 36))
+        }
+        compose.onNodeWithText("DNS test result").assertIsDisplayed()
+        compose.onNodeWithText("Answers counted").assertExists()
+        compose.onNodeWithText("Test again").assertIsDisplayed().performClick()
+        compose.runOnIdle { assertEquals(1, tests) }
+    }
+
     @Test fun privateDnsGuideKeepsSettingsExplicitAndOffersFallbackOnFailure() {
         var settingsOpens = 0
         compose.setContent {
@@ -82,7 +118,7 @@ class NetworkScreenTest {
         }
         compose.onNodeWithText("dns.google").assertDoesNotExist()
         compose.onNodeWithText("Set up Private DNS").performScrollTo().performClick()
-        compose.onNodeWithText("Copy example hostname").performScrollTo().performClick()
+        compose.onNodeWithText("Copy").performScrollTo().performClick()
         compose.runOnIdle {
             assertEquals(0, settingsOpens)
             val clipboard = androidx.test.core.app.ApplicationProvider
@@ -161,7 +197,7 @@ class NetworkScreenTest {
                 routerActive = RouterService.FTP
             )
         )
-        compose.onNodeWithText("Router services").assertExists()
+        compose.onAllNodesWithText("Router services").assertCountEquals(2)
         compose.onNodeWithText("FTP service").assertExists()
         compose.onNodeWithText("Router HTTP response").assertDoesNotExist()
     }
@@ -171,14 +207,14 @@ class NetworkScreenTest {
             networkFixture().copy(busy = true),
             NetworkTestSession(consented = true, routerAuthorized = true)
         )
-        compose.onNodeWithText("Read protection settings").assertExists()
+        compose.onAllNodesWithText("Read protection settings").assertCountEquals(2)
         compose.onNodeWithText("FTP service").assertDoesNotExist()
         compose.onNodeWithText("Verified HTTPS connection").assertDoesNotExist()
     }
 
     @Test fun resultsAreVisualAndReadingGuideIsAbsent() {
         show(networkFixture())
-        compose.onNodeWithText("All good").assertExists()
+        compose.onNodeWithText("Checks complete").assertExists()
         compose.onNodeWithText("Confirmed").assertDoesNotExist()
         compose.onNodeWithText("Strengthen router protection").assertDoesNotExist()
         compose.onNodeWithText("VPN connection").assertDoesNotExist()
@@ -194,7 +230,7 @@ class NetworkScreenTest {
                 )
             )
         )
-        compose.onNodeWithText("All good").assertExists()
+        compose.onNodeWithText("Checks complete").assertExists()
         compose.onNodeWithText("FTP service").assertDoesNotExist()
     }
 
@@ -204,7 +240,7 @@ class NetworkScreenTest {
             NetworkTestSession(result = SecureConnectionResult.CERTIFICATE_REJECTED)
         )
         compose.onNodeWithText("Connection certificate needs review").assertExists()
-        compose.onNodeWithText("All good").assertDoesNotExist()
+        compose.onNodeWithText("Checks complete").assertDoesNotExist()
     }
 
     @Test fun openWifiHasDirectSettingsActionOutsideAnyFold() {
@@ -279,6 +315,34 @@ class NetworkScreenTest {
         compose.runOnIdle { assertFalse(allowed) }
     }
 
+    @Test fun focusedOptionsApplyOnlyOnSaveAndDoNotStartAScan() {
+        var online = false
+        var returns = 0
+        var scans = 0
+        compose.setContent {
+            SecureXTheme {
+                WifiAnalyzerScreen(
+                    state = HealthUiState(loading = false),
+                    settingsFailed = false,
+                    onBack = { returns++ },
+                    onRefresh = { scans++ },
+                    onRetry = {}, onIssue = {}, onSettings = {},
+                    onOnlineChange = { online = it },
+                    initiallyShowOptions = true
+                )
+            }
+        }
+        compose.onNodeWithText("Include HTTPS test").performScrollTo().performClick()
+        compose.onNodeWithText("Enable for this session").performClick()
+        compose.runOnIdle { assertFalse(online) }
+        compose.onNodeWithText("Save options").assertIsDisplayed().performClick()
+        compose.runOnIdle {
+            assertEquals(true, online)
+            assertEquals(1, returns)
+            assertEquals(0, scans)
+        }
+    }
+
     @Test fun routerOwnershipIsRequiredBeforeEnablingTests() {
         var allowed = false
         compose.setContent {
@@ -320,9 +384,9 @@ class NetworkScreenTest {
                 )
             }
         }
-        compose.onNodeWithContentDescription("Testing…").assertIsNotEnabled()
-        compose.onNodeWithText("Verified HTTPS connection").assertExists()
-        compose.onNodeWithText("Cancel test").performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Scan network").assertDoesNotExist()
+        compose.onAllNodesWithText("Verified HTTPS connection").assertCountEquals(2)
+        compose.onNodeWithText("Cancel test").assertIsDisplayed().performClick()
         compose.runOnIdle { assertEquals(1, cancelled) }
     }
 
@@ -378,7 +442,7 @@ class NetworkScreenTest {
                 }
             }
         }
-        compose.onNodeWithText("نتائج الاختبارات").performScrollTo().performClick()
+        compose.onNodeWithText("تفاصيل الفحص").performScrollTo().performClick()
         compose.onAllNodesWithText("لم يُختبر · اختبارات الراوتر متوقفة").assertCountEquals(0)
         compose.onNodeWithText("خيارات الفحص").performScrollTo().performClick()
         compose.onNodeWithText("إضافة اختبار HTTPS").performScrollTo().assertIsEnabled()

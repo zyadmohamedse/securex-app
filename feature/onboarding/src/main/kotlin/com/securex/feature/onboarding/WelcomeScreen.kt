@@ -1,60 +1,58 @@
 package com.securex.feature.onboarding
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.securex.core.designsystem.component.SecureXNote
-import com.securex.core.designsystem.component.SecureXPrimaryButton
-import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
 
 @Composable
 internal fun WelcomeScreen(
-    onStart: () -> Unit,
-    onSkip: (() -> Unit)? = null,
+    onContinue: () -> Unit,
+    onExploreSetup: () -> Unit,
     state: OnboardingUiState = OnboardingUiState()
 ) {
-    OnboardingFrame(0, onSkip, !state.busy && !state.completed, footer = {
-        if (state.failed) {
-            SecureXNote(
-                SecureXIcons.Alert,
-                stringResource(R.string.consumer_save_failed)
+    val enabled = !state.busy && !state.completed
+    val colors = SecureXTheme.colors
+    OnboardingFrame(enabled = enabled, centerContent = true, footer = {
+        ContinueToHome(state, onContinue, enabled)
+        TextButton(onClick = onExploreSetup, enabled = enabled) {
+            Text(
+                stringResource(R.string.intro_explore_setup),
+                style = MaterialTheme.typography.labelLarge,
+                color = if (enabled) colors.ink else colors.muted
             )
         }
-        SecureXPrimaryButton(
-            stringResource(R.string.welcome_start),
-            onStart,
-            enabled =
-                !state.busy && !state.completed
-        )
-        Text(
-            stringResource(R.string.welcome_footer),
-            style = MaterialTheme.typography.bodySmall,
-            color = SecureXTheme.colors.muted,
-            textAlign = TextAlign.Center
-        )
     }) {
-        OnboardingArtwork(R.drawable.consumer_welcome)
         Text(
             stringResource(R.string.onboarding_fidelity_welcome_title),
-            style = MaterialTheme.typography.headlineSmall.copy(fontSize = 26.sp),
-            color = SecureXTheme.colors.ink,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.semantics {
+            style = MaterialTheme.typography.headlineSmall.copy(fontSize = 30.sp),
+            color = colors.ink,
+            modifier = Modifier.fillMaxWidth().semantics {
                 heading()
             }
         )
-        Text(
-            stringResource(R.string.onboarding_fidelity_welcome_body),
-            style = MaterialTheme.typography.bodyMedium,
-            color = SecureXTheme.colors.muted,
-            textAlign = TextAlign.Center
-        )
+        WelcomeArtwork()
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                stringResource(R.string.intro_welcome_headline),
+                style = MaterialTheme.typography.titleLarge.copy(fontSize = 24.sp),
+                color = colors.ink
+            )
+            Text(
+                stringResource(R.string.onboarding_fidelity_welcome_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.muted
+            )
+        }
     }
 }

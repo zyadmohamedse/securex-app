@@ -1,19 +1,9 @@
 package com.securex.feature.settings
 
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.securex.core.designsystem.component.SecureXNote
-import com.securex.core.designsystem.component.SecureXPrimaryButton
-import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.domain.health.HealthRepository
 import com.securex.core.domain.health.RunSecurityHealthRefresh
-import com.securex.core.ui.R as HealthR
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
@@ -85,51 +75,5 @@ internal class HealthDataViewModel @Inject constructor(
                 mutable.update { it.copy(busy = false) }
             }
         }
-    }
-}
-
-@Composable
-internal fun HealthDataSection(
-    state: HealthDataState,
-    onClear: () -> Unit,
-    onConfirm: () -> Unit,
-    onCancel: () -> Unit,
-    onRetry: () -> Unit
-) {
-    if (state.loading || state.busy) CircularProgressIndicator()
-    SecureXNote(
-        SecureXIcons.Lock,
-        stringResource(HealthR.string.health_local_data),
-        body = stringResource(HealthR.string.health_storage)
-    )
-    SecureXPrimaryButton(
-        stringResource(HealthR.string.health_clear),
-        onClear,
-        enabled = state.hasData && !state.loading && !state.busy && !state.failed
-    )
-    if (state.failed) {
-        SecureXNote(SecureXIcons.Alert, stringResource(HealthR.string.health_error))
-        SecureXPrimaryButton(
-            stringResource(HealthR.string.health_retry),
-            onRetry,
-            enabled = !state.busy
-        )
-    }
-    if (state.confirm) {
-        AlertDialog(
-            onDismissRequest = onCancel,
-            title = { Text(stringResource(HealthR.string.health_clear_title)) },
-            text = { Text(stringResource(HealthR.string.health_clear_body)) },
-            confirmButton = {
-                TextButton(onClick = onConfirm) {
-                    Text(stringResource(HealthR.string.health_clear))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = onCancel) {
-                    Text(stringResource(HealthR.string.health_cancel))
-                }
-            }
-        )
     }
 }

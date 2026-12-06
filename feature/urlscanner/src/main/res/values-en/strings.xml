@@ -5,7 +5,7 @@
     <string name="urlscanner_subtitle">Paste it here. We do not visit it during analysis.</string>
     <string name="urlscanner_input_label">Link</string>
     <string name="urlscanner_privacy_title">We will not open the link for you.</string>
-    <string name="urlscanner_privacy_body">The link is checked on your device and never sent to a server.</string>
+    <string name="urlscanner_privacy_body">Check link analyzes the URL on your device.</string>
     <string name="urlscanner_analyze">Check link</string>
 
     <string name="urlscanner_error_empty">Paste a link first.</string>
@@ -33,4 +33,8 @@
     <string name="qr_return">Return to link input</string>
     <string name="qr_preview">Camera preview</string>
     <string name="share_invalid">Shared content must be one supported web link, up to 2048 characters.</string>
+    <string name="urlscanner_online_remaining">%1$d of %2$d online checks left today</string>
+    <string name="urlscanner_online_limit">Daily limit reached. This result uses the checks available on your device.</string>
+    <string name="urlscanner_online_unavailable">Online reputation check unavailable.</string>
+    <string name="urlscanner_combined_disclosure">Online checks share the URL, including query parameters, with SecureX and Google.</string>
 </resources>

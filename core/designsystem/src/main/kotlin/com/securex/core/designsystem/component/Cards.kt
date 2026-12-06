@@ -45,26 +45,31 @@ fun SecureXLeadCard(modifier: Modifier = Modifier, content: @Composable ColumnSc
     )
 }
 
-private val LocalGroupedRows = staticCompositionLocalOf { false }
+private val LocalRowGroupFrame = staticCompositionLocalOf<Boolean?> { null }
 
 /** One enclosing surface; grouped rows do not draw repeated card borders. */
 @Composable
-fun SecureXListGroup(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(SecureXShapes.card)
+fun SecureXListGroup(
+    modifier: Modifier = Modifier,
+    framed: Boolean = true,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    val frame = if (framed) {
+        Modifier.clip(SecureXShapes.card)
             .background(SecureXTheme.colors.paper)
             .border(1.dp, SecureXTheme.colors.line, SecureXShapes.card)
-    ) {
-        CompositionLocalProvider(LocalGroupedRows provides true) { content() }
+    } else {
+        Modifier
+    }
+    Column(modifier.fillMaxWidth().then(frame)) {
+        CompositionLocalProvider(LocalRowGroupFrame provides framed) { content() }
     }
 }
 
 @Composable
 fun SecureXListDivider() {
     HorizontalDivider(
-        modifier = Modifier.padding(horizontal = SecureXSpacing.md),
+        modifier = Modifier.padding(horizontal = if (LocalRowGroupFrame.current == false) 0.dp else SecureXSpacing.md),
         color = SecureXTheme.colors.line
     )
 }
@@ -82,10 +87,15 @@ fun SecureXNavRow(
     tone: Tone = Tone.NEUTRAL,
     onClick: (() -> Unit)? = null,
     enabled: Boolean = true,
+    compact: Boolean = false,
+    plainIcon: Boolean = false,
+    endIcon: Int = SecureXIcons.ChevronForward,
+    trailing: (@Composable () -> Unit)? = null,
     leading: (@Composable () -> Unit)? = null
 ) {
     val tones = tone.colors()
-    val frame = if (LocalGroupedRows.current) {
+    val groupFrame = LocalRowGroupFrame.current
+    val frame = if (groupFrame != null) {
         Modifier
     } else {
         Modifier.clip(SecureXShapes.card).background(SecureXTheme.colors.paper)
@@ -94,7 +104,7 @@ fun SecureXNavRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 72.dp)
+            .heightIn(min = if (compact) 56.dp else 72.dp)
             .then(frame)
             .then(
                 if (onClick !=
@@ -105,12 +115,17 @@ fun SecureXNavRow(
                     Modifier
                 }
             )
-            .padding(horizontal = SecureXSpacing.md, vertical = SecureXSpacing.sm),
+            .padding(
+                horizontal = if (groupFrame == false) 2.dp else SecureXSpacing.md,
+                vertical = SecureXSpacing.sm
+            ),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(SecureXSpacing.sm)
     ) {
         if (leading != null) {
             leading()
+        } else if (plainIcon) {
+            Icon(painterResource(icon), null, Modifier.size(22.dp), tint = SecureXTheme.colors.ink)
         } else {
             Box(
                 modifier = Modifier
@@ -127,7 +142,10 @@ fun SecureXNavRow(
                 )
             }
         }
-        Column(modifier = Modifier.weight(1f)) {
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
             Text(
                 title,
                 style = MaterialTheme.typography.titleSmall,
@@ -141,9 +159,10 @@ fun SecureXNavRow(
                 )
             }
         }
+        trailing?.invoke()
         if (onClick != null) {
             Icon(
-                painterResource(SecureXIcons.ChevronForward),
+                painterResource(endIcon),
                 contentDescription = null,
                 tint = SecureXTheme.colors.faint,
                 modifier = Modifier.size(18.dp)

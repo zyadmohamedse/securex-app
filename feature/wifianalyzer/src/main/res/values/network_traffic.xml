@@ -1,0 +1,25 @@
+<resources>
+    <string name="traffic_live_title">حركة الجهاز الآن</string>
+    <string name="traffic_live_scope">جميع الواجهات · عيّنة كل ثانيتين</string>
+    <string name="traffic_live_wait">جارٍ قياس الحركة…</string>
+    <string name="traffic_down_value">↓ %1$s</string>
+    <string name="traffic_up_value">↑ %1$s</string>
+    <string name="traffic_apps_title">التطبيقات حسب النشاط</string>
+    <string name="traffic_read_apps">عرض استهلاك التطبيقات</string>
+    <string name="traffic_access">فتح إعدادات الوصول إلى الاستخدام</string>
+    <string name="traffic_access_scope">اسمح بالوصول إلى الاستخدام لعرض إجمالي التنزيل والرفع الذي سجّله Android. تظل القراءات على هاتفك.</string>
+    <string name="traffic_settings_failed">تعذّر فتح إعدادات الوصول إلى الاستخدام.</string>
+    <string name="traffic_hours_day">آخر 24 ساعة</string>
+    <string name="traffic_hours_one">آخر ساعة</string>
+    <string name="traffic_scope_wifi">إجماليات Android التقريبية لشبكات Wi-Fi.</string>
+    <string name="traffic_scope_mobile">إجماليات Android التقريبية لشبكات Wi-Fi وبيانات الهاتف.</string>
+    <string name="traffic_scope_shared">قد تضم القراءة تطبيقات تشترك في معرّف Android.</string>
+    <string name="traffic_no_activity">لا توجد حركة مسجّلة في هذه الفترة.</string>
+    <string name="traffic_no_connections">يعرض Android حجم البيانات. تفاصيل الوجهات غير متاحة.</string>
+    <string name="traffic_no_app_blocks">سجلّ الحجب متاح للجلسة كاملة.</string>
+    <string name="traffic_reading">جارٍ قراءة استهلاك التطبيقات…</string>
+    <string name="traffic_retry">تحديث القراءة</string>
+    <string name="traffic_empty_rates">القراءة غير متاحة</string>
+    <string name="traffic_chart">رسم حركة التنزيل والرفع خلال الدقيقتين الأخيرتين</string>
+    <string name="traffic_download_short">تنزيل</string>
+</resources>

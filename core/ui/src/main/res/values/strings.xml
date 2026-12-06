@@ -7,11 +7,11 @@
     <string name="ui_placeholder_planned">ما الذي ستفعله؟</string>
 
     <!-- Verdicts. SecureX never promises absolute safety. -->
-    <string name="ui_verdict_no_significant_risk_title">لم نرصد خطراً واضحاً</string>
+    <string name="ui_verdict_no_significant_risk_title">لم يظهر خطر ملحوظ</string>
     <string name="ui_verdict_no_significant_risk_body">لا توجد مؤشرات خطر واضحة فيما فُحص. هذا ليس ضماناً كاملاً.</string>
     <string name="ui_verdict_suspicious_title">يستحق المراجعة</string>
     <string name="ui_verdict_suspicious_body">ظهرت مؤشرات تستدعي الحذر قبل المتابعة.</string>
-    <string name="ui_verdict_phishing_title">إشارة خطر مرتفع</string>
+    <string name="ui_verdict_phishing_title">إشارة تصيّد مرتفعة</string>
     <string name="ui_verdict_phishing_body">تظهر مؤشرات قوية على التصيّد. لا تفتح الرابط ولا تُدخل بياناتك.</string>
     <string name="ui_verdict_uncertain_title">النتيجة غير حاسمة</string>
     <string name="ui_verdict_uncertain_body">لا تتوفر أدلة كافية لترجيح نتيجة موثوقة.</string>
@@ -71,7 +71,7 @@
     <string name="ui_evidence_impersonation_body">يدعي النص هوية بنك أو دعم أو شرطة. لا يستطيع SecureX توثيق هوية المرسل.</string>
     <string name="ui_evidence_sms_link_title">رابط يستحق المراجعة</string>
     <string name="ui_evidence_sms_link_body">حصل رابط مستخرج على نتيجة مريبة أو تصيد. راجع أسبابه المنفصلة أدناه.</string>
-    <string name="ui_destination_host">نطاق الوجهة الفعلي</string>
+    <string name="ui_destination_host">اسم الموقع</string>
     <string name="ui_submitted_link">الرابط المُرسل</string>
     <string name="ui_analytical_link">صيغة التحليل</string>
     <string name="ui_show_evidence">عرض الأسباب</string>
@@ -84,4 +84,6 @@
     <string name="ui_url_model_coverage_body">فحص النموذج نص الرابط. لم يتم فحص محتوى الصفحة أو إعادة التوجيه أو السمعة عبر الإنترنت.</string>
     <string name="ui_url_model_no_indicators_body">لم يرصد نموذج نص الرابط تحذيرًا. قد يفوته رابط تصيد احتيالي. تحقق من الطلبات المهمة عبر قناة رسمية.</string>
 
+    <string name="ui_evidence_url_reputation_title">تطابق في قائمة التصيد</string>
+    <string name="ui_evidence_url_reputation_body">أبلغ Google Web Risk عن تطابق لهذا الرابط في قائمة التصيد.</string>
 </resources>

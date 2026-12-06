@@ -149,6 +149,7 @@ class UiAuditActivity : ComponentActivity() {
                 "qr-error",
                 "settings",
                 "settings-error",
+                "settings-save-error",
                 "language",
                 "appearance",
                 "history",
@@ -160,6 +161,7 @@ class UiAuditActivity : ComponentActivity() {
                 "data-error",
                 "data-busy",
                 "data-confirm",
+                "health-confirm",
                 "privacy",
                 "capabilities",
                 "about",
@@ -171,9 +173,13 @@ class UiAuditActivity : ComponentActivity() {
     }
 }
 
-@Composable internal fun Gallery(name: String) {
+@Composable internal fun Gallery(name: String, qrPreview: @Composable () -> Unit = {}) {
     if (name.startsWith("app-lock-")) {
         AppLockRepairFixture(name)
+        return
+    }
+    if (name in setOf("actions-usb-finding", "issue-usb", "timeline-sample", "device-safety-guide")) {
+        RenderFixture(name)
         return
     }
     val nav = rememberNavController()
@@ -186,6 +192,7 @@ class UiAuditActivity : ComponentActivity() {
         name.startsWith("actions") -> ActionsDestination
         name.startsWith("url") || name.startsWith("qr") -> UrlScannerDestination()
         name.startsWith("sms") -> SmsScannerDestination
+        name.startsWith("apk") -> com.securex.navigation.ApkCheckDestination
         name == "welcome" || name.startsWith("setup") -> OnboardingGraph
         else -> SettingsDestination
     }
@@ -199,57 +206,32 @@ class UiAuditActivity : ComponentActivity() {
             composable<AnalyzeDestination> { RenderFixture(name) }
             composable<WifiAnalyzerDestination> { RenderFixture(name) }
             composable<ActionsDestination> { RenderFixture(name) }
-            composable<UrlScannerDestination> { RenderFixture(name) }
+            composable<UrlScannerDestination> { RenderFixture(name, qrPreview) }
             composable<SmsScannerDestination> { RenderFixture(name) }
+            composable<com.securex.navigation.ApkCheckDestination> { RenderFixture(name) }
             composable<OnboardingGraph> { RenderFixture(name) }
             composable<SettingsDestination> { RenderFixture(name) }
         }
     }
 }
 
-@Composable private fun RenderFixture(name: String) {
+@Composable private fun RenderFixture(name: String, qrPreview: @Composable () -> Unit = {}) {
     when {
         name.startsWith("home") -> com.securex.feature.home.RenderHomeAudit(name)
 
         name == "device-populated" -> RepairDeviceFixture()
 
-        name == "device" -> com.securex.feature.analyze.RenderAnalyzeAudit(name)
+        name == "device" || name == "device-guidance" -> com.securex.feature.analyze.RenderAnalyzeAudit(name)
 
-        name == "content" || name.startsWith("url") || name.startsWith("qr") ||
-            name.startsWith("sms") -> {
-            androidx.compose.runtime.CompositionLocalProvider(
-                com.securex.core.designsystem.component.LocalSecureXWorkspaceHeader provides {
-                    com.securex.ui.ContentWorkspaceHeader(
-                        if (name.startsWith("sms")) {
-                            2
-                        } else if (name.startsWith("qr")) {
-                            1
-                        } else {
-                            0
-                        },
-                        {}
-                    )
-                }
-            ) {
-                if (name.startsWith("sms")) {
-                    com.securex.feature.smsscanner.RenderSmsscannerAudit(name)
-                } else {
-                    com.securex.feature.urlscanner.RenderUrlscannerAudit(
-                        if (name ==
-                            "content"
-                        ) {
-                            "url"
-                        } else {
-                            name
-                        }
-                    )
-                }
-            }
+        name == "content" -> com.securex.feature.urlscanner.RenderUrlscannerAudit(name) {
+            com.securex.feature.analyze.ContentOtherTools({}, {})
         }
+
+        name.startsWith("apk") -> com.securex.feature.analyze.apk.RenderApkGalleryFixture(name)
 
         name.startsWith("network") -> com.securex.feature.wifianalyzer.RenderWifianalyzerAudit(name)
 
-        name.startsWith("actions") || name.startsWith("assessment") || name == "issue" ||
+        name.startsWith("actions") || name.startsWith("assessment") || name.startsWith("issue") ||
             name.startsWith(
                 "timeline"
             ) -> com.securex.feature.securityscore.RenderSecurityscoreAudit(name)
@@ -260,7 +242,7 @@ class UiAuditActivity : ComponentActivity() {
 
         name.startsWith(
             "url"
-        ) || name.startsWith("qr") -> com.securex.feature.urlscanner.RenderUrlscannerAudit(name)
+        ) || name.startsWith("qr") -> com.securex.feature.urlscanner.RenderUrlscannerAudit(name, qrPreview)
 
         name.startsWith("sms") -> com.securex.feature.smsscanner.RenderSmsscannerAudit(name)
 
@@ -268,10 +250,9 @@ class UiAuditActivity : ComponentActivity() {
             "setup"
         ) -> com.securex.feature.onboarding.RenderOnboardingAudit(name)
 
-        name == "awareness" -> com.securex.feature.awareness.RenderAwarenessAudit(name)
+        name == "awareness" || name == "device-safety-guide" ->
+            com.securex.feature.awareness.RenderAwarenessAudit(name)
 
-        else -> com.securex.feature.settings.RenderSettingsAudit(name, reviewContent = {
-            com.securex.feature.securityscore.RenderInlineReviewAudit()
-        })
+        else -> com.securex.feature.settings.RenderSettingsAudit(name)
     }
 }

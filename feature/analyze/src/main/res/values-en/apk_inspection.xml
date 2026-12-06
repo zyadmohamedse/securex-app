@@ -2,9 +2,9 @@
 <resources>
     <string name="apk_check_title">Check an APK</string>
     <string name="apk_entry_body">Review an Android installer before installing it</string>
-    <string name="apk_intro">Choose the app you expect, then select a downloaded Android installer (.apk).</string>
-    <string name="apk_expected_app">Expected app and source</string>
-    <string name="apk_reference_none">Other app or source</string>
+    <string name="apk_intro">Select a downloaded Android installer (.apk) to check for known malware.</string>
+    <string name="apk_expected_app">Optional publisher check</string>
+    <string name="apk_reference_none">Skip publisher check</string>
     <string name="apk_reference_signal">Signal · website download</string>
     <string name="apk_choose">Choose APK</string>
     <string name="apk_choose_another">Choose another APK</string>
@@ -31,5 +31,25 @@
     <string name="apk_accessibility">Accessibility service · If enabled and configured for it, the service could read on-screen content or perform actions.</string>
     <string name="apk_read_sms">Read texts · If granted, the app could read stored text messages, including verification codes.</string>
     <string name="apk_receive_sms">Receive texts · If granted, the app could receive information from incoming texts.</string>
-    <string name="apk_result_scope">The access shown here comes from the file’s declarations. Android grants or enables access separately. Malware was not assessed.</string>
+    <string name="apk_result_scope">The access shown here comes from the file’s declarations. Android grants or enables access separately.</string>
+    <string name="apk_malware_match">Known malware match</string>
+    <string name="apk_malware_match_body">Don’t install this file. It exactly matches an APK in ESET Research’s %1$s investigation.</string>
+    <string name="apk_malware_dataset_match">Matches an APK labeled as malware</string>
+    <string name="apk_malware_droidware_body">Avoid installing this file. Droidware v2 labels this exact APK as malware.</string>
+    <string name="apk_malware_zimperium_body">Don’t install this file. It exactly matches an APK documented by Zimperium zLabs.</string>
+    <string name="apk_malware_no_match">No known malware match</string>
+    <string name="apk_malware_no_match_body">Compared with %1$,d APK fingerprints.</string>
+    <string name="apk_malware_unavailable">Couldn’t check for known malware</string>
+    <string name="apk_malware_unavailable_body">The local malware list couldn’t be read. Use the publisher’s official source if you need this app.</string>
+    <string name="apk_metadata_unavailable">Couldn’t read the publisher or permission details from this file.</string>
+    <string name="apk_campaign_spyloan">SpyLoan</string>
+    <string name="apk_campaign_promptspy">PromptSpy</string>
+    <string name="apk_campaign_prospy">ProSpy and ToSpy</string>
+    <string name="apk_campaign_bad_bazaar">BadBazaar</string>
+    <string name="apk_campaign_evil_video">EvilVideo</string>
+    <string name="apk_campaign_gravity_rat">GravityRAT</string>
+    <string name="apk_campaign_kamran">Kamran</string>
+    <string name="apk_campaign_ngate">NGate</string>
+    <string name="apk_campaign_vajra_spy">VajraSpy</string>
+    <string name="apk_campaign_ghost_chat">GhostChat</string>
 </resources>

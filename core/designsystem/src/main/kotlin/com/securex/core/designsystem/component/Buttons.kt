@@ -34,7 +34,8 @@ fun SecureXPrimaryButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     containerColor: Color = SecureXTheme.colors.brand,
-    contentColor: Color = SecureXTheme.colors.onBrand
+    contentColor: Color = SecureXTheme.colors.onBrand,
+    icon: Int? = null
 ) {
     Button(
         onClick = onClick,
@@ -52,9 +53,10 @@ fun SecureXPrimaryButton(
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.Center,
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            if (icon != null) Icon(painterResource(icon), null, Modifier.size(22.dp))
             Text(
                 text,
                 style = MaterialTheme.typography.labelLarge,
@@ -69,7 +71,7 @@ val SectionGap = SecureXSpacing.md
 
 /** Secondary actions stay controls rather than being presented as navigation cards. */
 @Composable
-fun SecureXSecondaryButton(text: String, onClick: () -> Unit, enabled: Boolean = true) {
+fun SecureXSecondaryButton(text: String, onClick: () -> Unit, enabled: Boolean = true, icon: Int? = null) {
     androidx.compose.material3.Surface(
         onClick = onClick,
         enabled = enabled,
@@ -79,11 +81,13 @@ fun SecureXSecondaryButton(text: String, onClick: () -> Unit, enabled: Boolean =
         border = androidx.compose.foundation.BorderStroke(1.dp, SecureXTheme.colors.line),
         contentColor = if (enabled) SecureXTheme.colors.ink else SecureXTheme.colors.muted
     ) {
-        Text(
-            text,
-            modifier = Modifier.padding(14.dp),
-            style = MaterialTheme.typography.labelLarge,
-            textAlign = TextAlign.Center
-        )
+        Row(
+            Modifier.padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
+        ) {
+            if (icon != null) Icon(painterResource(icon), null, Modifier.size(20.dp))
+            Text(text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+        }
     }
 }

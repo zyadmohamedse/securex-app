@@ -1,74 +1,36 @@
-package com.securex.feature.settings
+﻿package com.securex.feature.settings
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextDirection
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.securex.core.designsystem.component.SecureXListDivider
-import com.securex.core.designsystem.component.SecureXListGroup
-import com.securex.core.designsystem.component.SecureXNavRow
-import com.securex.core.designsystem.component.SecureXNote
-import com.securex.core.designsystem.component.SecureXPrimaryButton
-import com.securex.core.designsystem.component.SecureXSectionTitle
-import com.securex.core.designsystem.component.SecureXSwitchIndicator
-import com.securex.core.designsystem.component.Tone
+import androidx.compose.material3.MaterialTheme
 import com.securex.core.designsystem.icon.SecureXIcons
-import com.securex.core.designsystem.theme.SecureXSpacing
 import com.securex.core.designsystem.theme.SecureXTheme
-import com.securex.core.designsystem.theme.secureXDateTime
+import com.securex.core.designsystem.theme.withLatinDigits
+import com.securex.core.model.UrlHistoryEntry
 import com.securex.core.model.Verdict
+import java.text.DateFormat
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import java.util.Date
 
 @Composable
 internal fun HistoryRoute(onBack: () -> Unit, viewModel: HistoryViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     HistoryScreen(
-        state,
-        onBack,
-        viewModel::requestClear,
-        viewModel::confirmClear,
-        viewModel::cancelClear,
-        viewModel::retry
+        state, onBack, viewModel::requestClear, viewModel::confirmClear,
+        viewModel::cancelClear, viewModel::retry
     )
-}
-
-@Composable
-internal fun DataControlsRoute(onBack: () -> Unit, viewModel: HistoryViewModel = hiltViewModel()) {
-    val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val healthViewModel: HealthDataViewModel = hiltViewModel()
-    val healthState by healthViewModel.state.collectAsStateWithLifecycle()
-    DataControlsScreen(
-        state,
-        onBack,
-        viewModel::setEnabled,
-        viewModel::requestClear,
-        viewModel::confirmClear,
-        viewModel::cancelClear,
-        viewModel::retry
-    ) {
-        HealthDataSection(
-            healthState,
-            healthViewModel::requestClear,
-            healthViewModel::confirmClear,
-            healthViewModel::cancelClear,
-            healthViewModel::retry
-        )
-    }
 }
 
 @Composable
@@ -80,204 +42,90 @@ internal fun HistoryScreen(
     onCancel: () -> Unit,
     onRetry: () -> Unit
 ) {
-    SettingsScaffold(
-        title = stringResource(R.string.history_title),
-        eyebrow = stringResource(R.string.history_eyebrow),
-        subtitle = stringResource(R.string.history_subtitle),
-        onBack = onBack
-    ) {
-        HistoryStatus(state, onRetry)
-        if (!state.loading && !state.failed &&
-            state.entries.isEmpty()
-        ) {
-            SecureXNote(
-                SecureXIcons.List,
-                stringResource(R.string.history_empty_title),
-                body = stringResource(R.string.history_empty_body),
-                tone = Tone.NEUTRAL
-            )
-        }
-        state.entries.forEach { entry ->
-            Column(verticalArrangement = Arrangement.spacedBy(SecureXSpacing.xxs)) {
-                Text(
-                    entry.host,
-                    color = SecureXTheme.colors.ink,
-                    style = MaterialTheme.typography.titleSmall.merge(
-                        TextStyle(textDirection = TextDirection.Ltr)
-                    )
-                )
-                Text(stringResource(entry.verdict.historyLabel), color = SecureXTheme.colors.ink)
-                Text(
-                    secureXDateTime(entry.checkedAtMillis, short = true),
-                    color = SecureXTheme.colors.muted,
-                    style = MaterialTheme.typography.bodySmall
-                )
-                Text(
-                    stringResource(
-                        R.string.history_versions,
-                        entry.engineVersion,
-                        entry.policyVersion
-                    ),
-                    color = SecureXTheme.colors.muted,
-                    style = MaterialTheme.typography.bodySmall
-                )
-            }
-            SecureXListDivider()
-        }
-        SecureXNote(
-            SecureXIcons.Lock,
-            stringResource(R.string.history_minimal_title),
-            body = stringResource(R.string.history_minimal_body),
-            tone = Tone.INFO
+    if (state.confirmClear) {
+        DeletionPage(DeletionScope.LINKS, onConfirm, onCancel)
+        return
+    }
+    val zone = ZoneId.systemDefault()
+    val grouped = remember(state.entries, zone) {
+        state.entries.groupBy { Instant.ofEpochMilli(it.checkedAtMillis).atZone(zone).toLocalDate() }
+    }
+    val today = LocalDate.now(zone)
+    var expanded by rememberSaveable { mutableStateOf<Long?>(null) }
+
+    SettingsScaffold(stringResource(R.string.history_title), onBack) {
+        SettingsFeature(
+            stringResource(R.string.gallery_history_local),
+            stringResource(R.string.gallery_history_scope),
+            SecureXIcons.Clock
         )
+        HistoryStatus(state, onRetry)
+        if (!state.loading && !state.failed && state.entries.isEmpty()) {
+            SettingsNote(SecureXIcons.Info, stringResource(R.string.history_empty_body))
+        }
+        for ((day, entries) in grouped) {
+            SettingsSectionTitle(when (day) {
+                today -> stringResource(R.string.gallery_history_today)
+                today.minusDays(1) -> stringResource(R.string.gallery_history_yesterday)
+                else -> historyDate(entries.first().checkedAtMillis)
+            })
+            Column {
+                entries.forEachIndexed { index, entry ->
+                    if (index > 0) SettingsDivider()
+                    HistoryRow(entry, expanded == entry.id) {
+                        expanded = if (expanded == entry.id) null else entry.id
+                    }
+                }
+            }
+        }
+        SettingsNote(SecureXIcons.Info, stringResource(R.string.gallery_history_retention))
         if (state.entries.isNotEmpty()) {
-            SecureXNavRow(
-                SecureXIcons.Trash,
-                stringResource(R.string.history_clear),
-                tone = Tone.REVIEW,
-                onClick = if (!state.busy) onClear else null
+            SettingsRow(
+                SecureXIcons.Trash, stringResource(R.string.history_clear),
+                enabled = !state.busy && !state.failed && !state.loading,
+                onClick = onClear
             )
         }
-    }
-    ClearHistoryDialog(state.confirmClear, onConfirm, onCancel)
-}
-
-@Composable
-internal fun DataControlsScreen(
-    state: HistoryUiState,
-    onBack: () -> Unit,
-    onEnabled: (Boolean) -> Unit,
-    onClear: () -> Unit,
-    onConfirm: () -> Unit,
-    onCancel: () -> Unit,
-    onRetry: () -> Unit,
-    healthControls: @Composable () -> Unit = {}
-) {
-    SettingsScaffold(
-        title = stringResource(R.string.data_title),
-        eyebrow = stringResource(R.string.data_eyebrow),
-        subtitle = stringResource(R.string.data_subtitle),
-        onBack = onBack
-    ) {
-        HistoryStatus(state, onRetry)
-        SecureXNote(
-            SecureXIcons.Lock,
-            stringResource(R.string.data_on_device_title),
-            body = stringResource(R.string.data_on_device_body),
-            tone = Tone.POSITIVE
-        )
-        Row(
-            Modifier.fillMaxWidth().toggleable(
-                value = state.enabled,
-                enabled = !state.loading && !state.busy && !state.failed,
-                role = Role.Switch,
-                onValueChange = onEnabled
-            ),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.history_enable), color = SecureXTheme.colors.ink)
-                Text(
-                    stringResource(R.string.history_enable_body),
-                    color = SecureXTheme.colors.muted,
-                    style = MaterialTheme.typography.bodySmall
-                )
-            }
-            SecureXSwitchIndicator(
-                state.enabled,
-                enabled =
-                    !state.loading && !state.busy && !state.failed
-            )
-        }
-        SecureXSectionTitle(stringResource(R.string.data_stored))
-        SecureXListGroup {
-            SecureXNavRow(
-                SecureXIcons.Clock,
-                stringResource(R.string.data_results),
-                supporting = stringResource(R.string.data_results_body),
-                tone = Tone.CAUTION
-            )
-            SecureXListDivider()
-            SecureXNavRow(
-                SecureXIcons.Message,
-                stringResource(R.string.data_messages),
-                supporting = stringResource(R.string.data_messages_body),
-                tone = Tone.POSITIVE
-            )
-            SecureXListDivider()
-            SecureXNavRow(
-                SecureXIcons.Link,
-                stringResource(R.string.data_links),
-                supporting = stringResource(R.string.data_links_body),
-                tone = Tone.INFO
-            )
-            SecureXListDivider()
-            SecureXNavRow(
-                SecureXIcons.Settings,
-                stringResource(R.string.data_preferences),
-                supporting = stringResource(R.string.data_preferences_body),
-                tone = Tone.NEUTRAL
-            )
-        }
-        SecureXNavRow(
-            SecureXIcons.Trash,
-            stringResource(R.string.history_clear),
-            tone = Tone.REVIEW,
-            onClick = if (!state.loading && !state.busy && !state.failed) onClear else null
-        )
-        SecureXNote(
-            SecureXIcons.Info,
-            stringResource(R.string.data_delete_title),
-            body = stringResource(R.string.data_delete_body),
-            tone = Tone.INFO
-        )
-        healthControls()
-    }
-    ClearHistoryDialog(state.confirmClear, onConfirm, onCancel)
-}
-
-@Composable
-private fun HistoryStatus(state: HistoryUiState, onRetry: () -> Unit) {
-    if (state.loading || state.busy) CircularProgressIndicator(color = SecureXTheme.colors.brand)
-    if (state.failed) {
-        SecureXNote(SecureXIcons.Alert, stringResource(R.string.history_error), tone = Tone.CAUTION)
-        SecureXPrimaryButton(stringResource(R.string.history_retry), onRetry)
     }
 }
 
 @Composable
-private fun ClearHistoryDialog(show: Boolean, onConfirm: () -> Unit, onCancel: () -> Unit) {
-    if (show) {
-        AlertDialog(
-            onDismissRequest = onCancel,
-            containerColor = SecureXTheme.colors.paper,
-            title = {
-                Text(stringResource(R.string.history_clear_title), color = SecureXTheme.colors.ink)
-            },
-            text = {
-                Text(stringResource(R.string.history_clear_body), color = SecureXTheme.colors.ink)
-            },
-            confirmButton = {
-                TextButton(onClick = onConfirm) {
-                    Text(
-                        stringResource(R.string.history_clear),
-                        color = SecureXTheme.colors.coralText
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = onCancel) {
-                    Text(stringResource(R.string.history_cancel), color = SecureXTheme.colors.ink)
-                }
-            }
-        )
-    }
-}
-
-private val Verdict.historyLabel: Int
-    get() = when (this) {
+private fun HistoryRow(entry: UrlHistoryEntry, expanded: Boolean, onExpand: () -> Unit) {
+    val colors = SecureXTheme.colors
+    val locale = LocalConfiguration.current.locales[0].withLatinDigits()
+    val time = DateFormat.getTimeInstance(DateFormat.SHORT, locale).format(Date(entry.checkedAtMillis))
+    val label = when (entry.verdict) {
         Verdict.UNCERTAIN -> R.string.history_uncertain
         Verdict.SUSPICIOUS -> R.string.history_suspicious
         Verdict.PHISHING -> R.string.history_phishing
         Verdict.NO_SIGNIFICANT_RISK -> R.string.history_no_risk
     }
+    val tint = when (entry.verdict) {
+        Verdict.UNCERTAIN -> colors.blueText
+        Verdict.SUSPICIOUS -> colors.amberText
+        Verdict.PHISHING -> colors.coralText
+        Verdict.NO_SIGNIFICANT_RISK -> colors.greenText
+    }
+    val observation = stringResource(
+        R.string.gallery_history_observation,
+        "\u2066$time\u2069",
+        stringResource(label)
+    )
+    val details = if (expanded) {
+        "\n" + stringResource(R.string.history_versions, entry.engineVersion, entry.policyVersion)
+    } else ""
+    SettingsRow(
+        SecureXIcons.Link,
+        title = "\u2066${entry.host}\u2069",
+        supporting = observation + details,
+        titleStyle = MaterialTheme.typography.titleSmall.copy(textDirection = TextDirection.Ltr),
+        iconColor = tint,
+        onClick = onExpand,
+        trailing = {}
+    )
+}
+
+@Composable
+private fun historyDate(millis: Long): String =
+    DateFormat.getDateInstance(DateFormat.MEDIUM, LocalConfiguration.current.locales[0].withLatinDigits())
+        .format(Date(millis))

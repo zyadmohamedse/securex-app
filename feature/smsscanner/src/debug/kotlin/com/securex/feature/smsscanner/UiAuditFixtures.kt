@@ -1,8 +1,12 @@
 package com.securex.feature.smsscanner
 import androidx.compose.runtime.Composable
+import com.securex.core.domain.sms.SmsAnalysisStage
 import com.securex.core.model.Confidence
 import com.securex.core.model.EngineInfo
 import com.securex.core.model.EngineKind
+import com.securex.core.model.Evidence
+import com.securex.core.model.EvidenceSource
+import com.securex.core.model.EvidenceType
 import com.securex.core.model.RecommendedAction
 import com.securex.core.model.RiskVerdict
 import com.securex.core.model.Severity
@@ -11,9 +15,12 @@ import com.securex.core.model.SmsLinkCheck
 import com.securex.core.model.SmsLinkStatus
 import com.securex.core.model.UrlAnalysisResult
 import com.securex.core.model.Verdict
+import androidx.compose.ui.res.stringResource
 /** Debug-only synthetic UI fixtures. No detector, storage or platform assessment runs. */
 @Composable
 fun RenderSmsscannerAudit(name: String) {
+    val url = "https://account.example/verify"
+    val message = stringResource(R.string.content_message_fixture, url)
     val verdict =
         RiskVerdict(
             verdict = Verdict.UNCERTAIN,
@@ -26,16 +33,19 @@ fun RenderSmsscannerAudit(name: String) {
         )
     val result =
         SmsAnalysisResult(
-            message = "Synthetic UI fixture",
-            verdict = verdict,
+            message = message,
+            verdict = verdict.copy(
+                verdict = Verdict.SUSPICIOUS,
+                evidence = listOf(Evidence(EvidenceType.SMS_URGENCY, EvidenceSource.RULE))
+            ),
             links = listOf(
                 SmsLinkCheck(
-                    url = "https://example.com/ui-audit",
+                    url = url,
                     status = SmsLinkStatus.ASSESSED,
                     result = UrlAnalysisResult(
-                        analyzedUrl = "https://example.com/ui-audit",
+                        analyzedUrl = url,
                         verdict = verdict,
-                        host = "example.com"
+                        host = "account.example"
                     )
                 )
             ),
@@ -44,24 +54,20 @@ fun RenderSmsscannerAudit(name: String) {
         )
     val state = when (name) {
         "sms-result" -> SmsScannerUiState.Success(result)
-        "sms-loading" -> SmsScannerUiState.Loading
+        "sms-link" -> SmsScannerUiState.Success(result, selectedLink = 0)
+        "sms-loading" -> SmsScannerUiState.Loading(SmsAnalysisStage.LINKS)
         "sms-error" -> SmsScannerUiState.Error(invalidShare = true)
         else -> SmsScannerUiState.Idle
     }
     SmsScannerScreen(
         state,
-        if (name ==
-            "sms"
-        ) {
-            ""
-        } else {
-            "Synthetic UI fixture"
-        },
+        if (name == "sms") "" else message,
         false,
         {},
         {},
         {},
         {},
-        {}
+        {},
+        animateScan = false
     )
 }

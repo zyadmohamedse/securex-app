@@ -5,8 +5,10 @@
     <string name="device_assessment_clear_scope">لم تظهر مشكلات في الفحوصات الأساسية.</string>
     <string name="device_assessment_repeat">إعادة الفحص</string>
     <string name="device_assessment_details">تفاصيل الفحص</string>
-    <string name="device_usb_advice">أوقِف تصحيح أخطاء USB بعد الانتهاء من استخدام أدوات التطوير.</string>
-    <string name="device_usb_open">افتح خيارات المطوّر.</string>
+    <string name="device_usb_advice">يتيح تصحيح USB لكمبيوتر مصرح له الاتصال بالهاتف. أوقفه بعد التطوير.</string>
+    <string name="device_usb_open">عرض خيارات المطوّر</string>
+    <string name="device_usb_find">افتح خيارات المطوّر أو ابحث عن «تصحيح أخطاء USB» في الإعدادات.</string>
+    <string name="device_usb_phone_settings">فتح إعدادات الهاتف للبحث يدويًا</string>
     <string name="device_usb_disable">أوقِف «تصحيح أخطاء USB».</string>
     <string name="device_usb_recheck">ارجع وأعد الفحص لتأكيد التغيير.</string>
     <string name="device_assessment_running">جارٍ فحص إعدادات الهاتف والتطبيقات والاتصال…</string>

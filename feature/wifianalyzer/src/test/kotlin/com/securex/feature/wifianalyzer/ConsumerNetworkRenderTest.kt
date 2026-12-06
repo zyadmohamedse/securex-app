@@ -123,9 +123,9 @@ class ConsumerNetworkRenderTest {
                 if (direction ==
                     LayoutDirection.Rtl
                 ) {
-                    "نتائج الاختبارات"
+                    "تفاصيل الفحص"
                 } else {
-                    "Test results"
+                    "Scan details"
                 }
             )
                 .performScrollTo().performClick()
@@ -133,9 +133,9 @@ class ConsumerNetworkRenderTest {
                 if (direction ==
                     LayoutDirection.Rtl
                 ) {
-                    "تفاصيل الفحص"
+                    "معلومات الاتصال"
                 } else {
-                    "Scan details"
+                    "Connection facts"
                 }
             )
                 .performScrollTo().performClick()
@@ -144,9 +144,9 @@ class ConsumerNetworkRenderTest {
                 if (direction ==
                     LayoutDirection.Rtl
                 ) {
-                    "تفاصيل الفحص"
+                    "معلومات الاتصال"
                 } else {
-                    "Scan details"
+                    "Connection facts"
                 }
             )
                 .performClick()
@@ -154,9 +154,9 @@ class ConsumerNetworkRenderTest {
                 if (direction ==
                     LayoutDirection.Rtl
                 ) {
-                    "نتائج الاختبارات"
+                    "تفاصيل الفحص"
                 } else {
-                    "Test results"
+                    "Scan details"
                 }
             )
                 .performScrollTo().performClick()

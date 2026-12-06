@@ -210,6 +210,14 @@ class AndroidInternetFirewall @Inject constructor(
         }
     }
 
+    private val blockedAttempts = BlockedAttemptRecorder(context)
+
+    override fun watchBlocked(packageName: String) = blockedAttempts.watch(packageName, state)
+
+    internal fun recordBlocked(packet: ByteArray, size: Int, run: Long) {
+        if (run == generation && state.value.status == FirewallStatus.ACTIVE) blockedAttempts.record(packet, size)
+    }
+
     @Synchronized
     internal fun active(run: Long) {
         if (run != generation || state.value.status !in

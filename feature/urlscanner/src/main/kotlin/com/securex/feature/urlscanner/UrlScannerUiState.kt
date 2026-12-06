@@ -1,5 +1,7 @@
 package com.securex.feature.urlscanner
 
+import com.securex.core.domain.url.UrlAnalysisProgress
+import com.securex.core.domain.url.UrlAnalysisStage
 import com.securex.core.model.UrlAnalysisResult
 /**
  * Everything the URL screen can show. The screen draws exactly one of these at a time,
@@ -7,8 +9,11 @@ import com.securex.core.model.UrlAnalysisResult
  */
 sealed interface UrlScannerUiState {
     data object Idle : UrlScannerUiState
-    data object Loading : UrlScannerUiState
-    data class Decoded(val host: String) : UrlScannerUiState
+    data class Loading(
+        val progress: UrlAnalysisProgress = UrlAnalysisProgress(UrlAnalysisStage.DESTINATION),
+        val saving: Boolean = false
+    ) : UrlScannerUiState
+    data class Decoded(val host: String, val analyticalUrl: String = "") : UrlScannerUiState
     data class Success(val result: UrlAnalysisResult, val historyFailed: Boolean = false) :
         UrlScannerUiState
     data class Error(val reason: UrlScannerError) : UrlScannerUiState

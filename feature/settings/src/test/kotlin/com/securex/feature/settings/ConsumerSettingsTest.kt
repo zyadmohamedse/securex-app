@@ -31,13 +31,8 @@ class ConsumerSettingsTest {
             SecureXTheme {
                 SettingsScreen(
                     state.value,
-                    SettingsActions({
-                        pageOpens++
-                    }, { pageOpens++ }, {}, {}, {}, {}),
-                    onTheme = {
-                        theme =
-                            it
-                    },
+                    SettingsActions(onOpenLanguage = { pageOpens++ }, onOpenAppearance = { pageOpens++ }),
+                    onTheme = { theme = it },
                     onLanguage = { language = it }
                 )
             }
@@ -55,40 +50,56 @@ class ConsumerSettingsTest {
         compose.onNodeWithText("English").assertIsNotEnabled()
     }
 
-    @Test fun dataSectionIsInlineAndStartsCollapsed() {
+    @Test fun dataRowsOpenTheirFocusedDestinations() {
+        val opened = mutableListOf<String>()
         compose.setContent {
             SecureXTheme {
                 SettingsScreen(
                     SettingsUiState(loading = false),
-                    SettingsActions({
-                    }, {
-                    }, {
-                    }, {
-                    }, {
-                    }, {
-                    }),
-                    dataContent = {
-                        androidx.compose.material3.Text("test data controls")
-                    }
+                    SettingsActions(
+                        onOpenHistory = { opened += "history" },
+                        onOpenDataControls = { opened += "data" },
+                        onOpenTimeline = { opened += "timeline" }
+                    )
                 )
             }
         }
-        compose.onNodeWithText("test data controls").assertDoesNotExist()
-        compose.onNodeWithText("Privacy and data").performScrollTo().performClick()
-        compose.onNodeWithText("test data controls").performScrollTo().assertExists()
+        compose.onNodeWithText("Link history").performScrollTo().performClick()
+        compose.onNodeWithText("Data controls").performScrollTo().performClick()
+        compose.onNodeWithText("Device state changes").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(listOf("history", "data", "timeline"), opened) }
     }
 
-    @Test fun settingsDoesNotRenderSecurityFindingsFromLegacySlot() {
+    @Test fun helpStartsCollapsedAndOpensPrivacy() {
+        var opens = 0
         compose.setContent {
             SecureXTheme {
                 SettingsScreen(
                     SettingsUiState(loading = false),
-                    SettingsActions({}, {}, {}, {}, {}, {}),
-                    reviewContent = { androidx.compose.material3.Text("legacy security findings") }
+                    SettingsActions(onOpenPrivacy = { opens++ })
                 )
             }
         }
-        compose.onNodeWithText("Your review actions").assertDoesNotExist()
-        compose.onNodeWithText("legacy security findings").assertDoesNotExist()
+        compose.onNodeWithText("Privacy").assertDoesNotExist()
+        compose.onNodeWithText("Help and privacy").performScrollTo().performClick()
+        compose.onNodeWithText("Privacy").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(1, opens) }
+    }
+
+    @Test fun appearanceSaveFailureKeepsPreviousSelectionAndAllowsRetry() {
+        var retried: ThemeMode? = null
+        compose.setContent {
+            SecureXTheme {
+                SettingsScreen(
+                    SettingsUiState(loading = false, themeMode = ThemeMode.LIGHT, error = SettingsError.WRITE_FAILED),
+                    SettingsActions(),
+                    onTheme = { retried = it }
+                )
+            }
+        }
+        compose.onNodeWithText("Your previous appearance is still in use.").assertExists()
+        compose.onNodeWithText("Light").assertIsSelected()
+        compose.onNodeWithText("Dark").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(ThemeMode.DARK, retried) }
     }
 }

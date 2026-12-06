@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -23,6 +24,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.component.SecureXCard
 import com.securex.core.designsystem.component.SecureXDisclosure
+import com.securex.core.designsystem.component.SecureXListDivider
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.unit.sp
 import com.securex.core.designsystem.component.SecureXMetric
 import com.securex.core.designsystem.component.SecureXMetrics
 import com.securex.core.designsystem.component.SecureXPrimaryButton
@@ -250,14 +256,25 @@ internal fun NetworkTestDetails(
         it.status == TestStatus.CONFIRMED &&
             (it.title == R.string.network_scan_encryption || it.title == R.string.network_action_https)
     }
-    if (confirmed.isNotEmpty()) {
-        SecureXCard {
-            confirmed.forEach { NetworkTestStatus(it) }
+    val portalRead = state.networkChecks().any {
+        it.id == HealthCheckId.CAPTIVE_PORTAL && it.observation == HealthObservation.DISABLED &&
+            it.outcome == CheckOutcome.PASS
+    }
+    if (confirmed.isNotEmpty() || portalRead) {
+        SecureXCard(contentPadding = 12.dp, itemSpacing = 2.dp) {
+            confirmed.forEachIndexed { index, row ->
+                if (index > 0) SecureXListDivider()
+                NetworkTestStatus(row, compact = true)
+            }
+            if (portalRead) {
+                if (confirmed.isNotEmpty()) SecureXListDivider()
+                NetworkTestStatus(NetworkTestRow(R.string.network_scan_no_signin, TestStatus.CONFIRMED, 0), compact = true)
+            }
         }
     }
     var expanded by rememberSaveable { mutableStateOf(false) }
     SecureXDisclosure(
-        title = stringResource(R.string.network_action_tests),
+        title = stringResource(R.string.network_scan_details),
         expanded = expanded,
         onToggle = { expanded = !expanded },
         stateLabel = stringResource(
@@ -308,28 +325,35 @@ internal fun NetworkTestDetails(
 }
 
 @Composable
-private fun NetworkTestStatus(row: NetworkTestRow) {
+private fun NetworkTestStatus(row: NetworkTestRow, compact: Boolean = false) {
+    val c = SecureXTheme.colors
     Row(
+        Modifier.fillMaxWidth().then(if (compact) Modifier.heightIn(min = 53.dp).padding(vertical = 6.dp) else Modifier),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            painterResource(row.status.icon),
-            stringResource(row.status.label),
-            Modifier.size(24.dp),
-            tint = row.status.tone.colors().accent
-        )
-        Column(Modifier.weight(1f)) {
-            Text(
-                stringResource(row.title),
-                style = MaterialTheme.typography.titleSmall,
-                color = SecureXTheme.colors.ink
-            )
-            Text(
-                stringResource(row.detail),
-                style = MaterialTheme.typography.bodySmall,
-                color = SecureXTheme.colors.muted
-            )
+        if (compact) {
+            Box(Modifier.size(27.dp).background(c.mint, CircleShape), contentAlignment = Alignment.Center) {
+                Icon(painterResource(SecureXIcons.Check), stringResource(row.status.label), Modifier.size(19.dp), tint = c.greenText)
+            }
+        } else {
+            Icon(painterResource(row.status.icon), stringResource(row.status.label), Modifier.size(24.dp),
+                tint = row.status.tone.colors().accent)
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            val title = if (!compact) row.title else when (row.title) {
+                R.string.network_scan_encryption -> R.string.network_scan_encrypted
+                else -> row.title
+            }
+            val detail = if (!compact) row.detail else when (row.detail) {
+                R.string.network_action_tls_verified -> R.string.network_scan_short_https
+                R.string.network_action_wpa3 -> R.string.network_scan_wpa3
+                else -> row.detail
+            }
+            Text(stringResource(title), style = MaterialTheme.typography.titleSmall.copy(fontSize = 16.sp), color = c.ink)
+            if (detail != 0) {
+                Text(stringResource(detail), style = MaterialTheme.typography.bodySmall, color = c.muted)
+            }
         }
     }
 }

@@ -1,0 +1,18 @@
+<resources>
+    <string name="gallery_safety_guide">دليل الأمان</string>
+    <string name="gallery_link_where">إلى أين يأخذك الرابط؟</string>
+    <string name="gallery_link_explain">اقرأ اسم الموقع أولًا. ما بعد الشرطة المائلة هو مسار الصفحة.</string>
+    <string name="gallery_link_host">اسم الموقع</string>
+    <string name="gallery_sample_host" translatable="false">account.example</string>
+    <string name="gallery_sample_prefix" translatable="false">https://</string>
+    <string name="gallery_sample_path" translatable="false">/login</string>
+    <string name="gallery_daily_situations">مواقف يومية</string>
+    <string name="gallery_urgent_title">رسالة تطلب إجراءً عاجلًا</string>
+    <string name="gallery_device_change_title">غيّرت إعدادًا في الهاتف</string>
+    <string name="gallery_camera_title">تطبيق يطلب الكاميرا</string>
+    <string name="gallery_network_change_title">انتقلت إلى شبكة أخرى</string>
+    <string name="gallery_urgent_message">افتح التطبيق الرسمي وتحقّق من الطلب داخله.</string>
+    <string name="gallery_device_change">أعد الفحص لترى ما تغيّر.</string>
+    <string name="gallery_permission_request">راجع الإذن إن كنت نادرًا ما تستخدم الميزة.</string>
+    <string name="gallery_network_change">افحص الاتصال الجديد عند الحاجة.</string>
+</resources>

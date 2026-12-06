@@ -18,7 +18,7 @@
     <string name="inspector_step_cluster">2 · اختر %1$s</string>
     <string name="inspector_step_choice">3 · اختر أحد خيارات الوصول المتاحة</string>
     <string name="inspector_change_impact">قد يؤثر تغيير الوصول على ميزات التطبيق. لا يغيّر SecureX الأذونات بنفسه. أعد الفحص للتحقق من الملاحظة.</string>
-    <string name="inspector_purpose_camera">قد تحتاج الصور أو مسح المستندات إلى الكاميرا. راجع ما إذا كنت تستخدم هذه الميزات.</string>
+    <string name="inspector_purpose_camera">قد تحتاجها عند التصوير أو إجراء مكالمة فيديو.</string>
     <string name="inspector_purpose_microphone">قد تحتاج المكالمات أو التسجيل إلى الميكروفون. راجع ما إذا كنت تستخدم هذه الميزات.</string>
     <string name="inspector_purpose_location">قد تحتاج الخرائط أو الخدمات القريبة إلى الموقع. راجع الحاجة ومستوى الوصول في أندرويد.</string>
     <string name="inspector_purpose_contacts">قد تحتاج ميزات اختيار جهات الاتصال أو مزامنتها إلى هذا الوصول. راجع الحاجة.</string>

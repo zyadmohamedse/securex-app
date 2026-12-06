@@ -1,5 +1,20 @@
 # SecureX — Build & Learning Roadmap
 
+**APK malware catalog version 3 (Phase 9)** supports up to 200,000 records.
+The standard catalog combines 85 ESET fingerprints with 124,685 Droidware
+v2 malware-labeled fingerprints. The private debug build can also use
+916 Zimperium indicators. The bulk catalog with verified 2026 sample dates
+awaits a qualifying data source.
+[Catalog and feed assessment](learning/phase-9-apk-malware.md).
+
+**APK malware catalog version 2 (Phase 9)** shipped 67 verified fingerprints and
+documents an independent coverage benchmark and a harmless demo fixture.
+[Catalog and benchmark](learning/phase-9-apk-malware.md).
+
+**20 November APK malware check (Phase 9):** Content compares the selected APK
+with a bundled catalog of documented malicious Android files. See the
+[catalog and validation guide](learning/phase-9-apk-malware.md).
+
 **15 November APK inspection (Phase 9):** Content adds an on-demand check for
 one Android installer. It compares a supported publisher signature and explains
 declared accessibility and SMS access. See [ADR-0018](adr/0018-pre-install-apk-inspection.md)
@@ -668,3 +683,9 @@ Owner-selected-app biometric/rotation and scan-to-dashboard acceptance still awa
 2 November owner-requested Phase 9 Network protection extension: [ADR-0015](adr/0015-local-app-internet-firewall.md) and [implementation guide](learning/phase-9-network-firewall.md). Live UI, explicit local app firewall and two bounded gateway service checks; no malware-monitoring or release-readiness claim. Phase 10 remains unstarted.
 
 10 November Phase 9 Network polish adds a [guided Private DNS setup](learning/phase-9-network-release-polish.md) with Android Settings handoff. Suspicious-activity monitoring remains a separate prototype.
+
+The five-workspace gallery redesign starts with Network. The owner authorized Home in gallery phase 2 on 29 November. Home illustrates the saved assessment and provides direct review of the featured recorded finding. The release roadmap phase numbering and security policies continue to apply. [Gallery plan](learning/gallery-redesign-plan.md) · [Home redesign](learning/phase-2-gallery-home.md)
+
+Gallery phase 3 brings the Device workspace into the approved boards 03–09, including the focused scan and saved result, findings, permissions, safety guidance and App Lock. Physical-device acceptance is tracked in the [Device redesign guide](learning/phase-3-gallery-device.md).
+
+Gallery phase 4 ports the Content landing page and the focused Link, QR, Message and APK states. The [Content redesign guide](learning/phase-4-gallery-content.md) records the source-board comparisons and remaining device acceptance.

@@ -18,7 +18,7 @@
     <string name="inspector_step_cluster">2 · Choose %1$s</string>
     <string name="inspector_step_choice">3 · Choose an available access option</string>
     <string name="inspector_change_impact">Changing access may affect app features. SecureX does not change permissions itself. Check again to update the observation.</string>
-    <string name="inspector_purpose_camera">Photos or document scanning may need camera access. Review whether you use those features.</string>
+    <string name="inspector_purpose_camera">Photos and video calls may use the camera.</string>
     <string name="inspector_purpose_microphone">Calls or audio recording may need microphone access. Review whether you use those features.</string>
     <string name="inspector_purpose_location">Maps or nearby services may need location. Review the need and available Android access scope.</string>
     <string name="inspector_purpose_contacts">Contact selection or syncing may need this access. Review whether the feature is needed.</string>

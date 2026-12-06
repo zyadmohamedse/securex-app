@@ -1,6 +1,7 @@
 package com.securex.feature.applock
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -55,25 +56,36 @@ internal fun LockInputStatus(
     )
     val invalid = errorResource != null && rejected && !state.busy
     val ink = if (invalid) SecureXTheme.colors.coralText else SecureXTheme.colors.muted
-    Row(
-        Modifier.fillMaxWidth().heightIn(min = 56.dp).graphicsLayer { translationX = offset }
-            .semantics(mergeDescendants = true) {
+    val title = when (state.stage) {
+        LockStage.CREATE -> if (pattern) R.string.lock_gallery_draw else R.string.lock_gallery_choose_pin
+        LockStage.CONFIRM -> R.string.lock_gallery_repeat
+        else -> if (pattern) R.string.lock_gallery_draw else R.string.lock_gallery_enter_pin
+    }
+    Column(
+        Modifier.fillMaxWidth().graphicsLayer { translationX = offset },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(5.dp)
+    ) {
+        Text(stringResource(title), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 20.dp).semantics(mergeDescendants = true) {
                 liveRegion = LiveRegionMode.Polite
                 if (invalid) error(message)
             },
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        if (state.busy) {
-            CircularProgressIndicator(Modifier.size(20.dp), color = ink)
-        } else if (invalid) {
-            Icon(painterResource(SecureXIcons.Alert), null, Modifier.size(20.dp), ink)
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (state.busy) {
+                CircularProgressIndicator(Modifier.size(20.dp), color = ink)
+            } else if (invalid) {
+                Icon(painterResource(SecureXIcons.Alert), null, Modifier.size(20.dp), ink)
+            }
+            Text(
+                message,
+                color = ink,
+                style = MaterialTheme.typography.bodySmall,
+                textAlign = TextAlign.Center
+            )
         }
-        Text(
-            message,
-            color = ink,
-            style = MaterialTheme.typography.bodyMedium,
-            textAlign = TextAlign.Center
-        )
     }
 }

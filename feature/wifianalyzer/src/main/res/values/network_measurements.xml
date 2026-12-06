@@ -1,0 +1,18 @@
+<resources>
+    <string name="measure_start">بدء اختبار السرعة</string>
+    <string name="measure_refresh">تحديث عنوان IP</string>
+    <string name="measure_running">جارٍ القياس…</string>
+    <string name="measure_failed">تعذّر إكمال القياس. جرّب اتصالًا مباشرًا دون VPN ثم أعد المحاولة.</string>
+    <string name="measure_speed_scope">السرعة وزمن استجابة HTTPS إلى خادم الاختبار.</string>
+    <string name="measure_egress_scope">المزوّد هو شبكة الخروج. الموقع تقدير للدولة حسب عنوان IP.</string>
+    <string name="measure_speed_consent">سيتلقى %1$s عنوان IP العام وبيانات الاتصال. يُنقل حتى 32 MiB من بيانات الاختبار.</string>
+    <string name="measure_ip_consent">سيتلقى %1$s عنوان IP العام لتحديد عنوان الخروج وشبكته والدولة التقريبية.</string>
+    <string name="measure_ms">%1$s مللي ثانية</string>
+    <string name="measure_copy">نسخ عنوان IP</string>
+    <string name="measure_blocked_start">عرض الاتصالات المحجوبة الآن</string>
+    <string name="measure_blocked_stop">إيقاف العرض</string>
+    <string name="measure_blocked_scope">تُعرض عناوين ووجهات المحاولات التي ينسبها Android لهذا التطبيق أثناء فتح الصفحة.</string>
+    <string name="measure_blocked_empty">لم تُرصد محاولات محجوبة منذ بدء العرض.</string>
+    <string name="measure_blocked_unavailable">يتطلب العرض Android 10 أو أحدث وحجب هذا التطبيق.</string>
+    <string name="measure_blocked_protocol">%1$s · %2$s</string>
+</resources>

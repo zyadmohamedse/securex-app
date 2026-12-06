@@ -345,3 +345,35 @@ the redesigned UI fully validated. Phase 10 remains outside this implementation 
    Explain why the detector is not called at decode time and why the page does not open the URL.
 5. Run a synthetic failed refresh. Show which previous findings remain, which controls permit retry,
    and why visiting Settings cannot clear the finding by itself.
+
+## 14. First launch and optional access
+
+The final 6 December revision restores the Set up access illustration, explanations and actions.
+The camera button requests the Android grant. The traffic row opens Usage Access settings and
+reads the grant when the user returns. The other rows open the existing Network and App Lock
+setup flows. Continue to Home remains the primary action on Welcome and Set up access.
+
+The restored design passed the debug build, 11 onboarding tests, and onboarding lint. Fresh
+[Arabic and English captures](../../output/final-polish/first-run.html) cover both themes.
+The permission handoffs still need verification on a handset.
+
+### Earlier overview revision
+
+On 6 December, Welcome gained a direct **Continue to Home** action. **Explore optional setup**
+opens an overview of four features with one short purpose per row. Completing the introduction
+saves one preference and removes the introduction routes from Back history. While the preference
+write is pending, both Welcome actions are disabled. A failed write leaves the user on the same
+page with a retry action.
+
+The introduction contains no permission launchers. The QR scanner explains camera access and
+offers manual link entry. Network Activity owns the Usage Access handoff. App internet blocking
+displays its local VPN disclosure before requesting Android approval. App Lock explains
+Accessibility access during setup before opening device settings. See
+[ADR-0011](../adr/0011-security-navigation-and-action-center.md) and the
+[first-run Android captures](../../output/final-polish/first-run.html).
+
+The debug APK, 11 onboarding tests and onboarding lint passed. The onboarding render test
+captured Arabic and English in both themes and checks heading geometry across theme changes.
+The app-wide render test compilation exceeded the available Java heap. The gallery uses the
+onboarding module captures and shows the earlier Home capture for context. Physical-device
+permission handoffs and TalkBack remain unverified for this pass.

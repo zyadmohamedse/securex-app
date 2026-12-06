@@ -1,0 +1,20 @@
+<resources>
+    <string name="intro_welcome_headline">افحص هاتفك وشبكتك</string>
+    <string name="intro_explore_setup">استكشف الإعداد الاختياري</string>
+    <string name="intro_access_title">إعداد الوصول</string>
+    <string name="intro_access_optional">اختر ما تحتاجه. يمكنك إعداد الباقي لاحقًا.</string>
+    <string name="intro_other_access">ميزات اختيارية</string>
+    <string name="intro_camera">الكاميرا لرموز QR</string>
+    <string name="intro_camera_detail">امسح رموز QR عند فتح الكاميرا. يمكنك أيضًا لصق رابط.</string>
+    <string name="intro_allow_camera">السماح بالكاميرا لفحص رموز QR</string>
+    <string name="intro_usage">استهلاك التطبيقات للبيانات</string>
+    <string name="intro_usage_detail">اعرض استهلاك التطبيقات الظاهرة. اختر SecureX في الإعدادات.</string>
+    <string name="intro_firewall">حجب إنترنت التطبيقات</string>
+    <string name="intro_firewall_detail">يستخدم الحجب اتصال VPN محليًا. يطلب Android موافقتك عند تشغيله.</string>
+    <string name="intro_app_lock">قفل التطبيقات</string>
+    <string name="intro_app_lock_detail">تتعرف خدمة تسهيل الاستخدام على التطبيق المقفل عند فتحه دون قراءة محتوى الشاشة.</string>
+    <string name="intro_privacy_detail">يُفحص الجهاز على هاتفك. الفحص الاختياري عبر الإنترنت يرسل الرابط الذي تختاره.</string>
+    <string name="intro_access_granted">تم السماح بالوصول</string>
+    <string name="intro_camera_denied">لم تُمنح صلاحية الكاميرا. يمكنك المتابعة.</string>
+    <string name="intro_settings_failed">تعذّر فتح الإعدادات. يمكنك المتابعة.</string>
+</resources>

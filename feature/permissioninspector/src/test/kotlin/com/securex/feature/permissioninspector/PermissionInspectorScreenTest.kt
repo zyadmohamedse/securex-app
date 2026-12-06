@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollAction
@@ -69,7 +70,10 @@ class PermissionInspectorScreenTest {
         var selected: String? = null
         compose.setContent {
             SecureXTheme {
-                PermissionInspectorScreen(state.value, false, {}, {}, { selected = it }, {})
+                PermissionInspectorScreen(
+                    state.value, false, {}, {}, { selected = it }, {},
+                    onSelect = { packageName -> state.value = state.value.copy(selectedPackage = packageName) }
+                )
             }
         }
         for (count in listOf(50, 200)) {
@@ -88,23 +92,16 @@ class PermissionInspectorScreenTest {
                 state.value =
                     InspectorUiState(report = AppInspection(apps, false), query = label)
             }
-            if (count == 50) {
-                compose.onNode(hasScrollAction()).performScrollToNode(hasText("Camera"))
-                compose.onNodeWithText("Camera").performClick()
-            }
             val row = hasText(label) and hasClickAction() and !hasSetTextAction()
             compose.onNode(hasScrollAction()).performScrollToNode(row)
             compose.onNode(row).performClick()
-            compose.onNode(hasScrollAction()).performScrollToNode(
-                hasText("Open app settings to review permissions")
-            )
-            compose.onNodeWithText("Open app settings to review permissions").performClick()
+            compose.onNodeWithText("Open $label settings").performClick()
             compose.onNodeWithText(apps.last().packageName, substring = true).assertDoesNotExist()
             compose.runOnIdle { assertEquals(apps.last().packageName, selected) }
         }
     }
 
-    @Test fun nestedPermissionKeepsScopePartialReadWarningAndPackageIdentityVisible() {
+    @Test fun nestedPermissionShowsCompactScopeWithoutTheTechnicalPackageName() {
         val app = InspectedApp(
             packageName = "example.reader",
             grantedClusters = setOf(PermissionCluster.CAMERA),
@@ -129,11 +126,9 @@ class PermissionInspectorScreenTest {
             }
         }
         compose.onNodeWithText("Visible apps only · partial coverage").assertExists()
-        compose.onNodeWithText(
-            "Some visible apps could not be read",
-            substring = true
-        ).assertExists()
-        compose.onNodeWithText("\u2066example.reader\u2069").assertExists()
+        compose.onNodeWithText("Reader").assertExists()
+        compose.onNodeWithText("Some visible apps could not be read", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("\u2066example.reader\u2069").assertDoesNotExist()
     }
 
     @Test fun emptyObservationIsDistinctFromAFilteredList() {
@@ -168,8 +163,7 @@ class PermissionInspectorScreenTest {
                 })
             }
         }
-        compose.onNode(hasScrollAction()).performScrollToNode(hasText("Inspect visible apps"))
-        compose.onNodeWithText("Inspect visible apps").assertIsNotEnabled()
+        compose.onNodeWithText("Inspect visible apps").assertIsDisplayed().assertIsNotEnabled()
         compose.onNode(hasScrollAction()).performScrollToNode(hasText("Special access"))
         compose.onNodeWithText("Special access").performClick()
         compose.onNodeWithText("Accessibility services").performScrollTo().performClick()
@@ -200,15 +194,16 @@ class PermissionInspectorScreenTest {
                 )
             }
         }
-        compose.onNodeWithText("Source and details").performScrollTo().performClick()
+        compose.onNodeWithText("Installation source").performScrollTo().performClick()
+        compose.onNodeWithText("\u2066example.app\u2069").assertExists()
         compose.onNodeWithText("Unknown; not a trust verdict", substring = true).assertExists()
         compose.onNodeWithText(
             "Reported enabled special access (absence is unassessed): Accessibility services",
             substring = true
         ).assertExists()
         compose.onNodeWithText(
-            "Open app settings to review permissions"
-        ).performScrollTo().performClick()
+            "Open Application settings"
+        ).performClick()
         compose.runOnIdle { assertEquals("example.app", selected) }
     }
 
@@ -244,6 +239,8 @@ class PermissionInspectorScreenTest {
                 )
             }
         }
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText("Browse by permission"))
+        compose.onNodeWithText("Browse by permission").performClick()
         compose.onNode(hasScrollAction()).performScrollToNode(hasText("Photo app"))
         compose.onNodeWithText("Photo app").assertExists()
         compose.onNodeWithText("Plain app").assertDoesNotExist()
@@ -280,10 +277,10 @@ class PermissionInspectorScreenTest {
                 )
             }
         }
-        compose.onNodeWithText("2 · Choose Camera").performScrollTo().assertExists()
+        compose.onNodeWithText("Choose Permissions, then Camera.").performScrollTo().assertExists()
         compose.onNodeWithText(
-            "Open app settings to review permissions"
-        ).performScrollTo().performClick()
+            "Open Document reader settings"
+        ).performClick()
         compose.runOnIdle { assertEquals(app.packageName, selected) }
         compose.onNodeWithText("Microphone").assertDoesNotExist()
     }
@@ -303,8 +300,7 @@ class PermissionInspectorScreenTest {
                 }
             }
         }
-        compose.onNode(hasScrollAction()).performScrollToNode(hasText("فحص التطبيقات الظاهرة"))
-        compose.onNodeWithText("فحص التطبيقات الظاهرة").performClick()
+        compose.onNodeWithText("فحص التطبيقات الظاهرة").assertIsDisplayed().performClick()
         compose.runOnIdle { assertEquals(1, refreshed) }
     }
 
@@ -312,6 +308,8 @@ class PermissionInspectorScreenTest {
         compose.setContent {
             SecureXTheme { PermissionInspectorScreen(InspectorUiState(), false, {}, {}, {}, {}) }
         }
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText("Browse by permission"))
+        compose.onNodeWithText("Browse by permission").performClick()
         compose.onNode(hasScrollAction()).performScrollToNode(hasText("Camera"))
         val camera = compose.onNodeWithText("Camera").fetchSemanticsNode()
         assertTrue(camera.config[SemanticsProperties.StateDescription].contains("Not assessed"))

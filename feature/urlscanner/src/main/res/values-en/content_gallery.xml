@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="content_title">Content</string>
+    <string name="content_segment_qr">QR code</string>
+    <string name="content_link_prompt">Which link do you want to check?</string>
+    <string name="content_link_placeholder">https://</string>
+    <string name="content_read_destination">Read destination</string>
+    <string name="content_read_destination_body">Identify the website from the link</string>
+    <string name="content_local_link">Analyze the link</string>
+    <string name="content_local_link_body">Check address signals on the phone</string>
+    <string name="content_reputation">Check reputation</string>
+    <string name="content_reputation_body">Check with the online service</string>
+    <string name="content_link_stays_closed">The link stays closed during the check.</string>
+    <string name="content_link_result">Link result</string>
+    <string name="content_link_reputation_match">The reputation check found a match.</string>
+    <string name="content_link_check_scope">Within the checks completed for this link.</string>
+    <string name="content_link_device_scope">The available on-device check finished.</string>
+    <string name="content_link_local_completed">On-device analysis</string>
+    <string name="content_link_local_completed_body">Address signals were checked on the phone.</string>
+    <string name="content_link_local_scope">The on-device check covers the link address only.</string>
+    <string name="content_link_no_match">No match was found.</string>
+    <string name="content_link_changeable">The link destination or content may change.</string>
+    <string name="content_retry_link">Check link again</string>
+    <string name="content_qr_decoded_title">Link from a QR code</string>
+    <string name="content_qr_read">QR code read</string>
+    <string name="content_qr_closed">The link has not been opened.</string>
+    <string name="content_qr_another">Scan another code</string>
+    <string name="content_qr_unsupported_title">This code does not contain a web link</string>
+    <string name="content_qr_unsupported_body">The code’s contents were not opened.</string>
+    <string name="content_qr_permission_title">Allow camera access</string>
+    <string name="content_qr_permission_body">Codes are read on your phone without saving camera images.</string>
+    <string name="content_qr_frame">Place the code inside the frame.</string>
+    <string name="content_qr_manually">Enter a link manually</string>
+    <string name="content_qr_error_title">Camera unavailable</string>
+    <string name="content_link_reputation_title">Reputation check</string>
+</resources>

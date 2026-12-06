@@ -47,11 +47,14 @@ class AppLockScreenTest {
         compose.onNodeWithText(
             "Draw and release to continue. When tapping nodes, use Continue."
         ).assertDoesNotExist()
-        compose.onNodeWithText("Unlock with biometrics").performScrollTo().performClick()
+        compose.onNodeWithText("Unlock with biometrics").performClick()
         assertEquals(LockAction.BIOMETRIC, action)
     }
 
-    @Test fun permissionGrantDoesNotClaimABoundServiceOrAskToEnableAnExistingGrant() {
+    @Test
+    @Config(qualifiers = "en-w390dp-h844dp-mdpi")
+    fun permissionGrantDoesNotClaimABoundServiceOrAskToEnableAnExistingGrant() {
+        var action: LockAction? = null
         compose.setContent {
             SecureXTheme {
                 AppLockScreen(
@@ -61,14 +64,22 @@ class AppLockScreenTest {
                     ),
                     serviceEnabled = false, serviceAccessGranted = true,
                     biometricAvailable = false, targetLabel = null,
-                    excludedPackages = emptySet(), onAction = {}, onDigit = {},
+                    excludedPackages = emptySet(), onAction = { action = it }, onDigit = {},
                     onNode = {}, onSelect = { _, _ -> }
                 )
             }
         }
         compose.onNodeWithText("Access enabled · service disconnected").assertExists()
         compose.onNodeWithText("App Lock connected").assertDoesNotExist()
-        compose.onNodeWithText("Review service connection").assertExists()
+        compose.onNodeWithText("Review service connection").performScrollTo().performClick()
+        compose.onNodeWithText("Allow App Lock").assertExists()
+        compose.onNodeWithText("Access enabled · service disconnected").assertExists()
+        compose.onNodeWithText("Open Android settings to allow access").assertDoesNotExist()
+        assertEquals(null, action)
+        compose.onNodeWithText("Review service connection").performClick()
+        compose.runOnIdle { assertEquals(LockAction.SERVICE, action) }
+        compose.onNodeWithContentDescription("Back").performClick()
+        compose.onNodeWithText("Allow App Lock").assertDoesNotExist()
     }
 
     @Test fun disclosureHasExplicitConsentActionAndNoAutomaticSetup() {
@@ -84,7 +95,7 @@ class AppLockScreenTest {
             }
         }
         assertEquals(null, action)
-        compose.onNodeWithText("Agree and set up").performScrollTo().performClick()
+        compose.onNodeWithText("Agree and set up").performClick()
         assertEquals(LockAction.ACCEPT, action)
     }
 
@@ -174,6 +185,7 @@ class AppLockScreenTest {
 
     @Test fun managementSearchIsIntegratedAndOptionsStartCollapsed() {
         var query = ""
+        var action: LockAction? = null
         compose.setContent {
             SecureXTheme {
                 AppLockScreen(
@@ -186,7 +198,7 @@ class AppLockScreenTest {
                         stage = LockStage.MANAGE
                     ),
                     serviceEnabled = true, biometricAvailable = true, targetLabel = null,
-                    excludedPackages = emptySet(), onAction = {}, onDigit = {}, onNode = {},
+                    excludedPackages = emptySet(), onAction = { action = it }, onDigit = {}, onNode = {},
                     onSelect = { _, _ -> }, onSearch = { query = it }
                 )
             }
@@ -194,5 +206,7 @@ class AppLockScreenTest {
         compose.onNodeWithText("Replace recovery code").assertDoesNotExist()
         compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performScrollTo().performTextInput("Example")
         assertEquals("Example", query)
+        compose.onNodeWithText("Disable App Lock").performClick()
+        assertEquals(LockAction.DISABLE_SCREEN, action)
     }
 }

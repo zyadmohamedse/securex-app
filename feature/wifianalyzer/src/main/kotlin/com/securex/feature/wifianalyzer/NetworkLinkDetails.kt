@@ -3,6 +3,7 @@ package com.securex.feature.wifianalyzer
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
+import android.net.LinkProperties
 import android.net.wifi.WifiInfo
 import android.net.wifi.WifiManager
 import android.os.Build
@@ -14,14 +15,17 @@ import androidx.compose.ui.platform.LocalContext
 internal data class NetworkLinkDetails(
     val name: String? = null,
     val band: String? = null,
-    val encryption: Int? = null
+    val encryption: Int? = null,
+    val localAddresses: List<String> = emptyList(),
+    val wifiReceiveMbps: Int? = null,
+    val wifiTransmitMbps: Int? = null
 )
 
 /** Displays public default-link facts in memory while the overview is composed. */
 @Composable
-internal fun rememberNetworkLinkDetails(): State<NetworkLinkDetails> {
+internal fun rememberNetworkLinkDetails(includeAddresses: Boolean = false): State<NetworkLinkDetails> {
     val context = LocalContext.current
-    return produceState(NetworkLinkDetails(), context) {
+    return produceState(NetworkLinkDetails(), context, includeAddresses) {
         val manager = context.getSystemService(ConnectivityManager::class.java) ?: return@produceState
         val callback = object : ConnectivityManager.NetworkCallback() {
             private var current: Network? = null
@@ -32,7 +36,17 @@ internal fun rememberNetworkLinkDetails(): State<NetworkLinkDetails> {
             }
 
             override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) {
-                if (network == current) value = capabilities.linkDetails()
+                if (network == current) value = capabilities.linkDetails().copy(localAddresses = value.localAddresses)
+            }
+
+            override fun onLinkPropertiesChanged(network: Network, properties: LinkProperties) {
+                if (network != current || !includeAddresses) return
+                val addresses = properties.linkAddresses.asSequence()
+                    .map { it.address }
+                    .filterNot { it.isAnyLocalAddress || it.isLoopbackAddress || it.isLinkLocalAddress }
+                    .mapNotNull { it.hostAddress?.substringBefore('%') }
+                    .distinct().take(6).toList()
+                value = value.copy(localAddresses = addresses)
             }
 
             override fun onLost(network: Network) {
@@ -65,6 +79,8 @@ private fun NetworkCapabilities.linkDetails(): NetworkLinkDetails {
         ?.takeIf { it.isNotBlank() }
     return NetworkLinkDetails(
         name = name,
+        wifiReceiveMbps = wifi.rxLinkSpeedMbps.takeIf { it > 0 },
+        wifiTransmitMbps = wifi.txLinkSpeedMbps.takeIf { it > 0 },
         band = when (wifi.frequency) {
             in 2400..2500 -> "2.4 GHz"
             in 4900..5924 -> "5 GHz"

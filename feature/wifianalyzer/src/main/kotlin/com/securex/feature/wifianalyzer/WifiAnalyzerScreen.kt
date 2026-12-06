@@ -1,5 +1,18 @@
 package com.securex.feature.wifianalyzer
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -8,19 +21,26 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.securex.core.designsystem.component.SecureXCard
+import com.securex.core.designsystem.component.SecureXDisclosure
+import com.securex.core.designsystem.component.SecureXListDivider
+import com.securex.core.designsystem.component.SecureXListGroup
 import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXNote
 import com.securex.core.designsystem.component.SecureXPrimaryButton
 import com.securex.core.designsystem.component.SecureXSecondaryButton
 import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.secureXDateTime
 import com.securex.core.domain.network.FirewallStatus
 import com.securex.core.model.health.HealthCheckId
+import com.securex.core.model.health.HealthObservation
 import com.securex.core.model.health.IssueStatus
 import com.securex.core.model.health.SecurityDomain
 import com.securex.core.ui.R as HealthR
-import com.securex.core.ui.health.HealthScaffold
+import com.securex.core.designsystem.component.SecureXPage
 import com.securex.core.ui.health.HealthUiState
 import com.securex.core.ui.health.failureMessageRes
 import com.securex.core.ui.health.titleRes
@@ -79,7 +99,7 @@ internal fun WifiAnalyzerScreen(
         }
     }
     val options: @Composable () -> Unit = {
-        com.securex.core.designsystem.component.SecureXDisclosure(
+        SecureXDisclosure(
             title = stringResource(R.string.network_scan_options),
             supporting = stringResource(R.string.network_scan_options_hint),
             expanded = optionsExpanded,
@@ -94,7 +114,7 @@ internal fun WifiAnalyzerScreen(
         ) {
             if (onPrivateDnsGuide != null && state.networkChecks().any {
                     it.id == HealthCheckId.PRIVATE_DNS &&
-                        it.observation == com.securex.core.model.health.HealthObservation.DISABLED
+                        it.observation == HealthObservation.DISABLED
                 }
             ) {
                 SecureXNavRow(
@@ -146,7 +166,7 @@ internal fun WifiAnalyzerScreen(
             )
         }
     }
-    HealthScaffold(
+    SecureXPage(
         title = stringResource(
             if (initiallyShowOptions) {
                 R.string.network_scan_options
@@ -158,7 +178,32 @@ internal fun WifiAnalyzerScreen(
                 R.string.network_ref_connection_scan
             }
         ),
-        onBack = onBack
+        onBack = onBack,
+        itemSpacing = if (initiallyShowOptions) 18.dp else 14.dp,
+        footer = {
+            val c = SecureXTheme.colors
+            when {
+                working && session.busy -> Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+                    NetworkCancelButton(stringResource(R.string.network_action_cancel), onCancel)
+                }
+                !working && initiallyShowOptions -> Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+                    SecureXPrimaryButton(stringResource(R.string.gallery_save_options), {
+                        onOnlineChange(online)
+                        onRouterChange(router)
+                        onBack?.invoke()
+                    }, containerColor = c.gold, contentColor = c.onGold)
+                }
+                !working && state.snapshot != null && onBack != null -> {
+                    Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+                        SecureXPrimaryButton(stringResource(R.string.gallery_done), onBack, containerColor = c.ink, contentColor = c.paper)
+                        TextButton(onClick = beginScan, modifier = Modifier.fillMaxWidth()) {
+                            Text(stringResource(R.string.network_scan_again), color = c.ink,
+                                style = MaterialTheme.typography.labelLarge, textDecoration = TextDecoration.Underline)
+                        }
+                    }
+                }
+            }
+        }
     ) {
         if (networkBlocking && !working) {
             SecureXNote(SecureXIcons.Info, stringResource(R.string.network_ref_pause_scope))
@@ -169,12 +214,40 @@ internal fun WifiAnalyzerScreen(
             )
         }
         if (!working && initiallyShowOptions) {
-            options()
-            SecureXPrimaryButton(
-                stringResource(R.string.network_scan_start),
-                beginScan
-            )
-            return@HealthScaffold
+            androidx.compose.material3.Text(stringResource(R.string.options_heading), style = androidx.compose.material3.MaterialTheme.typography.headlineSmall)
+            androidx.compose.material3.Text(stringResource(R.string.gallery_basic),
+                androidx.compose.ui.Modifier.padding(top = 12.dp), style = androidx.compose.material3.MaterialTheme.typography.titleMedium)
+            SecureXCard(contentPadding = 12.dp, itemSpacing = 2.dp) {
+                for ((index, label) in listOf(R.string.network_scan_encryption, R.string.gallery_portal).withIndex()) {
+                    if (index > 0) SecureXListDivider()
+                    Row(androidx.compose.ui.Modifier.heightIn(min = 50.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        androidx.compose.material3.Icon(androidx.compose.ui.res.painterResource(if (label == R.string.network_scan_encryption) SecureXIcons.Wifi else SecureXIcons.Contacts), null)
+                        androidx.compose.material3.Text(stringResource(label), modifier = androidx.compose.ui.Modifier.weight(1f), style = androidx.compose.material3.MaterialTheme.typography.titleMedium)
+                        androidx.compose.material3.Icon(androidx.compose.ui.res.painterResource(SecureXIcons.Check), null,
+                            modifier = androidx.compose.ui.Modifier.size(25.dp).background(SecureXTheme.colors.greenText, androidx.compose.foundation.shape.RoundedCornerShape(5.dp)).padding(3.dp), tint = SecureXTheme.colors.paper)
+                    }
+                }
+            }
+            androidx.compose.material3.Text(stringResource(R.string.gallery_optional),
+                androidx.compose.ui.Modifier.padding(top = 12.dp), style = androidx.compose.material3.MaterialTheme.typography.titleMedium)
+            SecureXListGroup {
+                NetworkMasterRule(online, !networkBlocking, stringResource(R.string.network_action_online),
+                    stringResource(R.string.network_ref_https_scope), icon = SecureXIcons.Lock, scanOption = true) { enabled ->
+                    if (enabled) consentDialog = true else online = false
+                }
+                SecureXListDivider()
+                NetworkMasterRule(router, !networkBlocking, stringResource(R.string.network_ref_router_services),
+                    stringResource(R.string.network_action_router_consent), icon = R.drawable.network_ic_router, scanOption = true) { enabled ->
+                    if (enabled) routerDialog = true else router = false
+                }
+                Row(androidx.compose.ui.Modifier.fillMaxWidth().padding(8.dp)
+                    .background(SecureXTheme.colors.amberSoft, com.securex.core.designsystem.theme.SecureXShapes.control).padding(10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    androidx.compose.material3.Icon(androidx.compose.ui.res.painterResource(SecureXIcons.Info), null, tint = SecureXTheme.colors.amberText)
+                    androidx.compose.material3.Text(stringResource(R.string.options_router_note), style = androidx.compose.material3.MaterialTheme.typography.bodySmall)
+                }
+            }
+            return@SecureXPage
         }
         NetworkScanVisuals(
             state,
@@ -182,7 +255,6 @@ internal fun WifiAnalyzerScreen(
             working,
             beginScan,
             onSettings,
-            onCancel,
             onRouterAdvice = onAdditional
         )
         if (state.failed) {
@@ -203,9 +275,9 @@ internal fun WifiAnalyzerScreen(
         if (!working) {
             if (state.snapshot != null) {
                 NetworkTestDetails(state, session)
-                NetworkRescanButton(beginScan)
+                if (onBack == null) NetworkRescanButton(beginScan)
             }
-            if (!initiallyShowOptions) options()
+            if (!initiallyShowOptions && (onBack == null || state.snapshot == null)) options()
         }
         if (!working && onAdditional != null) NetworkAdditionalEntry(onAdditional)
         if (settingsFailed) {
@@ -223,7 +295,7 @@ internal fun WifiAnalyzerScreen(
             confirm = R.string.network_action_allow,
             onConfirm = {
                 online = true
-                onOnlineChange(true)
+                if (!initiallyShowOptions) onOnlineChange(true)
                 consentDialog = false
             },
             onKeepLocal = { consentDialog = false },
@@ -237,7 +309,7 @@ internal fun WifiAnalyzerScreen(
             confirm = R.string.network_action_router_allow,
             onConfirm = {
                 router = true
-                onRouterChange(true)
+                if (!initiallyShowOptions) onRouterChange(true)
                 routerDialog = false
             },
             onKeepLocal = { routerDialog = false },

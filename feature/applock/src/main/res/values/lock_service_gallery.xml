@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_guide_title">السماح بقفل التطبيقات</string>
+    <string name="lock_guide_waiting">بانتظار إذن من Android</string>
+    <string name="lock_guide_why">لماذا يحتاج القفل إلى إذن؟</string>
+    <string name="lock_guide_explanation">يستخدم SecureX اسم التطبيق المفتوح ليعرض القفل عند فتح تطبيق اخترته. لا يقرأ محتوى الشاشة أو رسائلك.</string>
+    <string name="lock_guide_android">داخل إعدادات Android</string>
+    <string name="lock_guide_step_1">افتح «تسهيل الاستخدام».</string>
+    <string name="lock_guide_step_2">ضمن التطبيقات المثبّتة، اختر SecureX.</string>
+    <string name="lock_guide_step_3">راجع الإذن ثم فعّل الخدمة إذا وافقت.</string>
+    <string name="lock_guide_open">فتح إعدادات Android لمنح الإذن</string>
+    <string name="lock_guide_launch_failed">تعذّر فتح إعدادات Android. جرّب مرة أخرى أو اتبع الخطوات يدويًا.</string>
+</resources>

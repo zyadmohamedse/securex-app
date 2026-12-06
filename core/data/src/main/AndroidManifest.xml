@@ -3,6 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
     <!-- Normal permission for passive facts. App-owned optional tests are scoped by ADR-0014. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- User grants Usage Access explicitly in Android settings. See ADR-0019. -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />

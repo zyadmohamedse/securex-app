@@ -204,7 +204,7 @@ class HealthScreenTest {
                 )
             }
         }
-        compose.onNodeWithText("Reported Wi-Fi security type").assertDoesNotExist()
+        compose.onNodeWithText("Wi-Fi encryption").assertDoesNotExist()
         compose.runOnIdle { assertEquals(listOf(issue), snapshot.issues) }
     }
 }

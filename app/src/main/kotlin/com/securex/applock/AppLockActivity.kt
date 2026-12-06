@@ -263,9 +263,7 @@ class AppLockActivity : AppCompatActivity() {
 
             LockAction.RESET_SCREEN -> viewModel.resetScreen()
 
-            LockAction.SERVICE -> {
-                if (!openAppLockSettings(this)) viewModel.platformAuthFailed()
-            }
+            LockAction.SERVICE -> viewModel.serviceSettingsResult(openAppLockSettings(this))
 
             LockAction.TOGGLE_BIOMETRIC -> viewModel.biometrics(
                 !viewModel.state.value.configuration.biometrics

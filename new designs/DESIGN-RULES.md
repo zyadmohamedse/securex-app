@@ -1,5 +1,26 @@
 # SecureX UI reference rules — v3
 
+## First-use choices — 6 December 2026
+
+Welcome preserves Board 02's phone-and-shield illustration. Continue to Home is the primary
+action. Explore optional setup opens Set up access with the QR camera illustration, the camera
+action, three optional feature rows and the privacy note. An explicit tap opens the corresponding
+Android control or feature setup. See [ADR-0011](../docs/adr/0011-security-navigation-and-action-center.md).
+
+## Root wordmark — 4 December 2026
+
+Show the standalone SecureX wordmark on Home, Device, Network, Content, and Settings. It occupies the physical left in both locales. Use the title and localized Back control on focused screens. First-run pages introduce SecureX through their welcome text and artwork. See [ADR-0011](../docs/adr/0011-security-navigation-and-action-center.md).
+
+## Content gallery — 3 December 2026
+
+Apply the November Content boards to the Content root and focused Link, QR, Message and APK screens. Content uses the boards' physical-left wordmark, separate page title, quiet Back control, illustrations and result layout. The root uses the current five destinations. Focused screens own their footer actions and a scrollable body. Device content and unavailable states come from Android and the existing checks. See [ADR-0011](../docs/adr/0011-security-navigation-and-action-center.md).
+
+## Owner-approved header refinement — 26 November 2026
+
+The SecureX wordmark appears on Home and onboarding. Feature roots lead with the
+section title. Focused pages use the title and Back control. The physical-left
+wordmark and identity gold X still apply where the brand is displayed.
+
 ## Owner-pinned Network composition — 2 November 2026
 
 For Network only, follow [the supplied reference and journey contract](network-protection-2026-11-02/README.md). The owner rejected the improvised dark hub and incumbent result layout. Preserve the supplied white shield panel, app-access composition, editor filters/rows/Apply, focused scan/result panels and numbered manual steps, with existing shared brand/fonts/tokens, 17/11dp corners and root indicator geometry. Adapt content to real capabilities and state; never ship illustrative alerts or examples as detected data. This supersedes earlier Network-specific composition guidance, not domain/privacy/coverage rules.

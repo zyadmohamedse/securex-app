@@ -64,18 +64,20 @@ fun SecureXManualAccordion(
     collapsedLabel: String,
     icon: Int,
     initiallyOpen: Boolean = false,
+    flat: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val c = SecureXTheme.colors
     var expanded by rememberSaveable(title) { mutableStateOf(initiallyOpen) }
     val state = if (expanded) expandedLabel else collapsedLabel
     val turn = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -90f else 90f
-    Column(
-        Modifier.fillMaxWidth().clip(SecureXShapes.control).background(
+    val surface = if (flat) Modifier else {
+        Modifier.clip(SecureXShapes.control).background(
             Brush.verticalGradient(listOf(c.amberSoft.copy(alpha = .32f), c.paper))
         )
-            .border(1.dp, c.line, SecureXShapes.control).animateContentSize()
-    ) {
+            .border(1.dp, c.line, SecureXShapes.control)
+    }
+    Column(Modifier.fillMaxWidth().then(surface).animateContentSize()) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = 56.dp).semantics { stateDescription = state }
                 .clickable(role = Role.Button) { expanded = !expanded }.padding(12.dp),
@@ -154,6 +156,27 @@ fun SecureXManualSteps(steps: List<String>) {
                     style = MaterialTheme.typography.bodyMedium,
                     color = c.ink
                 )
+            }
+        }
+    }
+}
+
+@Composable
+fun SecureXGuideSteps(steps: List<String>) {
+    val colors = SecureXTheme.colors
+    Column {
+        steps.forEachIndexed { index, step ->
+            if (index > 0) HorizontalDivider(color = colors.line)
+            Row(
+                Modifier.fillMaxWidth().padding(vertical = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                Text(
+                    (index + 1).toString().padStart(2, '0'),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = colors.goldText
+                )
+                Text(step, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = colors.ink)
             }
         }
     }

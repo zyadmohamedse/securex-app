@@ -10,12 +10,5 @@ fun RenderHomeAudit(
         readFailed = name == "home-error"
     )
 ) {
-    HomeScreen(
-        {},
-        {},
-        {},
-        {},
-        {},
-        state = state
-    )
+    HomeScreen(state = state)
 }

@@ -18,7 +18,8 @@ val PlexSansArabic = FontFamily(
 val Almarai = FontFamily(
     Font(R.font.almarai_regular, FontWeight.Normal),
     Font(R.font.almarai_bold, FontWeight.SemiBold),
-    Font(R.font.almarai_bold, FontWeight.Bold)
+    Font(R.font.almarai_bold, FontWeight.Bold),
+    Font(R.font.almarai_extrabold, FontWeight.ExtraBold)
 )
 
 fun consumerTypography(arabic: Boolean): Typography {

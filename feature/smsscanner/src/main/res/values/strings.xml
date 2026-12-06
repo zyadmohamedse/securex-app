@@ -7,7 +7,7 @@
     <string name="sms_result">نتيجة الرسالة</string>
     <string name="sms_input">نص الرسالة</string>
     <string name="sms_paste">لصق الرسالة</string>
-    <string name="sms_analyze">راجع الرسالة</string>
+    <string name="sms_analyze">فحص الرسالة</string>
     <string name="sms_edit">تعديل الرسالة</string>
     <string name="sms_clear">مسح النص والنتيجة</string>
     <string name="sms_clipboard_empty">لا يوجد نص عادي في الحافظة.</string>

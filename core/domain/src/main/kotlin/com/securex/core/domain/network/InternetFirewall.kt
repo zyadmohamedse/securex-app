@@ -1,6 +1,8 @@
 package com.securex.core.domain.network
 
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 
 enum class FirewallStatus { OFF, STARTING, ACTIVE, UPDATING, STOPPING, FAILED }
 
@@ -26,6 +28,7 @@ interface InternetFirewall {
     val state: StateFlow<FirewallState>
     suspend fun visibleApps(): List<FirewallApp>
     suspend fun restore() = Unit
+    fun watchBlocked(packageName: String): Flow<BlockedHistory> = flowOf(BlockedHistory.Unavailable)
     suspend fun saveRules(selectedPackages: Set<String>, mode: FirewallMode)
     fun start(selectedPackages: Set<String>, mode: FirewallMode = FirewallMode.ALLOW_SELECTED)
     fun stop()

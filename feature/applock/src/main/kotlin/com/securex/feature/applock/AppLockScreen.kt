@@ -1,34 +1,32 @@
 package com.securex.feature.applock
 
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
+import androidx.compose.foundation.border
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -38,11 +36,19 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.component.SecureXNote
+import com.securex.core.designsystem.component.SecureXGalleryPage
+import com.securex.core.designsystem.component.SecureXListDivider
+import com.securex.core.designsystem.component.SecureXListGroup
+import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXPrimaryButton
-import com.securex.core.designsystem.component.SecureXWordmark
+import com.securex.core.designsystem.component.SecureXSectionTitle
+import com.securex.core.designsystem.component.SecureXSecondaryButton
 import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.designsystem.theme.galleryHighlight
+import com.securex.core.designsystem.theme.gallerySubtle
 import com.securex.core.domain.applock.LockMethod
 
 /** Stateless full-screen surface. Platform authentication and persistence live outside it. */
@@ -68,7 +74,6 @@ fun AppLockScreen(
     serviceLaunchBlocked: Boolean = false,
     appIcon: @Composable (String) -> Unit = {}
 ) {
-    val colors = SecureXTheme.colors
     val credentialStage =
         state.stage in setOf(LockStage.CREATE, LockStage.CONFIRM, LockStage.AUTHENTICATE)
     val rejected = state.message in setOf(
@@ -87,26 +92,51 @@ fun AppLockScreen(
         inputActive =
             state.digits > 0 || state.nodes.isNotEmpty() || state.recoveryInput.isNotEmpty()
     )
-    Column(
-        Modifier.fillMaxSize().background(
-            colors.canvas
-        ).verticalScroll(rememberScrollState()).padding(20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        androidx.compose.runtime.CompositionLocalProvider(
-            androidx.compose.ui.platform.LocalLayoutDirection provides
-                androidx.compose.ui.unit.LayoutDirection.Ltr
-        ) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                SecureXWordmark()
-                Box(Modifier.weight(1f))
-                TextButton(onClick = {
-                    onAction(LockAction.LEAVE)
-                }) { Text(stringResource(R.string.lock_close)) }
-            }
+    val title = when (state.stage) {
+        LockStage.CREATE -> if (state.method == LockMethod.PATTERN) {
+            R.string.lock_gallery_create_pattern
+        } else {
+            R.string.lock_gallery_create
         }
+        LockStage.CONFIRM -> R.string.lock_gallery_confirm
+        LockStage.AUTHENTICATE -> R.string.lock_gallery_unlock
+        LockStage.MANAGE -> R.string.lock_gallery_manage
+        LockStage.RESET -> R.string.lock_gallery_recover
+        LockStage.RECOVERY_CODE -> R.string.lock_recovery_code
+        LockStage.DISABLE -> R.string.lock_gallery_disable_title
+        else -> R.string.lock_title
+    }
+    val ready = !state.configuration.loading && !state.configuration.readFailed
+    var serviceGuide by rememberSaveable(state.stage) { mutableStateOf(false) }
+    if (ready && state.stage == LockStage.MANAGE && serviceGuide) {
+        LockServiceGuide(
+            connected = serviceEnabled,
+            accessGranted = serviceAccessGranted,
+            launchBlocked = serviceLaunchBlocked,
+            launchFailed = state.message == LockMessage.SERVICE_SETTINGS_FAILED,
+            onOpenSettings = { onAction(LockAction.SERVICE) },
+            onBack = { serviceGuide = false }
+        )
+        return
+    }
+    val footer: (@Composable () -> Unit)? = if (ready) {
+        when (state.stage) {
+            LockStage.DISCLOSURE, LockStage.CREATE, LockStage.CONFIRM, LockStage.AUTHENTICATE,
+            LockStage.RECOVERY_CODE, LockStage.MANAGE, LockStage.DISABLE -> {
+                { LockGalleryFooter(state, biometricAvailable, onAction) }
+            }
+            else -> null
+        }
+    } else {
+        null
+    }
+    SecureXGalleryPage(
+        stringResource(title), onBack = { onAction(LockAction.LEAVE) },
+        footer = footer, separateBackRow = true
+    ) {
+        val colors = SecureXTheme.colors
         val authenticating = state.stage == LockStage.AUTHENTICATE
+        if (state.stage == LockStage.CREATE) LockMethodChoices(state.method, !state.busy, onAction)
         if (authenticating && targetLabel != null) {
             Row(
                 Modifier.fillMaxWidth().padding(top = 20.dp),
@@ -114,7 +144,7 @@ fun AppLockScreen(
                 horizontalArrangement = Arrangement.spacedBy(9.dp, Alignment.CenterHorizontally)
             ) {
                 if (targetPackage != null) appIcon(targetPackage)
-                Text(targetLabel, color = colors.ink, style = MaterialTheme.typography.titleMedium)
+                Text(targetLabel, color = colors.ink, style = MaterialTheme.typography.bodySmall)
             }
         }
         if (state.stage in setOf(
@@ -124,35 +154,45 @@ fun AppLockScreen(
                 LockStage.AUTHENTICATE
             )
         ) {
-            ConsumerLockHalo(animationsEnabled, authenticating)
-        }
-        Text(
-            stringResource(
-                when (state.stage) {
-                    LockStage.AUTHENTICATE -> R.string.lock_fidelity_only_you
-                    LockStage.CREATE -> R.string.lock_fidelity_privacy
-                    LockStage.CONFIRM -> R.string.lock_fidelity_confirm
-                    LockStage.RESET -> R.string.lock_reset
-                    LockStage.RECOVERY_CODE -> R.string.lock_save_recovery
-                    LockStage.MANAGE -> R.string.lock_fidelity_choices
-                    else -> R.string.lock_title
-                }
-            ),
-            color = colors.ink,
-            style = if (authenticating) {
-                MaterialTheme.typography.headlineSmall
-            } else {
-                MaterialTheme.typography.titleLarge
-            },
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = if (state.stage == LockStage.MANAGE || state.stage == LockStage.RESET ||
-                state.stage == LockStage.RECOVERY_CODE
+            Box(
+                Modifier.fillMaxWidth().then(
+                    if (state.stage == LockStage.DISCLOSURE) {
+                        Modifier.padding(top = 10.dp).heightIn(min = 198.dp)
+                            .background(colors.galleryHighlight, SecureXShapes.card)
+                    } else {
+                        Modifier.padding(top = 4.dp)
+                    }
+                ),
+                contentAlignment = Alignment.Center
             ) {
-                androidx.compose.ui.text.style.TextAlign.Start
-            } else {
-                androidx.compose.ui.text.style.TextAlign.Center
+                if (state.stage == LockStage.DISCLOSURE) {
+                    Box(Modifier.size(142.dp), contentAlignment = Alignment.Center) {
+                        Box(Modifier.size(130.dp).background(colors.gold.copy(alpha = .28f), CircleShape))
+                        Box(
+                            Modifier.size(68.dp, 120.dp).background(colors.paper, SecureXShapes.card)
+                                .border(2.dp, colors.ink, SecureXShapes.card),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(painterResource(SecureXIcons.Lock), null, Modifier.size(32.dp), tint = colors.ink)
+                        }
+                        Box(
+                            Modifier.align(Alignment.BottomCenter).padding(end = 76.dp, bottom = 8.dp)
+                                .size(49.dp).background(colors.gold, SecureXShapes.control)
+                                .border(2.dp, colors.ink, SecureXShapes.control),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(painterResource(SecureXIcons.Lock), null, Modifier.size(26.dp), tint = colors.onGold)
+                        }
+                    }
+                } else {
+                    ConsumerLockHalo(
+                        animationsEnabled,
+                        authenticating,
+                        pattern = state.stage == LockStage.CREATE && state.method == LockMethod.PATTERN
+                    )
+                }
             }
-        )
+        }
         if (themeLoading || (state.busy && state.stage != LockStage.MANAGE && !credentialStage) ||
             state.configuration.loading
         ) {
@@ -196,79 +236,47 @@ fun AppLockScreen(
             state.configuration.loading -> Unit
 
             state.stage == LockStage.DISCLOSURE -> {
-                Text(stringResource(R.string.lock_disclosure), color = colors.ink)
-                SecureXNote(SecureXIcons.Info, stringResource(R.string.lock_limits))
-                SecureXPrimaryButton(stringResource(R.string.lock_accept), {
-                    onAction(LockAction.ACCEPT)
-                }, enabled = !state.busy)
+                SecureXSectionTitle(
+                    stringResource(R.string.lock_gallery_before_enabling), Modifier.padding(top = 8.dp)
+                )
+                SecureXListGroup {
+                    SecureXNavRow(
+                        SecureXIcons.Eye,
+                        stringResource(R.string.lock_gallery_access),
+                        supporting = stringResource(R.string.lock_gallery_access_scope)
+                    )
+                    SecureXListDivider()
+                    SecureXNavRow(
+                        SecureXIcons.Database,
+                        stringResource(R.string.lock_gallery_local),
+                        supporting = stringResource(R.string.lock_gallery_local_scope)
+                    )
+                }
+                Row(
+                    Modifier.fillMaxWidth().background(colors.gallerySubtle, SecureXShapes.card).padding(13.dp),
+                    horizontalArrangement = Arrangement.spacedBy(9.dp),
+                    verticalAlignment = Alignment.Top
+                ) {
+                    Icon(painterResource(SecureXIcons.Info), null, Modifier.size(19.dp), tint = colors.muted)
+                    Text(
+                        stringResource(R.string.lock_gallery_limits),
+                        style = MaterialTheme.typography.bodySmall, color = colors.muted
+                    )
+                }
             }
 
             state.stage in setOf(LockStage.CREATE, LockStage.CONFIRM, LockStage.AUTHENTICATE) -> {
-                LockInputStatus(state, errorResource, rejected, rejectionOffset)
-                if (state.stage ==
-                    LockStage.CREATE
+                Column(
+                    Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    LockMethodChoices(state.method, !state.busy, onAction)
-                }
-                val secretInput = @Composable {
+                    LockInputStatus(state, errorResource, rejected, rejectionOffset)
                     Box(Modifier.graphicsLayer { translationX = rejectionOffset }) {
                         LockSecretInput(state, onDigit, {
                             onAction(LockAction.ERASE)
                         }, onNode, { onAction(LockAction.CLEAR) }, { onAction(LockAction.SUBMIT) })
                     }
-                }
-                if (state.stage == LockStage.CREATE) {
-                    com.securex.core.designsystem.component.SecureXCard {
-                        Text(
-                            stringResource(
-                                if (state.method ==
-                                    LockMethod.PIN
-                                ) {
-                                    R.string.lock_fidelity_six_digits
-                                } else {
-                                    R.string.lock_fidelity_your_pattern
-                                }
-                            ),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = colors.ink
-                        )
-                        Column(
-                            Modifier.fillMaxWidth(),
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-                            secretInput()
-                        }
-                    }
-                } else {
-                    secretInput()
-                }
-                if (state.stage != LockStage.AUTHENTICATE) {
-                    SecureXPrimaryButton(stringResource(R.string.lock_continue), {
-                        onAction(LockAction.SUBMIT)
-                    }, enabled = !state.busy)
-                }
-                if (state.stage == LockStage.AUTHENTICATE) {
-                    if (biometricAvailable && state.configuration.biometrics) {
-                        TextButton(
-                            onClick = { onAction(LockAction.BIOMETRIC) },
-                            enabled = !state.busy
-                        ) {
-                            Icon(
-                                painterResource(SecureXIcons.Fingerprint),
-                                null,
-                                Modifier.size(26.dp),
-                                tint = colors.blueText
-                            )
-                            Text(
-                                stringResource(R.string.lock_biometric),
-                                Modifier.padding(horizontal = 10.dp),
-                                color = colors.muted
-                            )
-                        }
-                    }
-                    TextButton(onClick = {
-                        onAction(LockAction.RESET_SCREEN)
-                    }) { Text(stringResource(R.string.lock_forgot)) }
                 }
             }
 
@@ -277,7 +285,9 @@ fun AppLockScreen(
                 serviceEnabled,
                 biometricAvailable,
                 excludedPackages,
-                onAction,
+                { action ->
+                    if (action == LockAction.SERVICE) serviceGuide = true else onAction(action)
+                },
                 onSelect,
                 onSearch,
                 appIcon,
@@ -292,22 +302,106 @@ fun AppLockScreen(
                 onRecoveryInput
             )
 
-            state.stage == LockStage.RECOVERY_CODE -> LockRecoveryCode(state, onAction)
+            state.stage == LockStage.RECOVERY_CODE -> LockRecoveryCode(state)
 
             state.stage == LockStage.DISABLE -> {
-                Text(stringResource(R.string.lock_disable_body), color = colors.ink)
-                SecureXPrimaryButton(stringResource(R.string.lock_disable), {
-                    onAction(LockAction.DISABLE)
-                }, enabled = !state.busy)
-                TextButton(onClick = {
-                    onAction(LockAction.AUTH_AGAIN)
-                }) { Text(stringResource(R.string.lock_cancel)) }
+                Column(
+                    Modifier.fillMaxWidth().padding(top = 28.dp, bottom = 22.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(11.dp)
+                ) {
+                    Box(Modifier.size(76.dp).graphicsLayer { rotationZ = -8f }
+                        .background(colors.amberSoft, RoundedCornerShape(23.dp)), Alignment.Center
+                    ) {
+                        Icon(
+                            painterResource(SecureXIcons.Lock), null,
+                            Modifier.size(32.dp).graphicsLayer { rotationZ = 8f }, tint = colors.amberText
+                        )
+                    }
+                    Text(
+                        stringResource(R.string.lock_gallery_disable),
+                        style = MaterialTheme.typography.headlineMedium,
+                        textAlign = TextAlign.Center
+                    )
+                    Text(
+                        stringResource(R.string.lock_gallery_auth_required),
+                        style = MaterialTheme.typography.bodyMedium,
+                        textAlign = TextAlign.Center,
+                        color = colors.muted
+                    )
+                }
+                SecureXListGroup(framed = false) {
+                    SecureXNavRow(
+                        SecureXIcons.Apps, stringResource(R.string.lock_gallery_disable_apps),
+                        compact = true, plainIcon = true
+                    )
+                    SecureXListDivider()
+                    SecureXNavRow(
+                        SecureXIcons.Trash, stringResource(R.string.lock_gallery_disable_data),
+                        compact = true, plainIcon = true
+                    )
+                }
             }
 
             state.stage == LockStage.UNLOCKED -> Text(
                 stringResource(R.string.lock_unlocked),
                 color = colors.ink
             )
+        }
+    }
+}
+
+@Composable
+private fun LockGalleryFooter(state: AppLockUiState, biometricAvailable: Boolean, onAction: (LockAction) -> Unit) {
+    val colors = SecureXTheme.colors
+    Column(Modifier.padding(horizontal = 18.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        when (state.stage) {
+            LockStage.AUTHENTICATE -> {
+                if (biometricAvailable && state.configuration.biometrics) {
+                    SecureXSecondaryButton(
+                        stringResource(R.string.lock_biometric), { onAction(LockAction.BIOMETRIC) }, enabled = !state.busy
+                    )
+                }
+                SecureXSecondaryButton(
+                    stringResource(R.string.lock_forgot), { onAction(LockAction.RESET_SCREEN) }
+                )
+            }
+            LockStage.MANAGE -> {
+                TextButton(
+                    onClick = { onAction(LockAction.DISABLE_SCREEN) },
+                    enabled = !state.busy,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(stringResource(R.string.lock_gallery_disable_entry))
+                }
+            }
+            LockStage.DISABLE -> {
+                SecureXPrimaryButton(
+                    stringResource(R.string.lock_gallery_keep), { onAction(LockAction.AUTH_AGAIN) },
+                    enabled = !state.busy, icon = SecureXIcons.Lock
+                )
+                SecureXPrimaryButton(
+                    stringResource(R.string.lock_gallery_disable_confirm), { onAction(LockAction.DISABLE) },
+                    enabled = !state.busy, containerColor = colors.coralSoft, contentColor = colors.coralText,
+                    icon = SecureXIcons.Trash
+                )
+            }
+            else -> {
+                val (title, action) = when (state.stage) {
+                    LockStage.DISCLOSURE -> R.string.lock_accept to LockAction.ACCEPT
+                    LockStage.RECOVERY_CODE -> R.string.lock_recovery_saved to LockAction.RECOVERY_SAVED
+                    else -> R.string.lock_continue to LockAction.SUBMIT
+                }
+                SecureXPrimaryButton(
+                    stringResource(title), { onAction(action) }, enabled = !state.busy,
+                    containerColor = colors.gold, contentColor = colors.onGold,
+                    icon = when (state.stage) {
+                        LockStage.DISCLOSURE -> SecureXIcons.Lock
+                        LockStage.RECOVERY_CODE, LockStage.CONFIRM -> SecureXIcons.Check
+                        else -> SecureXIcons.ChevronForward
+                    }
+                )
+            }
         }
     }
 }
@@ -402,6 +496,8 @@ private fun messageResource(message: LockMessage, method: LockMethod): Int? = wh
     LockMessage.STORAGE_ERROR -> R.string.lock_storage_error
 
     LockMessage.AUTH_REQUIRED -> R.string.lock_auth_failed
+
+    LockMessage.SERVICE_SETTINGS_FAILED -> R.string.lock_guide_launch_failed
 
     LockMessage.RESET_DONE -> R.string.lock_reset_done
 

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="content_stage_number">Stage %1$s of %2$s</string>
+    <string name="content_stage_working">Checking</string>
+    <string name="content_stage_complete">Completed</string>
+    <string name="content_stage_waiting">Waiting</string>
+    <string name="content_saving">Saving the result</string>
+    <string name="content_check_details">Check details</string>
+    <string name="content_warning_reason">Reason for the warning</string>
+    <string name="content_link_avoid">Avoid opening the link or entering your details. Use the official app or known address.</string>
+    <string name="content_verify_message">Open the official app to verify the request.</string>
+    <string name="content_urgency_title">Urgent request</string>
+    <string name="content_urgency_body">The message uses language that pressures you to act quickly.</string>
+</resources>

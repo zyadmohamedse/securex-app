@@ -39,9 +39,9 @@ class QrScannerScreenTest {
         compose.onNodeWithText(
             "Could not open settings. Open the device Settings app manually."
         ).assertExists()
-        compose.onNodeWithText("Allow camera").performScrollTo().performClick()
+        compose.onNodeWithText("Allow camera").performClick()
         compose.onNodeWithText("Open camera settings").performScrollTo().performClick()
-        compose.onNodeWithText("Return to link input").performScrollTo().performClick()
+        compose.onNodeWithText("Enter a link manually").performClick()
         compose.runOnIdle { assertEquals(listOf(1, 1, 1), listOf(allowed, settings, manual)) }
     }
 }

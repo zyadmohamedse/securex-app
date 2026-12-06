@@ -1,19 +1,32 @@
 package com.securex.feature.urlscanner
 import androidx.compose.runtime.Composable
+import com.securex.core.domain.url.UrlAnalysisProgress
+import com.securex.core.domain.url.UrlAnalysisStage
 import com.securex.core.model.Confidence
 import com.securex.core.model.EngineInfo
 import com.securex.core.model.EngineKind
+import com.securex.core.model.Evidence
+import com.securex.core.model.EvidenceSource
+import com.securex.core.model.EvidenceType
 import com.securex.core.model.RecommendedAction
 import com.securex.core.model.RiskVerdict
 import com.securex.core.model.Severity
 import com.securex.core.model.UrlAnalysisResult
+import com.securex.core.model.UrlReputation
+import com.securex.core.model.UrlReputationStatus
 import com.securex.core.model.Verdict
 /** Debug-only synthetic UI fixtures. No detector, storage or platform assessment runs. */
 @Composable
-fun RenderUrlscannerAudit(name: String) {
+fun RenderUrlscannerAudit(
+    name: String,
+    qrPreview: @Composable () -> Unit = {},
+    otherChecks: (@Composable () -> Unit)? = null
+) {
+    val host = if (name in setOf("url-no-risk-result", "url-offline")) "help.example" else "account.example"
+    val url = "https://$host/verify"
     val result =
         UrlAnalysisResult(
-            analyzedUrl = "https://example.com/ui-audit",
+            analyzedUrl = url,
             verdict = RiskVerdict(
                 verdict = when (name) {
                     "url-phishing-result" -> Verdict.PHISHING
@@ -22,15 +35,29 @@ fun RenderUrlscannerAudit(name: String) {
                 },
                 severity = Severity.MEDIUM,
                 confidence = Confidence.LOW,
-                evidence = emptyList(),
-                recommendedActions = listOf(RecommendedAction.VERIFY_THROUGH_OFFICIAL_CHANNEL),
+                evidence = if (name == "url-phishing-result") {
+                    listOf(Evidence(EvidenceType.URL_REPUTATION_MATCH, EvidenceSource.EXTERNAL_REPUTATION))
+                } else emptyList(),
+                recommendedActions = when (name) {
+                    "url-phishing-result" -> listOf(
+                        RecommendedAction.DO_NOT_OPEN, RecommendedAction.VERIFY_THROUGH_OFFICIAL_CHANNEL
+                    )
+                    "url-no-risk-result" -> emptyList()
+                    else -> listOf(RecommendedAction.VERIFY_THROUGH_OFFICIAL_CHANNEL)
+                },
                 engine = EngineInfo(EngineKind.UNAVAILABLE, "ui-fixture"),
                 policyVersion = "ui-fixture"
             ),
-            host = "example.com"
+            host = host,
+            reputation = when (name) {
+                "url-phishing-result" -> UrlReputation(UrlReputationStatus.MATCH)
+                "url-no-risk-result" -> UrlReputation(UrlReputationStatus.NO_MATCH)
+                "url-offline" -> UrlReputation(UrlReputationStatus.UNAVAILABLE)
+                else -> null
+            }
         )
     when {
-        name.startsWith("qr") -> QrScannerScreen(
+        name in setOf("qr-permission", "qr-camera", "qr-error") -> QrScannerScreen(
             granted = name != "qr-permission",
             failed =
                 name == "qr-error",
@@ -39,16 +66,18 @@ fun RenderUrlscannerAudit(name: String) {
             onSettings = {},
             onRetry = {},
             onBack = {},
-            preview = {}
+            preview = qrPreview
         )
 
         else -> {
             val state = when (name) {
-                "url-result", "url-phishing-result", "url-no-risk-result" -> {
+                "url-result", "url-phishing-result", "url-no-risk-result", "url-offline" -> {
                     UrlScannerUiState.Success(result)
                 }
 
-                "url-loading" -> UrlScannerUiState.Loading
+                "url-loading" -> UrlScannerUiState.Loading(UrlAnalysisProgress(UrlAnalysisStage.LOCAL_ANALYSIS, host))
+                "qr-decoded" -> UrlScannerUiState.Decoded("menu.example", "https://menu.example/today")
+                "qr-unsupported" -> UrlScannerUiState.Error(UrlScannerError.NON_URL_QR)
 
                 "url-error" -> UrlScannerUiState.Error(UrlScannerError.ANALYSIS_FAILED)
 
@@ -56,19 +85,17 @@ fun RenderUrlscannerAudit(name: String) {
             }
             UrlScannerScreen(
                 state,
-                if (name ==
-                    "url"
-                ) {
-                    ""
-                } else {
-                    "https://example.com/ui-audit"
-                },
+                if (name in setOf("url", "content")) "" else url,
                 false,
                 {},
                 {},
                 {},
                 {},
-                {}
+                {},
+                otherChecks = otherChecks,
+                onlineConfigured = true,
+                inputHost = host.takeIf { name == "url-filled" },
+                animateScan = false
             )
         }
     }

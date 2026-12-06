@@ -5,5 +5,6 @@ data class UrlAnalysisResult(
     val analyzedUrl: String,
     val verdict: RiskVerdict,
     val analyticalUrl: String = analyzedUrl,
-    val host: String = ""
+    val host: String = "",
+    val reputation: UrlReputation? = null
 )

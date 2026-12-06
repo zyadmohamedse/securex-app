@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="content_message_prompt">راجع نص الرسالة</string>
+    <string name="content_message_scope">يُفحص النص على الهاتف دون قراءة صندوق الرسائل أو حفظه.</string>
+    <string name="content_message_hint">ألصق نص الرسالة هنا</string>
+    <string name="content_message_check_text">تحليل النص</string>
+    <string name="content_message_check_text_body">قراءة مؤشرات الخداع في الرسالة</string>
+    <string name="content_message_check_links">استخراج الروابط</string>
+    <string name="content_message_check_links_body">تحديد عناوين الويب داخل النص</string>
+    <string name="content_message_subject">النص المحدّد</string>
+    <string name="content_message_on_phone">يُفحص النص على هاتفك.</string>
+    <string name="content_message_review">رسالة تستحق المراجعة</string>
+    <string name="content_message_sender">هوية المرسل غير مؤكدة.</string>
+    <string name="content_message_link">رابط داخل الرسالة</string>
+    <string name="content_message_link_subject">الوجهة المستخرجة من نص الرسالة</string>
+    <string name="content_message_link_details">تفاصيل الرابط</string>
+    <string name="content_message_link_return">العودة إلى الرسالة</string>
+    <string name="content_message_no_host">تعذّر تحديد اسم الموقع</string>
+</resources>

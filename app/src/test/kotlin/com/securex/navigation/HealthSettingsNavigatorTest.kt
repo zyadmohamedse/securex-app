@@ -22,9 +22,12 @@ class HealthSettingsNavigatorTest {
     private class RecordingContext : ContextWrapper(RuntimeEnvironment.getApplication()) {
         var captured: Intent? = null
         var failure: RuntimeException? = null
+        var rejectedAction: String? = null
+        val attempts = mutableListOf<String?>()
 
         override fun startActivity(intent: Intent) {
-            failure?.let { throw it }
+            attempts += intent.action
+            if (rejectedAction == null || intent.action == rejectedAction) failure?.let { throw it }
             captured = intent
         }
     }
@@ -44,6 +47,32 @@ class HealthSettingsNavigatorTest {
             assertNull(context.captured?.data)
             assertNull(context.captured?.extras)
         }
+    }
+
+    @Test
+    fun developerShortcutUnavailableOrDeniedFallsBackToPhoneSettings() {
+        for (failure in listOf(ActivityNotFoundException(), SecurityException())) {
+            val context = RecordingContext().apply {
+                rejectedAction = Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS
+                this.failure = failure
+            }
+            assertTrue(openHealthSettings(context, HealthAction.DEVELOPER_SETTINGS))
+            assertEquals(listOf(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS, Settings.ACTION_SETTINGS), context.attempts)
+            assertNull(context.captured?.data)
+            assertNull(context.captured?.extras)
+        }
+    }
+
+    @Test
+    fun findingShortcutReportsIfDeveloperOptionsCannotOpen() {
+        val context = RecordingContext().apply {
+            rejectedAction = Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS
+            failure = ActivityNotFoundException()
+        }
+        assertFalse(openDeveloperOptions(context))
+        assertEquals(listOf(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS), context.attempts)
+        assertTrue(openHealthSettings(context, HealthAction.SYSTEM_SETTINGS))
+        assertEquals(Settings.ACTION_SETTINGS, context.captured?.action)
     }
 
     @Test

@@ -18,13 +18,37 @@ enum class ApkCapability {
     RECEIVE_SMS
 }
 
+enum class ApkMalwareCampaign(val catalogId: Int) {
+    SPYLOAN(1),
+    PROMPTSPY_REPORT(2),
+    PROSPY_TOSPY(3),
+    BADBAZAAR(4),
+    EVILVIDEO(5),
+    GRAVITYRAT(6),
+    KAMRAN(7),
+    NGATE(8),
+    VAJRASPY(9),
+    GHOSTCHAT(10),
+    DROIDWARE_V2(11),
+    ZIMPERIUM_ZLABS(12)
+}
+
+sealed interface ApkMalwareCheck {
+    data class KnownMatch(val campaign: ApkMalwareCampaign, val version: String) : ApkMalwareCheck
+    data class NoKnownMatch(val referenceCount: Int, val version: String) : ApkMalwareCheck
+    data object Unavailable : ApkMalwareCheck
+}
+
+data class ApkManifestEvidence(
+    val packageName: String,
+    val versionCode: Long,
+    val publisher: ApkPublisherCheck,
+    val capabilities: Set<ApkCapability>
+)
+
 sealed interface ApkInspection {
-    data class Report(
-        val packageName: String,
-        val versionCode: Long,
-        val publisher: ApkPublisherCheck,
-        val capabilities: Set<ApkCapability>
-    ) : ApkInspection
+    data class Report(val malware: ApkMalwareCheck, val manifest: ApkManifestEvidence?) :
+        ApkInspection
 
     data object Unreadable : ApkInspection
     data object TooLarge : ApkInspection

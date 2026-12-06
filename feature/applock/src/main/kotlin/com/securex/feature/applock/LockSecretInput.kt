@@ -2,6 +2,7 @@ package com.securex.feature.applock
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -14,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
@@ -32,7 +32,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -51,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.securex.core.designsystem.component.secureXNumber
 import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.domain.applock.LockMethod
 
@@ -83,7 +83,8 @@ private fun LockSecretInputContent(
     onClear: () -> Unit,
     onComplete: () -> Unit = {}
 ) {
-    val keyLine = SecureXTheme.colors.line
+    val colors = SecureXTheme.colors
+    val keyTile = colors.line.copy(alpha = .5f)
     val entered = stringResource(R.string.lock_entered, state.digits)
     if (state.method == LockMethod.PIN) {
         Row(
@@ -95,41 +96,29 @@ private fun LockSecretInputContent(
         ) {
             repeat(6) { index ->
                 Box(
-                    Modifier.padding(8.dp).size(12.dp).background(
-                        if (index <
-                            state.digits
-                        ) {
-                            SecureXTheme.colors.ink
-                        } else {
-                            SecureXTheme.colors.line
-                        },
-                        CircleShape
+                    Modifier.padding(7.dp).size(12.dp).then(
+                        if (index < state.digits) Modifier.background(colors.ink, CircleShape)
+                        else Modifier.border(1.dp, colors.muted, CircleShape)
                     )
                 )
             }
         }
         Column(
-            Modifier.widthIn(max = 260.dp).fillMaxWidth(),
+            Modifier.widthIn(max = 350.dp).fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             for (row in listOf(listOf(1, 2, 3), listOf(4, 5, 6), listOf(7, 8, 9))) {
                 Row(
                     Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     row.forEach { digit ->
                         TextButton(
                             onClick = { onDigit(digit) },
                             enabled = !state.busy,
-                            modifier = Modifier.width(72.dp).heightIn(min = 48.dp).drawBehind {
-                                drawLine(
-                                    keyLine,
-                                    Offset(0f, size.height),
-                                    Offset(size.width, size.height),
-                                    1.dp.toPx()
-                                )
-                            }
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                        .background(keyTile, SecureXShapes.control)
                         ) {
                             Text(
                                 secureXNumber(digit),
@@ -143,20 +132,14 @@ private fun LockSecretInputContent(
             }
             Row(
                 Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceEvenly,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 TextButton(
                     onClick = onClear,
                     enabled = !state.busy,
-                    modifier = Modifier.width(72.dp).heightIn(min = 48.dp).drawBehind {
-                        drawLine(
-                            keyLine,
-                            Offset(0f, size.height),
-                            Offset(size.width, size.height),
-                            1.dp.toPx()
-                        )
-                    }
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                        .background(keyTile, SecureXShapes.control)
                 ) {
                     Text(stringResource(R.string.lock_clear))
                 }
@@ -165,14 +148,8 @@ private fun LockSecretInputContent(
                         onDigit(0)
                     },
                     enabled = !state.busy,
-                    modifier = Modifier.width(72.dp).heightIn(min = 48.dp).drawBehind {
-                        drawLine(
-                            keyLine,
-                            Offset(0f, size.height),
-                            Offset(size.width, size.height),
-                            1.dp.toPx()
-                        )
-                    }
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                        .background(keyTile, SecureXShapes.control)
                 ) {
                     Text(
                         secureXNumber(0),
@@ -182,14 +159,8 @@ private fun LockSecretInputContent(
                 IconButton(
                     onClick = onErase,
                     enabled = !state.busy,
-                    modifier = Modifier.width(72.dp).heightIn(min = 48.dp).drawBehind {
-                        drawLine(
-                            keyLine,
-                            Offset(0f, size.height),
-                            Offset(size.width, size.height),
-                            1.dp.toPx()
-                        )
-                    }
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                        .background(keyTile, SecureXShapes.control)
                 ) {
                     Icon(
                         painterResource(SecureXIcons.ArrowBack),
@@ -221,7 +192,7 @@ internal fun PatternInput(
     var cursor by remember { mutableStateOf<Offset?>(null) }
     val ink = SecureXTheme.colors.ink
     val line = SecureXTheme.colors.muted
-    val gold = SecureXTheme.colors.garnetText
+    val gold = SecureXTheme.colors.gold
     Box(
         Modifier.widthIn(max = 240.dp).fillMaxWidth().aspectRatio(1f).clipToBounds()
             .testTag("lock-pattern-input")

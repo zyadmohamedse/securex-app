@@ -558,3 +558,13 @@ The [third-cycle repair guide](engineering-repairs-cycle-3.md) explains shared h
 checked policy construction, stored-code contracts, cancellation/scale tests, architecture guards,
 style cleanup and dependency/build integrity. See the [repair review and revised ratings](../audits/2026-10-17-engineering-repair-review.md)
 for current evidence and pending device acceptance. Earlier results in this guide retain their dates.
+
+## Device scan and Developer options review · 23 November 2026
+
+The [revised gallery](../../new%20designs/app-journeys-2026-11-22/index.html) contains Arabic portrait proposals. The [scan motion study](../../new%20designs/app-journeys-2026-11-22/scan-motion.html) lets a reviewer choose a sample provider stage and pause the sweep. In Compose the existing refresh provider events should select each stage. A completed read can still produce a warning or an unavailable observation. The Home examples distinguish a first scan from a timestamped finding.
+
+On the installed app, open **Device**, run a scan and choose **Scan details**. When USB debugging is the finding shown, the action can read **How to turn off USB debugging**. This opens the Device protection view. The owner reported being directed to Developer options despite already having it enabled. The code sent the standard Android Developer options intent. Device guidance repeated the same instruction as its button, and the navigator had a single launch target.
+
+The revised Android action still requests the public Developer options page first. If Android rejects the launch or has no handler, SecureX tries the phone's general Settings page. An explicit phone-settings action also covers devices that accept the shortcut but land on an unhelpful page. Search there for **USB debugging**, change it if desired, then run an explicit scan to verify. Opening Settings leaves the finding as recorded.
+
+The debug APK built. The three navigator tests passed, including missing-handler and denied-launch fallback. The full unit suite reported two failures in the Arabic and English native gallery fixtures while looking for a historical Device protection disclosure. Network-module lint reported a missing-permission error at the default-network callback. App lint passed on a retry with a 1 GB Gradle heap for that run. The securityscore feature’s lint and tests passed. Browser checks covered all 60 portrait layouts in both themes, stage selection, pause/resume, reduced motion and the narrow preview. Physical verification of the reported Settings landing page is pending because ADB found no connected device. Large text, English reflow and TalkBack for the proposed layouts also remain pending.

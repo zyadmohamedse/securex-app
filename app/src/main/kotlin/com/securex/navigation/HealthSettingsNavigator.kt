@@ -26,10 +26,11 @@ internal fun openHealthSettings(context: Context, action: HealthAction): Boolean
         HealthAction.DEVELOPER_SETTINGS -> Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS
         HealthAction.NETWORK_SETTINGS -> Settings.ACTION_WIRELESS_SETTINGS
     }
-    val targets = if (action == HealthAction.NETWORK_SETTINGS && Build.VERSION.SDK_INT >= 29) {
-        listOf(Settings.Panel.ACTION_INTERNET_CONNECTIVITY, settingsAction)
-    } else {
-        listOf(settingsAction)
+    val targets = when {
+        action == HealthAction.DEVELOPER_SETTINGS -> listOf(settingsAction, Settings.ACTION_SETTINGS)
+        action == HealthAction.NETWORK_SETTINGS && Build.VERSION.SDK_INT >= 29 ->
+            listOf(Settings.Panel.ACTION_INTERNET_CONNECTIVITY, settingsAction)
+        else -> listOf(settingsAction)
     }
     return openSettings(context, targets)
 }
@@ -37,13 +38,16 @@ internal fun openHealthSettings(context: Context, action: HealthAction): Boolean
 internal fun openPrivateDnsSetup(context: Context): Boolean =
     openSettings(context, listOf(Settings.ACTION_WIRELESS_SETTINGS, Settings.ACTION_SETTINGS))
 
+internal fun openDeveloperOptions(context: Context): Boolean =
+    openSettings(context, listOf(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS))
+
 private fun openSettings(context: Context, targets: List<String>): Boolean {
     for (target in targets) {
         try {
             context.startActivity(Intent(target))
             return true
         } catch (_: ActivityNotFoundException) {
-            // Try the public connection settings fallback.
+            // Try the next public Settings destination, if available.
         } catch (_: SecurityException) {
             // OEM restrictions must not crash the caller or resolve a finding.
         }

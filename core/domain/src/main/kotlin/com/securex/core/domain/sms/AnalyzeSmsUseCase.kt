@@ -19,6 +19,8 @@ import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 
 enum class InvalidSmsReason { EMPTY, TOO_LONG, INVALID_TEXT }
+enum class SmsAnalysisStage { TEXT, LINKS }
+
 sealed interface SmsAnalysisOutcome {
     data class Success(val result: SmsAnalysisResult) : SmsAnalysisOutcome
     data class InvalidInput(val reason: InvalidSmsReason) : SmsAnalysisOutcome
@@ -32,7 +34,10 @@ class AnalyzeSmsUseCase @Inject constructor(
     private val rules: SmsEvidenceRules,
     private val extractor: SmsUrlExtractor
 ) {
-    suspend operator fun invoke(rawInput: String): SmsAnalysisOutcome {
+    suspend operator fun invoke(
+        rawInput: String,
+        onProgress: (SmsAnalysisStage) -> Unit = {}
+    ): SmsAnalysisOutcome {
         if (rawInput.length >
             SmsTextNormalizer.MAX_LENGTH
         ) {
@@ -45,6 +50,7 @@ class AnalyzeSmsUseCase @Inject constructor(
         ) {
             return SmsAnalysisOutcome.InvalidInput(InvalidSmsReason.INVALID_TEXT)
         }
+        onProgress(SmsAnalysisStage.TEXT)
         val message = normalizer.normalize(rawInput)
         var detectorFailed = false
         val signal = try {
@@ -63,6 +69,7 @@ class AnalyzeSmsUseCase @Inject constructor(
             )
         }
         // Extract from the original text: rule normalization must never modify a link.
+        onProgress(SmsAnalysisStage.LINKS)
         val extracted = extractor.extract(rawInput)
         val links = extracted.candidates.map { url ->
             when (val outcome = analyzeUrl(url)) {

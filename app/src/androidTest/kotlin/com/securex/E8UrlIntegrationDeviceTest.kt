@@ -93,7 +93,7 @@ class E8UrlIntegrationDeviceTest {
         }
         compose.onAllNodesWithText(analyze)[0].performScrollTo().performClick()
         val coverage = compose.activity.getString(
-            com.securex.core.ui.R.string.ui_url_model_coverage_title
+            com.securex.feature.urlscanner.R.string.urlscanner_edit
         )
         compose.waitUntil(20_000) {
             compose.onAllNodesWithText(coverage)

@@ -6,11 +6,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -29,20 +27,18 @@ import com.securex.core.designsystem.theme.SecureXTheme
 @Composable
 fun SecureXNavigationIndicator(selected: Boolean, icon: Int) {
     Box(
-        Modifier.testTag("navigation-indicator").width(
-            64.dp
-        ).height(
-            32.dp
-        ).background(
-            if (selected) SecureXTheme.colors.gold else Color.Transparent,
-            RoundedCornerShape(16.dp)
-        ),
+        Modifier.testTag("navigation-indicator")
+            .size(width = 64.dp, height = 32.dp)
+            .background(
+                if (selected) SecureXTheme.colors.gold else Color.Transparent,
+                RoundedCornerShape(16.dp)
+            ),
         contentAlignment = Alignment.Center
     ) {
         Icon(
             painterResource(icon),
             null,
-            tint = if (selected) SecureXTheme.colors.onGold else SecureXTheme.colors.muted,
+            tint = if (selected) SecureXTheme.colors.onGold else SecureXTheme.colors.ink,
             modifier = Modifier.size(24.dp)
         )
     }

@@ -31,6 +31,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -52,7 +53,11 @@ fun SecureXMasthead(
     subtitle: String? = null,
     onBack: (() -> Unit)? = null,
     quietBack: Boolean = false,
-    titleIcon: Int? = null
+    titleIcon: Int? = null,
+    showWordmark: Boolean = false,
+    titleStyle: TextStyle = MaterialTheme.typography.headlineLarge.copy(
+        fontSize = if (showWordmark) 18.sp else 21.sp
+    )
 ) {
     val colors = SecureXTheme.colors
     val direction = LocalLayoutDirection.current
@@ -65,24 +70,26 @@ fun SecureXMasthead(
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             Row(
                 modifier.fillMaxWidth().heightIn(
-                    min = 76.dp
+                    min = if (showWordmark) 76.dp else 56.dp
                 ).padding(
                     start = SecureXSpacing.page,
                     end = SecureXSpacing.page,
-                    top = 10.dp,
-                    bottom = 14.dp
+                    top = if (showWordmark) 10.dp else 4.dp,
+                    bottom = if (showWordmark) 14.dp else 4.dp
                 ),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                SecureXWordmark()
-                Spacer(Modifier.width(16.dp))
+                if (showWordmark) {
+                    SecureXWordmark()
+                    Spacer(Modifier.width(16.dp))
+                }
                 CompositionLocalProvider(LocalLayoutDirection provides direction) {
                     BoxWithConstraints(Modifier.weight(1f)) {
                         val back = @Composable {
                             if (onBack != null) {
                                 IconButton(
                                     onClick = onBack,
-                                    modifier = if (quietBack) Modifier else Modifier.background(
+                                    modifier = if (quietBack || !showWordmark) Modifier else Modifier.background(
                                         colors.paper,
                                         androidx.compose.foundation.shape.RoundedCornerShape(14.dp)
                                     )
@@ -120,15 +127,13 @@ fun SecureXMasthead(
                                 }
                                 Text(
                                     title,
-                                    style = MaterialTheme.typography.headlineLarge.copy(
-                                        fontSize = 18.sp
-                                    ),
+                                    style = titleStyle,
                                     color = colors.ink,
                                     modifier = Modifier.semantics { heading() }
                                 )
                             }
                         }
-                        if (large || maxWidth < 160.dp) {
+                        if (showWordmark && (large || maxWidth < 160.dp)) {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 back()
                                 heading()

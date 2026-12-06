@@ -1,13 +1,8 @@
 package com.securex.feature.permissioninspector
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.sizeIn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,20 +16,19 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
-import com.securex.core.designsystem.component.SecureXDisclosure
-import com.securex.core.designsystem.component.SecureXLazyPage
-import com.securex.core.designsystem.component.SecureXMetric
-import com.securex.core.designsystem.component.SecureXMetrics
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import com.securex.core.designsystem.component.SecureXListDivider
+import com.securex.core.designsystem.component.SecureXListGroup
+import com.securex.core.designsystem.component.SecureXSectionTitle
+import com.securex.core.designsystem.component.SecureXSecondaryButton
 import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXNote
+import com.securex.core.designsystem.component.SecureXGalleryPage
 import com.securex.core.designsystem.component.SecureXPrimaryButton
-import com.securex.core.designsystem.component.SecureXTextField
-import com.securex.core.designsystem.component.secureXNumber
 import com.securex.core.designsystem.icon.SecureXIcons
-import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.model.SpecialAccess
 import com.securex.core.ui.R as UiR
-import com.securex.core.ui.health.HealthScaffold
 import kotlinx.serialization.Serializable
 /** Type-safe route of this feature. */
 @Serializable
@@ -89,6 +83,8 @@ internal fun PermissionInspectorScreen(
     onUpdateOverview: () -> Unit = {},
     onRetryOverview: () -> Unit = onUpdateOverview
 ) {
+    var groups by rememberSaveable { mutableStateOf(false) }
+    var special by rememberSaveable { mutableStateOf(false) }
     val selected = state.report?.apps?.firstOrNull { it.packageName == state.selectedPackage }
     val cluster = state.focusedCluster
     if (selected != null && cluster != null && cluster in selected.grantedClusters) {
@@ -106,8 +102,22 @@ internal fun PermissionInspectorScreen(
         return
     }
     if (selected != null) {
-        HealthScaffold(title = selected.displayName ?: selected.packageName, onBack = onBack) {
-            InspectorScope(state.report.incomplete)
+        SecureXGalleryPage(
+            title = stringResource(R.string.gallery_app_permissions, selected.displayName ?: selected.packageName),
+            onBack = onBack,
+            separateBackRow = true,
+            footer = {
+                Column(Modifier.padding(horizontal = 18.dp, vertical = 11.dp)) {
+                    SecureXPrimaryButton(
+                        stringResource(R.string.gallery_open_app_settings, selected.displayName ?: stringResource(R.string.consumer_app)),
+                        { onAppSettings(selected.packageName) },
+                        enabled = !state.busy,
+                        icon = SecureXIcons.External
+                    )
+                }
+            }
+        ) {
+            PermissionAppHeader(selected)
             if (state.busy) SecureXNote(SecureXIcons.Apps, stringResource(R.string.inspector_busy))
             if (state.failed) {
                 SecureXNote(
@@ -115,24 +125,22 @@ internal fun PermissionInspectorScreen(
                     stringResource(R.string.inspector_failed)
                 )
             }
-            InspectorAppRow(selected, selected.packageName in state.newlyVisible, !state.busy) {
-                onAppSettings(selected.packageName)
+            if (selected.grantedClusters.isNotEmpty()) {
+                SecureXSectionTitle(stringResource(R.string.gallery_review_permission), Modifier.padding(top = 8.dp))
+                SecureXListGroup(framed = false) {
+                    selected.grantedClusters.sortedBy { it.ordinal }.forEachIndexed { index, permission ->
+                        if (index > 0) SecureXListDivider()
+                        SecureXNavRow(
+                            permission.galleryIcon,
+                            stringResource(R.string.gallery_permission_use, stringResource(permission.titleRes)),
+                            supporting = permission.shortPurposeRes?.let { stringResource(it) },
+                            onClick = { onCluster(permission) },
+                            compact = true,
+                            plainIcon = true
+                        )
+                    }
+                }
             }
-            SecureXNote(SecureXIcons.Info, stringResource(R.string.inspector_grant_note))
-            selected.grantedClusters.sortedBy { it.ordinal }.forEach { permission ->
-                SecureXNavRow(
-                    SecureXIcons.Lock,
-                    stringResource(permission.titleRes),
-                    supporting = stringResource(R.string.inspector_review_app),
-                    onClick = { onCluster(permission) }
-                )
-            }
-            SecureXNote(SecureXIcons.Settings, stringResource(R.string.inspector_guidance))
-            SecureXPrimaryButton(
-                stringResource(R.string.inspector_app_action),
-                { onAppSettings(selected.packageName) },
-                enabled = !state.busy
-            )
             if (settingsFailed) {
                 SecureXNote(
                     SecureXIcons.Alert,
@@ -140,38 +148,53 @@ internal fun PermissionInspectorScreen(
                 )
             }
             var expanded by rememberSaveable { mutableStateOf(false) }
-            SecureXDisclosure(
-                stringResource(R.string.inspector_observation_details),
-                expanded,
-                { expanded = !expanded },
-                stringResource(
-                    if (expanded) {
-                        UiR.string.redesign_expanded
-                    } else {
-                        UiR.string.redesign_collapsed
-                    }
-                )
-            ) {
-                InspectorAppDetails(selected, selected.packageName in state.newlyVisible)
-            }
-            SecureXPrimaryButton(
-                stringResource(R.string.inspector_refresh),
-                onRefresh,
-                enabled = !state.busy
+            val detailsState = stringResource(
+                if (expanded) UiR.string.redesign_expanded else UiR.string.redesign_collapsed
             )
+            SecureXSectionTitle(stringResource(R.string.gallery_app_information), Modifier.padding(top = 8.dp))
+            SecureXListGroup(framed = false) {
+                SecureXNavRow(
+                    SecureXIcons.Eye, stringResource(R.string.gallery_special_title),
+                    supporting = selected.reportedEnabledSpecialAccess.sortedBy { it.ordinal }
+                        .map { stringResource(it.titleRes) }.joinToString(" · ").takeIf(String::isNotEmpty),
+                    compact = true,
+                    plainIcon = true
+                )
+                SecureXListDivider()
+                SecureXNavRow(
+                    SecureXIcons.Info, stringResource(R.string.gallery_install_source),
+                    modifier = Modifier.semantics { stateDescription = detailsState },
+                    supporting = stringResource(R.string.gallery_android_source),
+                    onClick = { expanded = !expanded },
+                    compact = true,
+                    plainIcon = true,
+                    endIcon = SecureXIcons.ChevronDown
+                )
+            }
+            if (state.report.incomplete) CompactPermissionScope()
+            if (expanded) {
+                InspectorAppDetails(selected, selected.packageName in state.newlyVisible)
+                SecureXSecondaryButton(
+                    stringResource(R.string.inspector_refresh), onRefresh, enabled = !state.busy
+                )
+            }
         }
         return
     }
-    PermissionGroups(
-        state,
-        settingsFailed,
-        onBack,
-        onRefresh,
-        onSearch,
-        onAppSettings,
-        onSpecialSettings,
-        assessment,
-        onUpdateOverview,
-        onRetryOverview
-    )
+    BackHandler(enabled = groups || special) {
+        groups = false
+        special = false
+    }
+    when {
+        groups -> PermissionGroups(
+            state, settingsFailed, { groups = false }, onRefresh, onSearch, onAppSettings,
+            onSpecialSettings, assessment, onUpdateOverview, onRetryOverview
+        )
+        special -> SpecialAccessGallery(settingsFailed, { special = false }, onSpecialSettings)
+        else -> PermissionAppOverview(
+            state, settingsFailed, onBack, onRefresh, onSearch, onFilter, onSelect,
+            onGroups = { groups = true }, onSpecial = { special = true },
+            assessment = assessment, onUpdateOverview = onUpdateOverview, onRetryOverview = onRetryOverview
+        )
+    }
 }

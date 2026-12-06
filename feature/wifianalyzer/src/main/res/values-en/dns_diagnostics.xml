@@ -3,10 +3,10 @@
     <string name="resolver_loading">Reading connection details…</string>
     <string name="resolver_sign_in_required">Android reports that this network requires sign-in.</string>
     <string name="resolver_open_wifi">Open Wi-Fi settings</string>
-    <string name="resolver_no_portal_report">Android has not reported a sign-in page.</string>
-    <string name="resolver_validated">Android confirmed internet access.</string>
-    <string name="resolver_private_active">Private DNS is active on this connection.</string>
-    <string name="resolver_private_inactive">Private DNS is inactive on this connection.</string>
+    <string name="resolver_no_portal_report">No sign-in page reported.</string>
+    <string name="resolver_validated">Internet confirmed.</string>
+    <string name="resolver_private_active">Active on this connection.</string>
+    <string name="resolver_private_inactive">Off on this connection.</string>
     <string name="resolver_private_unknown">Private DNS status is unavailable.</string>
     <string name="resolver_no_connection_facts">Connection details are unavailable.</string>
     <string name="resolver_testing">Checking DNS…</string>
@@ -19,5 +19,21 @@
     <string name="resolver_name_not_found">The system resolver reported that the test hostname does not exist.</string>
     <string name="resolver_timeout">The DNS test timed out.</string>
     <string name="resolver_network_changed">The connection changed. Run the test again.</string>
-    <string name="resolver_disclosure">This asks the system DNS resolver for connectivitycheck.gstatic.com. The resolver may receive the hostname and connection metadata. The result describes this lookup only.</string>
+    <string name="resolver_disclosure">The system resolver may receive the hostname and connection metadata. The result applies to this lookup only.</string>
+    <string name="resolver_current">Current connection</string>
+    <string name="resolver_current_scope">Android’s default network.</string>
+    <string name="resolver_internet">Internet access</string>
+    <string name="resolver_validation_unknown">Android has yet to confirm internet access.</string>
+    <string name="resolver_private_dns">Private DNS</string>
+    <string name="resolver_portal_unknown">Android could not report sign-in status.</string>
+    <string name="resolver_result_title">DNS test result</string>
+    <string name="resolver_consent_title">Run one DNS lookup?</string>
+    <string name="resolver_test_hostname">Hostname used for this test</string>
+    <string name="resolver_start_lookup">Start test</string>
+    <string name="resolver_answered">DNS returned addresses</string>
+    <string name="resolver_result_scope">Lookup on the current connection.</string>
+    <string name="resolver_answer_count">Answers counted</string>
+    <string name="resolver_elapsed">Time in ms</string>
+    <string name="resolver_cached">Android may have returned a cached answer.</string>
+    <string name="resolver_busy">A DNS test is already running.</string>
 </resources>

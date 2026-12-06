@@ -4,17 +4,48 @@
 
 ## Scope
 
-Content → Check an APK opens a focused screen. The user chooses the expected
-publisher reference or checks an APK without a reference. The Android system
-picker supplies one file. The first catalog entry is Signal's website
-distribution. The app uses a fixed publisher link for the recovery action.
+Content → Check an APK opens a focused screen. The Android system picker
+supplies one file. The optional publisher check supports Signal's website
+distribution and uses a fixed publisher link for the recovery action.
 
 Phase 0.5 A-17/A-18 and ADR-0010 still govern installed-app inspection. This
 extension adds an authenticity check and a declaration review for a selected
 file. A signer match applies to the recorded package, channel and certificate.
 It does not establish where the file was obtained or whether its code is safe.
-APK containers such as XAPK and APKM, split sets, installed-app scans, malware
-classification and cloud lookups are outside this scope.
+APK containers such as XAPK and APKM, split sets, installed-app scans and cloud
+lookups are outside this scope. The 20 November amendment adds exact
+known-malware matching to the selected file.
+
+## Offline known-malware amendment · 20 November 2026
+
+Hash the entire selected file with SHA-256 during the existing bounded copy. Look
+up the completed digest in the bundled, versioned ESET catalog. For a match,
+display "Known malware match" and "Don't install" before the signer and permission
+evidence. Preserve the match if Android cannot read the manifest. A non-match
+shows the number of checked references and explains the limits. An unavailable
+catalog or incomplete file read cannot produce a non-match. A signer check is
+optional and has no effect on the lookup.
+
+This Phase 9 extension assesses only the selected file and leaves device health
+separate. Coverage is limited to exact entries. The app ships fingerprints and
+their license with application updates. The user's file and its digest stay on
+device, with the existing temporary copy and cleanup policy. See the
+[catalog and validation guide](../learning/phase-9-apk-malware.md).
+
+The second catalog snapshot expands the same local lookup. The evaluation
+uses separately sourced fingerprints and reports results from the catalog
+publisher independently of the other sources. Package only reviewed whole-APK
+fingerprints from sources with confirmed redistribution terms in
+distributable builds. A private, opt-in debug build may use indicators for
+defensive evaluation under the publisher's documented usage. Its asset overlay
+is outside the standard source sets, and it uses a separate application ID.
+
+Version 3 packages the reviewed catalog as a bounded binary index of up to
+200,000 sorted whole-file SHA-256 records. The source registry records the
+publisher, license, report date and provenance links. Runtime validation rejects
+invalid indexes before lookup. The catalog continues to ship with app updates.
+Research-dataset matches identify the dataset and its published malware label.
+Individual review and first-seen dates require separate evidence.
 
 ## Checks
 

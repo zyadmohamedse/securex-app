@@ -77,12 +77,12 @@ class E8UrlThreatDetector @Inject constructor(@ApplicationContext private val co
             } else {
                 emptyList()
             },
-            EngineInfo(EngineKind.ON_DEVICE_MODEL, "url-local-1")
+            EngineInfo(EngineKind.ON_DEVICE_MODEL, "url-local-2")
         )
     }
 
     private companion object {
-        const val THRESHOLD = 0.6996927938100582
+        const val THRESHOLD = 0.8828738721456407
         const val FEATURES = "url_length hostname_length path_length query_length dot_count " +
             "hyphen_count underscore_count slash_count question_mark_count " +
             "equal_count ampersand_count " +

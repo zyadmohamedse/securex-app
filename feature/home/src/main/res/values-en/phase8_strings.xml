@@ -3,5 +3,4 @@
     <string name="home_qr">Scan a QR code</string>
     <string name="home_sms">Check pasted or shared text</string>
     <string name="home_actions">Review recorded actions</string>
-    <string name="home_settings">Settings and Data Controls</string>
 </resources>

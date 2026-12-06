@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.designsystem.theme.gallerySubtle
 
 /** One open scan silhouette across device, network and content tools. No nested button. */
 @Composable
@@ -210,11 +211,14 @@ fun SecureXSegments(
     selected: Int,
     onSelect: (Int) -> Unit,
     enabled: Boolean = true,
-    accentSelection: Boolean = false
+    accentSelection: Boolean = false,
+    galleryStyle: Boolean = false
 ) {
+    val colors = SecureXTheme.colors
+    val background = if (galleryStyle) colors.gallerySubtle else colors.canvas
     androidx.compose.foundation.layout.FlowRow(
-        Modifier.fillMaxWidth().background(SecureXTheme.colors.canvas, RoundedCornerShape(15.dp))
-            .border(1.dp, SecureXTheme.colors.line, RoundedCornerShape(15.dp)).padding(5.dp),
+        Modifier.fillMaxWidth().background(background, RoundedCornerShape(15.dp))
+            .border(1.dp, colors.line, RoundedCornerShape(15.dp)).padding(if (galleryStyle) 4.dp else 5.dp),
         horizontalArrangement = Arrangement.spacedBy(5.dp)
     ) {
         options.forEachIndexed { index, option ->
@@ -222,12 +226,14 @@ fun SecureXSegments(
             Row(
                 Modifier.weight(1f).heightIn(min = 48.dp)
                     .background(
-                        if (active && accentSelection) {
+                        if (active && galleryStyle) {
+                            colors.gold
+                        } else if (active && accentSelection) {
                             SecureXTheme.colors.garnetSoft
                         } else if (active) {
                             SecureXTheme.colors.paper
                         } else {
-                            SecureXTheme.colors.canvas
+                            background
                         },
                         RoundedCornerShape(11.dp)
                     )
@@ -244,7 +250,9 @@ fun SecureXSegments(
                         painterResource(it),
                         null,
                         Modifier.size(20.dp),
-                        tint = if (active) {
+                        tint = if (active && galleryStyle) {
+                            colors.onGold
+                        } else if (active) {
                             SecureXTheme.colors.garnetText
                         } else {
                             SecureXTheme.colors.muted
@@ -254,7 +262,9 @@ fun SecureXSegments(
                 Text(
                     option.label,
                     style = MaterialTheme.typography.labelMedium,
-                    color = if (active) {
+                    color = if (active && galleryStyle) {
+                        colors.onGold
+                    } else if (active) {
                         SecureXTheme.colors.garnetText
                     } else {
                         SecureXTheme.colors.muted

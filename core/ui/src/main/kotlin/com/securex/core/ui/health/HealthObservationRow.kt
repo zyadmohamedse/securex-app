@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
@@ -27,12 +28,14 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.component.SecureXSecondaryButton
+import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.component.colors
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.model.health.HealthCheck
 import com.securex.core.model.health.HealthCheckId
+import com.securex.core.model.health.CheckOutcome
 import com.securex.core.ui.R
 
 val HealthCheckId.icon: Int get() = when (this) {
@@ -52,21 +55,33 @@ val HealthCheckId.icon: Int get() = when (this) {
 
 /** Compact observed fact. Explanations expand in place; unavailable is never shown as passing. */
 @Composable
-fun HealthObservationRow(check: HealthCheck, busy: Boolean = false, onIssue: (() -> Unit)? = null) {
+fun HealthObservationRow(
+    check: HealthCheck,
+    busy: Boolean = false,
+    onIssue: (() -> Unit)? = null,
+    compact: Boolean = false,
+    icon: Int = check.id.icon
+) {
     var expanded by remember(check.id) { mutableStateOf(false) }
-    val tone = check.outcome.tone.colors()
+    val tone = (if (compact && check.id == HealthCheckId.DEVELOPER_OPTIONS && check.outcome == CheckOutcome.PASS) {
+        Tone.NEUTRAL
+    } else {
+        check.outcome.tone
+    }).colors()
     val status = checkStatus(check)
     val description =
         stringResource(if (expanded) R.string.redesign_expanded else R.string.redesign_collapsed)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(
             Modifier.fillMaxWidth().semantics { stateDescription = description }
-                .clickable(role = Role.Button) { expanded = !expanded }.padding(vertical = 10.dp),
+                .clickable(role = Role.Button) { expanded = !expanded }
+                .heightIn(min = if (compact) 65.dp else 0.dp)
+                .padding(horizontal = if (compact) 12.dp else 0.dp, vertical = if (compact) 7.dp else 10.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
-                Modifier.size(40.dp).background(tone.container, SecureXShapes.control),
+                Modifier.size(if (compact) 36.dp else 40.dp).background(tone.container, SecureXShapes.control),
                 Alignment.Center
             ) {
                 if (busy) {
@@ -77,7 +92,7 @@ fun HealthObservationRow(check: HealthCheck, busy: Boolean = false, onIssue: (()
                     )
                 } else {
                     Icon(
-                        painterResource(check.id.icon),
+                        painterResource(icon),
                         null,
                         Modifier.size(22.dp),
                         tint = tone.accent
@@ -96,15 +111,26 @@ fun HealthObservationRow(check: HealthCheck, busy: Boolean = false, onIssue: (()
                         status
                     ),
                     style = MaterialTheme.typography.bodySmall,
-                    color = if (busy) SecureXTheme.colors.muted else tone.accent
+                    color = if (busy || compact) SecureXTheme.colors.muted else tone.accent
                 )
             }
-            Icon(
-                painterResource(if (expanded) SecureXIcons.Info else SecureXIcons.ChevronForward),
-                null,
-                Modifier.size(18.dp),
-                tint = SecureXTheme.colors.muted
-            )
+            when {
+                !compact || expanded -> Icon(
+                    painterResource(if (expanded) SecureXIcons.Info else SecureXIcons.ChevronForward),
+                    null,
+                    Modifier.size(18.dp),
+                    tint = SecureXTheme.colors.muted
+                )
+                check.outcome == CheckOutcome.WARNING || check.outcome == CheckOutcome.FAIL -> Text(
+                    stringResource(R.string.health_review),
+                    Modifier.background(tone.container, SecureXShapes.control).padding(horizontal = 9.dp, vertical = 5.dp),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = tone.accent
+                )
+                check.id == HealthCheckId.SECURE_LOCK && check.outcome == CheckOutcome.PASS -> Icon(
+                    painterResource(SecureXIcons.Check), null, Modifier.size(16.dp), tint = tone.accent
+                )
+            }
         }
         if (expanded) {
             Text(

@@ -52,3 +52,9 @@ fun secureXDateTime(millis: Long, short: Boolean = false): String {
     return DateFormat.getDateTimeInstance(style, style, locale).format(Date(millis))
         .filterNot { it == '\u200e' || it == '\u200f' || it == '\u061c' }
 }
+
+@Composable
+fun secureXDate(millis: Long): String = DateFormat.getDateInstance(
+    DateFormat.LONG,
+    LocalConfiguration.current.locales[0].withLatinDigits()
+).format(Date(millis))

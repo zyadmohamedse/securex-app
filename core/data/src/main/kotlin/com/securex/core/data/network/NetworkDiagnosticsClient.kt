@@ -1,5 +1,6 @@
 package com.securex.core.data.network
 
+import com.securex.core.domain.network.DownloadSample
 import java.io.IOException
 import java.net.URI
 import java.net.URL
@@ -47,6 +48,7 @@ internal class NetworkDiagnosticsClient(
                 }
             }
         }.sorted()
+        val downloadSamples = mutableListOf<DownloadSample>()
         val download = session.request("download", 200, timeoutMillis = 10_000) { response ->
             if (response.contentType != "application/octet-stream") return@request null
             val limit = NetworkDiagnosticsProtocol.DOWNLOAD_LIMIT
@@ -55,14 +57,28 @@ internal class NetworkDiagnosticsClient(
                 val buffer = ByteArray(64 * 1024)
                 val start = System.nanoTime()
                 var bytes = 0L
+                var sampleStart = start
+                var sampleBytes = 0L
                 while (bytes < limit) {
                     session.checkActive()
                     val size = body.read(buffer, 0, minOf(buffer.size.toLong(), limit - bytes).toInt())
                     if (size <= 0) break
                     bytes += size
+                    val now = System.nanoTime()
+                    if (now - sampleStart >= 500_000_000L) {
+                        NetworkDiagnosticsProtocol.throughputMbps(bytes - sampleBytes, now - sampleStart, limit)
+                            ?.let { downloadSamples += DownloadSample(now - start, it) }
+                        sampleStart = now
+                        sampleBytes = bytes
+                    }
                 }
                 if (bytes != limit) return@use null
-                NetworkDiagnosticsProtocol.throughputMbps(bytes, System.nanoTime() - start, limit)
+                val end = System.nanoTime()
+                if (bytes > sampleBytes) {
+                    NetworkDiagnosticsProtocol.throughputMbps(bytes - sampleBytes, end - sampleStart, limit)
+                        ?.let { downloadSamples += DownloadSample(end - start, it) }
+                }
+                NetworkDiagnosticsProtocol.throughputMbps(bytes, end - start, limit)
             }
         }
         val uploadStarted = System.nanoTime()
@@ -89,7 +105,7 @@ internal class NetworkDiagnosticsClient(
                 acknowledged, System.nanoTime() - uploadStarted, limit
             )
         }
-        SpeedObservation(samples, download, upload)
+        SpeedObservation(samples, download, upload, downloadSamples.takeIf { download != null }.orEmpty())
     }
 
     private suspend fun <T> runBounded(timeoutMillis: Long, block: (Session) -> T?): T? {
@@ -172,5 +188,6 @@ internal class NetworkDiagnosticsClient(
 internal data class SpeedObservation(
     val responseTimeSamplesMillis: List<Long>,
     val downloadMbps: Double?,
-    val uploadMbps: Double?
+    val uploadMbps: Double?,
+    val downloadSamples: List<DownloadSample>
 )

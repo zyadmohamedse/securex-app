@@ -69,7 +69,7 @@ class ActionCenterScreenTest {
             substring = true
         ).performScrollTo().assertExists()
         compose.onNodeWithText(
-            "Review details and a safe next step",
+            "Previously observed;",
             substring = true
         ).performScrollTo().performClick()
         compose.runOnIdle { assertEquals(id.name, opened) }

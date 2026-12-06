@@ -1,118 +1,46 @@
 package com.securex.feature.urlscanner
 
-import android.content.ClipboardManager
-import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextDirection
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.component.SecureXCard
-import com.securex.core.designsystem.component.SecureXListDivider
-import com.securex.core.designsystem.component.SecureXListGroup
-import com.securex.core.designsystem.component.SecureXNavRow
-import com.securex.core.designsystem.component.SecureXNote
-import com.securex.core.designsystem.component.SecureXPage
-import com.securex.core.designsystem.component.SecureXPrimaryButton
-import com.securex.core.designsystem.component.SecureXSectionTitle
-import com.securex.core.designsystem.component.SecureXTextField
-import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
-import com.securex.core.designsystem.theme.SecureXSpacing
 import com.securex.core.designsystem.theme.SecureXTheme
-import com.securex.core.domain.url.UrlParser
+import com.securex.core.designsystem.theme.contentSubtle
+import com.securex.core.model.UrlLookupQuota
+import com.securex.core.ui.content.ContentArt
+import com.securex.core.ui.content.ContentButton
+import com.securex.core.ui.content.ContentButtonStyle
+import com.securex.core.ui.content.ContentField
+import com.securex.core.ui.content.ContentIllustration
+import com.securex.core.ui.content.ContentNote
+import com.securex.core.ui.content.ContentSubject
+import com.securex.core.ui.content.ContentToolPage
 import com.securex.core.ui.R as UiR
-import com.securex.core.ui.verdict.RiskVerdictView
-import com.securex.core.ui.verdict.UrlDestinationView
-@Composable
-fun UrlScannerRoute(
-    onBack: () -> Unit,
-    sharedInput: SharedUrlInput? = null,
-    onShareConsumed: () -> Unit = {},
-    initialQr: Boolean = false,
-    onSelectQr: (() -> Unit)? = null,
-    onSelectLink: (() -> Unit)? = null,
-    viewModel: UrlScannerViewModel = hiltViewModel(),
-    otherCheck: (@Composable () -> Unit)? = null
-) {
-    val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val input by viewModel.input.collectAsStateWithLifecycle()
-    val scanning by viewModel.scanning.collectAsStateWithLifecycle()
-    val context = LocalContext.current
-    var clipboardEmpty by remember { mutableStateOf(false) }
-    LaunchedEffect(viewModel) { viewModel.initializeMode(initialQr) }
-    LaunchedEffect(sharedInput) {
-        if (sharedInput != null) {
-            viewModel.acceptExternal(sharedInput.text)
-            onShareConsumed()
-        }
-    }
-    if (scanning) {
-        QrScannerRoute(onDecoded = {
-            viewModel.acceptExternal(it, fromQr = true)
-        }, onBack = onSelectLink ?: viewModel::stopQr)
-    } else {
-        UrlScannerScreen(
-            state,
-            input,
-            clipboardEmpty,
-            onAnalyze = { viewModel.analyze(input) },
-            onInputChanged = {
-                clipboardEmpty = false
-                viewModel.onInputChanged(it)
-            },
-            onPaste = {
-                val clipboard = context.getSystemService(
-                    Context.CLIPBOARD_SERVICE
-                ) as ClipboardManager
-                // Do not coerce URIs or intents: only user-requested plain text is accepted.
-                val text = try {
-                    clipboard.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text
-                } catch (
-                    _: SecurityException
-                ) {
-                    null
-                }
-                if (text == null || text.isEmpty()) {
-                    clipboardEmpty = true
-                } else {
-                    clipboardEmpty = false
-                    viewModel.onInputChanged(text.take(UrlParser.MAX_LENGTH + 1).toString())
-                }
-            },
-            onScanQr = onSelectQr ?: viewModel::startQr,
-            onBack = onBack,
-            otherCheck = otherCheck
-        )
-    }
-}
 
-/** Complete URLs live in ViewModel memory, never rememberSaveable or navigation arguments. */
+/** Complete URLs live only in transient draft state. */
 @Composable
 internal fun UrlScannerScreen(
     uiState: UrlScannerUiState,
@@ -123,122 +51,155 @@ internal fun UrlScannerScreen(
     onPaste: () -> Unit,
     onScanQr: () -> Unit,
     onBack: () -> Unit,
-    otherCheck: (@Composable () -> Unit)? = null
+    otherChecks: (@Composable () -> Unit)? = null,
+    onlineConfigured: Boolean = false,
+    quota: UrlLookupQuota? = null,
+    inputHost: String? = null,
+    animateScan: Boolean = true
 ) {
-    SecureXPage(
-        stringResource(
-            when (uiState) {
-                is UrlScannerUiState.Decoded -> R.string.redesign_qr_destination
-                is UrlScannerUiState.Success -> R.string.urlscanner_result
-                else -> R.string.urlscanner_title
-            }
-        ),
-        onBack
+    when (uiState) {
+        is UrlScannerUiState.Loading -> LinkProgressPage(uiState, onlineConfigured, onBack, animateScan)
+        is UrlScannerUiState.Success -> LinkResultPage(uiState, quota, onAnalyze, { onInputChanged("") }, onBack)
+        is UrlScannerUiState.Decoded -> DecodedQrPage(
+            uiState, input, onlineConfigured, quota, onAnalyze, onScanQr, onBack
+        )
+        UrlScannerUiState.Error(UrlScannerError.NON_URL_QR) -> UnsupportedQrPage(onScanQr, { onInputChanged("") }, onBack)
+        else -> LinkInputPage(
+            input = input,
+            host = inputHost,
+            error = (uiState as? UrlScannerUiState.Error)?.reason,
+            clipboardEmpty = clipboardEmpty,
+            onAnalyze = onAnalyze,
+            onInputChanged = onInputChanged,
+            onPaste = onPaste,
+            onScanQr = onScanQr,
+            onBack = onBack,
+            onlineConfigured = onlineConfigured,
+            quota = quota,
+            otherChecks = otherChecks
+        )
+    }
+}
+
+@Composable
+private fun LinkInputPage(
+    input: String,
+    host: String?,
+    error: UrlScannerError?,
+    clipboardEmpty: Boolean,
+    onAnalyze: () -> Unit,
+    onInputChanged: (String) -> Unit,
+    onPaste: () -> Unit,
+    onScanQr: () -> Unit,
+    onBack: () -> Unit,
+    onlineConfigured: Boolean,
+    quota: UrlLookupQuota?,
+    otherChecks: (@Composable () -> Unit)?
+) {
+    val root = otherChecks != null
+    val submit: @Composable () -> Unit = {
+        ContentButton(
+            stringResource(R.string.urlscanner_analyze), SecureXIcons.Search, onAnalyze, enabled = input.isNotBlank()
+        )
+    }
+    val field: @Composable () -> Unit = {
+        ContentField(
+            value = input,
+            onValueChange = onInputChanged,
+            label = stringResource(R.string.urlscanner_input_label),
+            placeholder = stringResource(R.string.content_link_placeholder),
+            errorMessage = error?.let { stringResource(it.messageRes) },
+            url = true,
+            inset = root,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
+            keyboardActions = KeyboardActions(onGo = { if (input.isNotBlank()) onAnalyze() })
+        )
+    }
+    val paste: @Composable () -> Unit = {
+        ContentButton(
+            stringResource(R.string.urlscanner_clipboard), SecureXIcons.Clipboard, onPaste, ContentButtonStyle.OUTLINE
+        )
+    }
+    ContentToolPage(
+        title = stringResource(if (root) R.string.content_title else R.string.urlscanner_title),
+        onBack = if (root) null else onBack,
+        actions = if (root) null else submit,
+        showWordmark = root
     ) {
-        if (uiState is UrlScannerUiState.Loading) {
-            SecureXNavRow(
-                SecureXIcons.ArrowBack,
-                stringResource(R.string.redesign_cancel),
-                onClick = { onInputChanged(input) }
-            )
-        }
-        if (uiState is UrlScannerUiState.Success) {
-            UrlDestinationView(uiState.result)
-            RiskVerdictView(uiState.result.verdict)
-            if (uiState.historyFailed) {
-                SecureXNote(
-                    SecureXIcons.Info,
-                    stringResource(R.string.urlscanner_history_failed),
-                    tone = Tone.CAUTION
-                )
-            }
-            SecureXPrimaryButton(stringResource(R.string.urlscanner_edit), onClick = {
-                onInputChanged("")
-            })
-            SecureXNavRow(
-                SecureXIcons.Link,
-                stringResource(
-                    R.string.redesign_url_edit
-                ),
-                onClick = {
-                    onInputChanged(input)
+        if (root) {
+            ContentModeSwitch(onScanQr)
+            SecureXCard(contentPadding = 13.dp) {
+                Row(horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
+                    ContentIllustration(ContentArt.LINK, Modifier.size(66.dp, 61.dp))
+                    Text(
+                        stringResource(R.string.content_link_prompt),
+                        color = SecureXTheme.colors.ink,
+                        style = MaterialTheme.typography.titleMedium
+                    )
                 }
-            )
+                field()
+                paste()
+            }
         } else {
-            if (uiState is UrlScannerUiState.Decoded) {
-                SecureXCard {
+            field()
+            if (input.isBlank()) paste()
+            if (host != null) ContentSubject(host, stringResource(UiR.string.ui_destination_host))
+        }
+        if (clipboardEmpty) ContentNote(SecureXIcons.Info, stringResource(R.string.urlscanner_clipboard_empty))
+        LinkPrivacyNote(onlineConfigured, filled = root)
+        if (quota != null) OnlineQuotaCaption(quota)
+        if (root) submit()
+        otherChecks?.invoke()
+    }
+}
+
+@Composable
+private fun ContentModeSwitch(onScanQr: () -> Unit) {
+    val colors = SecureXTheme.colors
+    val shape = RoundedCornerShape(12.dp)
+    Row(Modifier.fillMaxWidth().background(colors.contentSubtle, shape).selectableGroup()) {
+        val labels = listOf(stringResource(R.string.urlscanner_input_label), stringResource(R.string.content_segment_qr))
+        labels.forEachIndexed { index, label ->
+            val selected = index == 0
+            Box(
+                Modifier.weight(1f).clip(shape).selectable(selected = selected, role = Role.Tab) {
+                    if (!selected) onScanQr()
+                }.padding(4.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Box(
+                    Modifier.fillMaxWidth().heightIn(min = 40.dp)
+                        .background(if (selected) colors.gold else colors.contentSubtle, RoundedCornerShape(9.dp))
+                        .padding(vertical = 6.dp, horizontal = 4.dp),
+                    contentAlignment = Alignment.Center
+                ) {
                     Text(
-                        stringResource(UiR.string.ui_destination_host),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = SecureXTheme.colors.muted
-                    )
-                    Text(
-                        uiState.host,
-                        style = MaterialTheme.typography.headlineSmall.merge(
-                            TextStyle(textDirection = TextDirection.Ltr)
-                        ),
-                        color = SecureXTheme.colors.ink
-                    )
-                    SecureXNote(
-                        SecureXIcons.Info,
-                        stringResource(R.string.redesign_qr_unchecked)
+                        label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center,
+                        color = if (selected) colors.onGold else colors.muted
                     )
                 }
-            }
-            SecureXTextField(
-                value = input, onValueChange = onInputChanged,
-                label = stringResource(
-                    R.string.urlscanner_input_label
-                ),
-                textDirection = TextDirection.Ltr,
-                placeholder = stringResource(R.string.urlscanner_example),
-                errorText = (uiState as? UrlScannerUiState.Error)?.reason?.let {
-                    stringResource(it.messageRes)
-                },
-                enabled = uiState !is UrlScannerUiState.Loading,
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Uri,
-                    imeAction = ImeAction.Go
-                ),
-                keyboardActions = KeyboardActions(onGo = { onAnalyze() })
-            )
-            com.securex.core.designsystem.component.SecureXInputActions(
-                stringResource(R.string.urlscanner_clipboard),
-                stringResource(R.string.redesign_clear),
-                onPaste,
-                { onInputChanged("") },
-                enabled = uiState !is UrlScannerUiState.Loading
-            )
-            if (clipboardEmpty) {
-                SecureXNote(
-                    SecureXIcons.Info,
-                    stringResource(R.string.urlscanner_clipboard_empty),
-                    tone = Tone.NEUTRAL
-                )
-            }
-            com.securex.core.designsystem.component.SecureXScanButton(
-                stringResource(R.string.urlscanner_analyze),
-                onAnalyze,
-                enabled = uiState !is UrlScannerUiState.Loading,
-                busy = uiState is UrlScannerUiState.Loading,
-                icon = SecureXIcons.Link
-            )
-            com.securex.core.designsystem.component.SecureXScopeCaption(
-                SecureXIcons.Lock,
-                stringResource(R.string.urlscanner_privacy_title) + " " +
-                    stringResource(R.string.urlscanner_privacy_body)
-            )
-            if (uiState is UrlScannerUiState.Loading) {
-                com.securex.core.designsystem.component.SecureXWorkIndicator(
-                    stringResource(UiR.string.health_visual_link_working),
-                    SecureXIcons.Link
-                )
-            }
-            if (uiState !is UrlScannerUiState.Loading && uiState !is UrlScannerUiState.Decoded) {
-                otherCheck?.invoke()
             }
         }
     }
+}
+
+@Composable
+internal fun LinkPrivacyNote(onlineConfigured: Boolean, filled: Boolean = false) {
+    ContentNote(
+        if (onlineConfigured) SecureXIcons.Globe else SecureXIcons.Lock,
+        stringResource(
+            if (onlineConfigured) R.string.urlscanner_combined_disclosure else R.string.urlscanner_privacy_body
+        ),
+        filled = filled
+    )
+}
+
+@Composable
+internal fun OnlineQuotaCaption(quota: UrlLookupQuota) {
+    ContentNote(
+        SecureXIcons.Info,
+        stringResource(R.string.urlscanner_online_remaining, quota.remaining, quota.limit)
+    )
 }
 
 private val UrlScannerError.messageRes: Int

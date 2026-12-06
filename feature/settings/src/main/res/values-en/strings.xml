@@ -29,7 +29,7 @@
 
     <!-- Language -->
     <string name="language_eyebrow">App language</string>
-    <string name="language_title">Choose your language</string>
+    <string name="language_title">App language</string>
     <string name="language_subtitle">Arabic is the default language.</string>
     <string name="language_available">Available languages</string>
     <string name="language_arabic_body">Right-to-left layout</string>
@@ -39,7 +39,7 @@
 
     <!-- Appearance -->
     <string name="appearance_eyebrow">App appearance</string>
-    <string name="appearance_title">The look that suits you</string>
+    <string name="appearance_title">App appearance</string>
     <string name="appearance_subtitle">Colors stay clear in both modes.</string>
     <string name="appearance_choose">Choose an appearance</string>
     <string name="appearance_system_body">Follows your Android setting</string>
@@ -50,7 +50,7 @@
 
     <!-- Capabilities -->
     <string name="capabilities_eyebrow">Transparency</string>
-    <string name="capabilities_title">What can it check?</string>
+    <string name="capabilities_title">Permissions and capabilities</string>
     <string name="capabilities_subtitle">What is visible depends on your Android version and permissions.</string>
     <string name="capabilities_when_needed">Permissions only when needed</string>
     <string name="capabilities_camera">Camera</string>
@@ -67,7 +67,7 @@
 
     <!-- About -->
     <string name="about_eyebrow">In plain words</string>
-    <string name="about_title">Results and what they mean</string>
+    <string name="about_title">How do results work?</string>
     <string name="about_subtitle">We show the evidence, the limits and the next step.</string>
     <string name="about_rule_label">The basic rule</string>
     <string name="about_rule">No check can guarantee absolute safety.</string>
@@ -83,7 +83,7 @@
 
     <!-- History -->
     <string name="history_eyebrow">Stored on your device</string>
-    <string name="history_title">Your local history</string>
+    <string name="history_title">Link history</string>
     <string name="history_subtitle">Summaries only, never message content.</string>
     <string name="history_empty_title">No history yet</string>
     <string name="history_empty_body">This history keeps future URL analyses only after URL history is enabled in Data controls. Device, network, app-permission and message checks do not appear here. Enabling history does not save earlier results.</string>
@@ -92,11 +92,11 @@
 
     <!-- Data controls -->
     <string name="data_eyebrow">Your privacy</string>
-    <string name="data_title">Your data is yours</string>
+    <string name="data_title">Data controls</string>
     <string name="data_subtitle">Choose what to keep locally.</string>
     <string name="data_on_device_title">On your device only</string>
     <string name="data_on_device_body">Core checks need no account, and app data is never backed up.</string>
-    <string name="data_stored">Stored data</string>
+    <string name="data_stored">Saved on your phone</string>
     <string name="data_results">Result history</string>
     <string name="data_results_body">Optional URL history: latest 100 host-only summaries. Health data has a separate control below.</string>
     <string name="data_messages">Message texts</string>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="content_other_tools">Other tools</string>
+    <string name="content_apk_before_install">Before installing</string>
+    <string name="content_apk_choose_title">Choose an Android installer</string>
+    <string name="content_apk_signal">Official website version</string>
+    <string name="content_apk_selected">Selected file</string>
+    <string name="content_apk_read">Read file</string>
+    <string name="content_apk_read_body">Read the selected APK</string>
+    <string name="content_apk_fingerprint">Compare fingerprint</string>
+    <string name="content_apk_fingerprint_body">Compare against known file fingerprints on the phone</string>
+    <string name="content_apk_declarations">Read declarations</string>
+    <string name="content_apk_declarations_body">Read the permissions and services declared by the APK</string>
+    <string name="content_apk_result">APK result</string>
+    <string name="content_apk_unreadable">Could not read the file</string>
+    <string name="content_apk_unreadable_body">Choose a readable APK.</string>
+    <string name="content_apk_unfinished">The file check did not finish.</string>
+    <string name="content_apk_match_summary">The file matched a known fingerprint.</string>
+    <string name="content_apk_match_details">Match evidence</string>
+    <string name="content_apk_full_match">Exact file fingerprint match</string>
+    <string name="content_apk_catalog_limit">New or modified malware may be missing from the list.</string>
+    <string name="content_apk_match_source">Reference source · %1$s</string>
+    <string name="content_apk_no_publisher">No reference source selected.</string>
+    <string name="content_apk_permissions">Declared permissions</string>
+    <string name="content_apk_declarations_title">Declared access</string>
+    <string name="content_apk_declared_scope">Covers accessibility services and SMS requests</string>
+    <string name="content_apk_declared_read">Read messages · If granted</string>
+    <string name="content_apk_declared_receive">Receive messages · If granted</string>
+    <string name="content_apk_declared_service">Accessibility service · If enabled</string>
+    <string name="content_apk_scope_short">The file is checked on your phone without being uploaded or installed.</string>
+</resources>

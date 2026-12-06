@@ -1,9 +1,8 @@
 package com.securex.feature.smsscanner
 
-import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -56,26 +55,29 @@ class SmsScannerScreenTest {
             omittedLinkCount = 0,
             detectorFailed = false
         )
+        val state = mutableStateOf(SmsScannerUiState.Success(result))
         compose.setContent {
             SecureXTheme {
-                SmsScannerScreen(SmsScannerUiState.Success(result), result.message, false, {
-                }, {}, {}, {}, {})
+                SmsScannerScreen(
+                    state.value, result.message, false, {}, {}, {}, {},
+                    onBack = { state.value = state.value.copy(selectedLink = null) },
+                    onSelectLink = { state.value = state.value.copy(selectedLink = it) }
+                )
             }
         }
-        compose.onNodeWithText("example.com").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Actual destination host").assertExists()
+        compose.onNodeWithText("example.com").performScrollTo().performClick()
+        compose.onNodeWithText("example.com").assertIsDisplayed()
         compose.onNodeWithText("Text before an @ sign").assertDoesNotExist()
-        compose.onAllNodesWithText(
-            "Open the service from its official app or known address instead of the link."
-        )
-            .assertCountEquals(2)
-        compose.onNodeWithText("Show reasons").performScrollTo().performClick()
+        compose.onNodeWithText("Open the official app to verify the request.").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Link details").performScrollTo().performClick()
         compose.onNodeWithText("Text before an @ sign").assertExists()
+        compose.onNodeWithText("Return to message").performClick()
+        compose.onNodeWithText("Message result").assertIsDisplayed()
+        compose.onNodeWithText("Clear text and result").assertIsDisplayed()
     }
 
-    @Test fun `prefilled text waits for Analyze and Clear is a separate action`() {
+    @Test fun `prefilled text waits for the explicit review action`() {
         var analyses = 0
-        var clears = 0
         compose.setContent {
             SecureXTheme {
                 SmsScannerScreen(
@@ -85,17 +87,15 @@ class SmsScannerScreenTest {
                     { analyses++ },
                     {},
                     {},
-                    { clears++ },
+                    {},
                     {}
                 )
             }
         }
         compose.runOnIdle { assertEquals(0, analyses) }
-        compose.onNodeWithText("Review message").performScrollTo().performClick()
-        compose.onNodeWithText("Clear text and result").performScrollTo().performClick()
+        compose.onNodeWithText("Review message").performClick()
         compose.runOnIdle {
             assertEquals(1, analyses)
-            assertEquals(1, clears)
         }
     }
 }

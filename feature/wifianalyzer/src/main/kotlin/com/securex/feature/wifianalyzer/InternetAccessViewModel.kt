@@ -48,6 +48,8 @@ internal data class InternetAccessState(
 class InternetAccessViewModel @Inject constructor(private val firewall: InternetFirewall) :
     ViewModel() {
     val firewallState = firewall.state
+
+    fun watchBlocked(packageName: String) = firewall.watchBlocked(packageName)
     private val mutableUi = MutableStateFlow(InternetAccessState())
     internal val ui = mutableUi.asStateFlow()
 
@@ -160,6 +162,31 @@ class InternetAccessViewModel @Inject constructor(private val firewall: Internet
                 mutableUi.value = ui.value.copy(saveFailed = true)
             } finally {
                 mutableUi.value = ui.value.copy(saving = false)
+            }
+        }
+    }
+
+    internal fun blockApp(packageName: String, onActivationNeeded: () -> Unit) {
+        val ui = mutableUi.value
+        val saved = firewallState.value
+        if (!ui.loaded || ui.loading || ui.saving || ui.failed || ui.apps.none { it.packageName == packageName }) return
+        if (saved.status !in setOf(FirewallStatus.ACTIVE, FirewallStatus.OFF, FirewallStatus.FAILED)) return
+        val active = saved.status == FirewallStatus.ACTIVE
+        val mode = if (!active && saved.selectedPackages.isEmpty()) FirewallMode.BLOCK_SELECTED else saved.mode
+        val packages = if (mode == FirewallMode.BLOCK_SELECTED) saved.selectedPackages + packageName
+            else saved.selectedPackages - packageName
+        mutableUi.value = ui.copy(saving = true, saveFailed = false, consentFailed = false)
+        viewModelScope.launch {
+            try {
+                firewall.saveRules(packages, mode)
+                mutableUi.value = mutableUi.value.copy(selection = packages, mode = mode)
+                if (!active) onActivationNeeded()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                mutableUi.value = mutableUi.value.copy(saveFailed = true)
+            } finally {
+                mutableUi.value = mutableUi.value.copy(saving = false)
             }
         }
     }
