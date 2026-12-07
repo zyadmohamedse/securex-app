@@ -27,8 +27,8 @@ import com.securex.feature.onboarding.navigation.OnboardingGraph
 import com.securex.feature.onboarding.navigation.onboardingSection
 import com.securex.feature.permissioninspector.navigateToPermissionInspector
 import com.securex.feature.permissioninspector.permissionInspectorScreen
-import com.securex.feature.securityscore.HealthTimelineDestination
 import com.securex.feature.securityscore.DeviceAssessmentDestination
+import com.securex.feature.securityscore.HealthTimelineDestination
 import com.securex.feature.securityscore.actionCenterScreen
 import com.securex.feature.securityscore.deviceAssessmentScreen
 import com.securex.feature.securityscore.healthTimelineScreen
@@ -70,7 +70,9 @@ fun SecureXNavHost(
     val back: () -> Unit = { navController.popBackStack() }
     val context = LocalContext.current
     val openAppLock: () -> Unit = {
-        context.startActivity(android.content.Intent(context, com.securex.applock.AppLockActivity::class.java))
+        context.startActivity(
+            android.content.Intent(context, com.securex.applock.AppLockActivity::class.java)
+        )
     }
     val openUrl: () -> Unit = {
         navController.navigateToTopLevel(TopLevelDestination.CONTENT)
@@ -96,7 +98,12 @@ fun SecureXNavHost(
             navController = navController,
             // Finishing onboarding removes it from history, so Back never returns to it.
             onFinished = { finishIntroduction(navController) },
-            onFirewallSetup = { navController.navigate(FirstRunNetworkDestination) { launchSingleTop = true } },
+            onFirewallSetup = {
+                navController.navigate(FirstRunNetworkDestination) {
+                    launchSingleTop =
+                        true
+                }
+            },
             onAppLockSetup = openAppLock
         ) {
             wifiAnalyzerScreen(
@@ -126,7 +133,9 @@ fun SecureXNavHost(
                 com.securex.feature.securityscore.DeviceRefreshControl(
                     onDetails = navController::navigateToDeviceProtection,
                     onAssessment = {
-                        navController.navigate(DeviceAssessmentDestination) { launchSingleTop = true }
+                        navController.navigate(DeviceAssessmentDestination) {
+                            launchSingleTop = true
+                        }
                     }
                 )
             },
@@ -134,7 +143,9 @@ fun SecureXNavHost(
             permissionIcons = { com.securex.feature.permissioninspector.DevicePermissionIcons() },
             permissionCaption = { com.securex.feature.securityscore.DevicePermissionCaption() },
             onAdditional = { navController.navigate(DeviceAdditionalDestination) },
-            onFindings = { navController.navigate(com.securex.feature.securityscore.ActionsDestination) },
+            onFindings = {
+                navController.navigate(com.securex.feature.securityscore.ActionsDestination)
+            },
             onGuide = navController::navigateToAwareness,
             lockContent = {
                 com.securex.applock.DeviceAppLockCard(openAppLock)
@@ -154,7 +165,12 @@ fun SecureXNavHost(
                 otherChecks = {
                     ContentOtherTools(
                         onOpenSms = navController::navigateToSmsScanner,
-                        onOpenApk = { navController.navigate(ApkCheckDestination) { launchSingleTop = true } }
+                        onOpenApk = {
+                            navController.navigate(ApkCheckDestination) {
+                                launchSingleTop =
+                                    true
+                            }
+                        }
                     )
                 },
                 onFocusChanged = onContentFocusChanged
@@ -217,8 +233,11 @@ fun SecureXNavHost(
         issueDetailScreen(
             onBack = back,
             onAction = {
-                if (it == HealthAction.DEVELOPER_SETTINGS) openDeveloperOptions(context)
-                else openHealthSettings(context, it)
+                if (it == HealthAction.DEVELOPER_SETTINGS) {
+                    openDeveloperOptions(context)
+                } else {
+                    openHealthSettings(context, it)
+                }
             },
             onApplications = navController::navigateToPermissionInspector
         )

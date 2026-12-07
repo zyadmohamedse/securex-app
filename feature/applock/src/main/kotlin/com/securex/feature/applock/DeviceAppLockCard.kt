@@ -26,7 +26,8 @@ import javax.inject.Inject
 import kotlinx.coroutines.launch
 
 @HiltViewModel
-internal class DeviceAppLockViewModel @Inject constructor(repository: AppLockRepository) : ViewModel() {
+internal class DeviceAppLockViewModel @Inject constructor(repository: AppLockRepository) :
+    ViewModel() {
     val configuration = repository.configuration
 
     init {
@@ -48,14 +49,22 @@ fun DeviceAppLockCard(
     SecureXCard(contentPadding = 12.dp) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             androidx.compose.foundation.layout.Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.device_lock_title), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.device_lock_title),
+                    style = MaterialTheme.typography.titleMedium
+                )
                 Text(
                     when {
                         configuration.loading -> stringResource(R.string.device_lock_loading)
+
                         configuration.readFailed -> stringResource(R.string.device_lock_read_failed)
+
                         !configuration.configured -> stringResource(R.string.device_lock_setup)
+
                         !accessGranted -> stringResource(R.string.device_lock_access_off)
+
                         !working -> stringResource(R.string.device_lock_disconnected)
+
                         else -> pluralStringResource(
                             R.plurals.device_locked_count,
                             configuration.selectedPackages.size,

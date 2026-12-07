@@ -57,8 +57,14 @@ internal fun LockInputStatus(
     val invalid = errorResource != null && rejected && !state.busy
     val ink = if (invalid) SecureXTheme.colors.coralText else SecureXTheme.colors.muted
     val title = when (state.stage) {
-        LockStage.CREATE -> if (pattern) R.string.lock_gallery_draw else R.string.lock_gallery_choose_pin
+        LockStage.CREATE -> if (pattern) {
+            R.string.lock_gallery_draw
+        } else {
+            R.string.lock_gallery_choose_pin
+        }
+
         LockStage.CONFIRM -> R.string.lock_gallery_repeat
+
         else -> if (pattern) R.string.lock_gallery_draw else R.string.lock_gallery_enter_pin
     }
     Column(
@@ -66,7 +72,11 @@ internal fun LockInputStatus(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(5.dp)
     ) {
-        Text(stringResource(title), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
+        Text(
+            stringResource(title),
+            style = MaterialTheme.typography.headlineMedium,
+            textAlign = TextAlign.Center
+        )
         Row(
             Modifier.fillMaxWidth().heightIn(min = 20.dp).semantics(mergeDescendants = true) {
                 liveRegion = LiveRegionMode.Polite

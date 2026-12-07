@@ -64,7 +64,11 @@ internal fun NetworkScanMark(
             val width = 7.dp.toPx()
             val inset = width / 2
             if (!overview) {
-                drawCircle(c.canvas, radius = this.size.minDimension / 2 - inset, style = Stroke(width))
+                drawCircle(
+                    c.canvas,
+                    radius = this.size.minDimension / 2 - inset,
+                    style = Stroke(width)
+                )
             }
             drawArc(
                 color = if (warning) c.amber else c.gold,

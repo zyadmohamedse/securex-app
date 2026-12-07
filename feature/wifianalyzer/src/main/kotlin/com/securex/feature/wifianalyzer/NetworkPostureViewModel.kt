@@ -123,11 +123,12 @@ class NetworkPostureViewModel @Inject constructor(
                             routerResults.none { it.result == RouterServiceResult.NOT_AUTHORIZED },
                     routerActive = null,
                     routerCheckedAtMillis = if (routerResults.any {
-                        it.result != RouterServiceResult.NOT_APPLICABLE &&
-                            it.result != RouterServiceResult.NOT_AUTHORIZED &&
-                            it.result != RouterServiceResult.NOT_REQUESTED &&
-                            it.result != RouterServiceResult.NETWORK_CHANGED
-                    }) {
+                            it.result != RouterServiceResult.NOT_APPLICABLE &&
+                                it.result != RouterServiceResult.NOT_AUTHORIZED &&
+                                it.result != RouterServiceResult.NOT_REQUESTED &&
+                                it.result != RouterServiceResult.NETWORK_CHANGED
+                        }
+                    ) {
                         System.currentTimeMillis()
                     } else {
                         null

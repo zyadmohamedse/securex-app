@@ -26,7 +26,11 @@ import com.securex.core.designsystem.theme.galleryHighlight
 
 /** Decorative reference halo only; it never indicates authentication success. */
 @Composable
-internal fun ConsumerLockHalo(animationsEnabled: Boolean, authenticating: Boolean, pattern: Boolean = false) {
+internal fun ConsumerLockHalo(
+    animationsEnabled: Boolean,
+    authenticating: Boolean,
+    pattern: Boolean = false
+) {
     val scale = if (animationsEnabled) {
         val transition = rememberInfiniteTransition(label = "lock contour")
         val value by transition.animateFloat(

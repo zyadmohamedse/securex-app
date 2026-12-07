@@ -4,8 +4,8 @@ import android.content.ClipboardManager
 import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
@@ -48,7 +48,9 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object SmsScannerDestination
 
-fun NavController.navigateToSmsScanner() = navigate(SmsScannerDestination) { launchSingleTop = true }
+fun NavController.navigateToSmsScanner() = navigate(SmsScannerDestination) {
+    launchSingleTop = true
+}
 
 data class SharedSmsInput(val id: Long, val text: String?)
 
@@ -85,7 +87,11 @@ private fun SmsScannerRoute(
         } else {
             { viewModel.onInputChanged(input) }
         }
-        is SmsScannerUiState.Loading -> { { viewModel.onInputChanged(input) } }
+
+        is SmsScannerUiState.Loading -> {
+            { viewModel.onInputChanged(input) }
+        }
+
         else -> null
     }
     BackHandler(enabled = localBack != null, onBack = localBack ?: onBack)
@@ -109,7 +115,9 @@ private fun SmsScannerRoute(
                 null
             }
             clipboardEmpty = text.isNullOrEmpty()
-            if (!text.isNullOrEmpty()) viewModel.onInputChanged(text.take(SmsTextNormalizer.MAX_LENGTH + 1).toString())
+            if (!text.isNullOrEmpty()) {
+                viewModel.onInputChanged(text.take(SmsTextNormalizer.MAX_LENGTH + 1).toString())
+            }
         },
         onClear = {
             clipboardEmpty = false
@@ -136,8 +144,18 @@ internal fun SmsScannerScreen(
 ) {
     when (state) {
         is SmsScannerUiState.Loading -> SmsProgressPage(state, onBack, animateScan)
+
         is SmsScannerUiState.Success -> SmsResultPage(state, onSelectLink, onClear, onBack)
-        else -> SmsInputPage(input, state as? SmsScannerUiState.Error, clipboardEmpty, onInputChanged, onAnalyze, onPaste, onBack)
+
+        else -> SmsInputPage(
+            input,
+            state as? SmsScannerUiState.Error,
+            clipboardEmpty,
+            onInputChanged,
+            onAnalyze,
+            onPaste,
+            onBack
+        )
     }
 }
 
@@ -156,7 +174,10 @@ private fun SmsInputPage(
         onBack = onBack,
         actions = {
             ContentButton(
-                stringResource(R.string.sms_analyze), SecureXIcons.Search, onAnalyze, enabled = input.isNotBlank()
+                stringResource(R.string.sms_analyze),
+                SecureXIcons.Search,
+                onAnalyze,
+                enabled = input.isNotBlank()
             )
         }
     ) {
@@ -167,8 +188,16 @@ private fun SmsInputPage(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(R.string.content_message_prompt), style = MaterialTheme.typography.titleLarge, color = colors.ink)
-                Text(stringResource(R.string.smsscanner_subtitle), style = MaterialTheme.typography.bodySmall, color = colors.ink)
+                Text(
+                    stringResource(R.string.content_message_prompt),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = colors.ink
+                )
+                Text(
+                    stringResource(R.string.smsscanner_subtitle),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.ink
+                )
             }
             ContentIllustration(ContentArt.MESSAGE, Modifier.size(105.dp, 100.dp))
         }
@@ -181,25 +210,46 @@ private fun SmsInputPage(
             errorMessage = error?.let { stringResource(it.messageRes) }
         )
         if (input.isBlank()) {
-            ContentButton(stringResource(R.string.sms_paste), SecureXIcons.Clipboard, onPaste, ContentButtonStyle.OUTLINE)
+            ContentButton(
+                stringResource(R.string.sms_paste),
+                SecureXIcons.Clipboard,
+                onPaste,
+                ContentButtonStyle.OUTLINE
+            )
         }
-        if (clipboardEmpty) ContentNote(SecureXIcons.Info, stringResource(R.string.sms_clipboard_empty), Tone.CAUTION)
+        if (clipboardEmpty) {
+            ContentNote(
+                SecureXIcons.Info,
+                stringResource(R.string.sms_clipboard_empty),
+                Tone.CAUTION
+            )
+        }
         ContentNote(SecureXIcons.Lock, stringResource(R.string.content_message_scope))
     }
 }
 
 @Composable
-private fun SmsProgressPage(state: SmsScannerUiState.Loading, onBack: () -> Unit, animate: Boolean) {
+private fun SmsProgressPage(
+    state: SmsScannerUiState.Loading,
+    onBack: () -> Unit,
+    animate: Boolean
+) {
     ContentToolPage(title = stringResource(R.string.smsscanner_title), onBack = onBack) {
         ContentCheckProgress(
             art = ContentArt.MESSAGE,
             subject = stringResource(R.string.content_message_subject),
             subjectIcon = SecureXIcons.Message,
             steps = listOf(
-                ContentCheckStep(SecureXIcons.Message, stringResource(R.string.content_message_check_text),
-                    stringResource(R.string.content_message_check_text_body)),
-                ContentCheckStep(SecureXIcons.Link, stringResource(R.string.content_message_check_links),
-                    stringResource(R.string.content_message_check_links_body))
+                ContentCheckStep(
+                    SecureXIcons.Message,
+                    stringResource(R.string.content_message_check_text),
+                    stringResource(R.string.content_message_check_text_body)
+                ),
+                ContentCheckStep(
+                    SecureXIcons.Link,
+                    stringResource(R.string.content_message_check_links),
+                    stringResource(R.string.content_message_check_links_body)
+                )
             ),
             activeIndex = state.stage.ordinal,
             animate = animate
@@ -209,8 +259,12 @@ private fun SmsProgressPage(state: SmsScannerUiState.Loading, onBack: () -> Unit
 }
 
 private val SmsScannerUiState.Error.messageRes: Int
-    get() = if (invalidShare) R.string.sms_share_invalid else when (reason) {
-        InvalidSmsReason.EMPTY -> R.string.sms_empty
-        InvalidSmsReason.TOO_LONG -> R.string.sms_too_long
-        InvalidSmsReason.INVALID_TEXT, null -> R.string.sms_invalid_text
+    get() = if (invalidShare) {
+        R.string.sms_share_invalid
+    } else {
+        when (reason) {
+            InvalidSmsReason.EMPTY -> R.string.sms_empty
+            InvalidSmsReason.TOO_LONG -> R.string.sms_too_long
+            InvalidSmsReason.INVALID_TEXT, null -> R.string.sms_invalid_text
+        }
     }

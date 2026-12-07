@@ -51,9 +51,18 @@ internal fun DrawScope.drawMeasuredTrace(
                     lineTo(first.x, size.height)
                     close()
                 }
-                drawPath(area, Brush.verticalGradient(listOf(fillColor.copy(alpha = 0.23f), fillColor.copy(alpha = 0.035f))))
+                drawPath(
+                    area,
+                    Brush.verticalGradient(
+                        listOf(fillColor.copy(alpha = 0.23f), fillColor.copy(alpha = 0.035f))
+                    )
+                )
             }
-            drawPath(path, color, style = Stroke(strokeWidth.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+            drawPath(
+                path,
+                color,
+                style = Stroke(strokeWidth.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+            )
         }
         start = end
     }

@@ -10,22 +10,22 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
+import com.securex.core.designsystem.component.SecureXGalleryPage
 import com.securex.core.designsystem.component.SecureXListDivider
 import com.securex.core.designsystem.component.SecureXListGroup
-import com.securex.core.designsystem.component.SecureXSectionTitle
-import com.securex.core.designsystem.component.SecureXSecondaryButton
 import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXNote
-import com.securex.core.designsystem.component.SecureXGalleryPage
 import com.securex.core.designsystem.component.SecureXPrimaryButton
+import com.securex.core.designsystem.component.SecureXSecondaryButton
+import com.securex.core.designsystem.component.SecureXSectionTitle
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.model.SpecialAccess
 import com.securex.core.ui.R as UiR
@@ -103,13 +103,19 @@ internal fun PermissionInspectorScreen(
     }
     if (selected != null) {
         SecureXGalleryPage(
-            title = stringResource(R.string.gallery_app_permissions, selected.displayName ?: selected.packageName),
+            title = stringResource(
+                R.string.gallery_app_permissions,
+                selected.displayName ?: selected.packageName
+            ),
             onBack = onBack,
             separateBackRow = true,
             footer = {
                 Column(Modifier.padding(horizontal = 18.dp, vertical = 11.dp)) {
                     SecureXPrimaryButton(
-                        stringResource(R.string.gallery_open_app_settings, selected.displayName ?: stringResource(R.string.consumer_app)),
+                        stringResource(
+                            R.string.gallery_open_app_settings,
+                            selected.displayName ?: stringResource(R.string.consumer_app)
+                        ),
                         { onAppSettings(selected.packageName) },
                         enabled = !state.busy,
                         icon = SecureXIcons.External
@@ -126,13 +132,21 @@ internal fun PermissionInspectorScreen(
                 )
             }
             if (selected.grantedClusters.isNotEmpty()) {
-                SecureXSectionTitle(stringResource(R.string.gallery_review_permission), Modifier.padding(top = 8.dp))
+                SecureXSectionTitle(
+                    stringResource(R.string.gallery_review_permission),
+                    Modifier.padding(top = 8.dp)
+                )
                 SecureXListGroup(framed = false) {
-                    selected.grantedClusters.sortedBy { it.ordinal }.forEachIndexed { index, permission ->
+                    selected.grantedClusters.sortedBy {
+                        it.ordinal
+                    }.forEachIndexed { index, permission ->
                         if (index > 0) SecureXListDivider()
                         SecureXNavRow(
                             permission.galleryIcon,
-                            stringResource(R.string.gallery_permission_use, stringResource(permission.titleRes)),
+                            stringResource(
+                                R.string.gallery_permission_use,
+                                stringResource(permission.titleRes)
+                            ),
                             supporting = permission.shortPurposeRes?.let { stringResource(it) },
                             onClick = { onCluster(permission) },
                             compact = true,
@@ -151,18 +165,25 @@ internal fun PermissionInspectorScreen(
             val detailsState = stringResource(
                 if (expanded) UiR.string.redesign_expanded else UiR.string.redesign_collapsed
             )
-            SecureXSectionTitle(stringResource(R.string.gallery_app_information), Modifier.padding(top = 8.dp))
+            SecureXSectionTitle(
+                stringResource(R.string.gallery_app_information),
+                Modifier.padding(top = 8.dp)
+            )
             SecureXListGroup(framed = false) {
                 SecureXNavRow(
-                    SecureXIcons.Eye, stringResource(R.string.gallery_special_title),
+                    SecureXIcons.Eye,
+                    stringResource(R.string.gallery_special_title),
                     supporting = selected.reportedEnabledSpecialAccess.sortedBy { it.ordinal }
-                        .map { stringResource(it.titleRes) }.joinToString(" · ").takeIf(String::isNotEmpty),
+                        .map {
+                            stringResource(it.titleRes)
+                        }.joinToString(" · ").takeIf(String::isNotEmpty),
                     compact = true,
                     plainIcon = true
                 )
                 SecureXListDivider()
                 SecureXNavRow(
-                    SecureXIcons.Info, stringResource(R.string.gallery_install_source),
+                    SecureXIcons.Info,
+                    stringResource(R.string.gallery_install_source),
                     modifier = Modifier.semantics { stateDescription = detailsState },
                     supporting = stringResource(R.string.gallery_android_source),
                     onClick = { expanded = !expanded },
@@ -175,7 +196,9 @@ internal fun PermissionInspectorScreen(
             if (expanded) {
                 InspectorAppDetails(selected, selected.packageName in state.newlyVisible)
                 SecureXSecondaryButton(
-                    stringResource(R.string.inspector_refresh), onRefresh, enabled = !state.busy
+                    stringResource(R.string.inspector_refresh),
+                    onRefresh,
+                    enabled = !state.busy
                 )
             }
         }
@@ -190,11 +213,15 @@ internal fun PermissionInspectorScreen(
             state, settingsFailed, { groups = false }, onRefresh, onSearch, onAppSettings,
             onSpecialSettings, assessment, onUpdateOverview, onRetryOverview
         )
+
         special -> SpecialAccessGallery(settingsFailed, { special = false }, onSpecialSettings)
+
         else -> PermissionAppOverview(
             state, settingsFailed, onBack, onRefresh, onSearch, onFilter, onSelect,
             onGroups = { groups = true }, onSpecial = { special = true },
-            assessment = assessment, onUpdateOverview = onUpdateOverview, onRetryOverview = onRetryOverview
+            assessment = assessment,
+            onUpdateOverview = onUpdateOverview,
+            onRetryOverview = onRetryOverview
         )
     }
 }

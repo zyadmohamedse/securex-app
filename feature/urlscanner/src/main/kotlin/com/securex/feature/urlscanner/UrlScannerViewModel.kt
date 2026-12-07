@@ -71,7 +71,11 @@ class UrlScannerViewModel @Inject constructor(
         analysisJob = viewModelScope.launch {
             _uiState.value = UrlScannerUiState.Loading()
             val outcome = analyzeUrl(input, online = true, cachedQuota = _quota.value) { progress ->
-                if (generation == requestGeneration) _uiState.value = UrlScannerUiState.Loading(progress)
+                if (generation ==
+                    requestGeneration
+                ) {
+                    _uiState.value = UrlScannerUiState.Loading(progress)
+                }
             }
             currentCoroutineContext().ensureActive()
             if (generation != requestGeneration) return@launch

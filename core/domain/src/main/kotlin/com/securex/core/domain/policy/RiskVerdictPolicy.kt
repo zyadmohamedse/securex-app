@@ -40,7 +40,9 @@ class RiskVerdictPolicy @Inject constructor() {
             )
         val review = rules.any { it.type in reviewIndicators }
         val verdict = when {
-            reputationMatch || (modelAvailable && signal.verdict == Verdict.PHISHING) -> Verdict.PHISHING
+            reputationMatch || (modelAvailable && signal.verdict == Verdict.PHISHING) -> {
+                Verdict.PHISHING
+            }
 
             review || (modelAvailable && signal.verdict == Verdict.SUSPICIOUS) -> Verdict.SUSPICIOUS
 
@@ -60,7 +62,9 @@ class RiskVerdictPolicy @Inject constructor() {
         }
         val evidence = rules + (if (modelAvailable) signal.evidence else emptyList()) +
             if (reputationMatch) {
-                listOf(Evidence(EvidenceType.URL_REPUTATION_MATCH, EvidenceSource.EXTERNAL_REPUTATION))
+                listOf(
+                    Evidence(EvidenceType.URL_REPUTATION_MATCH, EvidenceSource.EXTERNAL_REPUTATION)
+                )
             } else {
                 emptyList()
             }

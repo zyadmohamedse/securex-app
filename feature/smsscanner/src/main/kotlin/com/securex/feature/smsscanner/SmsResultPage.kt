@@ -51,20 +51,41 @@ internal fun SmsResultPage(
         title = stringResource(R.string.sms_result),
         onBack = onBack,
         actions = {
-            ContentButton(stringResource(R.string.sms_clear), SecureXIcons.Trash, onClear, ContentButtonStyle.OUTLINE)
+            ContentButton(
+                stringResource(R.string.sms_clear),
+                SecureXIcons.Trash,
+                onClear,
+                ContentButtonStyle.OUTLINE
+            )
         }
     ) {
         val sender = stringResource(R.string.content_message_sender)
         if (verdict.verdict == Verdict.SUSPICIOUS) {
-            ContentResultHero(SecureXIcons.Message, stringResource(R.string.content_message_review), sender, Tone.CAUTION)
+            ContentResultHero(
+                SecureXIcons.Message,
+                stringResource(R.string.content_message_review),
+                sender,
+                Tone.CAUTION
+            )
         } else {
             ContentVerdictHero(verdict.verdict, description = sender)
         }
         ContentVerdictAdvice(verdict, message = true)
-        if (result.detectorFailed) ContentNote(SecureXIcons.Alert, stringResource(R.string.sms_detector_failed), Tone.CAUTION)
+        if (result.detectorFailed) {
+            ContentNote(
+                SecureXIcons.Alert,
+                stringResource(R.string.sms_detector_failed),
+                Tone.CAUTION
+            )
+        }
         verdict.evidence.firstOrNull()?.let { ContentEvidenceRow(it, Tone.CAUTION) }
         ContentSectionTitle(stringResource(R.string.sms_links))
-        if (result.links.isEmpty()) ContentNote(SecureXIcons.Info, stringResource(R.string.sms_no_links))
+        if (result.links.isEmpty()) {
+            ContentNote(
+                SecureXIcons.Info,
+                stringResource(R.string.sms_no_links)
+            )
+        }
         Column {
             result.links.forEachIndexed { index, link ->
                 if (index != 0) ContentDivider()
@@ -77,7 +98,12 @@ internal fun SmsResultPage(
                     modifier = Modifier.clickable(role = Role.Button) { onSelectLink(index) },
                     technicalTitle = host != null,
                     trailing = {
-                        Icon(painterResource(SecureXIcons.ChevronForward), null, Modifier.size(16.dp), tint = SecureXTheme.colors.muted)
+                        Icon(
+                            painterResource(SecureXIcons.ChevronForward),
+                            null,
+                            Modifier.size(16.dp),
+                            tint = SecureXTheme.colors.muted
+                        )
                     }
                 )
             }
@@ -85,12 +111,18 @@ internal fun SmsResultPage(
         if (result.omittedLinkCount > 0) {
             ContentNote(
                 SecureXIcons.Info,
-                pluralStringResource(R.plurals.sms_links_omitted, result.omittedLinkCount, result.omittedLinkCount),
+                pluralStringResource(
+                    R.plurals.sms_links_omitted,
+                    result.omittedLinkCount,
+                    result.omittedLinkCount
+                ),
                 Tone.CAUTION
             )
         }
         ContentVerdictDetails(
-            verdict, coverage = stringResource(R.string.sms_coverage), topEvidenceShown = verdict.evidence.isNotEmpty()
+            verdict,
+            coverage = stringResource(R.string.sms_coverage),
+            topEvidenceShown = verdict.evidence.isNotEmpty()
         ) {
             ContentDisclosure(stringResource(R.string.redesign_message)) {
                 ContentNote(SecureXIcons.Message, result.message)
@@ -107,7 +139,9 @@ private fun SmsLinkPage(link: SmsLinkCheck, host: String?, onBack: () -> Unit) {
         onBack = onBack,
         actions = {
             ContentButton(
-                stringResource(R.string.content_message_link_return), SecureXIcons.ArrowBack, onBack,
+                stringResource(R.string.content_message_link_return),
+                SecureXIcons.ArrowBack,
+                onBack,
                 ContentButtonStyle.OUTLINE
             )
         }
@@ -116,15 +150,26 @@ private fun SmsLinkPage(link: SmsLinkCheck, host: String?, onBack: () -> Unit) {
             result?.verdict?.verdict ?: Verdict.UNCERTAIN,
             description = stringResource(R.string.content_message_link_subject)
         )
-        ContentSubject(host ?: stringResource(R.string.content_message_no_host), forceLtr = host != null)
+        ContentSubject(
+            host ?: stringResource(R.string.content_message_no_host),
+            forceLtr =
+                host != null
+        )
         if (result == null) {
             ContentNote(SecureXIcons.Alert, stringResource(link.errorRes), Tone.CAUTION)
         } else {
             if (result.verdict.verdict == Verdict.UNCERTAIN) {
-                ContentNote(SecureXIcons.Info, stringResource(com.securex.core.ui.R.string.ui_verdict_uncertain_body))
+                ContentNote(
+                    SecureXIcons.Info,
+                    stringResource(com.securex.core.ui.R.string.ui_verdict_uncertain_body)
+                )
             }
             ContentVerdictAdvice(result.verdict, message = true)
-            ContentVerdictDetails(result.verdict, stringResource(R.string.content_message_link_details), result)
+            ContentVerdictDetails(
+                result.verdict,
+                stringResource(R.string.content_message_link_details),
+                result
+            )
         }
     }
 }
@@ -133,4 +178,10 @@ private fun SmsScannerUiState.Success.hostAt(index: Int): String? =
     result.links[index].result?.host?.takeIf(String::isNotEmpty) ?: hosts.getOrNull(index)
 
 private val SmsLinkCheck.errorRes: Int
-    get() = if (status == SmsLinkStatus.INVALID) R.string.sms_link_invalid else R.string.sms_link_failed
+    get() = if (status ==
+        SmsLinkStatus.INVALID
+    ) {
+        R.string.sms_link_invalid
+    } else {
+        R.string.sms_link_failed
+    }

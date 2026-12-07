@@ -22,13 +22,15 @@ private fun shape(data: String) = PathParser().parsePathString(data).toPath()
 private fun outline(width: Float) = Stroke(width, cap = StrokeCap.Round, join = StrokeJoin.Round)
 
 // Board 02's welcomeMap uses a 320×230 viewport.
-private val connections = shape("M36 125h31q10 0 10-10V81q0-10 11-10h51m46 85h38q10 0 10-10v-23q0-10 10-10h33")
+private val connections =
+    shape("M36 125h31q10 0 10-10V81q0-10 11-10h51m46 85h38q10 0 10-10v-23q0-10 10-10h33")
 private val shield = shape("m155 59 23 8v17q0 17-23 32-23-15-23-32V67z")
 private val handsetDetails = shape("M146 36h19m-15 134h13")
 private val handsetLines = shape("M131 135h48m-48 9h31")
 private val linkBubble = shape("M247 93q0-7 8-7h39q7 0 7 7v32q0 8-8 8h-23l-14 12v-12h-1q-8 0-8-8z")
 private val wifiMark = shape("M33 119q15-13 30 0m-25 6q10-8 20 0m-15 6q5-4 10 0")
-private val linkMark = shape("M265 113l-2 2a5 5 0 0 0 7 7l5-5a5 5 0 0 0 0-7m-3 4a5 5 0 0 1 0-7l5-5a5 5 0 0 1 7 7l-2 2")
+private val linkMark =
+    shape("M265 113l-2 2a5 5 0 0 0 7 7l5-5a5 5 0 0 0 0-7m-3 4a5 5 0 0 1 0-7l5-5a5 5 0 0 1 7 7l-2 2")
 
 @Composable
 internal fun WelcomeArtwork() {

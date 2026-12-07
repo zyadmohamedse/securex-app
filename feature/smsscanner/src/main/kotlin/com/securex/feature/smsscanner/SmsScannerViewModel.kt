@@ -57,7 +57,11 @@ class SmsScannerViewModel @Inject constructor(private val analyzeSms: AnalyzeSms
         job = viewModelScope.launch {
             _uiState.value = SmsScannerUiState.Loading()
             val outcome = analyzeSms(message) { stage ->
-                if (generation == requestGeneration) _uiState.value = SmsScannerUiState.Loading(stage)
+                if (generation ==
+                    requestGeneration
+                ) {
+                    _uiState.value = SmsScannerUiState.Loading(stage)
+                }
             }
             currentCoroutineContext().ensureActive()
             if (generation != requestGeneration) return@launch
@@ -69,6 +73,7 @@ class SmsScannerViewModel @Inject constructor(private val analyzeSms: AnalyzeSms
                             ?: (urlParser.parse(link.url) as? UrlParseOutcome.Valid)?.url?.asciiHost
                     }
                 )
+
                 is SmsAnalysisOutcome.InvalidInput -> SmsScannerUiState.Error(outcome.reason)
             }
         }

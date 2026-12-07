@@ -28,8 +28,8 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,6 +50,7 @@ import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.contentHighlight
+import com.securex.core.ui.R as UiR
 import com.securex.core.ui.content.ContentArt
 import com.securex.core.ui.content.ContentButton
 import com.securex.core.ui.content.ContentButtonStyle
@@ -57,7 +58,6 @@ import com.securex.core.ui.content.ContentIllustration
 import com.securex.core.ui.content.ContentNote
 import com.securex.core.ui.content.ContentResultHero
 import com.securex.core.ui.content.ContentToolPage
-import com.securex.core.ui.R as UiR
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 @Composable
@@ -147,12 +147,19 @@ internal fun QrScannerScreen(
                 ContentButton(stringResource(R.string.qr_retry), SecureXIcons.Retry, onRetry)
             }
             ContentButton(
-                stringResource(R.string.content_qr_manually), SecureXIcons.Link, onManual, ContentButtonStyle.OUTLINE
+                stringResource(R.string.content_qr_manually),
+                SecureXIcons.Link,
+                onManual,
+                ContentButtonStyle.OUTLINE
             )
         }
     ) {
         if (settingsFailed) {
-            ContentNote(SecureXIcons.Alert, stringResource(UiR.string.health_settings_failed), Tone.CAUTION)
+            ContentNote(
+                SecureXIcons.Alert,
+                stringResource(UiR.string.health_settings_failed),
+                Tone.CAUTION
+            )
         }
         if (!granted) {
             Box(
@@ -163,18 +170,26 @@ internal fun QrScannerScreen(
                 ContentIllustration(ContentArt.QR, Modifier.size(190.dp, 165.dp))
             }
             ContentResultHero(
-                SecureXIcons.Camera, stringResource(R.string.content_qr_permission_title),
-                stringResource(R.string.content_qr_permission_body), Tone.NEUTRAL, cameraRationale = true
+                SecureXIcons.Camera,
+                stringResource(R.string.content_qr_permission_title),
+                stringResource(R.string.content_qr_permission_body),
+                Tone.NEUTRAL,
+                cameraRationale = true
             )
             if (permissionRequested || settingsFailed) {
                 ContentButton(
-                    stringResource(R.string.qr_settings), SecureXIcons.SettingsGear, onSettings, ContentButtonStyle.TEXT
+                    stringResource(R.string.qr_settings),
+                    SecureXIcons.SettingsGear,
+                    onSettings,
+                    ContentButtonStyle.TEXT
                 )
             }
         } else if (failed) {
             ContentResultHero(
-                SecureXIcons.Camera, stringResource(R.string.content_qr_error_title),
-                stringResource(R.string.qr_error), Tone.CAUTION
+                SecureXIcons.Camera,
+                stringResource(R.string.content_qr_error_title),
+                stringResource(R.string.qr_error),
+                Tone.CAUTION
             )
         } else {
             CameraFrame(preview)
@@ -200,8 +215,20 @@ private fun CameraFrame(preview: @Composable () -> Unit) {
                     val endX = start - Offset(horizontal * edge, 0f)
                     val endY = start - Offset(0f, vertical * edge)
                     val shadow = Offset(0f, 1.5.dp.toPx())
-                    drawLine(colors.onGold.copy(alpha = .4f), start + shadow, endX + shadow, 6.dp.toPx(), StrokeCap.Round)
-                    drawLine(colors.onGold.copy(alpha = .4f), start + shadow, endY + shadow, 6.dp.toPx(), StrokeCap.Round)
+                    drawLine(
+                        colors.onGold.copy(alpha = .4f),
+                        start + shadow,
+                        endX + shadow,
+                        6.dp.toPx(),
+                        StrokeCap.Round
+                    )
+                    drawLine(
+                        colors.onGold.copy(alpha = .4f),
+                        start + shadow,
+                        endY + shadow,
+                        6.dp.toPx(),
+                        StrokeCap.Round
+                    )
                     drawLine(colors.gold, start, endX, 5.dp.toPx(), StrokeCap.Round)
                     drawLine(colors.gold, start, endY, 5.dp.toPx(), StrokeCap.Round)
                 }

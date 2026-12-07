@@ -9,8 +9,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -47,23 +47,41 @@ data object AnalyzeDestination
 fun ContentOtherTools(onOpenSms: () -> Unit, onOpenApk: () -> Unit) {
     ContentSectionTitle(stringResource(R.string.content_other_tools), Modifier.padding(top = 6.dp))
     SecureXListGroup {
-        ContentToolEntry(SecureXIcons.Message, stringResource(R.string.analyze_sms_title), onClick = onOpenSms)
+        ContentToolEntry(
+            SecureXIcons.Message,
+            stringResource(R.string.analyze_sms_title),
+            onClick = onOpenSms
+        )
         ContentDivider()
         ContentToolEntry(
-            SecureXIcons.Box, stringResource(R.string.apk_check_title),
-            stringResource(R.string.content_apk_before_install), onOpenApk
+            SecureXIcons.Box,
+            stringResource(R.string.apk_check_title),
+            stringResource(R.string.content_apk_before_install),
+            onOpenApk
         )
     }
 }
 
 @Composable
-private fun ContentToolEntry(icon: Int, label: String, supporting: String? = null, onClick: () -> Unit) {
+private fun ContentToolEntry(
+    icon: Int,
+    label: String,
+    supporting: String? = null,
+    onClick: () -> Unit
+) {
     ContentRow(
-        icon, label, supporting,
+        icon,
+        label,
+        supporting,
         modifier = Modifier.clickable(role = Role.Button, onClick = onClick),
         iconTile = true,
         trailing = {
-            Icon(painterResource(SecureXIcons.ChevronForward), null, Modifier.size(16.dp), tint = SecureXTheme.colors.muted)
+            Icon(
+                painterResource(SecureXIcons.ChevronForward),
+                null,
+                Modifier.size(16.dp),
+                tint = SecureXTheme.colors.muted
+            )
         }
     )
 }

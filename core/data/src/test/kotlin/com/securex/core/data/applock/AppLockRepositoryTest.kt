@@ -98,7 +98,11 @@ class AppLockRepositoryTest {
         assertTrue(rejected.all { it == '\u0000' })
         assertEquals(LockAuthentication.ACCEPTED, repository.authenticate("123456".toCharArray()))
         storage.fail = true
-        assertTrue(runCatching { repository.changeMethod(LockMethod.PATTERN, "1258".toCharArray()) }.isFailure)
+        assertTrue(
+            runCatching {
+                repository.changeMethod(LockMethod.PATTERN, "1258".toCharArray())
+            }.isFailure
+        )
         assertEquals(LockMethod.PIN, repository.configuration.value.method)
         storage.fail = false
         repository.changeMethod(LockMethod.PATTERN, "1258".toCharArray())

@@ -10,8 +10,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
@@ -77,19 +77,26 @@ object SecureXTheme {
 @Composable
 fun SecureXNetworkTheme(content: @Composable () -> Unit) {
     val base = SecureXTheme.colors
-    val colors = if (base.isDark) base else base.copy(
-        canvas = Color(0xFFFAF9F6),
-        paper = Color(0xFFFFFEFC),
-        ink = Color(0xFF141816),
-        muted = Color(0xFF555856),
-        line = Color(0xFFDEDFDA),
-        amberSoft = Color(0xFFFFEDCE),
-        navActive = Color(0xFFFFE7A0)
-    )
+    val colors = if (base.isDark) {
+        base
+    } else {
+        base.copy(
+            canvas = Color(0xFFFAF9F6),
+            paper = Color(0xFFFFFEFC),
+            ink = Color(0xFF141816),
+            muted = Color(0xFF555856),
+            line = Color(0xFFDEDFDA),
+            amberSoft = Color(0xFFFFEDCE),
+            navActive = Color(0xFFFFE7A0)
+        )
+    }
     val typography = consumerTypography(LocalConfiguration.current.locales[0].language == "ar")
     fun TextStyle.strong() = copy(fontWeight = FontWeight.Bold)
     fun TextStyle.heading() = copy(fontWeight = FontWeight.ExtraBold)
-    CompositionLocalProvider(LocalSecureXColors provides colors, LocalContentColor provides colors.ink) {
+    CompositionLocalProvider(
+        LocalSecureXColors provides colors,
+        LocalContentColor provides colors.ink
+    ) {
         MaterialTheme(
             colorScheme = colors.toMaterial(),
             typography = typography.copy(

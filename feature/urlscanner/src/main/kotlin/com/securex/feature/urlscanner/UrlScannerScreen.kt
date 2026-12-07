@@ -13,8 +13,8 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Text
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,6 +30,7 @@ import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.contentSubtle
 import com.securex.core.model.UrlLookupQuota
+import com.securex.core.ui.R as UiR
 import com.securex.core.ui.content.ContentArt
 import com.securex.core.ui.content.ContentButton
 import com.securex.core.ui.content.ContentButtonStyle
@@ -38,7 +39,6 @@ import com.securex.core.ui.content.ContentIllustration
 import com.securex.core.ui.content.ContentNote
 import com.securex.core.ui.content.ContentSubject
 import com.securex.core.ui.content.ContentToolPage
-import com.securex.core.ui.R as UiR
 
 /** Complete URLs live only in transient draft state. */
 @Composable
@@ -58,12 +58,31 @@ internal fun UrlScannerScreen(
     animateScan: Boolean = true
 ) {
     when (uiState) {
-        is UrlScannerUiState.Loading -> LinkProgressPage(uiState, onlineConfigured, onBack, animateScan)
-        is UrlScannerUiState.Success -> LinkResultPage(uiState, quota, onAnalyze, { onInputChanged("") }, onBack)
-        is UrlScannerUiState.Decoded -> DecodedQrPage(
-            uiState, input, onlineConfigured, quota, onAnalyze, onScanQr, onBack
+        is UrlScannerUiState.Loading -> LinkProgressPage(
+            uiState,
+            onlineConfigured,
+            onBack,
+            animateScan
         )
-        UrlScannerUiState.Error(UrlScannerError.NON_URL_QR) -> UnsupportedQrPage(onScanQr, { onInputChanged("") }, onBack)
+
+        is UrlScannerUiState.Success -> LinkResultPage(uiState, quota, onAnalyze, {
+            onInputChanged("")
+        }, onBack)
+
+        is UrlScannerUiState.Decoded -> DecodedQrPage(
+            uiState,
+            input,
+            onlineConfigured,
+            quota,
+            onAnalyze,
+            onScanQr,
+            onBack
+        )
+
+        UrlScannerUiState.Error(UrlScannerError.NON_URL_QR) -> UnsupportedQrPage(onScanQr, {
+            onInputChanged("")
+        }, onBack)
+
         else -> LinkInputPage(
             input = input,
             host = inputHost,
@@ -99,7 +118,10 @@ private fun LinkInputPage(
     val root = otherChecks != null
     val submit: @Composable () -> Unit = {
         ContentButton(
-            stringResource(R.string.urlscanner_analyze), SecureXIcons.Search, onAnalyze, enabled = input.isNotBlank()
+            stringResource(R.string.urlscanner_analyze),
+            SecureXIcons.Search,
+            onAnalyze,
+            enabled = input.isNotBlank()
         )
     }
     val field: @Composable () -> Unit = {
@@ -111,13 +133,19 @@ private fun LinkInputPage(
             errorMessage = error?.let { stringResource(it.messageRes) },
             url = true,
             inset = root,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Uri,
+                imeAction = ImeAction.Go
+            ),
             keyboardActions = KeyboardActions(onGo = { if (input.isNotBlank()) onAnalyze() })
         )
     }
     val paste: @Composable () -> Unit = {
         ContentButton(
-            stringResource(R.string.urlscanner_clipboard), SecureXIcons.Clipboard, onPaste, ContentButtonStyle.OUTLINE
+            stringResource(R.string.urlscanner_clipboard),
+            SecureXIcons.Clipboard,
+            onPaste,
+            ContentButtonStyle.OUTLINE
         )
     }
     ContentToolPage(
@@ -129,7 +157,10 @@ private fun LinkInputPage(
         if (root) {
             ContentModeSwitch(onScanQr)
             SecureXCard(contentPadding = 13.dp) {
-                Row(horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(9.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     ContentIllustration(ContentArt.LINK, Modifier.size(66.dp, 61.dp))
                     Text(
                         stringResource(R.string.content_link_prompt),
@@ -145,7 +176,12 @@ private fun LinkInputPage(
             if (input.isBlank()) paste()
             if (host != null) ContentSubject(host, stringResource(UiR.string.ui_destination_host))
         }
-        if (clipboardEmpty) ContentNote(SecureXIcons.Info, stringResource(R.string.urlscanner_clipboard_empty))
+        if (clipboardEmpty) {
+            ContentNote(
+                SecureXIcons.Info,
+                stringResource(R.string.urlscanner_clipboard_empty)
+            )
+        }
         LinkPrivacyNote(onlineConfigured, filled = root)
         if (quota != null) OnlineQuotaCaption(quota)
         if (root) submit()
@@ -158,7 +194,11 @@ private fun ContentModeSwitch(onScanQr: () -> Unit) {
     val colors = SecureXTheme.colors
     val shape = RoundedCornerShape(12.dp)
     Row(Modifier.fillMaxWidth().background(colors.contentSubtle, shape).selectableGroup()) {
-        val labels = listOf(stringResource(R.string.urlscanner_input_label), stringResource(R.string.content_segment_qr))
+        val labels =
+            listOf(
+                stringResource(R.string.urlscanner_input_label),
+                stringResource(R.string.content_segment_qr)
+            )
         labels.forEachIndexed { index, label ->
             val selected = index == 0
             Box(
@@ -169,12 +209,17 @@ private fun ContentModeSwitch(onScanQr: () -> Unit) {
             ) {
                 Box(
                     Modifier.fillMaxWidth().heightIn(min = 40.dp)
-                        .background(if (selected) colors.gold else colors.contentSubtle, RoundedCornerShape(9.dp))
+                        .background(
+                            if (selected) colors.gold else colors.contentSubtle,
+                            RoundedCornerShape(9.dp)
+                        )
                         .padding(vertical = 6.dp, horizontal = 4.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center,
+                        label,
+                        style = MaterialTheme.typography.labelMedium,
+                        textAlign = TextAlign.Center,
                         color = if (selected) colors.onGold else colors.muted
                     )
                 }
@@ -188,7 +233,11 @@ internal fun LinkPrivacyNote(onlineConfigured: Boolean, filled: Boolean = false)
     ContentNote(
         if (onlineConfigured) SecureXIcons.Globe else SecureXIcons.Lock,
         stringResource(
-            if (onlineConfigured) R.string.urlscanner_combined_disclosure else R.string.urlscanner_privacy_body
+            if (onlineConfigured) {
+                R.string.urlscanner_combined_disclosure
+            } else {
+                R.string.urlscanner_privacy_body
+            }
         ),
         filled = filled
     )

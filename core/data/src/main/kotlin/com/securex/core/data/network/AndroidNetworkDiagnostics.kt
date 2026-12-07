@@ -15,9 +15,8 @@ import javax.inject.Inject
 import javax.net.ssl.HttpsURLConnection
 import kotlinx.coroutines.coroutineScope
 
-class AndroidNetworkDiagnostics @Inject constructor(
-    @ApplicationContext context: Context
-) : NetworkDiagnostics {
+class AndroidNetworkDiagnostics @Inject constructor(@ApplicationContext context: Context) :
+    NetworkDiagnostics {
     private val manager = context.getSystemService(ConnectivityManager::class.java)
     private val origin = context.getString(R.string.network_diagnostics_origin).let { text ->
         if (text.isBlank()) null else URI(text).takeIf { it.host != null }
@@ -29,7 +28,11 @@ class AndroidNetworkDiagnostics @Inject constructor(
         val latency = result.responseTimeSamplesMillis.takeIf { it.isNotEmpty() }?.let { samples ->
             (samples[(samples.size - 1) / 2] + samples[samples.size / 2]) / 2
         }
-        if (result.downloadMbps == null && result.uploadMbps == null && latency == null) return@measure null
+        if (result.downloadMbps == null && result.uploadMbps == null &&
+            latency == null
+        ) {
+            return@measure null
+        }
         EndpointSpeed(result.downloadMbps, result.uploadMbps, latency, result.downloadSamples)
     }
 
@@ -39,17 +42,18 @@ class AndroidNetworkDiagnostics @Inject constructor(
         }
     }
 
-    private suspend fun <T> measure(run: suspend (NetworkDiagnosticsClient) -> T?): T? = coroutineScope {
-        val endpoint = origin ?: return@coroutineScope null
-        val connectivity = manager ?: return@coroutineScope null
-        val network = connectivity.activeNetwork ?: return@coroutineScope null
-        if (!isEligible(connectivity, network)) return@coroutineScope null
-        val client = NetworkDiagnosticsClient(endpoint, this) { url ->
-            if (!isEligible(connectivity, network)) throw IOException()
-            (network.openConnection(url) as? HttpsURLConnection) ?: throw IOException()
+    private suspend fun <T> measure(run: suspend (NetworkDiagnosticsClient) -> T?): T? =
+        coroutineScope {
+            val endpoint = origin ?: return@coroutineScope null
+            val connectivity = manager ?: return@coroutineScope null
+            val network = connectivity.activeNetwork ?: return@coroutineScope null
+            if (!isEligible(connectivity, network)) return@coroutineScope null
+            val client = NetworkDiagnosticsClient(endpoint, this) { url ->
+                if (!isEligible(connectivity, network)) throw IOException()
+                (network.openConnection(url) as? HttpsURLConnection) ?: throw IOException()
+            }
+            run(client)?.takeIf { isEligible(connectivity, network) }
         }
-        run(client)?.takeIf { isEligible(connectivity, network) }
-    }
 
     private fun isEligible(connectivity: ConnectivityManager, network: Network): Boolean =
         connectivity.activeNetwork == network &&

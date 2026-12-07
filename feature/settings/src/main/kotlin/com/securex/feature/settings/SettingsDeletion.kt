@@ -40,7 +40,11 @@ internal fun DeletionPage(scope: DeletionScope, onConfirm: () -> Unit, onCancel:
     val health = scope == DeletionScope.HEALTH
     val button = if (health) R.string.gallery_health_clear else R.string.gallery_clear_history
     val title = if (health) R.string.gallery_health_clear_title else R.string.gallery_clear_history
-    val question = if (health) R.string.gallery_health_question else R.string.gallery_clear_history_question
+    val question = if (health) {
+        R.string.gallery_health_question
+    } else {
+        R.string.gallery_clear_history_question
+    }
     val controls: @Composable () -> Unit = { DeletionButtons(button, onConfirm, onCancel) }
     val defaultText = LocalDensity.current.fontScale <= 1.3f
     BoxWithConstraints {
@@ -49,8 +53,14 @@ internal fun DeletionPage(scope: DeletionScope, onConfirm: () -> Unit, onCancel:
             title = stringResource(title),
             onBack = onCancel,
             footer = if (fixedFooter) {
-                { Box(Modifier.padding(start = 18.dp, end = 18.dp, top = 5.dp, bottom = 10.dp)) { controls() } }
-            } else null
+                {
+                    Box(Modifier.padding(start = 18.dp, end = 18.dp, top = 5.dp, bottom = 10.dp)) {
+                        controls()
+                    }
+                }
+            } else {
+                null
+            }
         ) {
             DeletionPrompt(stringResource(question))
             if (health) {
@@ -70,7 +80,9 @@ internal fun DeletionPage(scope: DeletionScope, onConfirm: () -> Unit, onCancel:
             }
             SettingsNote(
                 SecureXIcons.Info,
-                stringResource(if (health) R.string.gallery_health_keep_links else R.string.history_clear_body)
+                stringResource(
+                    if (health) R.string.gallery_health_keep_links else R.string.history_clear_body
+                )
             )
             if (!fixedFooter) controls()
         }
@@ -86,10 +98,24 @@ private fun DeletionPrompt(question: String) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(Modifier.size(76.dp), Alignment.Center) {
-            Box(Modifier.matchParentSize().rotate(-8f).background(colors.coralSoft, RoundedCornerShape(24.dp)))
-            Icon(painterResource(SecureXIcons.Trash), null, Modifier.size(37.dp), tint = colors.coralText)
+            Box(
+                Modifier.matchParentSize().rotate(
+                    -8f
+                ).background(colors.coralSoft, RoundedCornerShape(24.dp))
+            )
+            Icon(
+                painterResource(SecureXIcons.Trash),
+                null,
+                Modifier.size(37.dp),
+                tint = colors.coralText
+            )
         }
-        Text(question, style = MaterialTheme.typography.headlineMedium, color = colors.ink, textAlign = TextAlign.Center)
+        Text(
+            question,
+            style = MaterialTheme.typography.headlineMedium,
+            color = colors.ink,
+            textAlign = TextAlign.Center
+        )
         Text(
             stringResource(R.string.gallery_clear_irreversible),
             style = MaterialTheme.typography.bodySmall,
@@ -109,7 +135,10 @@ private fun DeletionButtons(button: Int, onConfirm: () -> Unit, onCancel: () -> 
             shape = SecureXShapes.control,
             colors = ButtonDefaults.buttonColors(colors.brand, colors.onBrand)
         ) {
-            Text(stringResource(R.string.history_cancel), style = MaterialTheme.typography.labelLarge)
+            Text(
+                stringResource(R.string.history_cancel),
+                style = MaterialTheme.typography.labelLarge
+            )
         }
         Button(
             onClick = onConfirm,
@@ -122,7 +151,11 @@ private fun DeletionButtons(button: Int, onConfirm: () -> Unit, onCancel: () -> 
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(painterResource(SecureXIcons.Trash), null, Modifier.size(21.dp))
-                Text(stringResource(button), style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+                Text(
+                    stringResource(button),
+                    style = MaterialTheme.typography.labelLarge,
+                    textAlign = TextAlign.Center
+                )
             }
         }
     }

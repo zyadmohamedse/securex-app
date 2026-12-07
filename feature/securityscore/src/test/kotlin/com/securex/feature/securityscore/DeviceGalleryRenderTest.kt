@@ -35,7 +35,11 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [28], qualifiers = "en-w390dp-h844dp-mdpi", application = android.app.Application::class)
+@Config(
+    sdk = [28],
+    qualifiers = "en-w390dp-h844dp-mdpi",
+    application = android.app.Application::class
+)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class DeviceGalleryRenderTest {
     @get:Rule val compose = createComposeRule()
@@ -51,12 +55,16 @@ class DeviceGalleryRenderTest {
         compose.onNodeWithText("Stage 1 of 3").assertExists()
         compose.runOnIdle {
             state.value = running(
-                HealthCheckId.WIFI_SECURITY, listOf(check(HealthCheckId.SECURE_LOCK, CheckOutcome.PASS))
+                HealthCheckId.WIFI_SECURITY,
+                listOf(check(HealthCheckId.SECURE_LOCK, CheckOutcome.PASS))
             )
         }
         compose.onNodeWithText("Stage 2 of 3").assertExists()
         compose.runOnIdle {
-            state.value = state.value.copy(progress = HealthRefreshProgress(emptySet(), emptyList(), 0, saving = true))
+            state.value =
+                state.value.copy(
+                    progress = HealthRefreshProgress(emptySet(), emptyList(), 0, saving = true)
+                )
         }
         compose.onNodeWithText("Saving the assessment").assertExists()
         compose.onNodeWithText("Phone scan result").assertDoesNotExist()
@@ -72,7 +80,11 @@ class DeviceGalleryRenderTest {
             SecureXTheme {
                 DeviceAssessmentScreen(
                     HealthUiState(snapshot = finding(), loading = false, writeFailed = true),
-                    {}, {}, { retries++ }, {}, {}
+                    {},
+                    {},
+                    { retries++ },
+                    {},
+                    {}
                 )
             }
         }
@@ -87,18 +99,26 @@ class DeviceGalleryRenderTest {
         val scenario = mutableStateOf("entry")
         val dark = mutableStateOf(false)
         val saved = HealthUiState(snapshot = finding(), loading = false)
-        val checks = saved.snapshot?.checks.orEmpty().filter { it.id.domain == SecurityDomain.DEVICE_PROTECTION }
+        val checks = saved.snapshot?.checks.orEmpty().filter {
+            it.id.domain ==
+                SecurityDomain.DEVICE_PROTECTION
+        }
         compose.setContent {
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 SecureXTheme(darkTheme = dark.value) {
                     when (scenario.value) {
                         "entry" -> DeviceAssessmentCard(HealthUiState(loading = false), {}, {})
+
                         "protection" -> DeviceProtectionGallery(saved, {}, {}, {}, {})
+
                         "result" -> DeviceAssessmentScreen(saved, {}, {}, {}, {}, {})
+
                         else -> DeviceAssessmentScreen(
                             when (scenario.value) {
                                 "settings" -> running(HealthCheckId.SECURE_LOCK, emptyList())
+
                                 "connection" -> running(HealthCheckId.WIFI_SECURITY, checks)
+
                                 else -> running(
                                     HealthCheckId.APP_PERMISSION_GRANTS,
                                     saved.snapshot?.checks.orEmpty().filter {
@@ -107,14 +127,20 @@ class DeviceGalleryRenderTest {
                                     }
                                 )
                             },
-                            {}, {}, {}, {}, {},
+                            {},
+                            {},
+                            {},
+                            {},
+                            {},
                             animateScan = false
                         )
                     }
                 }
             }
         }
-        val root = generateSequence(File(requireNotNull(System.getProperty("user.dir")))) { it.parentFile }
+        val root = generateSequence(File(requireNotNull(System.getProperty("user.dir")))) {
+            it.parentFile
+        }
             .first { File(it, "settings.gradle.kts").isFile }
         val output = File(root, "output/device-phase-3/native").apply { mkdirs() }
         for (name in listOf("entry", "settings", "connection", "apps", "result", "protection")) {
@@ -140,33 +166,48 @@ class DeviceGalleryRenderTest {
         val usb = HealthCheckId.USB_DEBUGGING
         val time = 1_795_350_120_000L
         return HealthSnapshot(
-            time, RunSecurityHealthRefresh.POLICY_VERSION,
+            time,
+            RunSecurityHealthRefresh.POLICY_VERSION,
             HealthCheckId.entries.map { id ->
                 when (id) {
                     usb -> check(id, CheckOutcome.WARNING)
+
                     HealthCheckId.ANDROID_VERSION -> check(id, CheckOutcome.NOT_ASSESSED).copy(
-                        observation = HealthObservation.INFORMATION, number = 34
+                        observation = HealthObservation.INFORMATION,
+                        number = 34
                     )
+
                     HealthCheckId.PATCH_AGE -> check(id, CheckOutcome.NOT_ASSESSED).copy(
-                        observation = HealthObservation.INFORMATION, number = 51
+                        observation = HealthObservation.INFORMATION,
+                        number = 51
                     )
+
                     HealthCheckId.PRIVATE_DNS -> check(id, CheckOutcome.NOT_ASSESSED).copy(
-                        observation = HealthObservation.UNKNOWN, availability = CapabilityAvailability.UNAVAILABLE
+                        observation = HealthObservation.UNKNOWN,
+                        availability = CapabilityAvailability.UNAVAILABLE
                     )
+
                     else -> check(id, CheckOutcome.PASS)
                 }
             },
             listOf(
                 SecurityIssue(
-                    id = usb.name, domain = usb.domain, severity = Severity.LOW, evidence = emptyList(),
-                    status = IssueStatus.OPEN, checkId = usb, observedAtMillis = time
+                    id = usb.name,
+                    domain = usb.domain,
+                    severity = Severity.LOW,
+                    evidence = emptyList(),
+                    status = IssueStatus.OPEN,
+                    checkId = usb,
+                    observedAtMillis = time
                 )
             )
         )
     }
 
     private fun check(id: HealthCheckId, outcome: CheckOutcome) = HealthCheck(
-        id = id, availability = CapabilityAvailability.AVAILABLE, outcome = outcome,
+        id = id,
+        availability = CapabilityAvailability.AVAILABLE,
+        outcome = outcome,
         observation = HealthObservation.ENABLED
     )
 

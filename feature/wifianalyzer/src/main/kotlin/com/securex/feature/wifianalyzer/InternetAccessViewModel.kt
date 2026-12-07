@@ -169,12 +169,29 @@ class InternetAccessViewModel @Inject constructor(private val firewall: Internet
     internal fun blockApp(packageName: String, onActivationNeeded: () -> Unit) {
         val ui = mutableUi.value
         val saved = firewallState.value
-        if (!ui.loaded || ui.loading || ui.saving || ui.failed || ui.apps.none { it.packageName == packageName }) return
-        if (saved.status !in setOf(FirewallStatus.ACTIVE, FirewallStatus.OFF, FirewallStatus.FAILED)) return
+        if (!ui.loaded || ui.loading || ui.saving || ui.failed ||
+            ui.apps.none { it.packageName == packageName }
+        ) {
+            return
+        }
+        if (saved.status !in
+            setOf(FirewallStatus.ACTIVE, FirewallStatus.OFF, FirewallStatus.FAILED)
+        ) {
+            return
+        }
         val active = saved.status == FirewallStatus.ACTIVE
-        val mode = if (!active && saved.selectedPackages.isEmpty()) FirewallMode.BLOCK_SELECTED else saved.mode
-        val packages = if (mode == FirewallMode.BLOCK_SELECTED) saved.selectedPackages + packageName
-            else saved.selectedPackages - packageName
+        val mode = if (!active &&
+            saved.selectedPackages.isEmpty()
+        ) {
+            FirewallMode.BLOCK_SELECTED
+        } else {
+            saved.mode
+        }
+        val packages = if (mode == FirewallMode.BLOCK_SELECTED) {
+            saved.selectedPackages + packageName
+        } else {
+            saved.selectedPackages - packageName
+        }
         mutableUi.value = ui.copy(saving = true, saveFailed = false, consentFailed = false)
         viewModelScope.launch {
             try {

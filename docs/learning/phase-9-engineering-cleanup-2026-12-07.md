@@ -16,7 +16,6 @@ The Android modules and risk policy follow the existing roadmap and ADRs.
 
 ## Remaining engineering work
 
-- The repository-wide Kotlin style gate reports 6,919 findings across 149 files. The Kotlin files changed in this maintenance pass have zero findings. The remaining debt spans multiple modules, so review it in dedicated formatting changes that are easy to compare and test.
 - `AppLockActivity` coordinates authentication, target lifecycle, keyboard/input handling and rendering. These responsibilities make rotation and biometric changes difficult to review. Use the existing handset regressions to characterize those paths before extracting any coordinator.
 - `DeviceAssessmentGallery` and `NetworkRoute` each carry several presentation responsibilities. Keep the galleries, route state and settings handoffs independently testable when changing their existing behavior. Prioritize boundaries where two user flows actually share logic.
 - Debug fixture rendering, real handset behavior, Android startup/frame measurements and detection evaluation provide different evidence. Keep each test attached to the flow and build variant it exercises. Compare performance only after declaring a repeatable handset and compilation-state baseline.
@@ -49,5 +48,12 @@ physical QR decoding under different camera conditions is still pending.
 The domain reputation suite passed all six tests, including adapter failure and cancellation.
 The 19 Python regressions and four local network fixture tests passed. The initial host run ran out
 of disk space, so the verification was split after clearing regenerable Gradle output caches.
+
+The [first hosted run with the heap repair](https://github.com/zyadmohamedse/securex-app/actions/runs/47802137582)
+passed API 30 emulator smoke, debug and unsigned release assembly, unit tests and Android lint. It
+stopped at the Kotlin style gate, which reported 6,919 findings across 149 files. The follow-up
+used the pinned ktlint formatter in a separate Git worktree, then wrapped remaining long lines
+and made the existing precedence explicit where boolean operators were mixed. The local check
+passed with the same repository patterns, style rules and empty baseline used by CI.
 
 The [release ledger](../release/phase-9-gates.md) tracks signing, Play delivery, other Android versions and OEMs, and the participant study.

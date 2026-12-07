@@ -66,22 +66,28 @@ internal fun SettingsScreen(
                 enabled = state.canChange,
                 onSelect = { onLanguage(languages[it]) }
             )
-            SettingsSectionTitle(stringResource(R.string.settings_appearance), actions.onOpenAppearance)
+            SettingsSectionTitle(
+                stringResource(R.string.settings_appearance),
+                actions.onOpenAppearance
+            )
             ThemeSegments(state, onTheme)
             SettingsSectionTitle(stringResource(R.string.settings_section_privacy))
             Column {
                 SettingsRow(
-                    SecureXIcons.Clock, stringResource(R.string.history_title),
+                    SecureXIcons.Clock,
+                    stringResource(R.string.history_title),
                     onClick = actions.onOpenHistory
                 )
                 SettingsDivider()
                 SettingsRow(
-                    SecureXIcons.Database, stringResource(R.string.data_title),
+                    SecureXIcons.Database,
+                    stringResource(R.string.data_title),
                     onClick = actions.onOpenDataControls
                 )
                 SettingsDivider()
                 SettingsRow(
-                    SecureXIcons.Clock, stringResource(R.string.settings_fidelity_changes),
+                    SecureXIcons.Clock,
+                    stringResource(R.string.settings_fidelity_changes),
                     onClick = actions.onOpenTimeline
                 )
             }
@@ -105,28 +111,34 @@ private fun SettingsHelp(actions: SettingsActions) {
             modifier = Modifier.semantics { stateDescription = expansion },
             onClick = { expanded = !expanded },
             trailing = {
-                SettingsEndIcon(if (expanded) SecureXIcons.ChevronForward else SecureXIcons.ChevronDown)
+                SettingsEndIcon(
+                    if (expanded) SecureXIcons.ChevronForward else SecureXIcons.ChevronDown
+                )
             }
         )
         if (expanded) {
             SettingsDivider()
             SettingsRow(
-                SecureXIcons.Shield, stringResource(R.string.capabilities_title),
+                SecureXIcons.Shield,
+                stringResource(R.string.capabilities_title),
                 onClick = actions.onOpenCapabilities
             )
             SettingsDivider()
             SettingsRow(
-                SecureXIcons.Info, stringResource(R.string.about_title),
+                SecureXIcons.Info,
+                stringResource(R.string.about_title),
                 onClick = actions.onOpenAbout
             )
             SettingsDivider()
             SettingsRow(
-                SecureXIcons.Lock, stringResource(R.string.privacy_title),
+                SecureXIcons.Lock,
+                stringResource(R.string.privacy_title),
                 onClick = actions.onOpenPrivacy
             )
             SettingsDivider()
             SettingsRow(
-                SecureXIcons.Book, stringResource(R.string.consumer_replay_intro),
+                SecureXIcons.Book,
+                stringResource(R.string.consumer_replay_intro),
                 onClick = actions.onReplayIntroduction
             )
         }
@@ -136,8 +148,11 @@ private fun SettingsHelp(actions: SettingsActions) {
 @Composable
 internal fun ThemeSegments(state: SettingsUiState, onTheme: (ThemeMode) -> Unit) {
     val modes = listOf(ThemeMode.LIGHT, ThemeMode.DARK, ThemeMode.SYSTEM)
-    val selection = if (state.loading || state.error == SettingsError.READ_FAILED) -1
-    else modes.indexOf(state.themeMode)
+    val selection = if (state.loading || state.error == SettingsError.READ_FAILED) {
+        -1
+    } else {
+        modes.indexOf(state.themeMode)
+    }
     SettingsSegments(
         labels = modes.map { stringResource(it.labelRes) },
         selected = selection,
@@ -156,8 +171,10 @@ internal fun AppearanceFailure(state: SettingsUiState, onTheme: (ThemeMode) -> U
     )
     SettingsSwatches()
     SettingsNote(
-        SecureXIcons.Info, stringResource(R.string.gallery_appearance_retry),
-        background = colors.amberSoft, foreground = colors.amberText
+        SecureXIcons.Info,
+        stringResource(R.string.gallery_appearance_retry),
+        background = colors.amberSoft,
+        foreground = colors.amberText
     )
     ThemeSegments(state, onTheme)
 }

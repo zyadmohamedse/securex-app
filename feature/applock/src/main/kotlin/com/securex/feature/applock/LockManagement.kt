@@ -127,7 +127,10 @@ internal fun LockManagement(
             R.string.lock_gallery_method,
             stringResource(if (pin) R.string.lock_pin else R.string.lock_pattern)
         ),
-        expanded, collapsed, SecureXIcons.Lock, flat = true
+        expanded,
+        collapsed,
+        SecureXIcons.Lock,
+        flat = true
     ) {
         SecureXNavRow(
             if (pin) SecureXIcons.Apps else SecureXIcons.Lock,
@@ -213,7 +216,10 @@ internal fun LockManagement(
                     checked = selected,
                     onCheckedChange = null,
                     enabled = !state.busy,
-                    colors = SwitchDefaults.colors(checkedTrackColor = colors.gold, checkedThumbColor = colors.onGold)
+                    colors = SwitchDefaults.colors(
+                        checkedTrackColor = colors.gold,
+                        checkedThumbColor = colors.onGold
+                    )
                 )
             }
             HorizontalDivider(color = colors.line)
@@ -239,8 +245,11 @@ internal fun LockManagement(
         SecureXNavRow(
             SecureXIcons.Shield,
             stringResource(
-                if (state.configuration.recoveryReady) R.string.lock_replace_recovery
-                else R.string.lock_create_recovery
+                if (state.configuration.recoveryReady) {
+                    R.string.lock_replace_recovery
+                } else {
+                    R.string.lock_create_recovery
+                }
             ),
             supporting = stringResource(R.string.lock_recovery_option_caption),
             enabled = !state.busy,

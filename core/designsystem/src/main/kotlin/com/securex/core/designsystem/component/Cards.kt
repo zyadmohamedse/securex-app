@@ -69,7 +69,15 @@ fun SecureXListGroup(
 @Composable
 fun SecureXListDivider() {
     HorizontalDivider(
-        modifier = Modifier.padding(horizontal = if (LocalRowGroupFrame.current == false) 0.dp else SecureXSpacing.md),
+        modifier = Modifier.padding(
+            horizontal = if (LocalRowGroupFrame.current ==
+                false
+            ) {
+                0.dp
+            } else {
+                SecureXSpacing.md
+            }
+        ),
         color = SecureXTheme.colors.line
     )
 }

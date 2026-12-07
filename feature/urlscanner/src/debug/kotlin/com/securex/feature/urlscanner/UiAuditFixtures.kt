@@ -22,7 +22,13 @@ fun RenderUrlscannerAudit(
     qrPreview: @Composable () -> Unit = {},
     otherChecks: (@Composable () -> Unit)? = null
 ) {
-    val host = if (name in setOf("url-no-risk-result", "url-offline")) "help.example" else "account.example"
+    val host = if (name in
+        setOf("url-no-risk-result", "url-offline")
+    ) {
+        "help.example"
+    } else {
+        "account.example"
+    }
     val url = "https://$host/verify"
     val result =
         UrlAnalysisResult(
@@ -36,13 +42,23 @@ fun RenderUrlscannerAudit(
                 severity = Severity.MEDIUM,
                 confidence = Confidence.LOW,
                 evidence = if (name == "url-phishing-result") {
-                    listOf(Evidence(EvidenceType.URL_REPUTATION_MATCH, EvidenceSource.EXTERNAL_REPUTATION))
-                } else emptyList(),
+                    listOf(
+                        Evidence(
+                            EvidenceType.URL_REPUTATION_MATCH,
+                            EvidenceSource.EXTERNAL_REPUTATION
+                        )
+                    )
+                } else {
+                    emptyList()
+                },
                 recommendedActions = when (name) {
                     "url-phishing-result" -> listOf(
-                        RecommendedAction.DO_NOT_OPEN, RecommendedAction.VERIFY_THROUGH_OFFICIAL_CHANNEL
+                        RecommendedAction.DO_NOT_OPEN,
+                        RecommendedAction.VERIFY_THROUGH_OFFICIAL_CHANNEL
                     )
+
                     "url-no-risk-result" -> emptyList()
+
                     else -> listOf(RecommendedAction.VERIFY_THROUGH_OFFICIAL_CHANNEL)
                 },
                 engine = EngineInfo(EngineKind.UNAVAILABLE, "ui-fixture"),
@@ -75,8 +91,15 @@ fun RenderUrlscannerAudit(
                     UrlScannerUiState.Success(result)
                 }
 
-                "url-loading" -> UrlScannerUiState.Loading(UrlAnalysisProgress(UrlAnalysisStage.LOCAL_ANALYSIS, host))
-                "qr-decoded" -> UrlScannerUiState.Decoded("menu.example", "https://menu.example/today")
+                "url-loading" -> UrlScannerUiState.Loading(
+                    UrlAnalysisProgress(UrlAnalysisStage.LOCAL_ANALYSIS, host)
+                )
+
+                "qr-decoded" -> UrlScannerUiState.Decoded(
+                    "menu.example",
+                    "https://menu.example/today"
+                )
+
                 "qr-unsupported" -> UrlScannerUiState.Error(UrlScannerError.NON_URL_QR)
 
                 "url-error" -> UrlScannerUiState.Error(UrlScannerError.ANALYSIS_FAILED)

@@ -71,7 +71,12 @@ val SectionGap = SecureXSpacing.md
 
 /** Secondary actions stay controls rather than being presented as navigation cards. */
 @Composable
-fun SecureXSecondaryButton(text: String, onClick: () -> Unit, enabled: Boolean = true, icon: Int? = null) {
+fun SecureXSecondaryButton(
+    text: String,
+    onClick: () -> Unit,
+    enabled: Boolean = true,
+    icon: Int? = null
+) {
     androidx.compose.material3.Surface(
         onClick = onClick,
         enabled = enabled,

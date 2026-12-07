@@ -12,8 +12,14 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class UrlScannerDestination(val scanQr: Boolean = false)
 
-fun NavController.navigateToUrlScanner() = navigate(UrlScannerDestination()) { launchSingleTop = true }
-fun NavController.navigateToQrScanner() = navigate(UrlScannerDestination(scanQr = true)) { launchSingleTop = true }
+fun NavController.navigateToUrlScanner() = navigate(UrlScannerDestination()) {
+    launchSingleTop =
+        true
+}
+fun NavController.navigateToQrScanner() = navigate(UrlScannerDestination(scanQr = true)) {
+    launchSingleTop =
+        true
+}
 
 /** Registers the screen in the app's navigation graph. Called by the app module. */
 fun NavGraphBuilder.urlScannerScreen(

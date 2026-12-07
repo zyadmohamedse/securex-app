@@ -103,7 +103,9 @@ internal fun SecureXNavigationShell(
         destination?.hasRoute(SmsScannerDestination::class) == true
     val inDeviceTool = destination?.hasRoute(
         com.securex.feature.permissioninspector.PermissionInspectorDestination::class
-    ) == true || destination?.hasRoute(com.securex.feature.analyze.DeviceAdditionalDestination::class) == true
+    ) == true ||
+        destination?.hasRoute(com.securex.feature.analyze.DeviceAdditionalDestination::class) ==
+        true
     LaunchedEffect(primary, inContentTool, inDeviceTool) {
         if (inContentTool) {
             selectedTab = TopLevelDestination.CONTENT
@@ -141,7 +143,8 @@ internal fun SecureXNavigationShell(
     BoxWithConstraints {
         val adaptive = maxWidth < 360.dp || LocalDensity.current.fontScale > 1.3f
         val showNavigation = !networkFocused && !inOnboarding &&
-            (primary != null || inDeviceTool) && !(primary == TopLevelDestination.CONTENT && contentFocused)
+            (primary != null || inDeviceTool) &&
+            !(primary == TopLevelDestination.CONTENT && contentFocused)
         Scaffold(
             containerColor = SecureXTheme.colors.canvas,
             contentWindowInsets = WindowInsets(0),
@@ -162,7 +165,13 @@ internal fun SecureXNavigationShell(
                                 TopLevelDestination.visible.forEach { tab ->
                                     SecureXBottomBarItem(
                                         selected = tab == selectedTab,
-                                        onClick = { if (tab != primary) navController.navigateToTopLevel(tab) },
+                                        onClick = {
+                                            if (tab !=
+                                                primary
+                                            ) {
+                                                navController.navigateToTopLevel(tab)
+                                            }
+                                        },
                                         icon = tab.icon,
                                         label = stringResource(tab.label)
                                     )
@@ -170,12 +179,22 @@ internal fun SecureXNavigationShell(
                             }
                         }
                     }
-                    if (primary == TopLevelDestination.CONTENT) SecureXContentTheme(navigation) else navigation()
+                    if (primary ==
+                        TopLevelDestination.CONTENT
+                    ) {
+                        SecureXContentTheme(navigation)
+                    } else {
+                        navigation()
+                    }
                 }
             }
         ) { padding ->
             Row(Modifier.padding(padding).consumeWindowInsets(padding).imePadding()) {
-                content(Modifier.weight(1f).then(if (showNavigation) Modifier else Modifier.navigationBarsPadding()))
+                content(
+                    Modifier.weight(
+                        1f
+                    ).then(if (showNavigation) Modifier else Modifier.navigationBarsPadding())
+                )
             }
         }
         if (menuOpen && showNavigation) {
@@ -184,7 +203,7 @@ internal fun SecureXNavigationShell(
                 title = { Text(stringResource(R.string.nav_menu)) },
                 text = {
                     Column(Modifier.verticalScroll(rememberScrollState())) {
-                    TopLevelDestination.visible.forEach { tab ->
+                        TopLevelDestination.visible.forEach { tab ->
                             SecureXDestinationRow(
                                 icon = tab.icon,
                                 label = stringResource(tab.label),

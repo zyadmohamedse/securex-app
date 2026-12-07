@@ -1,9 +1,9 @@
 package com.securex.feature.wifianalyzer
 
 import android.net.ConnectivityManager
+import android.net.LinkProperties
 import android.net.Network
 import android.net.NetworkCapabilities
-import android.net.LinkProperties
 import android.net.wifi.WifiInfo
 import android.net.wifi.WifiManager
 import android.os.Build
@@ -23,10 +23,13 @@ internal data class NetworkLinkDetails(
 
 /** Displays public default-link facts in memory while the overview is composed. */
 @Composable
-internal fun rememberNetworkLinkDetails(includeAddresses: Boolean = false): State<NetworkLinkDetails> {
+internal fun rememberNetworkLinkDetails(
+    includeAddresses: Boolean = false
+): State<NetworkLinkDetails> {
     val context = LocalContext.current
     return produceState(NetworkLinkDetails(), context, includeAddresses) {
-        val manager = context.getSystemService(ConnectivityManager::class.java) ?: return@produceState
+        val manager =
+            context.getSystemService(ConnectivityManager::class.java) ?: return@produceState
         val callback = object : ConnectivityManager.NetworkCallback() {
             private var current: Network? = null
 
@@ -35,15 +38,26 @@ internal fun rememberNetworkLinkDetails(includeAddresses: Boolean = false): Stat
                 value = NetworkLinkDetails()
             }
 
-            override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) {
-                if (network == current) value = capabilities.linkDetails().copy(localAddresses = value.localAddresses)
+            override fun onCapabilitiesChanged(
+                network: Network,
+                capabilities: NetworkCapabilities
+            ) {
+                if (network ==
+                    current
+                ) {
+                    value =
+                        capabilities.linkDetails().copy(localAddresses = value.localAddresses)
+                }
             }
 
             override fun onLinkPropertiesChanged(network: Network, properties: LinkProperties) {
                 if (network != current || !includeAddresses) return
                 val addresses = properties.linkAddresses.asSequence()
                     .map { it.address }
-                    .filterNot { it.isAnyLocalAddress || it.isLoopbackAddress || it.isLinkLocalAddress }
+                    .filterNot {
+                        it.isAnyLocalAddress || it.isLoopbackAddress ||
+                            it.isLinkLocalAddress
+                    }
                     .mapNotNull { it.hostAddress?.substringBefore('%') }
                     .distinct().take(6).toList()
                 value = value.copy(localAddresses = addresses)
@@ -90,12 +104,18 @@ private fun NetworkCapabilities.linkDetails(): NetworkLinkDetails {
         encryption = if (Build.VERSION.SDK_INT >= 31) {
             when (wifi.currentSecurityType) {
                 WifiInfo.SECURITY_TYPE_OPEN -> R.string.network_link_open
+
                 WifiInfo.SECURITY_TYPE_OWE -> R.string.network_link_owe
+
                 WifiInfo.SECURITY_TYPE_WEP -> R.string.network_link_wep
+
                 WifiInfo.SECURITY_TYPE_PSK -> R.string.network_link_personal
+
                 WifiInfo.SECURITY_TYPE_EAP -> R.string.network_link_enterprise
+
                 WifiInfo.SECURITY_TYPE_SAE, WifiInfo.SECURITY_TYPE_EAP_WPA3_ENTERPRISE,
                 WifiInfo.SECURITY_TYPE_EAP_WPA3_ENTERPRISE_192_BIT -> R.string.network_link_wpa3
+
                 else -> null
             }
         } else {

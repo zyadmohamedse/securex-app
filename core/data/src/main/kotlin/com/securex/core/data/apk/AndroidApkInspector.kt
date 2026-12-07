@@ -9,8 +9,8 @@ import android.net.Uri
 import android.os.Build
 import android.provider.OpenableColumns
 import androidx.core.content.pm.PackageInfoCompat
-import com.securex.core.domain.apk.ApkInspector
 import com.securex.core.domain.apk.ApkInspectionStage
+import com.securex.core.domain.apk.ApkInspector
 import com.securex.core.domain.apk.ApkMalwareCatalog
 import com.securex.core.domain.apk.checkApkPublisher
 import com.securex.core.model.apk.ApkCapability
@@ -51,56 +51,55 @@ class AndroidApkInspector @Inject constructor(@ApplicationContext private val co
         documentUri: String,
         reference: ApkReference?,
         onProgress: suspend (ApkInspectionStage, String?) -> Unit
-    ): ApkInspection =
-        withContext(Dispatchers.IO) {
-            cacheLock.withLock {
-                val uri = Uri.parse(documentUri)
-                if (uri.scheme !=
-                    ContentResolver.SCHEME_CONTENT
+    ): ApkInspection = withContext(Dispatchers.IO) {
+        cacheLock.withLock {
+            val uri = Uri.parse(documentUri)
+            if (uri.scheme !=
+                ContentResolver.SCHEME_CONTENT
+            ) {
+                return@withLock ApkInspection.Unreadable
+            }
+
+            val scratch = File(context.cacheDir, "selected-apk")
+            val file = File(scratch, TEMP_APK)
+            try {
+                if (file.exists() && !file.delete()) return@withLock ApkInspection.Unreadable
+                if (scratch.exists() &&
+                    !scratch.delete()
                 ) {
                     return@withLock ApkInspection.Unreadable
                 }
-
-                val scratch = File(context.cacheDir, "selected-apk")
-                val file = File(scratch, TEMP_APK)
+                if (!scratch.mkdir()) return@withLock ApkInspection.Unreadable
                 try {
-                    if (file.exists() && !file.delete()) return@withLock ApkInspection.Unreadable
-                    if (scratch.exists() &&
-                        !scratch.delete()
-                    ) {
+                    val name = readDisplayName(uri)
+                    coroutineContext.ensureActive()
+                    onProgress(ApkInspectionStage.READING, name)
+                    val fileSha256 = copyWithinLimit(uri, file)
+                        ?: return@withLock ApkInspection.TooLarge
+                    coroutineContext.ensureActive()
+                    onProgress(ApkInspectionStage.FINGERPRINT, name)
+                    val malware =
+                        malwareCatalog?.check(fileSha256) ?: ApkMalwareCheck.Unavailable
+                    coroutineContext.ensureActive()
+                    onProgress(ApkInspectionStage.DECLARATIONS, name)
+                    val manifest = readArchiveEvidence(file, reference)
+                    if (manifest == null && malware !is ApkMalwareCheck.KnownMatch) {
                         return@withLock ApkInspection.Unreadable
                     }
-                    if (!scratch.mkdir()) return@withLock ApkInspection.Unreadable
-                    try {
-                        val name = readDisplayName(uri)
-                        coroutineContext.ensureActive()
-                        onProgress(ApkInspectionStage.READING, name)
-                        val fileSha256 = copyWithinLimit(uri, file)
-                            ?: return@withLock ApkInspection.TooLarge
-                        coroutineContext.ensureActive()
-                        onProgress(ApkInspectionStage.FINGERPRINT, name)
-                        val malware =
-                            malwareCatalog?.check(fileSha256) ?: ApkMalwareCheck.Unavailable
-                        coroutineContext.ensureActive()
-                        onProgress(ApkInspectionStage.DECLARATIONS, name)
-                        val manifest = readArchiveEvidence(file, reference)
-                        if (manifest == null && malware !is ApkMalwareCheck.KnownMatch) {
-                            return@withLock ApkInspection.Unreadable
-                        }
-                        ApkInspection.Report(malware = malware, manifest = manifest)
-                    } finally {
-                        file.delete()
-                        scratch.delete()
-                    }
-                } catch (cancelled: CancellationException) {
-                    throw cancelled
-                } catch (_: IOException) {
-                    ApkInspection.Unreadable
-                } catch (_: RuntimeException) {
-                    ApkInspection.Unreadable
+                    ApkInspection.Report(malware = malware, manifest = manifest)
+                } finally {
+                    file.delete()
+                    scratch.delete()
                 }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: IOException) {
+                ApkInspection.Unreadable
+            } catch (_: RuntimeException) {
+                ApkInspection.Unreadable
             }
         }
+    }
 
     /** Provider-supplied, transient label. Missing metadata does not prevent reading the APK. */
     private fun readDisplayName(uri: Uri): String? = try {

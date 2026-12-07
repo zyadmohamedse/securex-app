@@ -4,12 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.ui.text.style.TextDecoration
-import com.securex.core.domain.network.TrafficRate
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -20,6 +14,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -33,11 +31,12 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.text.font.FontWeight
 import com.securex.core.designsystem.component.SecureXCard
 import com.securex.core.designsystem.component.SecureXListDivider
 import com.securex.core.designsystem.component.SecureXListGroup
@@ -51,6 +50,7 @@ import com.securex.core.designsystem.theme.secureXDateTime
 import com.securex.core.domain.network.FirewallMode
 import com.securex.core.domain.network.FirewallState
 import com.securex.core.domain.network.FirewallStatus
+import com.securex.core.domain.network.TrafficRate
 import com.securex.core.ui.InstalledAppIcon
 import com.securex.core.ui.health.HealthUiState
 
@@ -96,34 +96,66 @@ internal fun NetworkHubScreen(
         val panel = Modifier.fillMaxWidth().clip(SecureXShapes.card).background(c.paper)
             .border(1.dp, c.line, SecureXShapes.card)
         Column(panel.padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        if (!state.failed && result.tone == Tone.POSITIVE && link.encryption == R.string.network_link_wpa3) {
-                            Box(Modifier.size(23.dp).background(c.greenText, CircleShape), Alignment.Center) {
-                                Icon(painterResource(SecureXIcons.Check), null, Modifier.size(16.dp), tint = c.paper)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        if (!state.failed && result.tone == Tone.POSITIVE &&
+                            link.encryption == R.string.network_link_wpa3
+                        ) {
+                            Box(
+                                Modifier.size(23.dp).background(c.greenText, CircleShape),
+                                Alignment.Center
+                            ) {
+                                Icon(
+                                    painterResource(SecureXIcons.Check),
+                                    null,
+                                    Modifier.size(16.dp),
+                                    tint = c.paper
+                                )
                             }
                         }
-                        Text(stringResource(if (state.failed) R.string.network_scan_failed else result.title),
-                            style = MaterialTheme.typography.titleLarge, color = c.ink)
+                        Text(
+                            stringResource(
+                                if (state.failed) R.string.network_scan_failed else result.title
+                            ),
+                            style = MaterialTheme.typography.titleLarge,
+                            color = c.ink
+                        )
                     }
                     state.snapshot?.checkedAtMillis?.let { time ->
                         TextButton(onClick = onLatest) {
-                            Text(stringResource(com.securex.core.ui.R.string.health_checked_at,
-                                secureXDateTime(time, short = true)),
-                                style = MaterialTheme.typography.bodySmall, color = c.muted)
+                            Text(
+                                stringResource(
+                                    com.securex.core.ui.R.string.health_checked_at,
+                                    secureXDateTime(time, short = true)
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = c.muted
+                            )
                         }
                     }
                 }
                 VerticalDivider(Modifier.size(width = 1.dp, height = 64.dp), color = c.line)
-                Icon(painterResource(R.drawable.network_ic_wifi_bold), null, Modifier.size(79.dp)
-                    .background(c.navActive, SecureXShapes.control).padding(14.dp), tint = c.onGold)
+                Icon(
+                    painterResource(R.drawable.network_ic_wifi_bold),
+                    null,
+                    Modifier.size(79.dp)
+                        .background(c.navActive, SecureXShapes.control).padding(14.dp),
+                    tint = c.onGold
+                )
             }
             val missing = stringResource(R.string.network_link_unavailable)
             val facts = listOf(
                 R.string.network_link_name to (link.name ?: missing),
                 R.string.network_link_band to (link.band ?: missing),
-                R.string.network_link_encryption to (link.encryption?.let { stringResource(it) } ?: missing)
+                R.string.network_link_encryption to
+                    (link.encryption?.let { stringResource(it) } ?: missing)
             )
             if (largeText) {
                 facts.forEach { (label, value) -> NetworkLinkFact(label, value) }
@@ -138,22 +170,42 @@ internal fun NetworkHubScreen(
                 }
             }
         }
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
             Button(
                 onClick = onScan,
                 modifier = Modifier.weight(1.7f).heightIn(min = 54.dp),
                 shape = SecureXShapes.control,
-                colors = ButtonDefaults.buttonColors(containerColor = c.gold, contentColor = c.onGold)
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = c.gold,
+                    contentColor = c.onGold
+                )
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
                     Icon(painterResource(SecureXIcons.Scan), null, Modifier.size(27.dp))
-                    Text(stringResource(R.string.network_scan_start), style = MaterialTheme.typography.labelLarge.copy(fontSize = 17.sp, fontWeight = FontWeight.ExtraBold))
+                    Text(
+                        stringResource(R.string.network_scan_start),
+                        style = MaterialTheme.typography.labelLarge.copy(
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                    )
                 }
             }
             TextButton(onClick = onScanOptions, modifier = Modifier.weight(1f)) {
-                Text(stringResource(R.string.network_hub_options), color = c.ink,
-                    style = MaterialTheme.typography.labelLarge.copy(textDecoration = TextDecoration.Underline))
+                Text(
+                    stringResource(R.string.network_hub_options),
+                    color = c.ink,
+                    style = MaterialTheme.typography.labelLarge.copy(
+                        textDecoration = TextDecoration.Underline
+                    )
+                )
             }
         }
         NetworkActionFindings(state, state.busy || session.busy, onSettings, onIssue)
@@ -180,45 +232,105 @@ internal fun NetworkHubScreen(
                 active,
                 !changing && firewallReady,
                 stringResource(
-                    if (changing) R.string.network_ref_protection_working else R.string.network_hub_blocking
+                    if (changing) {
+                        R.string.network_ref_protection_working
+                    } else {
+                        R.string.network_hub_blocking
+                    }
                 ),
-                stringResource(when {
-                    !active -> R.string.firewall_inactive
-                    firewall.mode == FirewallMode.BLOCK_SELECTED -> R.string.firewall_block_selected
-                    else -> R.string.network_ref_default_deny
-                }),
+                stringResource(
+                    when {
+                        !active -> R.string.firewall_inactive
+
+                        firewall.mode == FirewallMode.BLOCK_SELECTED -> {
+                            R.string.firewall_block_selected
+                        }
+
+                        else -> R.string.network_ref_default_deny
+                    }
+                ),
                 mirrorActiveThumb = true,
                 onChange = { if (it) onEnable() else onStop() }
             )
             SecureXListDivider()
-            Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onApps)
-                .heightIn(min = 52.dp).padding(horizontal = 12.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                val count = stringResource(if (firewall.mode == FirewallMode.BLOCK_SELECTED) R.string.firewall_blocked_count
-                    else R.string.network_ref_allowed_count, firewall.selectedPackages.size.toString())
+            Row(
+                Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onApps)
+                    .heightIn(min = 52.dp).padding(horizontal = 12.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                val count = stringResource(
+                    if (firewall.mode ==
+                        FirewallMode.BLOCK_SELECTED
+                    ) {
+                        R.string.firewall_blocked_count
+                    } else {
+                        R.string.network_ref_allowed_count
+                    },
+                    firewall.selectedPackages.size.toString()
+                )
                 Column(Modifier.weight(1f)) {
-                    if (largeText) Text(stringResource(R.string.network_ref_manage_apps), style = MaterialTheme.typography.titleSmall)
+                    if (largeText) {
+                        Text(
+                            stringResource(R.string.network_ref_manage_apps),
+                            style = MaterialTheme.typography.titleSmall
+                        )
+                    }
                     Text(count, style = MaterialTheme.typography.bodySmall, color = c.ink)
                 }
                 firewall.selectedPackages.take(if (largeText) 1 else 3).forEach { pkg ->
                     InstalledAppIcon(pkg, Modifier.size(23.dp), showFallback = false)
                 }
-                if (!largeText) Text(stringResource(R.string.network_ref_manage_apps),
-                    color = c.muted, style = MaterialTheme.typography.bodySmall, modifier = Modifier.widthIn(max = 99.dp))
-                Icon(painterResource(SecureXIcons.ChevronForward), null, Modifier.size(17.dp), tint = c.ink)
+                if (!largeText) {
+                    Text(
+                        stringResource(R.string.network_ref_manage_apps),
+                        color = c.muted,
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.widthIn(max = 99.dp)
+                    )
+                }
+                Icon(
+                    painterResource(SecureXIcons.ChevronForward),
+                    null,
+                    Modifier.size(17.dp),
+                    tint = c.ink
+                )
             }
         }
         SecureXListGroup {
-            Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onActivity)
-                .heightIn(min = 68.dp).padding(horizontal = 13.dp, vertical = 9.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(painterResource(R.drawable.network_ic_activity), null, Modifier.size(24.dp), tint = c.ink)
+            Row(
+                Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onActivity)
+                    .heightIn(min = 68.dp).padding(horizontal = 13.dp, vertical = 9.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    painterResource(R.drawable.network_ic_activity),
+                    null,
+                    Modifier.size(24.dp),
+                    tint = c.ink
+                )
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(stringResource(R.string.gallery_activity_title), style = MaterialTheme.typography.titleSmall, color = c.ink)
+                    Text(
+                        stringResource(R.string.gallery_activity_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = c.ink
+                    )
                     if (trafficRate != null) {
                         TrafficRateLine(trafficRate)
+                    } else {
+                        Text(
+                            stringResource(
+                                if (trafficRateUnavailable) {
+                                    R.string.traffic_empty_rates
+                                } else {
+                                    R.string.traffic_live_wait
+                                }
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = c.muted
+                        )
                     }
-                    else Text(stringResource(if (trafficRateUnavailable) R.string.traffic_empty_rates else R.string.traffic_live_wait), style = MaterialTheme.typography.bodySmall, color = c.muted)
                 }
                 if (!largeText) {
                     Text(
@@ -227,7 +339,12 @@ internal fun NetworkHubScreen(
                         color = c.muted
                     )
                 }
-                Icon(painterResource(SecureXIcons.ChevronForward), null, Modifier.size(16.dp), tint = c.ink)
+                Icon(
+                    painterResource(SecureXIcons.ChevronForward),
+                    null,
+                    Modifier.size(16.dp),
+                    tint = c.ink
+                )
             }
         }
         if (settingsFailed) {
@@ -237,9 +354,17 @@ internal fun NetworkHubScreen(
             )
         }
         SecureXListGroup {
-            GalleryToolRow(R.drawable.network_ic_laptop, R.string.discovery_title, onClick = onDevices)
+            GalleryToolRow(
+                R.drawable.network_ic_laptop,
+                R.string.discovery_title,
+                onClick = onDevices
+            )
             SecureXListDivider()
-            GalleryToolRow(R.drawable.network_ic_tool, R.string.network_tools_title, onClick = onTools)
+            GalleryToolRow(
+                R.drawable.network_ic_tool,
+                R.string.network_tools_title,
+                onClick = onTools
+            )
         }
     }
 }
@@ -247,16 +372,27 @@ internal fun NetworkHubScreen(
 @Composable
 private fun NetworkLinkFact(label: Int, value: String) {
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(3.dp)) {
-        Text(value, style = MaterialTheme.typography.titleSmall.copy(textDirection = TextDirection.Content),
-            textAlign = TextAlign.Center, color = SecureXTheme.colors.ink)
-        Text(stringResource(label), style = MaterialTheme.typography.bodySmall, color = SecureXTheme.colors.muted)
+        Text(
+            value,
+            style = MaterialTheme.typography.titleSmall.copy(textDirection = TextDirection.Content),
+            textAlign = TextAlign.Center,
+            color = SecureXTheme.colors.ink
+        )
+        Text(
+            stringResource(label),
+            style = MaterialTheme.typography.bodySmall,
+            color = SecureXTheme.colors.muted
+        )
     }
 }
 
 @Composable
 internal fun NetworkAdditionalEntry(onAdditional: () -> Unit) {
     val c = SecureXTheme.colors
-    SecureXCard(Modifier.clickable(role = Role.Button, onClick = onAdditional), containerColor = c.amberSoft) {
+    SecureXCard(
+        Modifier.clickable(role = Role.Button, onClick = onAdditional),
+        containerColor = c.amberSoft
+    ) {
         Row(
             Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,

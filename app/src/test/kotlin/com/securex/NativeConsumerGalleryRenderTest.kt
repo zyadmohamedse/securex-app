@@ -93,8 +93,12 @@ class NativeConsumerGalleryRenderTest {
 
     private fun renderFirstRun(locale: String, direction: LayoutDirection) {
         val resources = RuntimeEnvironment.getApplication().resources
-        val brand = resources.getString(com.securex.core.designsystem.R.string.designsystem_brand_name)
-        val explore = resources.getString(com.securex.feature.onboarding.R.string.intro_explore_setup)
+        val brand = resources.getString(
+            com.securex.core.designsystem.R.string.designsystem_brand_name
+        )
+        val explore = resources.getString(
+            com.securex.feature.onboarding.R.string.intro_explore_setup
+        )
         val finish = resources.getString(com.securex.feature.onboarding.R.string.setup_continue)
         val dark = mutableStateOf(false)
         val finished = mutableStateOf(false)
@@ -102,8 +106,14 @@ class NativeConsumerGalleryRenderTest {
             CompositionLocalProvider(LocalLayoutDirection provides direction) {
                 SecureXTheme(darkTheme = dark.value) {
                     key(dark.value) {
-                        if (finished.value) Gallery("home")
-                        else com.securex.feature.onboarding.RenderOnboardingAudit("setup-flow") { finished.value = true }
+                        if (finished.value) {
+                            Gallery("home")
+                        } else {
+                            com.securex.feature.onboarding.RenderOnboardingAudit("setup-flow") {
+                                finished.value =
+                                    true
+                            }
+                        }
                     }
                 }
             }
@@ -167,8 +177,11 @@ class NativeConsumerGalleryRenderTest {
         val resources = RuntimeEnvironment.getApplication().resources
         val settingsTab = hasText(resources.getString(R.string.nav_settings)) and
             SemanticsMatcher.expectValue(SemanticsProperties.Selected, true)
-        val title = hasText(resources.getString(com.securex.feature.settings.R.string.consumer_settings_title)) and
-            SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading)
+        val title =
+            hasText(
+                resources.getString(com.securex.feature.settings.R.string.consumer_settings_title)
+            ) and
+                SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading)
         val language = resources.getString(com.securex.feature.settings.R.string.settings_language)
         for (theme in listOf(false, true)) {
             compose.runOnIdle { dark.value = theme }
@@ -176,14 +189,22 @@ class NativeConsumerGalleryRenderTest {
             val titleBounds = compose.onNode(title).getUnclippedBoundsInRoot()
             val languageBounds = compose.onNodeWithText(language).getUnclippedBoundsInRoot()
             assertEquals(languageBounds.right, titleBounds.right)
-            assertTrue("Space below the Settings title", languageBounds.top - titleBounds.bottom >= 18.dp)
+            assertTrue(
+                "Space below the Settings title",
+                languageBounds.top - titleBounds.bottom >= 18.dp
+            )
             val back = resources.getString(com.securex.core.designsystem.R.string.designsystem_back)
             compose.onNodeWithContentDescription(back).assertDoesNotExist()
-            compose.onNodeWithText(resources.getString(com.securex.feature.settings.R.string.data_title))
+            compose.onNodeWithText(
+                resources.getString(com.securex.feature.settings.R.string.data_title)
+            )
                 .assertIsDisplayed()
             val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
             try {
-                File(output, "ar-${if (theme) "dark" else "light"}-settings-app-shell.png").outputStream().use {
+                File(
+                    output,
+                    "ar-${if (theme) "dark" else "light"}-settings-app-shell.png"
+                ).outputStream().use {
                     check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
                 }
             } finally {
@@ -230,7 +251,12 @@ class NativeConsumerGalleryRenderTest {
                     }
                     val bitmap = indicator.captureToImage().asAndroidBitmap()
                     try {
-                        assertCenteredIcon(bitmap, palette.onGold.toArgb(), palette.gold.toArgb(), destination.name)
+                        assertCenteredIcon(
+                            bitmap,
+                            palette.onGold.toArgb(),
+                            palette.gold.toArgb(),
+                            destination.name
+                        )
                     } finally {
                         bitmap.recycle()
                     }
@@ -239,7 +265,12 @@ class NativeConsumerGalleryRenderTest {
         }
     }
 
-    private fun assertCenteredIcon(bitmap: Bitmap, iconColor: Int, indicatorColor: Int, destination: String) {
+    private fun assertCenteredIcon(
+        bitmap: Bitmap,
+        iconColor: Int,
+        indicatorColor: Int,
+        destination: String
+    ) {
         assertEquals(64, bitmap.width)
         assertEquals(32, bitmap.height)
         val pixels = IntArray(bitmap.width * bitmap.height)
@@ -257,8 +288,18 @@ class NativeConsumerGalleryRenderTest {
         val right = ink.maxOf { it % bitmap.width }
         val top = ink.minOf { it / bitmap.width }
         val bottom = ink.maxOf { it / bitmap.width }
-        assertEquals("Horizontal center for $destination", bitmap.width / 2f, (left + right + 1) / 2f, 1f)
-        assertEquals("Vertical center for $destination", bitmap.height / 2f, (top + bottom + 1) / 2f, 1f)
+        assertEquals(
+            "Horizontal center for $destination",
+            bitmap.width / 2f,
+            (left + right + 1) / 2f,
+            1f
+        )
+        assertEquals(
+            "Vertical center for $destination",
+            bitmap.height / 2f,
+            (top + bottom + 1) / 2f,
+            1f
+        )
     }
 
     private fun render(locale: String, direction: LayoutDirection) {
@@ -270,9 +311,17 @@ class NativeConsumerGalleryRenderTest {
             Triple("org.example.calendar", SecureXIcons.Calendar, Color.rgb(122, 68, 39)),
             Triple("org.example.camera", SecureXIcons.Camera, Color.rgb(82, 70, 130))
         ).forEach { (name, icon, color) ->
-            val tile = GradientDrawable().apply { setColor(color); cornerRadius = 11f }
-            val symbol = requireNotNull(context.getDrawable(icon)).mutate().apply { setTint(Color.WHITE) }
-            packages.setApplicationIcon(name, LayerDrawable(arrayOf(tile, InsetDrawable(symbol, 20))))
+            val tile = GradientDrawable().apply {
+                setColor(color)
+                cornerRadius = 11f
+            }
+            val symbol = requireNotNull(context.getDrawable(icon)).mutate().apply {
+                setTint(Color.WHITE)
+            }
+            packages.setApplicationIcon(
+                name,
+                LayerDrawable(arrayOf(tile, InsetDrawable(symbol, 20)))
+            )
         }
         val current = mutableStateOf("home")
         val dark = mutableStateOf(false)
@@ -310,7 +359,9 @@ class NativeConsumerGalleryRenderTest {
                 }
                 val resources = context.resources
                 val wordmark = compose.onNodeWithContentDescription(
-                    resources.getString(com.securex.core.designsystem.R.string.designsystem_brand_name)
+                    resources.getString(
+                        com.securex.core.designsystem.R.string.designsystem_brand_name
+                    )
                 )
                 if (fixture in setOf("home", "device", "content", "settings")) {
                     wordmark.assertIsDisplayed()
@@ -319,14 +370,22 @@ class NativeConsumerGalleryRenderTest {
                     wordmark.assertDoesNotExist()
                 }
                 if (fixture == "timeline-sample") {
-                    val caption = resources.getString(com.securex.feature.securityscore.R.string.gallery_timeline_finding_caption)
+                    val caption = resources.getString(
+                        com.securex.feature.securityscore.R.string.gallery_timeline_finding_caption
+                    )
                     val timeCaption = SemanticsMatcher("scan time and finding context") { node ->
                         node.config.getOrNull(SemanticsProperties.Text)
-                            ?.any { caption in it.text && Regex("""\d{2}:\d{2}""").containsMatchIn(it.text) } == true
+                            ?.any {
+                                caption in it.text &&
+                                    Regex("""\d{2}:\d{2}""").containsMatchIn(it.text)
+                            } ==
+                            true
                     }
                     compose.onNode(timeCaption, useUnmergedTree = true).assertIsDisplayed()
                 }
-                saveCapture(File(output, "$locale-${if (theme) "dark" else "light"}-$reference.png"))
+                saveCapture(
+                    File(output, "$locale-${if (theme) "dark" else "light"}-$reference.png")
+                )
             }
         }
     }

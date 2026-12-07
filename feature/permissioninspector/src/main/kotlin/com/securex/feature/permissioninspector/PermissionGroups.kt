@@ -10,9 +10,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Icon
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -105,7 +105,13 @@ internal fun PermissionGroups(
         if (state.report != null) {
             item {
                 val label = stringResource(R.string.inspector_search)
-                SecureXTextField(state.query, onSearch, label, placeholder = label, showLabel = false)
+                SecureXTextField(
+                    state.query,
+                    onSearch,
+                    label,
+                    placeholder = label,
+                    showLabel = false
+                )
             }
         }
         item {
@@ -184,7 +190,8 @@ internal fun PermissionGroups(
                 }
                 Surface(
                     onClick = {
-                        expanded = if (open && !primary) PermissionCluster.CAMERA.name else cluster.name
+                        expanded =
+                            if (open && !primary) PermissionCluster.CAMERA.name else cluster.name
                         expandedApp = null
                         limit = 4
                     },
@@ -286,12 +293,19 @@ internal fun PermissionGroups(
                         expanded = appOpen,
                         onToggle = { expandedApp = if (appOpen) null else app.packageName },
                         stateLabel = stringResource(
-                            if (appOpen) UiR.string.redesign_expanded else UiR.string.redesign_collapsed
+                            if (appOpen) {
+                                UiR.string.redesign_expanded
+                            } else {
+                                UiR.string.redesign_collapsed
+                            }
                         ),
                         leading = { InstalledAppIcon(app.packageName, Modifier.size(32.dp)) },
                         compact = true
                     ) {
-                        Text(stringResource(R.string.inspector_grant_note), color = SecureXTheme.colors.muted)
+                        Text(
+                            stringResource(R.string.inspector_grant_note),
+                            color = SecureXTheme.colors.muted
+                        )
                         SecureXSecondaryButton(
                             stringResource(R.string.inspector_app_action),
                             { onAppSettings(app.packageName) },
@@ -315,12 +329,23 @@ internal fun PermissionGroups(
             val enabled = !state.busy && assessment?.busy != true
             when {
                 state.report == null -> SecureXPrimaryButton(
-                    stringResource(if (state.failed) R.string.inspector_retry else R.string.inspector_refresh),
-                    onRefresh, enabled = enabled
+                    stringResource(
+                        if (state.failed) R.string.inspector_retry else R.string.inspector_refresh
+                    ),
+                    onRefresh,
+                    enabled = enabled
                 )
+
                 else -> SecureXSecondaryButton(
-                    stringResource(if (state.failed) R.string.inspector_retry else R.string.device_permissions_refresh),
-                    onRefresh, enabled = enabled
+                    stringResource(
+                        if (state.failed) {
+                            R.string.inspector_retry
+                        } else {
+                            R.string.device_permissions_refresh
+                        }
+                    ),
+                    onRefresh,
+                    enabled = enabled
                 )
             }
         }

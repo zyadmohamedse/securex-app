@@ -29,9 +29,8 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
 @Singleton
-class AndroidDnsDiagnostics @Inject constructor(
-    @ApplicationContext context: Context
-) : DnsDiagnostics {
+class AndroidDnsDiagnostics @Inject constructor(@ApplicationContext context: Context) :
+    DnsDiagnostics {
     private val manager = context.getSystemService(ConnectivityManager::class.java)
     private val busy = AtomicBoolean()
 
@@ -53,10 +52,14 @@ class AndroidDnsDiagnostics @Inject constructor(
             if (connectivity.activeNetwork != network) return@withContext ResolverNetworkFacts()
             ResolverNetworkFacts(
                 connectionObserved = true,
-                captivePortal = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_CAPTIVE_PORTAL),
+                captivePortal = caps.hasCapability(
+                    NetworkCapabilities.NET_CAPABILITY_CAPTIVE_PORTAL
+                ),
                 validated = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED),
                 privateDns = privateDns,
-                canTest = Build.VERSION.SDK_INT >= 29 && !caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
+                canTest =
+                    Build.VERSION.SDK_INT >= 29 &&
+                        !caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
             )
         } catch (_: SecurityException) {
             ResolverNetworkFacts()
@@ -64,17 +67,32 @@ class AndroidDnsDiagnostics @Inject constructor(
     }
 
     override suspend fun test(): ResolverObservation = withContext(Dispatchers.IO) {
-        if (Build.VERSION.SDK_INT < 29) return@withContext ResolverObservation(ResolverOutcome.UNAVAILABLE)
-        if (!busy.compareAndSet(false, true)) return@withContext ResolverObservation(ResolverOutcome.BUSY)
+        if (Build.VERSION.SDK_INT <
+            29
+        ) {
+            return@withContext ResolverObservation(ResolverOutcome.UNAVAILABLE)
+        }
+        if (!busy.compareAndSet(
+                false,
+                true
+            )
+        ) {
+            return@withContext ResolverObservation(ResolverOutcome.BUSY)
+        }
         try {
-            val connectivity = manager ?: return@withContext ResolverObservation(ResolverOutcome.UNAVAILABLE)
+            val connectivity =
+                manager ?: return@withContext ResolverObservation(ResolverOutcome.UNAVAILABLE)
             val network = connectivity.activeNetwork
                 ?: return@withContext ResolverObservation(ResolverOutcome.UNAVAILABLE)
             val caps = connectivity.getNetworkCapabilities(network)
             if (caps == null || caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) {
                 return@withContext ResolverObservation(ResolverOutcome.UNAVAILABLE)
             }
-            if (connectivity.activeNetwork != network) return@withContext ResolverObservation(ResolverOutcome.NETWORK_CHANGED)
+            if (connectivity.activeNetwork !=
+                network
+            ) {
+                return@withContext ResolverObservation(ResolverOutcome.NETWORK_CHANGED)
+            }
             val started = SystemClock.elapsedRealtime()
             val result = withTimeoutOrNull(5_000) { query(network) }
                 ?: ResolverObservation(ResolverOutcome.TIMEOUT)
@@ -103,11 +121,19 @@ class AndroidDnsDiagnostics @Inject constructor(
                 signal,
                 object : DnsResolver.Callback<List<InetAddress>> {
                     override fun onAnswer(answer: List<InetAddress>, rcode: Int) {
-                        if (continuation.isActive) continuation.resume(classifyDnsAnswer(answer.size, rcode))
+                        if (continuation.isActive) {
+                            continuation.resume(
+                                classifyDnsAnswer(answer.size, rcode)
+                            )
+                        }
                     }
 
                     override fun onError(error: DnsResolver.DnsException) {
-                        if (continuation.isActive) continuation.resume(ResolverObservation(ResolverOutcome.UNAVAILABLE))
+                        if (continuation.isActive) {
+                            continuation.resume(
+                                ResolverObservation(ResolverOutcome.UNAVAILABLE)
+                            )
+                        }
                     }
                 }
             )

@@ -11,8 +11,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -68,10 +68,7 @@ fun NavController.navigateToSecurityScore() = navigate(SecurityScoreDestination(
 fun NavController.navigateToDeviceProtection() =
     navigate(SecurityScoreDestination(deviceProtectionOnly = true))
 
-fun NavGraphBuilder.securityScoreScreen(
-    onBack: () -> Unit,
-    onIssue: (String) -> Unit
-) {
+fun NavGraphBuilder.securityScoreScreen(onBack: () -> Unit, onIssue: (String) -> Unit) {
     composable<SecurityScoreDestination> { entry ->
         val viewModel: SecurityHealthViewModel = hiltViewModel()
         val state by viewModel.state.collectAsStateWithLifecycle()
@@ -236,7 +233,11 @@ fun DevicePermissionCaption() {
         state.reviewCount(SecurityDomain.APPLICATION_TRUST) > 0
     Text(
         stringResource(
-            if (observed) R.string.device_access_review_short else R.string.device_permission_examples
+            if (observed) {
+                R.string.device_access_review_short
+            } else {
+                R.string.device_permission_examples
+            }
         ),
         style = MaterialTheme.typography.bodySmall,
         color = SecureXTheme.colors.muted
@@ -244,7 +245,9 @@ fun DevicePermissionCaption() {
 }
 
 private val basicDeviceChecks = setOf(
-    HealthCheckId.SECURE_LOCK, HealthCheckId.DEVELOPER_OPTIONS, HealthCheckId.USB_DEBUGGING
+    HealthCheckId.SECURE_LOCK,
+    HealthCheckId.DEVELOPER_OPTIONS,
+    HealthCheckId.USB_DEBUGGING
 )
 
 @Composable
@@ -259,7 +262,9 @@ internal fun DeviceAssessmentCard(
     val snapshot = state.snapshot
     val review = state.reviewCount(SecurityDomain.DEVICE_PROTECTION) > 0
     val completed = snapshot != null && snapshot.policyVersion == state.summary?.policyVersion &&
-        snapshot.checks.filter { it.outcome == CheckOutcome.PASS }.map { it.id }.containsAll(basicDeviceChecks)
+        snapshot.checks.filter {
+            it.outcome == CheckOutcome.PASS
+        }.map { it.id }.containsAll(basicDeviceChecks)
     val displayResult = snapshot != null && !state.loading && !state.busy && !state.failed
     val screenLockMissing = snapshot?.checks.orEmpty().any {
         it.id == HealthCheckId.SECURE_LOCK && it.outcome == CheckOutcome.FAIL
@@ -287,7 +292,11 @@ internal fun DeviceAssessmentCard(
                 )
                 Text(
                     stringResource(
-                        if (state.busy) R.string.device_assessment_running else HealthR.string.health_visual_loading
+                        if (state.busy) {
+                            R.string.device_assessment_running
+                        } else {
+                            HealthR.string.health_visual_loading
+                        }
                     ),
                     style = MaterialTheme.typography.titleSmall
                 )
@@ -357,7 +366,13 @@ internal fun DeviceAssessmentCard(
                 )
             }
             Text(
-                stringResource(HealthR.string.health_checked_at, "\u2066${secureXDateTime(checkNotNull(snapshot).checkedAtMillis, short = true)}\u2069"),
+                stringResource(
+                    HealthR.string.health_checked_at,
+                    "\u2066${secureXDateTime(
+                        checkNotNull(snapshot).checkedAtMillis,
+                        short = true
+                    )}\u2069"
+                ),
                 modifier = Modifier.align(Alignment.CenterHorizontally),
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.muted
@@ -373,13 +388,24 @@ internal fun DeviceAssessmentCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text(stringResource(R.string.gallery_device_scan), style = MaterialTheme.typography.titleLarge)
+                        Text(
+                            stringResource(R.string.gallery_device_scan),
+                            style = MaterialTheme.typography.titleLarge
+                        )
                     }
                     Box(contentAlignment = Alignment.BottomEnd) {
-                        Icon(painterResource(SecureXIcons.DevicePhone), null, Modifier.size(58.dp), tint = colors.ink)
                         Icon(
-                            painterResource(SecureXIcons.Scan), null,
-                            Modifier.size(28.dp).background(colors.gold, SecureXShapes.control).padding(5.dp),
+                            painterResource(SecureXIcons.DevicePhone),
+                            null,
+                            Modifier.size(58.dp),
+                            tint = colors.ink
+                        )
+                        Icon(
+                            painterResource(SecureXIcons.Scan),
+                            null,
+                            Modifier.size(
+                                28.dp
+                            ).background(colors.gold, SecureXShapes.control).padding(5.dp),
                             tint = colors.onGold
                         )
                     }
@@ -395,12 +421,18 @@ internal fun DeviceAssessmentCard(
         } else if (displayResult && review && onDetails != null) {
             SecureXPrimaryButton(
                 stringResource(
-                    if (usbEnabled && !screenLockMissing) R.string.device_assessment_usb_action
-                    else R.string.device_assessment_details
+                    if (usbEnabled && !screenLockMissing) {
+                        R.string.device_assessment_usb_action
+                    } else {
+                        R.string.device_assessment_details
+                    }
                 ),
                 onDetails
             )
-            TextButton(onClick = onRefresh, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+            TextButton(
+                onClick = onRefresh,
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+            ) {
                 Text(stringResource(R.string.device_assessment_repeat))
             }
         } else if (displayResult) {
@@ -409,7 +441,10 @@ internal fun DeviceAssessmentCard(
             SecureXPrimaryButton(stringResource(HealthR.string.health_refresh), onRefresh)
         }
         if (snapshot != null && onDetails != null && !(displayResult && review)) {
-            TextButton(onClick = onDetails, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+            TextButton(
+                onClick = onDetails,
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+            ) {
                 Text(stringResource(R.string.device_assessment_details))
             }
         }

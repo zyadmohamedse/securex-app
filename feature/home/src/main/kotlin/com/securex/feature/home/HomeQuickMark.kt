@@ -43,7 +43,13 @@ internal fun HomeQuickMark(mark: QuickMark) {
                     drawRoundRect(colors.ink, Offset(3f, 14f), pill, corners, style = outline)
                     drawRoundRect(colors.paper, Offset(18f, 14f), pill, corners)
                     drawRoundRect(colors.ink, Offset(18f, 14f), pill, corners, style = outline)
-                    drawLine(colors.ink, Offset(14f, 20.5f), Offset(28f, 20.5f), outline.width, StrokeCap.Round)
+                    drawLine(
+                        colors.ink,
+                        Offset(14f, 20.5f),
+                        Offset(28f, 20.5f),
+                        outline.width,
+                        StrokeCap.Round
+                    )
                 }
 
                 QuickMark.QR -> {

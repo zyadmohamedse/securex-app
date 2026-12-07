@@ -2,6 +2,7 @@ package com.securex.feature.wifianalyzer
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,15 +18,14 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.foundation.clickable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXShapes
@@ -92,42 +92,73 @@ internal fun NetworkMasterRule(
             }
         }
         val layout = LocalLayoutDirection.current
-        CompositionLocalProvider(LocalLayoutDirection provides
-            if (mirrorActiveThumb && layout == LayoutDirection.Rtl) LayoutDirection.Ltr else layout) {
-        Switch(
-            checked = active,
-            onCheckedChange = null,
-            enabled = enabled,
-            colors = SwitchDefaults.colors(
-                checkedTrackColor = if (scanOption) c.green else c.gold, checkedThumbColor = c.paper,
-                uncheckedTrackColor = c.line, uncheckedThumbColor = c.paper,
-                uncheckedBorderColor = c.muted,
-                disabledCheckedTrackColor = c.gold, disabledCheckedThumbColor = c.paper,
-                disabledUncheckedTrackColor = c.line, disabledUncheckedThumbColor = c.paper,
-                disabledUncheckedBorderColor = c.muted
+        CompositionLocalProvider(
+            LocalLayoutDirection provides
+                if (mirrorActiveThumb &&
+                    layout == LayoutDirection.Rtl
+                ) {
+                    LayoutDirection.Ltr
+                } else {
+                    layout
+                }
+        ) {
+            Switch(
+                checked = active,
+                onCheckedChange = null,
+                enabled = enabled,
+                colors = SwitchDefaults.colors(
+                    checkedTrackColor = if (scanOption) c.green else c.gold,
+                    checkedThumbColor = c.paper,
+                    uncheckedTrackColor = c.line, uncheckedThumbColor = c.paper,
+                    uncheckedBorderColor = c.muted,
+                    disabledCheckedTrackColor = c.gold, disabledCheckedThumbColor = c.paper,
+                    disabledUncheckedTrackColor = c.line, disabledUncheckedThumbColor = c.paper,
+                    disabledUncheckedBorderColor = c.muted
+                )
             )
-        )
         }
     }
 }
 
 @Composable
-internal fun GalleryToolRow(icon: Int, title: Int, supporting: Int? = null, manual: Boolean = false, onClick: () -> Unit) {
+internal fun GalleryToolRow(
+    icon: Int,
+    title: Int,
+    supporting: Int? = null,
+    manual: Boolean = false,
+    onClick: () -> Unit
+) {
     val c = SecureXTheme.colors
-    Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).heightIn(min = 48.dp)
-        .padding(horizontal = 12.dp, vertical = 7.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(11.dp)) {
+    Row(
+        Modifier.fillMaxWidth().clickable(
+            role = Role.Button,
+            onClick = onClick
+        ).heightIn(min = 48.dp)
+            .padding(horizontal = 12.dp, vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(11.dp)
+    ) {
         Icon(painterResource(icon), null, Modifier.size(23.dp), tint = c.ink)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(stringResource(title), style = MaterialTheme.typography.titleSmall, color = c.ink)
             if (supporting != null) {
-                Text(stringResource(supporting), style = MaterialTheme.typography.bodySmall, color = c.muted)
+                Text(
+                    stringResource(supporting),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = c.muted
+                )
             }
         }
         if (manual) {
-            Text(stringResource(R.string.tools_manual),
-                Modifier.background(c.amberSoft, SecureXShapes.control).padding(horizontal = 7.dp, vertical = 3.dp),
-                style = MaterialTheme.typography.labelMedium, color = c.amberText)
+            Text(
+                stringResource(R.string.tools_manual),
+                Modifier.background(
+                    c.amberSoft,
+                    SecureXShapes.control
+                ).padding(horizontal = 7.dp, vertical = 3.dp),
+                style = MaterialTheme.typography.labelMedium,
+                color = c.amberText
+            )
         }
         Icon(painterResource(SecureXIcons.ChevronForward), null, Modifier.size(16.dp), tint = c.ink)
     }

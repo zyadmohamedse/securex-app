@@ -29,7 +29,19 @@ import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
 
-internal enum class NetworkPanel { HUB, ACTIVITY, TOOLS, SCANS, APPS, ADDITIONAL, DEVICES, DNS, SPEED, PUBLIC_IP, APP_ACTIVITY }
+internal enum class NetworkPanel {
+    HUB,
+    ACTIVITY,
+    TOOLS,
+    SCANS,
+    APPS,
+    ADDITIONAL,
+    DEVICES,
+    DNS,
+    SPEED,
+    PUBLIC_IP,
+    APP_ACTIVITY
+}
 
 private val rootLabels = mapOf(
     NetworkPanel.HUB to R.string.gallery_overview,
@@ -38,15 +50,32 @@ private val rootLabels = mapOf(
 )
 
 @Composable
-internal fun NetworkChoicePair(first: Boolean, firstLabel: Int, secondLabel: Int, select: (Boolean) -> Unit) {
+internal fun NetworkChoicePair(
+    first: Boolean,
+    firstLabel: Int,
+    secondLabel: Int,
+    select: (Boolean) -> Unit
+) {
     val c = SecureXTheme.colors
     Row(Modifier.fillMaxWidth().selectableGroup()) {
         listOf(true to firstLabel, false to secondLabel).forEach { (value, label) ->
             val selected = value == first
-            Column(Modifier.weight(1f).selectable(selected, role = Role.Tab, onClick = { select(value) })) {
-                Text(stringResource(label), Modifier.fillMaxWidth().padding(vertical = 14.dp),
-                    textAlign = TextAlign.Center, style = MaterialTheme.typography.labelLarge, color = if (selected) c.ink else c.muted)
-                HorizontalDivider(thickness = if (selected) 3.dp else 1.dp, color = if (selected) c.gold else c.line)
+            Column(
+                Modifier.weight(1f).selectable(selected, role = Role.Tab, onClick = {
+                    select(value)
+                })
+            ) {
+                Text(
+                    stringResource(label),
+                    Modifier.fillMaxWidth().padding(vertical = 14.dp),
+                    textAlign = TextAlign.Center,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = if (selected) c.ink else c.muted
+                )
+                HorizontalDivider(
+                    thickness = if (selected) 3.dp else 1.dp,
+                    color = if (selected) c.gold else c.line
+                )
             }
         }
     }
@@ -55,23 +84,69 @@ internal fun NetworkChoicePair(first: Boolean, firstLabel: Int, secondLabel: Int
 internal val NetworkPanel.isRoot get() = this in rootLabels
 
 @Composable
-internal fun NetworkGalleryHeader(selected: NetworkPanel, select: (NetworkPanel) -> Unit, onBack: (() -> Unit)? = null) {
+internal fun NetworkGalleryHeader(
+    selected: NetworkPanel,
+    select: (NetworkPanel) -> Unit,
+    onBack: (() -> Unit)? = null
+) {
     val c = SecureXTheme.colors
     Column(Modifier.fillMaxWidth().background(c.canvas)) {
-        SecureXMasthead(stringResource(R.string.network_scan_title), onBack = onBack, showWordmark = onBack == null)
-        Row(Modifier.fillMaxWidth().selectableGroup().padding(horizontal = 18.dp, vertical = 5.dp),
-            verticalAlignment = Alignment.CenterVertically) {
+        SecureXMasthead(
+            stringResource(R.string.network_scan_title),
+            onBack = onBack,
+            showWordmark =
+                onBack == null
+        )
+        Row(
+            Modifier.fillMaxWidth().selectableGroup().padding(horizontal = 18.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             rootLabels.forEach { (panel, label) ->
                 val active = selected == panel
-                val weight = if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f) stringResource(label).length.toFloat().coerceAtLeast(5f) else 1f
-                Column(Modifier.weight(weight).selectable(active, role = Role.Tab, onClick = { select(panel) })
-                    .heightIn(min = 48.dp), verticalArrangement = Arrangement.Center) {
-                    Text(stringResource(label), Modifier.fillMaxWidth().clip(SecureXShapes.control)
-                        .background(if (active && panel != NetworkPanel.ACTIVITY) c.navActive else c.canvas).padding(vertical = 7.dp),
-                        style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center,
-                        color = if (active && panel != NetworkPanel.ACTIVITY) c.onGold else if (active) c.ink else c.muted)
+                val weight = if (androidx.compose.ui.platform.LocalDensity.current.fontScale >
+                    1.3f
+                ) {
+                    stringResource(label).length.toFloat().coerceAtLeast(5f)
+                } else {
+                    1f
+                }
+                Column(
+                    Modifier.weight(weight).selectable(active, role = Role.Tab, onClick = {
+                        select(panel)
+                    })
+                        .heightIn(min = 48.dp),
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Text(
+                        stringResource(label),
+                        Modifier.fillMaxWidth().clip(SecureXShapes.control)
+                            .background(
+                                if (active &&
+                                    panel != NetworkPanel.ACTIVITY
+                                ) {
+                                    c.navActive
+                                } else {
+                                    c.canvas
+                                }
+                            ).padding(vertical = 7.dp),
+                        style = MaterialTheme.typography.labelLarge,
+                        textAlign = TextAlign.Center,
+                        color = if (active &&
+                            panel != NetworkPanel.ACTIVITY
+                        ) {
+                            c.onGold
+                        } else if (active) {
+                            c.ink
+                        } else {
+                            c.muted
+                        }
+                    )
                     if (active && panel == NetworkPanel.ACTIVITY) {
-                        HorizontalDivider(Modifier.padding(horizontal = 12.dp), thickness = 3.dp, color = c.gold)
+                        HorizontalDivider(
+                            Modifier.padding(horizontal = 12.dp),
+                            thickness = 3.dp,
+                            color = c.gold
+                        )
                     }
                 }
             }
@@ -81,20 +156,38 @@ internal fun NetworkGalleryHeader(selected: NetworkPanel, select: (NetworkPanel)
 }
 
 @Composable
-internal fun NetworkTools(go: (NetworkPanel) -> Unit, options: () -> Unit, guide: (Boolean) -> Unit) {
+internal fun NetworkTools(
+    go: (NetworkPanel) -> Unit,
+    options: () -> Unit,
+    guide: (Boolean) -> Unit
+) {
     val c = SecureXTheme.colors
     SecureXPage(stringResource(R.string.network_tools_title), itemSpacing = 12.dp) {
-        Text(stringResource(R.string.network_tools_title), Modifier.padding(top = 6.dp, bottom = 2.dp),
-            style = MaterialTheme.typography.titleLarge, color = c.ink)
+        Text(
+            stringResource(R.string.network_tools_title),
+            Modifier.padding(top = 6.dp, bottom = 2.dp),
+            style = MaterialTheme.typography.titleLarge,
+            color = c.ink
+        )
         SecureXCard(containerColor = c.amberSoft, contentPadding = 6.dp) {
-            GalleryToolRow(R.drawable.network_ic_laptop, R.string.discovery_title, R.string.tools_visible_devices) {
+            GalleryToolRow(
+                R.drawable.network_ic_laptop,
+                R.string.discovery_title,
+                R.string.tools_visible_devices
+            ) {
                 go(NetworkPanel.DEVICES)
             }
         }
-        Text(stringResource(R.string.gallery_diagnostics), Modifier.padding(top = 9.dp),
-            style = MaterialTheme.typography.titleMedium, color = c.ink)
+        Text(
+            stringResource(R.string.gallery_diagnostics),
+            Modifier.padding(top = 9.dp),
+            style = MaterialTheme.typography.titleMedium,
+            color = c.ink
+        )
         SecureXListGroup {
-            GalleryToolRow(R.drawable.network_ic_speed, R.string.gallery_speed) { go(NetworkPanel.SPEED) }
+            GalleryToolRow(R.drawable.network_ic_speed, R.string.gallery_speed) {
+                go(NetworkPanel.SPEED)
+            }
             SecureXListDivider()
             GalleryToolRow(SecureXIcons.Globe, R.string.gallery_ip) { go(NetworkPanel.PUBLIC_IP) }
             SecureXListDivider()
@@ -102,12 +195,24 @@ internal fun NetworkTools(go: (NetworkPanel) -> Unit, options: () -> Unit, guide
             SecureXListDivider()
             GalleryToolRow(SecureXIcons.Wifi, R.string.network_tools_dns) { go(NetworkPanel.DNS) }
         }
-        Text(stringResource(R.string.network_additional_title), Modifier.padding(top = 9.dp),
-            style = MaterialTheme.typography.titleMedium, color = c.ink)
+        Text(
+            stringResource(R.string.network_additional_title),
+            Modifier.padding(top = 9.dp),
+            style = MaterialTheme.typography.titleMedium,
+            color = c.ink
+        )
         SecureXListGroup {
-            GalleryToolRow(SecureXIcons.Book, R.string.network_dns_setup, manual = true) { guide(true) }
+            GalleryToolRow(SecureXIcons.Book, R.string.network_dns_setup, manual = true) {
+                guide(true)
+            }
             SecureXListDivider()
-            GalleryToolRow(R.drawable.network_ic_router, R.string.tools_router_settings, manual = true) { guide(false) }
+            GalleryToolRow(
+                R.drawable.network_ic_router,
+                R.string.tools_router_settings,
+                manual = true
+            ) {
+                guide(false)
+            }
         }
     }
 }

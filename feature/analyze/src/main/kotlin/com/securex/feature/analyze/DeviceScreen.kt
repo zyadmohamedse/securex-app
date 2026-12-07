@@ -1,8 +1,8 @@
 package com.securex.feature.analyze
 
-import androidx.compose.runtime.Composable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
@@ -63,7 +63,11 @@ fun DeviceScreen(
         if (lockContent != null) {
             lockContent()
         } else {
-            SecureXNavRow(SecureXIcons.Lock, stringResource(R.string.device_app_lock), onClick = onAppLock)
+            SecureXNavRow(
+                SecureXIcons.Lock,
+                stringResource(R.string.device_app_lock),
+                onClick = onAppLock
+            )
         }
         SecureXCard(contentPadding = 12.dp) {
             androidx.compose.foundation.layout.Row(
@@ -72,16 +76,25 @@ fun DeviceScreen(
                 )
             ) {
                 androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.weight(1f)) {
-                    Text(stringResource(R.string.device_permissions_title), style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        stringResource(R.string.device_permissions_title),
+                        style = MaterialTheme.typography.titleMedium
+                    )
                     if (permissionCaption != null) {
                         permissionCaption()
                     } else {
-                        Text(stringResource(R.string.device_permissions_caption), style = MaterialTheme.typography.bodySmall)
+                        Text(
+                            stringResource(R.string.device_permissions_caption),
+                            style = MaterialTheme.typography.bodySmall
+                        )
                     }
                 }
                 permissionIcons()
             }
-            SecureXSecondaryButton(stringResource(R.string.device_review_permissions), onPermissions)
+            SecureXSecondaryButton(
+                stringResource(R.string.device_review_permissions),
+                onPermissions
+            )
         }
         SecureXNavRow(
             SecureXIcons.Shield,

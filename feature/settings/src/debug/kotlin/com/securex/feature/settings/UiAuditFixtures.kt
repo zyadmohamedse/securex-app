@@ -30,11 +30,17 @@ fun RenderSettingsAudit(name: String) {
     )
     when (name) {
         "language" -> LanguageScreen(null, {}, {})
+
         "appearance" -> AppearanceScreen(ThemeMode.SYSTEM, {}, {})
+
         "privacy" -> PrivacyScreen({})
+
         "about" -> AboutScreen({})
+
         "capabilities" -> CapabilitiesScreen({})
+
         "history", "history-list", "history-loading" -> HistoryScreen(history, {}, {}, {}, {}, {})
+
         "data", "data-on", "data-error", "data-busy", "data-confirm", "health-confirm" -> {
             DataControlsScreen(
                 state = history,
@@ -45,7 +51,12 @@ fun RenderSettingsAudit(name: String) {
                 onCancel = {},
                 onRetry = {},
                 health = HealthDataControls(
-                    state = HealthDataState(loading = false, hasData = true, confirm = name == "health-confirm"),
+                    state = HealthDataState(
+                        loading = false,
+                        hasData = true,
+                        confirm =
+                            name == "health-confirm"
+                    ),
                     onClear = {},
                     onConfirm = {},
                     onCancel = {},
@@ -53,6 +64,7 @@ fun RenderSettingsAudit(name: String) {
                 )
             )
         }
+
         else -> SettingsScreen(settings, SettingsActions())
     }
 }

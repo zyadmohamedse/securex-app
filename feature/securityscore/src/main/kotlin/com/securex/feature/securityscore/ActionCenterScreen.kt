@@ -10,33 +10,33 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
-import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXDisclosure
+import com.securex.core.designsystem.component.SecureXGalleryPage
 import com.securex.core.designsystem.component.SecureXListDivider
 import com.securex.core.designsystem.component.SecureXListGroup
+import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXNote
 import com.securex.core.designsystem.component.SecureXPrimaryButton
-import com.securex.core.designsystem.component.SecureXGalleryPage
 import com.securex.core.designsystem.component.SecureXSecondaryButton
 import com.securex.core.designsystem.component.SecureXSectionTitle
 import com.securex.core.designsystem.component.SecureXSegment
 import com.securex.core.designsystem.component.SecureXSegments
-import com.securex.core.designsystem.component.secureXNumber
 import com.securex.core.designsystem.component.Tone
+import com.securex.core.designsystem.component.secureXNumber
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
-import com.securex.core.model.health.HealthCheckId
 import com.securex.core.domain.health.HealthPresentationCategory
 import com.securex.core.domain.health.presentationCategory
 import com.securex.core.model.Severity
 import com.securex.core.model.health.HealthAction
+import com.securex.core.model.health.HealthCheckId
 import com.securex.core.model.health.SecurityDomain
 import com.securex.core.ui.R as HealthR
 import com.securex.core.ui.health.HealthSummaryCard
@@ -84,7 +84,9 @@ internal fun ActionCenterScreen(
         footer = {
             Column(Modifier.padding(horizontal = 18.dp, vertical = 11.dp)) {
                 SecureXSecondaryButton(
-                    stringResource(R.string.gallery_view_changes), onTimeline, icon = SecureXIcons.Clock
+                    stringResource(R.string.gallery_view_changes),
+                    onTimeline,
+                    icon = SecureXIcons.Clock
                 )
             }
         }
@@ -106,7 +108,8 @@ internal fun ActionCenterScreen(
                 onRetry
             )
         }
-        val categories = listOf(null, HealthPresentationCategory.DEVICE, HealthPresentationCategory.NETWORK)
+        val categories =
+            listOf(null, HealthPresentationCategory.DEVICE, HealthPresentationCategory.NETWORK)
         SecureXSegments(
             listOf(R.string.actions_all, R.string.actions_device, R.string.actions_network)
                 .map { SecureXSegment(stringResource(it)) },
@@ -139,7 +142,13 @@ internal fun ActionCenterScreen(
                             stringResource(issue.severity.actionLabel)
                         )
                         SecureXNavRow(
-                            icon = if (checkId == HealthCheckId.USB_DEBUGGING) R.drawable.device_ic_usb else checkId.icon,
+                            icon = if (checkId ==
+                                HealthCheckId.USB_DEBUGGING
+                            ) {
+                                R.drawable.device_ic_usb
+                            } else {
+                                checkId.icon
+                            },
                             title = stringResource(
                                 if (checkId == HealthCheckId.USB_DEBUGGING && item.reconfirmed) {
                                     R.string.gallery_usb_enabled
@@ -148,17 +157,37 @@ internal fun ActionCenterScreen(
                                 }
                             ),
                             supporting = when {
-                                network -> "$severity\n$observed\n" +
-                                    if (item.reconfirmed) stringResource(R.string.actions_reconfirmed) else historical
-                                !item.reconfirmed -> "$observed\n${stringResource(R.string.gallery_previous_short)}"
+                                network ->
+                                    "$severity\n$observed\n" +
+                                        if (item.reconfirmed) {
+                                            stringResource(
+                                                R.string.actions_reconfirmed
+                                            )
+                                        } else {
+                                            historical
+                                        }
+
+                                !item.reconfirmed -> "$observed\n${stringResource(
+                                    R.string.gallery_previous_short
+                                )}"
+
                                 else -> observed
                             },
-                            tone = if (issue.severity <= Severity.LOW) Tone.CAUTION else Tone.REVIEW,
+                            tone = if (issue.severity <=
+                                Severity.LOW
+                            ) {
+                                Tone.CAUTION
+                            } else {
+                                Tone.REVIEW
+                            },
                             onClick = { onIssue(issue.id) },
                             compact = true
                         )
                         if (network) {
-                            SecureXNote(SecureXIcons.Wifi, stringResource(R.string.actions_network_history))
+                            SecureXNote(
+                                SecureXIcons.Wifi,
+                                stringResource(R.string.actions_network_history)
+                            )
                         }
                     }
                 }
@@ -167,25 +196,36 @@ internal fun ActionCenterScreen(
                 filter == null || it.domain.presentationCategory() == filter
             }
             if (unassessed.isNotEmpty()) {
-                SecureXSectionTitle(stringResource(R.string.gallery_findings_coverage), Modifier.padding(top = 8.dp))
+                SecureXSectionTitle(
+                    stringResource(R.string.gallery_findings_coverage),
+                    Modifier.padding(top = 8.dp)
+                )
                 var expanded by rememberSaveable(filter) { mutableStateOf(false) }
                 SecureXDisclosure(
                     title = stringResource(R.string.gallery_incomplete_checks),
                     expanded = expanded,
                     onToggle = { expanded = !expanded },
                     stateLabel = stringResource(
-                        if (expanded) HealthR.string.redesign_expanded else HealthR.string.redesign_collapsed
+                        if (expanded) {
+                            HealthR.string.redesign_expanded
+                        } else {
+                            HealthR.string.redesign_collapsed
+                        }
                     ),
                     supporting = stringResource(R.string.gallery_incomplete_scope),
                     compact = true
                 ) {
                     unassessed.forEach { id ->
                         Text(
-                            stringResource(id.titleRes), style = MaterialTheme.typography.bodyMedium,
+                            stringResource(id.titleRes),
+                            style = MaterialTheme.typography.bodyMedium,
                             color = colors.muted
                         )
                     }
-                    SecureXSecondaryButton(stringResource(R.string.gallery_review_coverage), onAssessment)
+                    SecureXSecondaryButton(
+                        stringResource(R.string.gallery_review_coverage),
+                        onAssessment
+                    )
                 }
             }
         }

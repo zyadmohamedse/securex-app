@@ -50,7 +50,10 @@ internal fun OnboardingFrame(
                 contentAlignment = Alignment.CenterStart
             ) {
                 IconButton(onClick = onBack, enabled = enabled) {
-                    Icon(painterResource(SecureXIcons.ArrowBack), stringResource(R.string.consumer_previous))
+                    Icon(
+                        painterResource(SecureXIcons.ArrowBack),
+                        stringResource(R.string.consumer_previous)
+                    )
                 }
             }
         }
@@ -81,7 +84,9 @@ internal fun OnboardingFrame(
             } else {
                 Column(Modifier.fillMaxSize()) {
                     Column(
-                        Modifier.weight(1f).verticalScroll(scroll).padding(horizontal = 22.dp, vertical = 18.dp),
+                        Modifier.weight(
+                            1f
+                        ).verticalScroll(scroll).padding(horizontal = 22.dp, vertical = 18.dp),
                         verticalArrangement = Arrangement.spacedBy(
                             16.dp,
                             if (centerContent) Alignment.CenterVertically else Alignment.Top

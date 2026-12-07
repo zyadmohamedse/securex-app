@@ -198,13 +198,17 @@ class AppLockScreenTest {
                         stage = LockStage.MANAGE
                     ),
                     serviceEnabled = true, biometricAvailable = true, targetLabel = null,
-                    excludedPackages = emptySet(), onAction = { action = it }, onDigit = {}, onNode = {},
+                    excludedPackages = emptySet(), onAction = {
+                        action = it
+                    }, onDigit = {}, onNode = {},
                     onSelect = { _, _ -> }, onSearch = { query = it }
                 )
             }
         }
         compose.onNodeWithText("Replace recovery code").assertDoesNotExist()
-        compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performScrollTo().performTextInput("Example")
+        compose.onNode(
+            androidx.compose.ui.test.hasSetTextAction()
+        ).performScrollTo().performTextInput("Example")
         assertEquals("Example", query)
         compose.onNodeWithText("Disable App Lock").performClick()
         assertEquals(LockAction.DISABLE_SCREEN, action)

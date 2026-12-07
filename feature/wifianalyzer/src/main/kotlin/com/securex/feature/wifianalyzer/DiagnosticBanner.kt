@@ -28,7 +28,12 @@ internal fun DiagnosticBanner(text: String, complete: Boolean = false) {
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(painterResource(if (complete) SecureXIcons.Check else SecureXIcons.Info), null, Modifier.size(22.dp), tint = ink)
+        Icon(
+            painterResource(if (complete) SecureXIcons.Check else SecureXIcons.Info),
+            null,
+            Modifier.size(22.dp),
+            tint = ink
+        )
         Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = ink)
     }
 }

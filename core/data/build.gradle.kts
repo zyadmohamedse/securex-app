@@ -4,7 +4,9 @@ plugins {
     alias(libs.plugins.securex.hilt)
 }
 
-val diagnosticsOrigin = providers.gradleProperty("securex.networkDiagnosticsOrigin").orElse("").get()
+val diagnosticsOrigin = providers.gradleProperty(
+    "securex.networkDiagnosticsOrigin"
+).orElse("").get()
 require(diagnosticsOrigin.isEmpty() || Regex("https://[A-Za-z0-9.-]+").matches(diagnosticsOrigin)) {
     "Use a fixed HTTPS hostname for securex.networkDiagnosticsOrigin."
 }

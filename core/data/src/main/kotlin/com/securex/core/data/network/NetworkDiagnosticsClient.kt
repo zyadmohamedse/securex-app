@@ -25,8 +25,10 @@ internal class NetworkDiagnosticsClient(
     private val open: (URL) -> HttpsURLConnection
 ) {
     private val origin = origin.also {
-        require(it.scheme == "https" && it.host != null && it.userInfo == null &&
-            it.query == null && it.fragment == null && it.path in listOf("", "/"))
+        require(
+            it.scheme == "https" && it.host != null && it.userInfo == null &&
+                it.query == null && it.fragment == null && it.path in listOf("", "/")
+        )
     }
     private val busy = AtomicBoolean()
 
@@ -61,12 +63,20 @@ internal class NetworkDiagnosticsClient(
                 var sampleBytes = 0L
                 while (bytes < limit) {
                     session.checkActive()
-                    val size = body.read(buffer, 0, minOf(buffer.size.toLong(), limit - bytes).toInt())
+                    val size = body.read(
+                        buffer,
+                        0,
+                        minOf(buffer.size.toLong(), limit - bytes).toInt()
+                    )
                     if (size <= 0) break
                     bytes += size
                     val now = System.nanoTime()
                     if (now - sampleStart >= 500_000_000L) {
-                        NetworkDiagnosticsProtocol.throughputMbps(bytes - sampleBytes, now - sampleStart, limit)
+                        NetworkDiagnosticsProtocol.throughputMbps(
+                            bytes - sampleBytes,
+                            now - sampleStart,
+                            limit
+                        )
                             ?.let { downloadSamples += DownloadSample(now - start, it) }
                         sampleStart = now
                         sampleBytes = bytes
@@ -75,7 +85,11 @@ internal class NetworkDiagnosticsClient(
                 if (bytes != limit) return@use null
                 val end = System.nanoTime()
                 if (bytes > sampleBytes) {
-                    NetworkDiagnosticsProtocol.throughputMbps(bytes - sampleBytes, end - sampleStart, limit)
+                    NetworkDiagnosticsProtocol.throughputMbps(
+                        bytes - sampleBytes,
+                        end - sampleStart,
+                        limit
+                    )
                         ?.let { downloadSamples += DownloadSample(end - start, it) }
                 }
                 NetworkDiagnosticsProtocol.throughputMbps(bytes, end - start, limit)
@@ -83,7 +97,10 @@ internal class NetworkDiagnosticsClient(
         }
         val uploadStarted = System.nanoTime()
         val upload = session.request(
-            "upload", 200, method = "POST", timeoutMillis = 8_000,
+            "upload",
+            200,
+            method = "POST",
+            timeoutMillis = 8_000,
             write = { connection ->
                 val limit = NetworkDiagnosticsProtocol.UPLOAD_LIMIT
                 connection.setFixedLengthStreamingMode(limit)
@@ -102,10 +119,19 @@ internal class NetworkDiagnosticsClient(
                 NetworkDiagnosticsProtocol.readUploadAcknowledgment(it, limit)
             } ?: return@request null
             NetworkDiagnosticsProtocol.throughputMbps(
-                acknowledged, System.nanoTime() - uploadStarted, limit
+                acknowledged,
+                System.nanoTime() - uploadStarted,
+                limit
             )
         }
-        SpeedObservation(samples, download, upload, downloadSamples.takeIf { download != null }.orEmpty())
+        SpeedObservation(
+            samples,
+            download,
+            upload,
+            downloadSamples.takeIf {
+                download != null
+            }.orEmpty()
+        )
     }
 
     private suspend fun <T> runBounded(timeoutMillis: Long, block: (Session) -> T?): T? {
@@ -173,7 +199,9 @@ internal class NetworkDiagnosticsClient(
                 }
                 if (connection.responseCode != status ||
                     connection.contentEncoding?.equals("identity", ignoreCase = true) == false
-                ) return null
+                ) {
+                    return null
+                }
                 read(connection)
             } catch (_: IOException) {
                 null

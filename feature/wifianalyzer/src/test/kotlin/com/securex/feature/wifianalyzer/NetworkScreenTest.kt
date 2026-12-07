@@ -8,30 +8,28 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.domain.health.RouterService
-import com.securex.core.domain.network.ResolverNetworkFacts
-import com.securex.core.domain.network.ResolverObservation
-import com.securex.core.domain.network.ResolverOutcome
 import com.securex.core.domain.health.RouterServiceCheck
 import com.securex.core.domain.health.RouterServiceResult
 import com.securex.core.domain.health.SecureConnectionResult
+import com.securex.core.domain.network.ResolverNetworkFacts
+import com.securex.core.domain.network.ResolverObservation
+import com.securex.core.domain.network.ResolverOutcome
 import com.securex.core.model.health.WifiSecurityType
 import com.securex.core.ui.health.HealthUiState
 import org.junit.Assert.assertEquals
@@ -98,7 +96,8 @@ class NetworkScreenTest {
         compose.onNodeWithText("Cancel").assertIsDisplayed().performClick()
         compose.onNodeWithText("Test DNS").assertIsDisplayed()
         compose.runOnIdle {
-            state.value = state.value.copy(observation = ResolverObservation(ResolverOutcome.ANSWERS, 2, 36))
+            state.value =
+                state.value.copy(observation = ResolverObservation(ResolverOutcome.ANSWERS, 2, 36))
         }
         compose.onNodeWithText("DNS test result").assertIsDisplayed()
         compose.onNodeWithText("Answers counted").assertExists()
@@ -149,8 +148,12 @@ class NetworkScreenTest {
                         selection = setOf("synthetic.a")
                     ),
                     firewall = com.securex.core.domain.network.FirewallState(),
-                    onBack = {}, onSelect = { _, _ -> selections++ }, onQuery = {}, onMore = {},
-                    onReload = {}, onSave = { starts++ }
+                    onBack = {},
+                    onSelect = { _, _ -> selections++ },
+                    onQuery = {},
+                    onMore = {},
+                    onReload = {},
+                    onSave = { starts++ }
                 )
             }
         }

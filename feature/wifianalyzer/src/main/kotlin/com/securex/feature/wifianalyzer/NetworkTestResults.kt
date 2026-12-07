@@ -2,12 +2,15 @@ package com.securex.feature.wifianalyzer
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -22,13 +25,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.securex.core.designsystem.component.SecureXCard
 import com.securex.core.designsystem.component.SecureXDisclosure
 import com.securex.core.designsystem.component.SecureXListDivider
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.ui.unit.sp
 import com.securex.core.designsystem.component.SecureXMetric
 import com.securex.core.designsystem.component.SecureXMetrics
 import com.securex.core.designsystem.component.SecureXPrimaryButton
@@ -247,14 +247,14 @@ internal val NetworkTestRow.isRouterReview: Boolean get() =
     title != R.string.network_scan_encryption && title != R.string.network_action_https
 
 @Composable
-internal fun NetworkTestDetails(
-    state: HealthUiState,
-    session: NetworkTestSession
-) {
+internal fun NetworkTestDetails(state: HealthUiState, session: NetworkTestSession) {
     val rows = networkTestRows(state, session)
     val confirmed = rows.filter {
         it.status == TestStatus.CONFIRMED &&
-            (it.title == R.string.network_scan_encryption || it.title == R.string.network_action_https)
+            (
+                it.title == R.string.network_scan_encryption ||
+                    it.title == R.string.network_action_https
+                )
     }
     val portalRead = state.networkChecks().any {
         it.id == HealthCheckId.CAPTIVE_PORTAL && it.observation == HealthObservation.DISABLED &&
@@ -268,7 +268,10 @@ internal fun NetworkTestDetails(
             }
             if (portalRead) {
                 if (confirmed.isNotEmpty()) SecureXListDivider()
-                NetworkTestStatus(NetworkTestRow(R.string.network_scan_no_signin, TestStatus.CONFIRMED, 0), compact = true)
+                NetworkTestStatus(
+                    NetworkTestRow(R.string.network_scan_no_signin, TestStatus.CONFIRMED, 0),
+                    compact = true
+                )
             }
         }
     }
@@ -328,31 +331,61 @@ internal fun NetworkTestDetails(
 private fun NetworkTestStatus(row: NetworkTestRow, compact: Boolean = false) {
     val c = SecureXTheme.colors
     Row(
-        Modifier.fillMaxWidth().then(if (compact) Modifier.heightIn(min = 53.dp).padding(vertical = 6.dp) else Modifier),
+        Modifier.fillMaxWidth().then(
+            if (compact) Modifier.heightIn(min = 53.dp).padding(vertical = 6.dp) else Modifier
+        ),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (compact) {
-            Box(Modifier.size(27.dp).background(c.mint, CircleShape), contentAlignment = Alignment.Center) {
-                Icon(painterResource(SecureXIcons.Check), stringResource(row.status.label), Modifier.size(19.dp), tint = c.greenText)
+            Box(
+                Modifier.size(27.dp).background(c.mint, CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    painterResource(SecureXIcons.Check),
+                    stringResource(row.status.label),
+                    Modifier.size(19.dp),
+                    tint = c.greenText
+                )
             }
         } else {
-            Icon(painterResource(row.status.icon), stringResource(row.status.label), Modifier.size(24.dp),
-                tint = row.status.tone.colors().accent)
+            Icon(
+                painterResource(row.status.icon),
+                stringResource(row.status.label),
+                Modifier.size(24.dp),
+                tint = row.status.tone.colors().accent
+            )
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            val title = if (!compact) row.title else when (row.title) {
-                R.string.network_scan_encryption -> R.string.network_scan_encrypted
-                else -> row.title
+            val title = if (!compact) {
+                row.title
+            } else {
+                when (row.title) {
+                    R.string.network_scan_encryption -> R.string.network_scan_encrypted
+                    else -> row.title
+                }
             }
-            val detail = if (!compact) row.detail else when (row.detail) {
-                R.string.network_action_tls_verified -> R.string.network_scan_short_https
-                R.string.network_action_wpa3 -> R.string.network_scan_wpa3
-                else -> row.detail
+            val detail = if (!compact) {
+                row.detail
+            } else {
+                when (row.detail) {
+                    R.string.network_action_tls_verified -> R.string.network_scan_short_https
+                    R.string.network_action_wpa3 -> R.string.network_scan_wpa3
+                    else -> row.detail
+                }
             }
-            Text(stringResource(title), style = MaterialTheme.typography.titleSmall.copy(fontSize = 16.sp), color = c.ink)
+            Text(
+                stringResource(title),
+                style = MaterialTheme.typography.titleSmall.copy(fontSize = 16.sp),
+                color = c.ink
+            )
             if (detail != 0) {
-                Text(stringResource(detail), style = MaterialTheme.typography.bodySmall, color = c.muted)
+                Text(
+                    stringResource(detail),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = c.muted
+                )
             }
         }
     }

@@ -1,7 +1,7 @@
 package com.securex.core.domain.network
 
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flowOf
 
 enum class FirewallStatus { OFF, STARTING, ACTIVE, UPDATING, STOPPING, FAILED }

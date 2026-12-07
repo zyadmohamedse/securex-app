@@ -32,8 +32,8 @@ private fun isPublicIpv4(bytes: List<Int>): Boolean {
         a == 100 && b in 64..127 -> false
         a == 169 && b == 254 -> false
         a == 172 && b in 16..31 -> false
-        a == 192 && (b == 168 || b == 0 && c in setOf(0, 2) || b == 88 && c == 99) -> false
-        a == 198 && (b in 18..19 || b == 51 && c == 100) -> false
+        a == 192 && (b == 168 || (b == 0 && c in setOf(0, 2)) || (b == 88 && c == 99)) -> false
+        a == 198 && (b in 18..19 || (b == 51 && c == 100)) -> false
         a == 203 && b == 0 && c == 113 -> false
         else -> true
     }

@@ -46,7 +46,12 @@ import com.securex.core.designsystem.theme.SecureXTheme
 internal enum class SettingsScene { PANEL, PHONE, BOOK }
 
 @Composable
-internal fun SettingsFeature(title: String, caption: String, icon: Int, scene: SettingsScene = SettingsScene.PANEL) {
+internal fun SettingsFeature(
+    title: String,
+    caption: String,
+    icon: Int,
+    scene: SettingsScene = SettingsScene.PANEL
+) {
     val colors = SecureXTheme.colors
     Column {
         Row(
@@ -55,8 +60,16 @@ internal fun SettingsFeature(title: String, caption: String, icon: Int, scene: S
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(title, style = MaterialTheme.typography.titleLarge.copy(lineHeight = 1.45.em), color = colors.ink)
-                Text(caption, style = MaterialTheme.typography.bodySmall.copy(lineHeight = 1.65.em), color = colors.ink)
+                Text(
+                    title,
+                    style = MaterialTheme.typography.titleLarge.copy(lineHeight = 1.45.em),
+                    color = colors.ink
+                )
+                Text(
+                    caption,
+                    style = MaterialTheme.typography.bodySmall.copy(lineHeight = 1.65.em),
+                    color = colors.ink
+                )
             }
             SettingsArt(icon, scene)
         }
@@ -93,13 +106,20 @@ private fun SettingsArt(icon: Int, scene: SettingsScene) {
             if (scene != SettingsScene.BOOK) {
                 val phone = scene == SettingsScene.PHONE
                 Icon(
-                    painterResource(icon), null,
-                    Modifier.offset(x = if (phone) 40.dp else 27.dp, y = if (phone) 31.dp else 38.dp)
+                    painterResource(icon),
+                    null,
+                    Modifier.offset(
+                        x = if (phone) 40.dp else 27.dp,
+                        y = if (phone) 31.dp else 38.dp
+                    )
                         .size(24.dp),
                     tint = colors.ink
                 )
                 Box(
-                    Modifier.offset(x = if (phone) 62.dp else 66.dp, y = if (phone) 51.dp else 53.dp)
+                    Modifier.offset(
+                        x = if (phone) 62.dp else 66.dp,
+                        y = if (phone) 51.dp else 53.dp
+                    )
                         .size(32.dp).background(colors.gold, SecureXShapes.small)
                         .border(2.dp, colors.onGold, SecureXShapes.small),
                     Alignment.Center

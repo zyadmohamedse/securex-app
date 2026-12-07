@@ -14,14 +14,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.securex.core.designsystem.component.SecureXCard
+import com.securex.core.designsystem.component.SecureXGalleryPage
 import com.securex.core.designsystem.component.SecureXGuideSteps
 import com.securex.core.designsystem.component.SecureXNote
-import com.securex.core.designsystem.component.SecureXGalleryPage
-import com.securex.core.designsystem.component.SecureXCard
 import com.securex.core.designsystem.component.SecureXPrimaryButton
+import com.securex.core.designsystem.component.SecureXScopeCaption
 import com.securex.core.designsystem.component.SecureXSecondaryButton
 import com.securex.core.designsystem.component.SecureXSectionTitle
-import com.securex.core.designsystem.component.SecureXScopeCaption
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.model.InspectedApp
@@ -41,13 +41,19 @@ internal fun InspectorPermissionDetail(
     incomplete: Boolean = false
 ) {
     SecureXGalleryPage(
-        stringResource(R.string.gallery_permission_title, stringResource(cluster.titleRes)), onBack,
+        stringResource(R.string.gallery_permission_title, stringResource(cluster.titleRes)),
+        onBack,
         separateBackRow = true,
         footer = {
             Column(Modifier.padding(horizontal = 18.dp, vertical = 11.dp)) {
                 SecureXPrimaryButton(
-                    stringResource(R.string.gallery_open_app_settings, app.displayName ?: stringResource(R.string.consumer_app)),
-                    onSettings, enabled = !busy, icon = SecureXIcons.External
+                    stringResource(
+                        R.string.gallery_open_app_settings,
+                        app.displayName ?: stringResource(R.string.consumer_app)
+                    ),
+                    onSettings,
+                    enabled = !busy,
+                    icon = SecureXIcons.External
                 )
             }
         }
@@ -55,18 +61,33 @@ internal fun InspectorPermissionDetail(
         PermissionAppIdentity(app)
         if (failed) {
             SecureXNote(SecureXIcons.Alert, stringResource(R.string.inspector_failed))
-            SecureXSecondaryButton(stringResource(R.string.inspector_refresh), onRefresh, enabled = !busy)
+            SecureXSecondaryButton(
+                stringResource(R.string.inspector_refresh),
+                onRefresh,
+                enabled = !busy
+            )
         }
         if (busy) SecureXNote(SecureXIcons.Apps, stringResource(R.string.inspector_busy))
         val colors = SecureXTheme.colors
         SecureXCard(containerColor = colors.sky, contentPadding = 18.dp) {
             Column(
                 Modifier.fillMaxWidth().heightIn(min = 102.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp, androidx.compose.ui.Alignment.CenterVertically)
+                verticalArrangement = Arrangement.spacedBy(
+                    6.dp,
+                    androidx.compose.ui.Alignment.CenterVertically
+                )
             ) {
-                Icon(painterResource(cluster.galleryIcon), null, Modifier.size(34.dp), tint = colors.blueText)
+                Icon(
+                    painterResource(cluster.galleryIcon),
+                    null,
+                    Modifier.size(34.dp),
+                    tint = colors.blueText
+                )
                 Text(
-                    stringResource(R.string.gallery_permission_can_use, stringResource(cluster.titleRes)),
+                    stringResource(
+                        R.string.gallery_permission_can_use,
+                        stringResource(cluster.titleRes)
+                    ),
                     style = MaterialTheme.typography.titleMedium,
                     color = colors.blueText
                 )
@@ -77,11 +98,17 @@ internal fun InspectorPermissionDetail(
                 )
             }
         }
-        SecureXSectionTitle(stringResource(R.string.gallery_permission_edit), Modifier.padding(top = 9.dp))
+        SecureXSectionTitle(
+            stringResource(R.string.gallery_permission_edit),
+            Modifier.padding(top = 9.dp)
+        )
         SecureXGuideSteps(
             listOf(
                 stringResource(R.string.gallery_permission_open_app),
-                stringResource(R.string.gallery_permission_choose, stringResource(cluster.titleRes)),
+                stringResource(
+                    R.string.gallery_permission_choose,
+                    stringResource(cluster.titleRes)
+                ),
                 stringResource(R.string.gallery_permission_choice)
             )
         )

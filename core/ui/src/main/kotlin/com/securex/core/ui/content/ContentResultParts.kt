@@ -40,9 +40,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.unit.LayoutDirection
 import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.component.colors
 import com.securex.core.designsystem.icon.SecureXIcons
@@ -73,7 +73,8 @@ fun ContentResultHero(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                painterResource(icon), null,
+                painterResource(icon),
+                null,
                 Modifier.size(37.dp).rotate(if (cameraRationale) 0f else 8f),
                 tint = if (cameraRationale) colors.ink else status.accent
             )
@@ -86,9 +87,21 @@ fun ContentResultHero(
             horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start,
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium,
-                color = colors.ink, textAlign = align)
-            Text(description, style = MaterialTheme.typography.bodySmall, color = colors.muted, textAlign = align)
+            Text(
+                title,
+                Modifier.semantics {
+                    heading()
+                },
+                style = MaterialTheme.typography.headlineMedium,
+                color = colors.ink,
+                textAlign = align
+            )
+            Text(
+                description,
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.muted,
+                textAlign = align
+            )
         }
     }
     BoxWithConstraints(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }) {
@@ -103,7 +116,10 @@ fun ContentResultHero(
             }
         } else {
             Column(
-                Modifier.fillMaxWidth().padding(top = if (cameraRationale) 10.dp else 26.dp, bottom = 22.dp),
+                Modifier.fillMaxWidth().padding(
+                    top = if (cameraRationale) 10.dp else 26.dp,
+                    bottom = 22.dp
+                ),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(13.dp)
             ) {
@@ -130,7 +146,12 @@ fun ContentSubject(value: String, label: String? = null, forceLtr: Boolean = tru
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (label != null) {
-                Icon(painterResource(SecureXIcons.Globe), null, Modifier.size(36.dp), tint = colors.blueText)
+                Icon(
+                    painterResource(SecureXIcons.Globe),
+                    null,
+                    Modifier.size(36.dp),
+                    tint = colors.blueText
+                )
             }
             Column(Modifier.weight(1f)) {
                 if (label != null) {
@@ -140,7 +161,11 @@ fun ContentSubject(value: String, label: String? = null, forceLtr: Boolean = tru
                     value,
                     modifier = Modifier.fillMaxWidth(),
                     style = MaterialTheme.typography.headlineMedium.copy(
-                        fontFamily = if (forceLtr) FontFamily.SansSerif else MaterialTheme.typography.headlineMedium.fontFamily,
+                        fontFamily = if (forceLtr) {
+                            FontFamily.SansSerif
+                        } else {
+                            MaterialTheme.typography.headlineMedium.fontFamily
+                        },
                         fontSize = if (centered) 21.sp else 25.sp,
                         fontWeight = FontWeight.Bold,
                         lineBreak = LineBreak.Simple,
@@ -166,7 +191,10 @@ fun ContentNote(icon: Int, text: String, tone: Tone = Tone.NEUTRAL, filled: Bool
     val tinted = tone != Tone.NEUTRAL
     val ink = if (tinted) status.accent else colors.muted
     val modifier = if (tinted || filled) {
-        Modifier.background(if (tinted) status.container else colors.contentSubtle, SecureXShapes.control)
+        Modifier.background(
+            if (tinted) status.container else colors.contentSubtle,
+            SecureXShapes.control
+        )
             .padding(horizontal = 12.dp)
     } else {
         Modifier.padding(horizontal = 2.dp)
@@ -207,7 +235,8 @@ fun ContentRow(
     val iconColor = if (tone == Tone.NEUTRAL) colors.ink else tone.colors().accent
     Row(
         modifier.fillMaxWidth().heightIn(min = 53.dp).padding(
-            horizontal = if (iconTile) 13.dp else 4.dp, vertical = 9.dp
+            horizontal = if (iconTile) 13.dp else 4.dp,
+            vertical = 9.dp
         ),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -216,7 +245,10 @@ fun ContentRow(
             leading()
         } else {
             if (iconTile) {
-                Box(Modifier.size(37.dp).background(colors.contentSubtle, SecureXShapes.control), Alignment.Center) {
+                Box(
+                    Modifier.size(37.dp).background(colors.contentSubtle, SecureXShapes.control),
+                    Alignment.Center
+                ) {
                     Icon(painterResource(icon), null, Modifier.size(22.dp), tint = iconColor)
                 }
             } else {
@@ -231,7 +263,9 @@ fun ContentRow(
                 ),
                 color = colors.ink
             )
-            supporting?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = colors.muted) }
+            supporting?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall, color = colors.muted)
+            }
         }
         trailing?.invoke()
     }
@@ -248,15 +282,19 @@ fun ContentDisclosure(
     content: @Composable ColumnScope.() -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
-    val state = stringResource(if (expanded) R.string.redesign_expanded else R.string.redesign_collapsed)
+    val state =
+        stringResource(if (expanded) R.string.redesign_expanded else R.string.redesign_collapsed)
     Column(Modifier.fillMaxWidth()) {
         ContentRow(
-            icon, title, supporting,
+            icon,
+            title,
+            supporting,
             modifier = Modifier.semantics { stateDescription = state }
                 .clickable(role = Role.Button) { expanded = !expanded },
             trailing = {
                 Icon(
-                    painterResource(SecureXIcons.ChevronDown), null,
+                    painterResource(SecureXIcons.ChevronDown),
+                    null,
                     Modifier.size(16.dp).rotate(if (expanded) 180f else 0f),
                     tint = SecureXTheme.colors.muted
                 )
@@ -264,7 +302,11 @@ fun ContentDisclosure(
         )
         if (expanded) {
             ContentDivider()
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
+            Column(
+                Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                content = content
+            )
         }
     }
 }

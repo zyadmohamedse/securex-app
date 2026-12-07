@@ -66,12 +66,16 @@ class UrlScannerScreenTest {
         )
         compose.setContent {
             SecureXTheme {
-                UrlScannerScreen(UrlScannerUiState.Success(result), result.analyzedUrl, false, {}, {}, {}, {}, {})
+                UrlScannerScreen(UrlScannerUiState.Success(result), result.analyzedUrl, false, {
+                }, {}, {}, {}, {})
             }
         }
         compose.onNodeWithText("The reputation check found a match.").assertExists()
         compose.onNodeWithText("Check details").performScrollTo().performClick()
         compose.onNodeWithText("The on-device check covers the link address only.").assertExists()
-        compose.onNodeWithText("online reputation were not checked", substring = true).assertDoesNotExist()
+        compose.onNodeWithText(
+            "online reputation were not checked",
+            substring = true
+        ).assertDoesNotExist()
     }
 }

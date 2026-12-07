@@ -2,11 +2,6 @@ package com.securex.feature.wifianalyzer
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.ui.AbsoluteAlignment
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,13 +15,16 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,6 +33,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.component.SecureXLazyPage
 import com.securex.core.designsystem.component.SecureXNote
@@ -77,38 +77,88 @@ internal fun InternetAccessScreen(
                 itemSpacing = 0.dp
             ) {
                 item(key = "mode") {
-                    Column(Modifier.padding(bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Column(
+                        Modifier.padding(bottom = 10.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
                         val statusColor = if (active) c.greenText else c.muted
                         Row(
-                            Modifier.fillMaxWidth().background(if (active) c.mint else c.line.copy(alpha = .38f), SecureXShapes.control)
-                                .border(1.dp, if (active) c.greenText.copy(alpha = .35f) else c.line, SecureXShapes.control)
+                            Modifier.fillMaxWidth().background(
+                                if (active) c.mint else c.line.copy(alpha = .38f),
+                                SecureXShapes.control
+                            )
+                                .border(
+                                    1.dp,
+                                    if (active) c.greenText.copy(alpha = .35f) else c.line,
+                                    SecureXShapes.control
+                                )
                                 .padding(horizontal = 12.dp, vertical = 10.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(painterResource(SecureXIcons.Shield), null, tint = statusColor)
                             val label = when (firewall.status) {
                                 FirewallStatus.ACTIVE -> R.string.firewall_active
+
                                 FirewallStatus.STARTING -> R.string.firewall_starting
-                                FirewallStatus.UPDATING, FirewallStatus.STOPPING -> R.string.firewall_changing
-                                FirewallStatus.OFF, FirewallStatus.FAILED -> R.string.firewall_inactive
+
+                                FirewallStatus.UPDATING, FirewallStatus.STOPPING -> {
+                                    R.string.firewall_changing
+                                }
+
+                                FirewallStatus.OFF, FirewallStatus.FAILED -> {
+                                    R.string.firewall_inactive
+                                }
                             }
-                            Text(stringResource(label), color = statusColor, style = MaterialTheme.typography.titleSmall)
+                            Text(
+                                stringResource(label),
+                                color = statusColor,
+                                style = MaterialTheme.typography.titleSmall
+                            )
                         }
-                        Row(Modifier.fillMaxWidth().selectableGroup().border(1.dp, c.line, SecureXShapes.control)) {
+                        Row(
+                            Modifier.fillMaxWidth().selectableGroup().border(
+                                1.dp,
+                                c.line,
+                                SecureXShapes.control
+                            )
+                        ) {
                             for (blocksSelection in listOf(true, false)) {
                                 val selected = ui.blocksSelection == blocksSelection
-                                Row(Modifier.weight(1f).clip(SecureXShapes.control)
-                                    .background(if (selected) c.gold else c.paper).selectable(
-                                        selected = selected, enabled = !active && !busy && ui.loaded && !ui.failed,
-                                        role = Role.RadioButton, onClick = { if (!selected) onModeChange() }
-                                    ).heightIn(min = 48.dp).padding(6.dp), verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.Center) {
+                                Row(
+                                    Modifier.weight(1f).clip(SecureXShapes.control)
+                                        .background(if (selected) c.gold else c.paper).selectable(
+                                            selected = selected,
+                                            enabled =
+                                                !active && !busy && ui.loaded && !ui.failed,
+                                            role = Role.RadioButton,
+                                            onClick = {
+                                                if (!selected) onModeChange()
+                                            }
+                                        ).heightIn(min = 48.dp).padding(6.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.Center
+                                ) {
                                     if (selected) {
-                                        Icon(painterResource(SecureXIcons.Check), null, Modifier.padding(end = 4.dp).size(18.dp), tint = c.onGold)
+                                        Icon(
+                                            painterResource(SecureXIcons.Check),
+                                            null,
+                                            Modifier.padding(end = 4.dp).size(18.dp),
+                                            tint = c.onGold
+                                        )
                                     }
-                                    Text(stringResource(if (blocksSelection) R.string.firewall_mode_block else R.string.firewall_mode_allow),
-                                        style = MaterialTheme.typography.labelLarge, color = if (selected) c.onGold else c.ink,
-                                        textAlign = TextAlign.Center)
+                                    Text(
+                                        stringResource(
+                                            if (blocksSelection) {
+                                                R.string.firewall_mode_block
+                                            } else {
+                                                R.string.firewall_mode_allow
+                                            }
+                                        ),
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = if (selected) c.onGold else c.ink,
+                                        textAlign = TextAlign.Center
+                                    )
                                 }
                             }
                         }
@@ -132,11 +182,33 @@ internal fun InternetAccessScreen(
                 item(key = "filters") {
                     InternetAccessFilters(ui.filter, ui.blocksSelection, onFilter)
                 }
-                if (ui.loaded && !ui.failed) item(key = "count") {
-                    val allowed = ui.apps.count { (it.packageName in ui.selection) != ui.blocksSelection }
-                    Box(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, bottom = 9.dp), Alignment.CenterStart) {
-                        Text(stringResource(R.string.firewall_rule_counts, allowed.toString(), (ui.apps.size - allowed).toString()),
-                            color = c.muted, style = MaterialTheme.typography.labelMedium)
+                if (ui.loaded && !ui.failed) {
+                    item(key = "count") {
+                        val allowed = ui.apps.count {
+                            (it.packageName in ui.selection) !=
+                                ui.blocksSelection
+                        }
+                        Box(
+                            Modifier.fillMaxWidth().padding(
+                                start = 4.dp,
+                                end = 4.dp,
+                                bottom = 9.dp
+                            ),
+                            Alignment.CenterStart
+                        ) {
+                            Text(
+                                stringResource(
+                                    R.string.firewall_rule_counts,
+                                    allowed.toString(),
+                                    (
+                                        ui.apps.size -
+                                            allowed
+                                        ).toString()
+                                ),
+                                color = c.muted,
+                                style = MaterialTheme.typography.labelMedium
+                            )
+                        }
                     }
                 }
                 if (busy) item(key = "busy") { CircularProgressIndicator() }
@@ -154,7 +226,6 @@ internal fun InternetAccessScreen(
                                 }
                             )
                         )
-
                     }
                 }
                 when {
@@ -217,14 +288,19 @@ internal fun InternetAccessScreen(
                 }
             }
         }
-        Column(Modifier.fillMaxWidth().background(c.paper).padding(horizontal = 16.dp, vertical = 12.dp)) {
+        Column(
+            Modifier.fillMaxWidth().background(
+                c.paper
+            ).padding(horizontal = 16.dp, vertical = 12.dp)
+        ) {
             if (active && !ui.canStart) {
                 Text(stringResource(R.string.firewall_keep_one_blocked), color = c.muted)
             }
             SecureXPrimaryButton(
                 stringResource(R.string.firewall_save_rules),
                 onClick = onSave,
-                containerColor = c.gold, contentColor = c.onGold,
+                containerColor = c.gold,
+                contentColor = c.onGold,
                 enabled = ui.loaded && !ui.failed && !busy && (!active || ui.canStart) &&
                     (ui.mode != firewall.mode || ui.selection != firewall.selectedPackages)
             )
@@ -252,14 +328,20 @@ private fun InternetAccessFilters(
         )) {
             val selected = item == filter
             Box(
-                Modifier.weight(1f).selectable(selected, role = Role.Tab, onClick = { onFilter(item) }).heightIn(min = 48.dp),
+                Modifier.weight(1f).selectable(selected, role = Role.Tab, onClick = {
+                    onFilter(item)
+                }).heightIn(min = 48.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     stringResource(label),
-                    Modifier.fillMaxWidth().background(if (selected) c.gold else c.line.copy(alpha = .42f), CircleShape)
+                    Modifier.fillMaxWidth().background(
+                        if (selected) c.gold else c.line.copy(alpha = .42f),
+                        CircleShape
+                    )
                         .padding(horizontal = 4.dp, vertical = 7.dp),
-                    style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center,
+                    style = MaterialTheme.typography.labelMedium,
+                    textAlign = TextAlign.Center,
                     color = if (selected) c.onGold else c.ink
                 )
             }
@@ -301,11 +383,27 @@ private fun InternetAccessAppRow(
             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
             color = c.ink
         )
-        val track = if (selected) c.gold else androidx.compose.ui.graphics.lerp(c.line, c.muted, .30f)
+        val track = if (selected) {
+            c.gold
+        } else {
+            androidx.compose.ui.graphics.lerp(
+                c.line,
+                c.muted,
+                .30f
+            )
+        }
         Box(
             Modifier.size(width = 44.dp, height = 25.dp).background(track, CircleShape)
-                .border(1.dp, if (selected) c.gold else c.line, CircleShape).padding(horizontal = 3.dp),
-            contentAlignment = if (selected) AbsoluteAlignment.CenterRight else AbsoluteAlignment.CenterLeft
+                .border(
+                    1.dp,
+                    if (selected) c.gold else c.line,
+                    CircleShape
+                ).padding(horizontal = 3.dp),
+            contentAlignment = if (selected) {
+                AbsoluteAlignment.CenterRight
+            } else {
+                AbsoluteAlignment.CenterLeft
+            }
         ) {
             Box(Modifier.size(19.dp).background(c.paper, CircleShape))
         }

@@ -27,7 +27,10 @@ class AppLockViewModelTest {
     @Test fun replacingPinWithPatternPreservesAppsAndRequiresConfirmation() = runTest {
         val chosen = setOf("example.locked")
         repository.mutable.value = AppLockConfiguration(
-            loading = false, configured = true, selectedPackages = chosen, biometrics = true
+            loading = false,
+            configured = true,
+            selectedPackages = chosen,
+            biometrics = true
         )
         val model = AppLockViewModel(repository, inspector)
         runCurrent()

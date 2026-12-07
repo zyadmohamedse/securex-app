@@ -69,7 +69,13 @@ internal fun LockMethodChoices(
                             }
                         ),
                         style = MaterialTheme.typography.labelLarge,
-                        color = if (selected) colors.onGold else if (enabled) colors.ink else colors.muted
+                        color = if (selected) {
+                            colors.onGold
+                        } else if (enabled) {
+                            colors.ink
+                        } else {
+                            colors.muted
+                        }
                     )
                 }
             }

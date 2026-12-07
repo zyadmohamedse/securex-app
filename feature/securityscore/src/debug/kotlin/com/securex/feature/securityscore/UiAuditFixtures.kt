@@ -42,7 +42,14 @@ fun RenderSecurityscoreAudit(name: String) {
             checkedAtMillis = 1791763200000,
             policyVersion = "ui-fixture",
             checks = if (usb) {
-                listOf(HealthCheck(id, CapabilityAvailability.AVAILABLE, CheckOutcome.WARNING, HealthObservation.ENABLED))
+                listOf(
+                    HealthCheck(
+                        id,
+                        CapabilityAvailability.AVAILABLE,
+                        CheckOutcome.WARNING,
+                        HealthObservation.ENABLED
+                    )
+                )
             } else {
                 emptyList()
             },
@@ -81,9 +88,24 @@ fun RenderSecurityscoreAudit(name: String) {
                 failed = name == "timeline-error",
                 events = if (name == "timeline-sample") {
                     listOf(
-                        HealthTimelineEvent(HealthCheckId.USB_DEBUGGING, HealthChange.FINDING_CLEARED, 1791763200000, "ui-fixture"),
-                        HealthTimelineEvent(HealthCheckId.SECURE_LOCK, HealthChange.CHECK_CHANGED, 1791763200000, "ui-fixture"),
-                        HealthTimelineEvent(HealthCheckId.USB_DEBUGGING, HealthChange.FINDING_OPENED, 1791676800000, "ui-fixture")
+                        HealthTimelineEvent(
+                            HealthCheckId.USB_DEBUGGING,
+                            HealthChange.FINDING_CLEARED,
+                            1791763200000,
+                            "ui-fixture"
+                        ),
+                        HealthTimelineEvent(
+                            HealthCheckId.SECURE_LOCK,
+                            HealthChange.CHECK_CHANGED,
+                            1791763200000,
+                            "ui-fixture"
+                        ),
+                        HealthTimelineEvent(
+                            HealthCheckId.USB_DEBUGGING,
+                            HealthChange.FINDING_OPENED,
+                            1791676800000,
+                            "ui-fixture"
+                        )
                     )
                 } else {
                     emptyList()

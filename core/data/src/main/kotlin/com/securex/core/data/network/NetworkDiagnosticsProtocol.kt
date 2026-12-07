@@ -54,8 +54,13 @@ internal object NetworkDiagnosticsProtocol {
             if (!seen.add(field)) return@decodeObject null
             when (field) {
                 "schema" -> version = reader.readUnsignedInteger()
-                "ip" -> address = parsePublicIpLiteral(reader.readStringField() ?: return@decodeObject null)
+
+                "ip" ->
+                    address =
+                        parsePublicIpLiteral(reader.readStringField() ?: return@decodeObject null)
+
                 "countryCode" -> country = reader.readStringField()?.takeIf { it in isoCountries }
+
                 "asn" -> {
                     if (reader.peek() == JsonToken.NULL) {
                         reader.nextNull()
@@ -64,7 +69,9 @@ internal object NetworkDiagnosticsProtocol {
                             ?: return@decodeObject null
                     }
                 }
+
                 "organization" -> organization = reader.readStringField()?.let(::cleanOrganization)
+
                 else -> return@decodeObject null
             }
         }

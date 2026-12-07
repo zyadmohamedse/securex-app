@@ -1,8 +1,8 @@
 package com.securex.feature.permissioninspector
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -11,8 +11,8 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
@@ -33,12 +33,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.securex.core.designsystem.component.SecureXCard
+import com.securex.core.designsystem.component.SecureXGalleryPage
 import com.securex.core.designsystem.component.SecureXLazyGalleryPage
 import com.securex.core.designsystem.component.SecureXListDivider
 import com.securex.core.designsystem.component.SecureXListGroup
 import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXNote
-import com.securex.core.designsystem.component.SecureXGalleryPage
 import com.securex.core.designsystem.component.SecureXScopeCaption
 import com.securex.core.designsystem.component.SecureXSecondaryButton
 import com.securex.core.designsystem.component.SecureXSegment
@@ -46,8 +46,8 @@ import com.securex.core.designsystem.component.SecureXSegments
 import com.securex.core.designsystem.component.SecureXTextField
 import com.securex.core.designsystem.component.secureXNumber
 import com.securex.core.designsystem.icon.SecureXIcons
-import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.SecureXShapes
+import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.model.InspectedApp
 import com.securex.core.model.PermissionCluster
 import com.securex.core.model.SpecialAccess
@@ -80,7 +80,15 @@ internal fun PermissionAppOverview(
         footer = {
             Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp)) {
                 SecureXSecondaryButton(
-                    stringResource(if (report == null) R.string.inspector_refresh else R.string.device_permissions_refresh),
+                    stringResource(
+                        if (report ==
+                            null
+                        ) {
+                            R.string.inspector_refresh
+                        } else {
+                            R.string.device_permissions_refresh
+                        }
+                    ),
                     onRefresh,
                     enabled = refreshEnabled,
                     icon = SecureXIcons.Retry
@@ -91,29 +99,58 @@ internal fun PermissionAppOverview(
         if (report != null) {
             item {
                 Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(vertical = 15.dp)) {
-                    PermissionCount(report.apps.size, R.string.gallery_apps_visible, Modifier.weight(1f))
-                    VerticalDivider(Modifier.fillMaxHeight().padding(vertical = 4.dp), color = SecureXTheme.colors.line)
-                    PermissionCount(review.size, R.string.gallery_apps_review, Modifier.weight(1f), emphasized = true)
+                    PermissionCount(
+                        report.apps.size,
+                        R.string.gallery_apps_visible,
+                        Modifier.weight(1f)
+                    )
+                    VerticalDivider(
+                        Modifier.fillMaxHeight().padding(vertical = 4.dp),
+                        color = SecureXTheme.colors.line
+                    )
+                    PermissionCount(
+                        review.size,
+                        R.string.gallery_apps_review,
+                        Modifier.weight(1f),
+                        emphasized = true
+                    )
                 }
                 HorizontalDivider(color = SecureXTheme.colors.line)
             }
         }
-        if (state.busy) item { SecureXScopeCaption(SecureXIcons.Apps, stringResource(R.string.inspector_busy)) }
+        if (state.busy) {
+            item {
+                SecureXScopeCaption(SecureXIcons.Apps, stringResource(R.string.inspector_busy))
+            }
+        }
         if (state.failed || settingsFailed) {
             item {
                 SecureXNote(
                     SecureXIcons.Alert,
-                    stringResource(if (state.failed) R.string.inspector_failed else UiR.string.health_settings_failed)
+                    stringResource(
+                        if (state.failed) {
+                            R.string.inspector_failed
+                        } else {
+                            UiR.string.health_settings_failed
+                        }
+                    )
                 )
             }
         }
         if (report != null) {
             item {
                 val search = stringResource(R.string.inspector_search)
-                Column(Modifier.padding(vertical = 11.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                Column(
+                    Modifier.padding(vertical = 11.dp),
+                    verticalArrangement = Arrangement.spacedBy(9.dp)
+                ) {
                     SecureXTextField(
-                        state.query, onSearch, search, placeholder = search,
-                        showLabel = false, leadingIcon = SecureXIcons.Search
+                        state.query,
+                        onSearch,
+                        search,
+                        placeholder = search,
+                        showLabel = false,
+                        leadingIcon = SecureXIcons.Search
                     )
                     SecureXSegments(
                         listOf(
@@ -131,7 +168,13 @@ internal fun PermissionAppOverview(
                 item {
                     SecureXScopeCaption(
                         SecureXIcons.Apps,
-                        stringResource(if (report.apps.isEmpty()) R.string.inspector_empty else R.string.gallery_apps_no_match)
+                        stringResource(
+                            if (report.apps.isEmpty()) {
+                                R.string.inspector_empty
+                            } else {
+                                R.string.gallery_apps_no_match
+                            }
+                        )
                     )
                 }
             }
@@ -140,23 +183,35 @@ internal fun PermissionAppOverview(
             }
         }
         item {
-            Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                Modifier.padding(top = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 if (report != null) {
                     if (report.incomplete) {
                         CompactPermissionScope()
                     } else {
-                        SecureXScopeCaption(SecureXIcons.Eye, stringResource(R.string.gallery_visible_scope))
+                        SecureXScopeCaption(
+                            SecureXIcons.Eye,
+                            stringResource(R.string.gallery_visible_scope)
+                        )
                     }
                 }
                 SecureXListGroup {
                     SecureXNavRow(
-                        SecureXIcons.List, stringResource(R.string.gallery_apps_groups),
-                        compact = true, plainIcon = true, onClick = onGroups
+                        SecureXIcons.List,
+                        stringResource(R.string.gallery_apps_groups),
+                        compact = true,
+                        plainIcon = true,
+                        onClick = onGroups
                     )
                     SecureXListDivider()
                     SecureXNavRow(
-                        SecureXIcons.Eye, stringResource(R.string.gallery_special_title),
-                        compact = true, plainIcon = true, onClick = onSpecial
+                        SecureXIcons.Eye,
+                        stringResource(R.string.gallery_special_title),
+                        compact = true,
+                        plainIcon = true,
+                        onClick = onSpecial
                     )
                 }
             }
@@ -170,15 +225,27 @@ internal fun PermissionAppOverview(
 }
 
 @Composable
-private fun PermissionCount(count: Int, label: Int, modifier: Modifier, emphasized: Boolean = false) {
+private fun PermissionCount(
+    count: Int,
+    label: Int,
+    modifier: Modifier,
+    emphasized: Boolean = false
+) {
     val colors = SecureXTheme.colors
     Column(modifier.padding(horizontal = 8.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Text(
             secureXNumber(count),
-            style = MaterialTheme.typography.headlineLarge.copy(fontSize = 46.sp, lineHeight = 52.sp),
+            style = MaterialTheme.typography.headlineLarge.copy(
+                fontSize = 46.sp,
+                lineHeight = 52.sp
+            ),
             color = if (emphasized) colors.amberText else colors.ink
         )
-        Text(stringResource(label), style = MaterialTheme.typography.labelMedium, color = colors.ink)
+        Text(
+            stringResource(label),
+            style = MaterialTheme.typography.labelMedium,
+            color = colors.ink
+        )
     }
 }
 
@@ -187,7 +254,10 @@ private fun PermissionAppListRow(app: InspectedApp, review: Boolean, onClick: ()
     val colors = SecureXTheme.colors
     Row(
         Modifier.fillMaxWidth().heightIn(min = 54.dp)
-            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 2.dp, vertical = 5.dp),
+            .clickable(
+                role = Role.Button,
+                onClick = onClick
+            ).padding(horizontal = 2.dp, vertical = 5.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -196,21 +266,32 @@ private fun PermissionAppListRow(app: InspectedApp, review: Boolean, onClick: ()
             Text(app.displayName ?: app.packageName, style = MaterialTheme.typography.titleSmall)
             if (app.grantedClusters.isNotEmpty()) {
                 Text(
-                    app.grantedClusters.sortedBy { it.ordinal }.take(2).map { stringResource(it.titleRes) }
+                    app.grantedClusters.sortedBy {
+                        it.ordinal
+                    }.take(2).map { stringResource(it.titleRes) }
                         .joinToString(" · "),
-                    style = MaterialTheme.typography.bodySmall, color = colors.muted
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.muted
                 )
             }
         }
         if (review) {
             Text(
                 stringResource(R.string.gallery_apps_review),
-                Modifier.background(colors.amberSoft, RoundedCornerShape(8.dp)).padding(horizontal = 7.dp, vertical = 4.dp),
+                Modifier.background(
+                    colors.amberSoft,
+                    RoundedCornerShape(8.dp)
+                ).padding(horizontal = 7.dp, vertical = 4.dp),
                 color = colors.amberText,
                 style = MaterialTheme.typography.labelSmall
             )
         }
-        Icon(painterResource(SecureXIcons.ChevronForward), null, Modifier.size(15.dp), tint = colors.muted)
+        Icon(
+            painterResource(SecureXIcons.ChevronForward),
+            null,
+            Modifier.size(15.dp),
+            tint = colors.muted
+        )
     }
     HorizontalDivider(color = colors.line)
 }
@@ -221,7 +302,10 @@ internal fun PermissionAppIdentity(app: InspectedApp, centered: Boolean = false)
     Row(
         Modifier.fillMaxWidth().padding(vertical = if (centered) 0.dp else 15.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp, if (centered) Alignment.CenterHorizontally else Alignment.Start)
+        horizontalArrangement = Arrangement.spacedBy(
+            12.dp,
+            if (centered) Alignment.CenterHorizontally else Alignment.Start
+        )
     ) {
         InstalledAppIcon(
             app.packageName,
@@ -239,19 +323,38 @@ internal fun PermissionAppHeader(app: InspectedApp) {
         if (app.grantedClusters.isNotEmpty()) {
             val grants = app.grantedClusters.sortedBy { it.ordinal }
             BoxWithConstraints(Modifier.fillMaxWidth()) {
-                if (grants.size == 2 && maxWidth >= 252.dp && LocalDensity.current.fontScale <= 1.3f) {
+                if (grants.size == 2 && maxWidth >= 252.dp &&
+                    LocalDensity.current.fontScale <= 1.3f
+                ) {
                     Column(Modifier.fillMaxWidth()) {
                         Canvas(Modifier.fillMaxWidth().height(35.dp)) {
                             val middle = size.width * .5f
                             val width = 1.5.dp.toPx()
-                            drawLine(colors.line, Offset(middle, 0f), Offset(middle, size.height / 2), width)
-                            drawLine(colors.line, Offset(middle / 2, size.height / 2), Offset(middle * 1.5f, size.height / 2), width)
+                            drawLine(
+                                colors.line,
+                                Offset(middle, 0f),
+                                Offset(middle, size.height / 2),
+                                width
+                            )
+                            drawLine(
+                                colors.line,
+                                Offset(middle / 2, size.height / 2),
+                                Offset(middle * 1.5f, size.height / 2),
+                                width
+                            )
                             listOf(middle / 2, middle * 1.5f).forEach { x ->
-                                drawLine(colors.line, Offset(x, size.height / 2), Offset(x, size.height), width)
+                                drawLine(
+                                    colors.line,
+                                    Offset(x, size.height / 2),
+                                    Offset(x, size.height),
+                                    width
+                                )
                             }
                         }
                         Row {
-                            grants.forEach { grant -> PermissionGrantMark(grant, Modifier.weight(1f)) }
+                            grants.forEach { grant ->
+                                PermissionGrantMark(grant, Modifier.weight(1f))
+                            }
                         }
                     }
                 } else {
@@ -277,15 +380,33 @@ private fun PermissionGrantMark(grant: PermissionCluster, modifier: Modifier = M
     ) {
         Icon(painterResource(grant.galleryIcon), null, Modifier.size(22.dp), tint = colors.ink)
         Text(stringResource(grant.titleRes), style = MaterialTheme.typography.labelMedium)
-        Text(stringResource(R.string.gallery_permission_granted), style = MaterialTheme.typography.bodySmall, color = colors.muted)
+        Text(
+            stringResource(R.string.gallery_permission_granted),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.muted
+        )
     }
 }
 
 @Composable
-internal fun SpecialAccessGallery(settingsFailed: Boolean, onBack: () -> Unit, onSettings: (SpecialAccess) -> Unit) {
-    SecureXGalleryPage(stringResource(R.string.gallery_special_title), onBack, separateBackRow = true) {
-        Column(Modifier.padding(top = 15.dp, bottom = 9.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-            Text(stringResource(R.string.gallery_special_heading), style = MaterialTheme.typography.titleLarge)
+internal fun SpecialAccessGallery(
+    settingsFailed: Boolean,
+    onBack: () -> Unit,
+    onSettings: (SpecialAccess) -> Unit
+) {
+    SecureXGalleryPage(
+        stringResource(R.string.gallery_special_title),
+        onBack,
+        separateBackRow = true
+    ) {
+        Column(
+            Modifier.padding(top = 15.dp, bottom = 9.dp),
+            verticalArrangement = Arrangement.spacedBy(9.dp)
+        ) {
+            Text(
+                stringResource(R.string.gallery_special_heading),
+                style = MaterialTheme.typography.titleLarge
+            )
             Text(
                 stringResource(R.string.gallery_special_intro),
                 style = MaterialTheme.typography.bodySmall,
@@ -305,12 +426,23 @@ internal fun SpecialAccessGallery(settingsFailed: Boolean, onBack: () -> Unit, o
                 SecureXNavRow(
                     icon,
                     stringResource(
-                        if (access == SpecialAccess.ACCESSIBILITY) R.string.gallery_accessibility else access.titleRes
+                        if (access ==
+                            SpecialAccess.ACCESSIBILITY
+                        ) {
+                            R.string.gallery_accessibility
+                        } else {
+                            access.titleRes
+                        }
                     ),
                     supporting = when (access) {
                         SpecialAccess.ACCESSIBILITY -> stringResource(access.titleRes)
-                        SpecialAccess.NOTIFICATION_LISTENER -> stringResource(R.string.gallery_notification_scope)
+
+                        SpecialAccess.NOTIFICATION_LISTENER -> stringResource(
+                            R.string.gallery_notification_scope
+                        )
+
                         SpecialAccess.DEVICE_ADMIN -> stringResource(R.string.gallery_admin_scope)
+
                         else -> null
                     },
                     onClick = { onSettings(access) },
@@ -321,7 +453,12 @@ internal fun SpecialAccessGallery(settingsFailed: Boolean, onBack: () -> Unit, o
             }
         }
         SecureXScopeCaption(SecureXIcons.Info, stringResource(R.string.gallery_special_scope))
-        if (settingsFailed) SecureXNote(SecureXIcons.Alert, stringResource(UiR.string.health_settings_failed))
+        if (settingsFailed) {
+            SecureXNote(
+                SecureXIcons.Alert,
+                stringResource(UiR.string.health_settings_failed)
+            )
+        }
     }
 }
 

@@ -59,8 +59,16 @@ internal fun DeviceReviewLead(title: String, subtitle: String, icon: Int) {
                         .border(2.dp, colors.ink, SecureXShapes.control),
                     contentAlignment = Alignment.Center
                 ) {
-                    HorizontalDivider(Modifier.align(Alignment.TopCenter).padding(top = 11.dp), color = colors.line)
-                    Icon(painterResource(icon), null, Modifier.size(24.dp).padding(top = 4.dp), tint = colors.ink)
+                    HorizontalDivider(
+                        Modifier.align(Alignment.TopCenter).padding(top = 11.dp),
+                        color = colors.line
+                    )
+                    Icon(
+                        painterResource(icon),
+                        null,
+                        Modifier.size(24.dp).padding(top = 4.dp),
+                        tint = colors.ink
+                    )
                 }
                 Box(
                     Modifier.align(Alignment.BottomCenter).padding(end = 53.dp, bottom = 10.dp)
@@ -80,7 +88,10 @@ internal fun DeviceReviewStatus(text: String, tone: Tone) {
     val colors = tone.colors()
     Text(
         text,
-        Modifier.background(colors.container, SecureXShapes.control).padding(horizontal = 8.dp, vertical = 5.dp),
+        Modifier.background(
+            colors.container,
+            SecureXShapes.control
+        ).padding(horizontal = 8.dp, vertical = 5.dp),
         color = colors.accent,
         style = MaterialTheme.typography.labelSmall
     )
@@ -102,7 +113,11 @@ internal fun deviceReviewDay(millis: Long, includeTodayDate: Boolean = false): S
     }
     val date = SimpleDateFormat(pattern, locale).format(Date(millis))
     return if (today) {
-        stringResource(R.string.gallery_review_day_time, stringResource(R.string.gallery_review_today), date)
+        stringResource(
+            R.string.gallery_review_day_time,
+            stringResource(R.string.gallery_review_today),
+            date
+        )
     } else {
         date
     }
@@ -117,5 +132,7 @@ internal fun deviceReviewTime(millis: Long): String {
 
 @Composable
 internal fun deviceReviewWhen(millis: Long): String = stringResource(
-    R.string.gallery_review_day_time, deviceReviewDay(millis), deviceReviewTime(millis)
+    R.string.gallery_review_day_time,
+    deviceReviewDay(millis),
+    deviceReviewTime(millis)
 )

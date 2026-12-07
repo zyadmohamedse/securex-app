@@ -74,11 +74,18 @@ fun ContentCheckProgress(
         ) {
             Text(
                 if (saving) stringResource(R.string.content_saving) else steps[activeIndex].title,
-                style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center, color = colors.ink
+                style = MaterialTheme.typography.titleLarge,
+                textAlign = TextAlign.Center,
+                color = colors.ink
             )
             Text(
-                stringResource(R.string.content_stage_number, (activeIndex + 1).toString(), steps.size.toString()),
-                style = MaterialTheme.typography.bodySmall, color = colors.muted
+                stringResource(
+                    R.string.content_stage_number,
+                    (activeIndex + 1).toString(),
+                    steps.size.toString()
+                ),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.muted
             )
         }
         subject?.let {
@@ -90,7 +97,9 @@ fun ContentCheckProgress(
                 Icon(painterResource(subjectIcon), null, Modifier.size(17.dp), tint = colors.muted)
                 Text(
                     it,
-                    style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Content),
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        textDirection = TextDirection.Content
+                    ),
                     color = colors.muted
                 )
             }
@@ -98,8 +107,13 @@ fun ContentCheckProgress(
         Column(Modifier.fillMaxWidth().padding(horizontal = 3.dp)) {
             steps.forEachIndexed { index, step ->
                 if (index > 0) ContentDivider()
-                ContentCheckRow(step, active = index == activeIndex && !saving, complete = index < activeIndex ||
-                    (saving && index == activeIndex))
+                ContentCheckRow(
+                    step,
+                    active = index == activeIndex && !saving,
+                    complete =
+                        index < activeIndex ||
+                            (saving && index == activeIndex)
+                )
             }
         }
     }
@@ -108,16 +122,22 @@ fun ContentCheckProgress(
 @Composable
 private fun ContentCheckRow(step: ContentCheckStep, active: Boolean, complete: Boolean) {
     val colors = SecureXTheme.colors
-    val status = stringResource(when {
-        active -> R.string.content_stage_working
-        complete -> R.string.content_stage_complete
-        else -> R.string.content_stage_waiting
-    })
+    val status = stringResource(
+        when {
+            active -> R.string.content_stage_working
+            complete -> R.string.content_stage_complete
+            else -> R.string.content_stage_waiting
+        }
+    )
     val tag = @Composable {
         Text(
             status,
-            modifier = if (active) Modifier.background(colors.contentHighlight, RoundedCornerShape(7.dp))
-                .padding(horizontal = 8.dp, vertical = 5.dp) else Modifier,
+            modifier = if (active) {
+                Modifier.background(colors.contentHighlight, RoundedCornerShape(7.dp))
+                    .padding(horizontal = 8.dp, vertical = 5.dp)
+            } else {
+                Modifier
+            },
             style = MaterialTheme.typography.labelMedium,
             color = if (active) colors.ink else colors.muted
         )
@@ -130,7 +150,10 @@ private fun ContentCheckRow(step: ContentCheckStep, active: Boolean, complete: B
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                painterResource(step.icon), null, Modifier.size(23.dp), tint = when {
+                painterResource(step.icon),
+                null,
+                Modifier.size(23.dp),
+                tint = when {
                     active -> colors.amberText
                     complete -> colors.ink
                     else -> colors.muted
@@ -138,7 +161,11 @@ private fun ContentCheckRow(step: ContentCheckStep, active: Boolean, complete: B
             )
             Column(Modifier.weight(1f)) {
                 Text(step.title, style = MaterialTheme.typography.titleSmall, color = colors.ink)
-                Text(step.description, style = MaterialTheme.typography.bodySmall, color = colors.muted)
+                Text(
+                    step.description,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.muted
+                )
                 if (stack) tag()
             }
             if (!stack) tag()
@@ -153,7 +180,10 @@ private fun ContentCheckDial(art: ContentArt, count: Int, activeIndex: Int, anim
         rememberInfiniteTransition(label = "Content check").animateFloat(
             initialValue = 0f,
             targetValue = 1f,
-            animationSpec = infiniteRepeatable(tween(4000, easing = LinearEasing), RepeatMode.Restart),
+            animationSpec = infiniteRepeatable(
+                tween(4000, easing = LinearEasing),
+                RepeatMode.Restart
+            ),
             label = "Scan tracer"
         )
     } else {
@@ -168,7 +198,9 @@ private fun ContentCheckDial(art: ContentArt, count: Int, activeIndex: Int, anim
                 val angle = tick * 6f - 90f
                 drawLine(
                     colors.ink.copy(alpha = if (major) .8f else .35f),
-                    contentOrbit(angle, 91f), contentOrbit(angle, if (major) 84f else 88f), strokeWidth = 1f
+                    contentOrbit(angle, 91f),
+                    contentOrbit(angle, if (major) 84f else 88f),
+                    strokeWidth = 1f
                 )
             }
             drawCircle(colors.ink.copy(alpha = .16f), 78f, Offset(100f, 100f), style = Stroke(1f))
@@ -179,7 +211,12 @@ private fun ContentCheckDial(art: ContentArt, count: Int, activeIndex: Int, anim
                     else -> colors.line
                 }
                 drawArc(
-                    color, -90f + step * index, step - 8f, false, Offset(17f, 17f), Size(166f, 166f),
+                    color,
+                    -90f + step * index,
+                    step - 8f,
+                    false,
+                    Offset(17f, 17f),
+                    Size(166f, 166f),
                     style = Stroke(5f, cap = StrokeCap.Round)
                 )
             }

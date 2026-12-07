@@ -14,9 +14,9 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.theme.SecureXTheme
 import kotlinx.coroutines.Dispatchers
@@ -30,7 +30,11 @@ internal fun CountryOutline(code: String, countryName: String) {
     val outline by produceState<Path?>(null, resources, code) {
         value = null
         value = withContext(Dispatchers.IO) {
-            val data = resources.openRawResource(R.raw.network_country_outlines).bufferedReader().use { it.readText() }
+            val data = resources.openRawResource(
+                R.raw.network_country_outlines
+            ).bufferedReader().use {
+                it.readText()
+            }
             JSONObject(data).optString(code).takeIf { it.isNotEmpty() }?.let {
                 PathParser().parsePathString(it).toPath().apply { fillType = PathFillType.EvenOdd }
             }

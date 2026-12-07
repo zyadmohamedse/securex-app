@@ -9,7 +9,13 @@ data class ResolverNetworkFacts(
 )
 
 enum class ResolverOutcome {
-    ANSWERS, NO_ANSWERS, NAME_NOT_FOUND, TIMEOUT, NETWORK_CHANGED, UNAVAILABLE, BUSY
+    ANSWERS,
+    NO_ANSWERS,
+    NAME_NOT_FOUND,
+    TIMEOUT,
+    NETWORK_CHANGED,
+    UNAVAILABLE,
+    BUSY
 }
 
 data class ResolverObservation(

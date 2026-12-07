@@ -19,8 +19,8 @@ import com.securex.core.domain.applock.AppLockConfiguration
 import com.securex.core.domain.applock.LockMethod
 import com.securex.core.model.InstallSourceStatus
 import java.io.File
-import org.junit.Rule
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -68,7 +68,10 @@ class ConsumerLockRenderTest {
             compose.runOnIdle { dark.value = theme }
             val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
             try {
-                File(output, "ar-${if (theme) "dark" else "light"}-app-lock-service.png").outputStream().use {
+                File(
+                    output,
+                    "ar-${if (theme) "dark" else "light"}-app-lock-service.png"
+                ).outputStream().use {
                     check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
                 }
             } finally {
@@ -114,10 +117,15 @@ class ConsumerLockRenderTest {
                             },
                             method = method.value,
                             digits = when {
-                                feedbackMessage.value != LockMessage.NONE || method.value != LockMethod.PIN -> 0
+                                feedbackMessage.value != LockMessage.NONE ||
+                                    method.value != LockMethod.PIN -> 0
+
                                 stage.value == LockStage.CREATE -> 3
+
                                 stage.value == LockStage.CONFIRM -> 5
+
                                 stage.value == LockStage.AUTHENTICATE -> 2
+
                                 else -> 0
                             },
                             nodes = if (method.value ==
@@ -183,8 +191,13 @@ class ConsumerLockRenderTest {
                         theme
                 }
                 if (currentStage == LockStage.RESET && direction == LayoutDirection.Rtl) {
-                    val label = RuntimeEnvironment.getApplication().getString(R.string.lock_recovery_code)
-                    val labelBounds = compose.onNodeWithText(label, useUnmergedTree = true).getUnclippedBoundsInRoot()
+                    val label = RuntimeEnvironment.getApplication().getString(
+                        R.string.lock_recovery_code
+                    )
+                    val labelBounds = compose.onNodeWithText(
+                        label,
+                        useUnmergedTree = true
+                    ).getUnclippedBoundsInRoot()
                     val rootBounds = compose.onRoot().getUnclippedBoundsInRoot()
                     assertTrue(labelBounds.left > (rootBounds.left + rootBounds.right) / 2)
                 }
@@ -194,7 +207,9 @@ class ConsumerLockRenderTest {
                     "$locale-${if (theme) "dark" else "light"}-$name.png"
                 )
                 try {
-                    path.outputStream().use { check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) }
+                    path.outputStream().use {
+                        check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+                    }
                 } finally {
                     bitmap.recycle()
                 }
@@ -202,7 +217,8 @@ class ConsumerLockRenderTest {
         }
     }
 
-    private fun projectRoot(): File = generateSequence(File(requireNotNull(System.getProperty("user.dir")))) {
-        it.parentFile
-    }.take(6).first { File(it, "settings.gradle.kts").isFile }
+    private fun projectRoot(): File =
+        generateSequence(File(requireNotNull(System.getProperty("user.dir")))) {
+            it.parentFile
+        }.take(6).first { File(it, "settings.gradle.kts").isFile }
 }

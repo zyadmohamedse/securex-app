@@ -55,7 +55,9 @@ fun NavGraphBuilder.onboardingSection(
             val state by viewModel.uiState.collectAsStateWithLifecycle()
             WelcomeScreen(
                 onContinue = { viewModel.completeOnboarding(onSaved = onFinished) },
-                onExploreSetup = { navController.navigate(SetupDestination) { launchSingleTop = true } },
+                onExploreSetup = {
+                    navController.navigate(SetupDestination) { launchSingleTop = true }
+                },
                 state = state
             )
         }
@@ -64,7 +66,8 @@ fun NavGraphBuilder.onboardingSection(
             val state by viewModel.uiState.collectAsStateWithLifecycle()
             val context = LocalContext.current
             fun hasCameraAccess() = ContextCompat.checkSelfPermission(
-                context, Manifest.permission.CAMERA
+                context,
+                Manifest.permission.CAMERA
             ) == PackageManager.PERMISSION_GRANTED
             var cameraGranted by remember(context) { mutableStateOf(hasCameraAccess()) }
             var cameraDenied by rememberSaveable { mutableStateOf(false) }
@@ -112,7 +115,11 @@ fun NavGraphBuilder.onboardingSection(
 private fun hasUsageAccess(context: Context): Boolean {
     val operations = context.getSystemService(AppOpsManager::class.java) ?: return false
     return try {
-        operations.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), context.packageName) ==
+        operations.checkOpNoThrow(
+            AppOpsManager.OPSTR_GET_USAGE_STATS,
+            Process.myUid(),
+            context.packageName
+        ) ==
             AppOpsManager.MODE_ALLOWED
     } catch (_: SecurityException) {
         false

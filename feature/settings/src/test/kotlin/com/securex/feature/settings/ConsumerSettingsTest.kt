@@ -31,7 +31,9 @@ class ConsumerSettingsTest {
             SecureXTheme {
                 SettingsScreen(
                     state.value,
-                    SettingsActions(onOpenLanguage = { pageOpens++ }, onOpenAppearance = { pageOpens++ }),
+                    SettingsActions(onOpenLanguage = {
+                        pageOpens++
+                    }, onOpenAppearance = { pageOpens++ }),
                     onTheme = { theme = it },
                     onLanguage = { language = it }
                 )
@@ -91,7 +93,11 @@ class ConsumerSettingsTest {
         compose.setContent {
             SecureXTheme {
                 SettingsScreen(
-                    SettingsUiState(loading = false, themeMode = ThemeMode.LIGHT, error = SettingsError.WRITE_FAILED),
+                    SettingsUiState(
+                        loading = false,
+                        themeMode = ThemeMode.LIGHT,
+                        error = SettingsError.WRITE_FAILED
+                    ),
                     SettingsActions(),
                     onTheme = { retried = it }
                 )

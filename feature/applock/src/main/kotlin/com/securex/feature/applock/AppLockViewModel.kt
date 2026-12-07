@@ -87,7 +87,13 @@ class AppLockViewModel @Inject constructor(
                         (old.stage == LockStage.CREATE && !changingMethod)
                     old.copy(
                         configuration = config,
-                        method = if (config.configured && !changingMethod) config.method else old.method,
+                        method = if (config.configured &&
+                            !changingMethod
+                        ) {
+                            config.method
+                        } else {
+                            old.method
+                        },
                         stage = if (needsAuthentication &&
                             !config.loading &&
                             config.configured
@@ -121,10 +127,14 @@ class AppLockViewModel @Inject constructor(
         val state = mutable.value
         if (enforcement || state.busy || state.stage != LockStage.MANAGE ||
             !state.configuration.configured || state.configuration.method == method
-        ) return
+        ) {
+            return
+        }
         clearEntry()
         changingMethod = true
-        mutable.update { it.copy(stage = LockStage.CREATE, method = method, message = LockMessage.NONE) }
+        mutable.update {
+            it.copy(stage = LockStage.CREATE, method = method, message = LockMessage.NONE)
+        }
     }
     fun digit(digit: Int) {
         if (digit !in 0..9 || mutable.value.busy || entry.size >= 6) return
@@ -275,7 +285,9 @@ class AppLockViewModel @Inject constructor(
 
     fun serviceSettingsResult(opened: Boolean) {
         mutable.update { current ->
-            current.copy(message = if (opened) LockMessage.NONE else LockMessage.SERVICE_SETTINGS_FAILED)
+            current.copy(
+                message = if (opened) LockMessage.NONE else LockMessage.SERVICE_SETTINGS_FAILED
+            )
         }
     }
     fun resetScreen() {

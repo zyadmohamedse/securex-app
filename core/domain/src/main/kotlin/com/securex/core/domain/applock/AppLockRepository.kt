@@ -27,6 +27,7 @@ interface AppLockRepository {
     val pendingPackage: StateFlow<String?>
     suspend fun load()
     suspend fun setup(method: LockMethod, secret: CharArray)
+
     /** Authenticated management only. Replaces the verifier while preserving app choices. */
     suspend fun changeMethod(method: LockMethod, secret: CharArray)
     suspend fun authenticate(secret: CharArray): LockAuthentication

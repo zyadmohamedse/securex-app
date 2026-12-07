@@ -18,7 +18,10 @@ class InternetAccessViewModelTest {
     @get:Rule val dispatcher = MainDispatcherRule()
 
     @Test fun blockingOneAppFromTrafficSavesJustThatAppBeforeRequestingActivation() = runTest {
-        val fake = FakeInternetFirewall().apply { apps = listOf(FirewallApp("a", "Alpha"), FirewallApp("b", "Beta")) }
+        val fake = FakeInternetFirewall().apply {
+            apps =
+                listOf(FirewallApp("a", "Alpha"), FirewallApp("b", "Beta"))
+        }
         val model = InternetAccessViewModel(fake)
         model.load()
         advanceUntilIdle()

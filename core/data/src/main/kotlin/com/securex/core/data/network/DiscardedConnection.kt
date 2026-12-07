@@ -30,6 +30,7 @@ internal fun discardedConnection(packet: ByteArray, count: Int): DiscardedConnec
             source = 12
             addressSize = 4
         }
+
         6 -> {
             if (count < 40) return null
             offset = 40
@@ -38,6 +39,7 @@ internal fun discardedConnection(packet: ByteArray, count: Int): DiscardedConnec
             source = 8
             addressSize = 16
         }
+
         else -> return null
     }
     val headerLength = when (protocol) {
@@ -57,7 +59,12 @@ internal fun discardedConnection(packet: ByteArray, count: Int): DiscardedConnec
     val remotePort = u16(offset + 2)
     if (localPort == 0 || remotePort == 0) return null
     fun socket(addressOffset: Int, port: Int) = InetSocketAddress(
-        InetAddress.getByAddress(packet.copyOfRange(addressOffset, addressOffset + addressSize)), port
+        InetAddress.getByAddress(packet.copyOfRange(addressOffset, addressOffset + addressSize)),
+        port
     )
-    return DiscardedConnection(protocol, socket(source, localPort), socket(source + addressSize, remotePort))
+    return DiscardedConnection(
+        protocol,
+        socket(source, localPort),
+        socket(source + addressSize, remotePort)
+    )
 }

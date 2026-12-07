@@ -68,11 +68,26 @@ internal fun NetworkScanVisuals(
         ) {
             val steps = buildList {
                 add(NetworkWork.LOCAL to R.string.network_action_local_stage)
-                if (session.busy && session.routerAuthorized) add(NetworkWork.ROUTER to R.string.network_ref_router_services)
-                if (session.busy && session.consented) add(NetworkWork.HTTPS to R.string.network_action_https)
+                if (session.busy &&
+                    session.routerAuthorized
+                ) {
+                    add(NetworkWork.ROUTER to R.string.network_ref_router_services)
+                }
+                if (session.busy &&
+                    session.consented
+                ) {
+                    add(NetworkWork.HTTPS to R.string.network_action_https)
+                }
             }
             val stage = steps.indexOfFirst { it.first == session.work }.coerceAtLeast(0)
-            if (working) NetworkWorkDial(stage, steps.size) else NetworkScanEmblem(false, onScan, canScan)
+            if (working) {
+                NetworkWorkDial(
+                    stage,
+                    steps.size
+                )
+            } else {
+                NetworkScanEmblem(false, onScan, canScan)
+            }
             Text(
                 stringResource(
                     if (working) steps[stage].second else R.string.network_action_ready
@@ -84,7 +99,11 @@ internal fun NetworkScanVisuals(
             )
             if (working) {
                 Text(
-                    stringResource(R.string.gallery_step, (stage + 1).toString(), steps.size.toString()),
+                    stringResource(
+                        R.string.gallery_step,
+                        (stage + 1).toString(),
+                        steps.size.toString()
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = c.muted,
                     textAlign = TextAlign.Center
@@ -144,32 +163,38 @@ internal fun NetworkScanVisuals(
             textAlign = TextAlign.Center,
             color = c.ink
         )
-        if (!clear) Text(
-            stringResource(
-                when (first?.detail) {
-                    R.string.network_action_open, R.string.network_action_wep -> {
-                        R.string.network_ref_choose_hint
-                    }
-
-                    null -> when (checkup) {
-                        NetworkCheckup.OK -> HealthR.string.network_checkup_basic_scope
-                        NetworkCheckup.REVIEW -> R.string.network_scan_review_body
-                        else -> if (state.networkChecks().any {
-                            it.id == HealthCheckId.VPN_STATE && it.observation == HealthObservation.ENABLED
-                        }) {
-                            R.string.network_checkup_vpn_scope
-                        } else {
-                            R.string.network_checkup_missing_readings
+        if (!clear) {
+            Text(
+                stringResource(
+                    when (first?.detail) {
+                        R.string.network_action_open, R.string.network_action_wep -> {
+                            R.string.network_ref_choose_hint
                         }
-                    }
 
-                    else -> first.detail
-                }
-            ),
-            style = MaterialTheme.typography.bodyMedium,
-            color = c.muted,
-            textAlign = TextAlign.Center
-        )
+                        null -> when (checkup) {
+                            NetworkCheckup.OK -> HealthR.string.network_checkup_basic_scope
+
+                            NetworkCheckup.REVIEW -> R.string.network_scan_review_body
+
+                            else -> if (state.networkChecks().any {
+                                    it.id == HealthCheckId.VPN_STATE &&
+                                        it.observation == HealthObservation.ENABLED
+                                }
+                            ) {
+                                R.string.network_checkup_vpn_scope
+                            } else {
+                                R.string.network_checkup_missing_readings
+                            }
+                        }
+
+                        else -> first.detail
+                    }
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+                color = c.muted,
+                textAlign = TextAlign.Center
+            )
+        }
         if (first != null) {
             val routerFinding = first.isRouterReview
             SecureXPrimaryButton(

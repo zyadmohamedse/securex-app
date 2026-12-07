@@ -41,15 +41,22 @@ class HealthScreenTest {
     @Test fun deviceCardWithUnknownUsbDoesNotShowAllClear() {
         val checks = DeviceProtectionPolicy().evaluate(
             DeviceProtectionFacts(
-                secureLock = true, androidApi = 34, patchAgeDays = null,
-                developerOptions = false, usbDebugging = null
+                secureLock = true,
+                androidApi = 34,
+                patchAgeDays = null,
+                developerOptions = false,
+                usbDebugging = null
             )
         )
         compose.setContent {
             SecureXTheme {
                 DeviceAssessmentCard(
-                    HealthUiState(snapshot = HealthSnapshot(1234, "test", checks, emptyList()), loading = false),
-                    {}, {}
+                    HealthUiState(
+                        snapshot = HealthSnapshot(1234, "test", checks, emptyList()),
+                        loading = false
+                    ),
+                    {},
+                    {}
                 )
             }
         }
@@ -82,7 +89,10 @@ class HealthScreenTest {
                 )
             }
         }
-        compose.onNodeWithText("The saved assessment could not load.", substring = true).assertExists()
+        compose.onNodeWithText(
+            "The saved assessment could not load.",
+            substring = true
+        ).assertExists()
         compose.onNodeWithText("Not checked yet").assertDoesNotExist()
         compose.onNodeWithText("Refresh assessment").assertDoesNotExist()
         compose.onNodeWithText("Retry").performClick()

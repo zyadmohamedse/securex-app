@@ -1,10 +1,10 @@
 package com.securex.feature.applock
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -58,10 +58,18 @@ internal fun LockRecovery(
             Modifier.size(54.dp).background(colors.galleryHighlight, SecureXShapes.control),
             contentAlignment = Alignment.Center
         ) {
-            Icon(painterResource(SecureXIcons.Fingerprint), null, Modifier.size(29.dp), tint = colors.ink)
+            Icon(
+                painterResource(SecureXIcons.Fingerprint),
+                null,
+                Modifier.size(29.dp),
+                tint = colors.ink
+            )
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(stringResource(R.string.lock_gallery_restore), style = MaterialTheme.typography.titleLarge)
+            Text(
+                stringResource(R.string.lock_gallery_restore),
+                style = MaterialTheme.typography.titleLarge
+            )
             if (biometricAvailable && state.configuration.recoveryReady) {
                 Text(
                     stringResource(R.string.lock_gallery_restore_scope),
@@ -98,7 +106,13 @@ internal fun LockRecovery(
                 modifier = Modifier.fillMaxWidth(), shape = SecureXShapes.control,
                 textStyle = MaterialTheme.typography.bodyLarge.copy(
                     textDirection = TextDirection.Ltr,
-                    textAlign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) TextAlign.Right else TextAlign.Left
+                    textAlign = if (LocalLayoutDirection.current ==
+                        LayoutDirection.Rtl
+                    ) {
+                        TextAlign.Right
+                    } else {
+                        TextAlign.Left
+                    }
                 ),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
                 visualTransformation = PasswordVisualTransformation(),
@@ -132,7 +146,10 @@ internal fun LockRecovery(
 internal fun LockRecoveryCode(state: AppLockUiState) {
     val colors = SecureXTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Box(Modifier.fillMaxWidth().padding(vertical = 10.dp), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.fillMaxWidth().padding(vertical = 10.dp),
+            contentAlignment = Alignment.Center
+        ) {
             Box(Modifier.size(156.dp, 145.dp), contentAlignment = Alignment.Center) {
                 Box(Modifier.size(130.dp).background(colors.galleryHighlight, CircleShape))
                 Box(
@@ -141,25 +158,42 @@ internal fun LockRecoveryCode(state: AppLockUiState) {
                     contentAlignment = Alignment.Center
                 ) {
                     androidx.compose.material3.HorizontalDivider(
-                        Modifier.align(Alignment.TopCenter).padding(top = 19.dp, start = 2.dp, end = 2.dp),
+                        Modifier.align(
+                            Alignment.TopCenter
+                        ).padding(top = 19.dp, start = 2.dp, end = 2.dp),
                         color = colors.line
                     )
-                    Icon(painterResource(R.drawable.lock_ic_key), null, Modifier.size(38.dp), tint = colors.ink)
+                    Icon(
+                        painterResource(R.drawable.lock_ic_key),
+                        null,
+                        Modifier.size(38.dp),
+                        tint = colors.ink
+                    )
                 }
                 Box(
-                    Modifier.align(Alignment.BottomEnd).padding(end = 4.dp, bottom = 8.dp).size(50.dp)
+                    Modifier.align(
+                        Alignment.BottomEnd
+                    ).padding(end = 4.dp, bottom = 8.dp).size(50.dp)
                         .background(colors.gold, SecureXShapes.control)
                         .border(2.dp, colors.ink, SecureXShapes.control),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(painterResource(R.drawable.lock_ic_key), null, Modifier.size(26.dp), tint = colors.onGold)
+                    Icon(
+                        painterResource(R.drawable.lock_ic_key),
+                        null,
+                        Modifier.size(26.dp),
+                        tint = colors.onGold
+                    )
                 }
             }
         }
         SecureXSectionTitle(stringResource(R.string.lock_gallery_keep_code))
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             Column(
-                Modifier.fillMaxWidth().background(colors.galleryHighlight, SecureXShapes.card).padding(16.dp),
+                Modifier.fillMaxWidth().background(
+                    colors.galleryHighlight,
+                    SecureXShapes.card
+                ).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(7.dp),
                 horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
             ) {

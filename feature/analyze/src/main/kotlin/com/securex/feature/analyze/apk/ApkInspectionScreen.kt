@@ -104,12 +104,32 @@ internal fun ApkInspectionScreen(
         onBack = onBack,
         actions = {
             if (state.working) {
-                ContentButton(stringResource(R.string.apk_cancel), SecureXIcons.Stop, onBack, ContentButtonStyle.OUTLINE)
+                ContentButton(
+                    stringResource(R.string.apk_cancel),
+                    SecureXIcons.Stop,
+                    onBack,
+                    ContentButtonStyle.OUTLINE
+                )
             } else {
                 ContentButton(
-                    stringResource(if (result == null) R.string.apk_choose else R.string.apk_choose_another),
-                    SecureXIcons.File, onPick,
-                    style = if (report == null) ContentButtonStyle.GOLD else ContentButtonStyle.SOLID,
+                    stringResource(
+                        if (result ==
+                            null
+                        ) {
+                            R.string.apk_choose
+                        } else {
+                            R.string.apk_choose_another
+                        }
+                    ),
+                    SecureXIcons.File,
+                    onPick,
+                    style = if (report ==
+                        null
+                    ) {
+                        ContentButtonStyle.GOLD
+                    } else {
+                        ContentButtonStyle.SOLID
+                    },
                     enabled = !state.picking
                 )
             }
@@ -122,7 +142,11 @@ internal fun ApkInspectionScreen(
             else -> ApkFileChoice(state, onReference)
         }
         if (state.pickerUnavailable) {
-            ContentNote(SecureXIcons.Alert, stringResource(R.string.apk_picker_unavailable), Tone.CAUTION)
+            ContentNote(
+                SecureXIcons.Alert,
+                stringResource(R.string.apk_picker_unavailable),
+                Tone.CAUTION
+            )
         }
     }
 }
@@ -143,20 +167,37 @@ private fun ApkFileChoice(state: ApkUiState, onReference: (ApkReference?) -> Uni
 }
 
 @Composable
-private fun ReferenceOption(reference: ApkReference?, state: ApkUiState, onReference: (ApkReference?) -> Unit) {
+private fun ReferenceOption(
+    reference: ApkReference?,
+    state: ApkUiState,
+    onReference: (ApkReference?) -> Unit
+) {
     val colors = SecureXTheme.colors
     val selected = state.reference == reference
     val enabled = !state.picking
     val signal = reference == ApkReference.SIGNAL_WEBSITE
     ContentRow(
         icon = SecureXIcons.Shield,
-        title = stringResource(if (signal) R.string.apk_reference_signal else R.string.apk_reference_none),
+        title = stringResource(
+            if (signal) R.string.apk_reference_signal else R.string.apk_reference_none
+        ),
         supporting = if (signal) stringResource(R.string.content_apk_signal) else null,
-        modifier = Modifier.selectable(selected = selected, enabled = enabled, role = Role.RadioButton) {
+        modifier = Modifier.selectable(
+            selected = selected,
+            enabled = enabled,
+            role = Role.RadioButton
+        ) {
             onReference(reference)
         },
         leading = if (signal) {
-            { Icon(painterResource(R.drawable.sx_signal_reference), null, Modifier.size(36.dp), tint = colors.ink) }
+            {
+                Icon(
+                    painterResource(R.drawable.sx_signal_reference),
+                    null,
+                    Modifier.size(36.dp),
+                    tint = colors.ink
+                )
+            }
         } else {
             null
         },
@@ -167,7 +208,14 @@ private fun ReferenceOption(reference: ApkReference?, state: ApkUiState, onRefer
                     .border(2.dp, if (selected) colors.amberText else colors.muted, CircleShape),
                 Alignment.Center
             ) {
-                if (selected) Icon(painterResource(SecureXIcons.Check), null, Modifier.size(14.dp), tint = colors.onGold)
+                if (selected) {
+                    Icon(
+                        painterResource(SecureXIcons.Check),
+                        null,
+                        Modifier.size(14.dp),
+                        tint = colors.onGold
+                    )
+                }
             }
         }
     )
@@ -180,12 +228,21 @@ private fun ApkProgress(state: ApkUiState, animate: Boolean) {
         subject = state.displayName ?: stringResource(R.string.content_apk_selected),
         subjectIcon = SecureXIcons.File,
         steps = listOf(
-            ContentCheckStep(SecureXIcons.File, stringResource(R.string.content_apk_read),
-                stringResource(R.string.content_apk_read_body)),
-            ContentCheckStep(SecureXIcons.Fingerprint, stringResource(R.string.content_apk_fingerprint),
-                stringResource(R.string.content_apk_fingerprint_body)),
-            ContentCheckStep(SecureXIcons.List, stringResource(R.string.content_apk_declarations),
-                stringResource(R.string.content_apk_declarations_body))
+            ContentCheckStep(
+                SecureXIcons.File,
+                stringResource(R.string.content_apk_read),
+                stringResource(R.string.content_apk_read_body)
+            ),
+            ContentCheckStep(
+                SecureXIcons.Fingerprint,
+                stringResource(R.string.content_apk_fingerprint),
+                stringResource(R.string.content_apk_fingerprint_body)
+            ),
+            ContentCheckStep(
+                SecureXIcons.List,
+                stringResource(R.string.content_apk_declarations),
+                stringResource(R.string.content_apk_declarations_body)
+            )
         ),
         activeIndex = state.stage.ordinal,
         animate = animate

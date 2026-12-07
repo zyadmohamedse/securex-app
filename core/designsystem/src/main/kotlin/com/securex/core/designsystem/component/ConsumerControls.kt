@@ -218,7 +218,11 @@ fun SecureXSegments(
     val background = if (galleryStyle) colors.gallerySubtle else colors.canvas
     androidx.compose.foundation.layout.FlowRow(
         Modifier.fillMaxWidth().background(background, RoundedCornerShape(15.dp))
-            .border(1.dp, colors.line, RoundedCornerShape(15.dp)).padding(if (galleryStyle) 4.dp else 5.dp),
+            .border(
+                1.dp,
+                colors.line,
+                RoundedCornerShape(15.dp)
+            ).padding(if (galleryStyle) 4.dp else 5.dp),
         horizontalArrangement = Arrangement.spacedBy(5.dp)
     ) {
         options.forEachIndexed { index, option ->

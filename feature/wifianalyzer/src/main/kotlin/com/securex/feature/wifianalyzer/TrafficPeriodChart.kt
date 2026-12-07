@@ -68,9 +68,15 @@ internal fun trafficWindowLabel(window: TrafficWindow): String =
     "\u2066${trafficClock(window.startMillis)}–${trafficClock(window.endMillis)}\u2069"
 
 @Composable
-internal fun TrafficPeriodChart(intervals: List<TrafficInterval>, selected: Int?, onSelect: (Int) -> Unit) {
+internal fun TrafficPeriodChart(
+    intervals: List<TrafficInterval>,
+    selected: Int?,
+    onSelect: (Int) -> Unit
+) {
     val c = SecureXTheme.colors
-    val peak = intervals.mapNotNull { it.bytes }.maxOfOrNull { maxOf(it.received, it.sent) }?.toDouble() ?: return
+    val peak =
+        intervals.mapNotNull { it.bytes }.maxOfOrNull { maxOf(it.received, it.sent) }?.toDouble()
+            ?: return
     val rawStep = (peak / 4).coerceAtLeast(1.0)
     val magnitude = 10.0.pow(floor(log10(rawStep)))
     val step = ceil(rawStep / magnitude) * magnitude
@@ -101,22 +107,33 @@ internal fun TrafficPeriodChart(intervals: List<TrafficInterval>, selected: Int?
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val plotWidth = maxWidth - axisWidth - axisGap - endMargin
             val plotHeight = maxOf(plotWidth * 0.285f, axisLabelBand * 4)
-            Row(Modifier.fillMaxWidth().padding(end = endMargin), horizontalArrangement = Arrangement.spacedBy(axisGap)) {
+            Row(
+                Modifier.fillMaxWidth().padding(end = endMargin),
+                horizontalArrangement = Arrangement.spacedBy(axisGap)
+            ) {
                 Column(
                     Modifier.width(axisWidth).height(plotHeight + axisLabelBand),
                     verticalArrangement = Arrangement.SpaceBetween
                 ) {
                     for (i in 4 downTo 0) {
                         val amount = step * i / divisor
-                        val tick = if (amount % 1.0 == 0.0) amount.toLong().toString()
-                        else String.format(Locale.ROOT, "%.2f", amount).trimEnd('0').trimEnd('.')
-                        Box(Modifier.fillMaxWidth().height(axisLabelBand), contentAlignment = Alignment.CenterEnd) {
+                        val tick = if (amount % 1.0 == 0.0) {
+                            amount.toLong().toString()
+                        } else {
+                            String.format(Locale.ROOT, "%.2f", amount).trimEnd('0').trimEnd('.')
+                        }
+                        Box(
+                            Modifier.fillMaxWidth().height(axisLabelBand),
+                            contentAlignment = Alignment.CenterEnd
+                        ) {
                             Text("$tick $unit", style = axisStyle, color = c.muted, maxLines = 1)
                         }
                     }
                 }
                 Column(Modifier.weight(1f)) {
-                    Box(Modifier.fillMaxWidth().padding(top = axisLabelBand / 2).height(plotHeight)) {
+                    Box(
+                        Modifier.fillMaxWidth().padding(top = axisLabelBand / 2).height(plotHeight)
+                    ) {
                         Canvas(Modifier.fillMaxSize()) {
                             val plotEnd = size.width
                             val intervalWidth = plotEnd / intervals.size
@@ -132,15 +149,31 @@ internal fun TrafficPeriodChart(intervals: List<TrafficInterval>, selected: Int?
                             drawLine(c.line, Offset.Zero, Offset(0f, size.height), 1.dp.toPx())
                             if (selected != null) {
                                 val center = (selected + .5f) * intervalWidth
-                                drawRect(c.gold.copy(alpha = .10f), topLeft = Offset(selected * intervalWidth, 0f),
-                                    size = Size(intervalWidth, size.height))
-                                drawLine(c.goldText.copy(alpha = .56f), Offset(center, 0f), Offset(center, size.height))
+                                drawRect(
+                                    c.gold.copy(alpha = .10f),
+                                    topLeft = Offset(selected * intervalWidth, 0f),
+                                    size = Size(intervalWidth, size.height)
+                                )
+                                drawLine(
+                                    c.goldText.copy(alpha = .56f),
+                                    Offset(center, 0f),
+                                    Offset(center, size.height)
+                                )
                             }
-                            for ((isDownload, color) in listOf(true to downloadTrace, false to uploadTrace)) {
+                            for ((isDownload, color) in listOf(
+                                true to downloadTrace,
+                                false to uploadTrace
+                            )) {
                                 val points = intervals.mapIndexed { index, interval ->
                                     interval.bytes?.let { bytes ->
                                         val value = if (isDownload) bytes.received else bytes.sent
-                                        Offset((index + .5f) * intervalWidth, (size.height * (1 - value / (step * 4))).toFloat())
+                                        Offset(
+                                            (index + .5f) * intervalWidth,
+                                            (
+                                                size.height *
+                                                    (1 - value / (step * 4))
+                                                ).toFloat()
+                                        )
                                     }
                                 }
                                 // The first and last totals cover their full windows, including the chart edges.
@@ -163,11 +196,20 @@ internal fun TrafficPeriodChart(intervals: List<TrafficInterval>, selected: Int?
                             intervals.forEachIndexed { index, interval ->
                                 val window = trafficWindowLabel(interval.window)
                                 val label = interval.bytes?.let {
-                                    stringResource(R.string.traffic_interval_desc, window, trafficBytesLabel(it.received), trafficBytesLabel(it.sent))
+                                    stringResource(
+                                        R.string.traffic_interval_desc,
+                                        window,
+                                        trafficBytesLabel(it.received),
+                                        trafficBytesLabel(it.sent)
+                                    )
                                 } ?: stringResource(R.string.traffic_interval_missing, window)
-                                Box(Modifier.weight(1f).fillMaxHeight()
-                                    .selectable(selected == index, role = Role.Tab, onClick = { onSelect(index) })
-                                    .semantics { contentDescription = label })
+                                Box(
+                                    Modifier.weight(1f).fillMaxHeight()
+                                        .selectable(selected == index, role = Role.Tab, onClick = {
+                                            onSelect(index)
+                                        })
+                                        .semantics { contentDescription = label }
+                                )
                             }
                         }
                     }
@@ -176,8 +218,11 @@ internal fun TrafficPeriodChart(intervals: List<TrafficInterval>, selected: Int?
             }
         }
     }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         Box(Modifier.size(10.dp).background(downloadTrace, CircleShape))
         Text(download, style = MaterialTheme.typography.labelMedium, color = c.ink)
         Spacer(Modifier.width(10.dp))
@@ -188,24 +233,44 @@ internal fun TrafficPeriodChart(intervals: List<TrafficInterval>, selected: Int?
 
 /** Keep time labels attached to their interval boundaries, even when only some labels fit. */
 @Composable
-internal fun ChartTimeline(labels: List<String>, showSeconds: Boolean = false, centerOnEdges: Boolean = false) {
+internal fun ChartTimeline(
+    labels: List<String>,
+    showSeconds: Boolean = false,
+    centerOnEdges: Boolean = false
+) {
     val colors = SecureXTheme.colors
     val fontScale = LocalDensity.current.fontScale
     val style = MaterialTheme.typography.labelSmall
     BoxWithConstraints(Modifier.fillMaxWidth().padding(top = if (centerOnEdges) 8.dp else 6.dp)) {
         val labelWidth = (if (showSeconds) 57.dp else 39.dp) * fontScale
-        val stride = (labels.lastIndex / (maxWidth / labelWidth).coerceAtLeast(1f)).let { ceil(it).toInt() }.coerceAtLeast(1)
-        val indices = labels.indices.filter { it % stride == 0 && it <= labels.lastIndex - stride } + labels.lastIndex
+        val stride = (labels.lastIndex / (maxWidth / labelWidth).coerceAtLeast(1f)).let {
+            ceil(it).toInt()
+        }.coerceAtLeast(1)
+        val indices =
+            labels.indices.filter { it % stride == 0 && it <= labels.lastIndex - stride } +
+                labels.lastIndex
         Layout(
             content = {
                 indices.forEach { index ->
-                    Text(labels[index], style = if (centerOnEdges) style.copy(fontSize = 11.sp) else style,
-                        color = colors.muted, maxLines = 1)
+                    Text(
+                        labels[index],
+                        style = if (centerOnEdges) style.copy(fontSize = 11.sp) else style,
+                        color = colors.muted,
+                        maxLines = 1
+                    )
                 }
             }
         ) { measurables, constraints ->
             val width = constraints.maxWidth
-            val children = measurables.map { it.measure(constraints.copy(minWidth = 0, maxWidth = width / 2)) }
+            val children = measurables.map {
+                it.measure(
+                    constraints.copy(
+                        minWidth = 0,
+                        maxWidth =
+                            width / 2
+                    )
+                )
+            }
             layout(width, children.maxOf { it.height }) {
                 children.forEachIndexed { i, item ->
                     val x = (width * indices[i].toFloat() / labels.lastIndex).roundToInt()

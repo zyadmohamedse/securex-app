@@ -32,29 +32,43 @@ import org.robolectric.annotation.GraphicsMode
 class ConsumerSettingsRenderTest {
     @get:Rule val compose = createComposeRule()
 
-    @Test fun englishHostRenders() = render("en", LayoutDirection.Ltr, listOf("settings", "data", "privacy"))
+    @Test fun englishHostRenders() =
+        render("en", LayoutDirection.Ltr, listOf("settings", "data", "privacy"))
 
     @Test
     @Config(qualifiers = "ar-w390dp-h844dp-mdpi")
     fun arabicHostRenders() = render(
-        "ar", LayoutDirection.Rtl,
-        listOf("settings", "language", "appearance", "data", "history-list", "health-confirm",
-            "capabilities", "about", "privacy", "data-confirm", "settings-save-error")
+        "ar",
+        LayoutDirection.Rtl,
+        listOf(
+            "settings", "language", "appearance", "data", "history-list", "health-confirm",
+            "capabilities", "about", "privacy", "data-confirm", "settings-save-error"
+        )
     )
 
     @Test
     @Config(qualifiers = "ar-w320dp-h680dp-mdpi")
     fun arabicNarrowLargeTextRenders() = render(
-        "ar-narrow-large", LayoutDirection.Rtl, listOf("settings", "data", "health-confirm"), fontScale = 2f
+        "ar-narrow-large",
+        LayoutDirection.Rtl,
+        listOf("settings", "data", "health-confirm"),
+        fontScale = 2f
     )
 
     @Test
     @Config(qualifiers = "en-w700dp-h360dp-land-mdpi")
     fun englishLandscapeRenders() = render(
-        "en-landscape", LayoutDirection.Ltr, listOf("settings", "data-confirm")
+        "en-landscape",
+        LayoutDirection.Ltr,
+        listOf("settings", "data-confirm")
     )
 
-    private fun render(prefix: String, direction: LayoutDirection, cases: List<String>, fontScale: Float = 1f) {
+    private fun render(
+        prefix: String,
+        direction: LayoutDirection,
+        cases: List<String>,
+        fontScale: Float = 1f
+    ) {
         val dark = mutableStateOf(false)
         val screen = mutableStateOf(cases.first())
         compose.setContent {
@@ -67,7 +81,9 @@ class ConsumerSettingsRenderTest {
                 }
             }
         }
-        val root = generateSequence(File(requireNotNull(System.getProperty("user.dir")))) { it.parentFile }
+        val root = generateSequence(File(requireNotNull(System.getProperty("user.dir")))) {
+            it.parentFile
+        }
             .take(6).first { File(it, "settings.gradle.kts").isFile }
         val output = File(root, "output/settings-gallery/native").apply { mkdirs() }
         for (theme in listOf(false, true)) {
@@ -79,7 +95,9 @@ class ConsumerSettingsRenderTest {
                 val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
                 val file = File(output, "$prefix-${if (theme) "dark" else "light"}-$fixture.png")
                 try {
-                    file.outputStream().use { check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) }
+                    file.outputStream().use {
+                        check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+                    }
                 } finally {
                     bitmap.recycle()
                 }

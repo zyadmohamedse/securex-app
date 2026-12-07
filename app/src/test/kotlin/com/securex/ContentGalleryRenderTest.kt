@@ -42,7 +42,11 @@ import org.robolectric.annotation.GraphicsMode
 /** Renders production Compose layouts against the gallery's synthetic states. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [28], qualifiers = "ar-w390dp-h844dp-mdpi", application = android.app.Application::class)
+@Config(
+    sdk = [28],
+    qualifiers = "ar-w390dp-h844dp-mdpi",
+    application = android.app.Application::class
+)
 class ContentGalleryRenderTest {
     @get:Rule(order = 0)
     val testActivity = object : ExternalResource() {
@@ -70,11 +74,13 @@ class ContentGalleryRenderTest {
 
     @Test
     @Config(qualifiers = "ar-w320dp-h700dp-mdpi")
-    fun arabicNarrowLargeText() = render("ar-narrow", LayoutDirection.Rtl, fontScale = 1.6f, cases = stressedCases)
+    fun arabicNarrowLargeText() =
+        render("ar-narrow", LayoutDirection.Rtl, fontScale = 1.6f, cases = stressedCases)
 
     @Test
     @Config(qualifiers = "en-w700dp-h390dp-land-mdpi")
-    fun englishLandscapeLargeText() = render("en-land", LayoutDirection.Ltr, fontScale = 1.6f, cases = stressedCases)
+    fun englishLandscapeLargeText() =
+        render("en-land", LayoutDirection.Ltr, fontScale = 1.6f, cases = stressedCases)
 
     private fun render(
         locale: String,
@@ -82,23 +88,43 @@ class ContentGalleryRenderTest {
         fontScale: Float = 1f,
         cases: List<String> = allCases
     ) {
-        val root = generateSequence(File(requireNotNull(System.getProperty("user.dir")))) { it.parentFile }
+        val root = generateSequence(File(requireNotNull(System.getProperty("user.dir")))) {
+            it.parentFile
+        }
             .take(6).first { File(it, "settings.gradle.kts").isFile }
         val output = File(root, "output/content-phase-4/native").apply { mkdirs() }
         val sample = File(root, "new designs/app-journeys-2026-11-22/assets/qr-scene.png")
-        val preview = if (sample.isFile) BitmapFactory.decodeFile(sample.path)?.asImageBitmap() else null
+        val preview = if (sample.isFile) {
+            BitmapFactory.decodeFile(
+                sample.path
+            )?.asImageBitmap()
+        } else {
+            null
+        }
         val name = mutableStateOf(cases.first())
         val dark = mutableStateOf(false)
         compose.setContent {
-            CompositionLocalProvider(LocalLayoutDirection provides direction, LocalDensity provides Density(1f, fontScale)) {
+            CompositionLocalProvider(
+                LocalLayoutDirection provides direction,
+                LocalDensity provides Density(1f, fontScale)
+            ) {
                 SecureXTheme(darkTheme = dark.value) {
                     SecureXContentTheme {
                         // Match the source phone's inset envelope. No Android status UI is synthesized.
-                        Box(Modifier.fillMaxSize().background(SecureXTheme.colors.canvas).padding(top = 31.dp, bottom = 20.dp)) {
+                        Box(
+                            Modifier.fillMaxSize().background(
+                                SecureXTheme.colors.canvas
+                            ).padding(top = 31.dp, bottom = 20.dp)
+                        ) {
                             key(name.value, dark.value) {
                                 Gallery(name.value) {
                                     if (preview != null) {
-                                        Image(preview, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                                        Image(
+                                            preview,
+                                            null,
+                                            Modifier.fillMaxSize(),
+                                            contentScale = ContentScale.Crop
+                                        )
                                     }
                                 }
                             }
@@ -110,20 +136,31 @@ class ContentGalleryRenderTest {
         val resources = RuntimeEnvironment.getApplication().resources
         for (scenario in cases) {
             for (night in listOf(false, true)) {
-                compose.runOnIdle { name.value = scenario; dark.value = night }
+                compose.runOnIdle {
+                    name.value = scenario
+                    dark.value = night
+                }
                 val filename = "$locale-${if (night) "dark" else "light"}-$scenario.png"
                 val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
                 try {
-                    File(output, filename).outputStream().use { check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) }
+                    File(output, filename).outputStream().use {
+                        check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+                    }
                 } finally {
                     bitmap.recycle()
                 }
                 if (scenario == "qr-decoded") {
-                    compose.onNodeWithText(resources.getString(com.securex.feature.urlscanner.R.string.urlscanner_analyze))
+                    compose.onNodeWithText(
+                        resources.getString(
+                            com.securex.feature.urlscanner.R.string.urlscanner_analyze
+                        )
+                    )
                         .assertIsDisplayed()
                 }
                 if (scenario == "apk-unreadable") {
-                    compose.onNodeWithText(resources.getString(com.securex.feature.analyze.R.string.apk_choose_another))
+                    compose.onNodeWithText(
+                        resources.getString(com.securex.feature.analyze.R.string.apk_choose_another)
+                    )
                         .assertIsDisplayed()
                 }
             }
@@ -132,9 +169,25 @@ class ContentGalleryRenderTest {
 
     private companion object {
         val allCases = listOf(
-            "content", "url-filled", "url-loading", "url-phishing-result", "qr-permission", "qr-camera",
-            "qr-decoded", "sms-filled", "sms-result", "sms-link", "apk-input", "apk-working", "apk-result",
-            "url-offline", "apk-unreadable", "apk-match", "url-no-risk-result", "qr-unsupported", "sms-loading"
+            "content",
+            "url-filled",
+            "url-loading",
+            "url-phishing-result",
+            "qr-permission",
+            "qr-camera",
+            "qr-decoded",
+            "sms-filled",
+            "sms-result",
+            "sms-link",
+            "apk-input",
+            "apk-working",
+            "apk-result",
+            "url-offline",
+            "apk-unreadable",
+            "apk-match",
+            "url-no-risk-result",
+            "qr-unsupported",
+            "sms-loading"
         )
         val stressedCases = listOf("content", "qr-decoded", "sms-result", "apk-unreadable")
     }

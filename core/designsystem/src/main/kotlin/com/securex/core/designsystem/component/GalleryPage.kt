@@ -83,13 +83,20 @@ private fun GalleryFrame(
     content: @Composable () -> Unit
 ) {
     SecureXGalleryTheme {
-        CompositionLocalProvider(LocalSecureXWorkspaceHeader provides {
-            if (onBack == null || separateBackRow) {
-                SecureXGalleryHeading(title, onBack, showWordmark)
-            } else {
-                SecureXMasthead(title, onBack = onBack, titleStyle = MaterialTheme.typography.headlineLarge)
-            }
-        }, content = content)
+        CompositionLocalProvider(
+            LocalSecureXWorkspaceHeader provides {
+                if (onBack == null || separateBackRow) {
+                    SecureXGalleryHeading(title, onBack, showWordmark)
+                } else {
+                    SecureXMasthead(
+                        title,
+                        onBack = onBack,
+                        titleStyle = MaterialTheme.typography.headlineLarge
+                    )
+                }
+            },
+            content = content
+        )
     }
 }
 

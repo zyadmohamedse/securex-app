@@ -1,7 +1,7 @@
 package com.securex.feature.awareness
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -11,8 +11,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
@@ -44,10 +44,21 @@ fun NavGraphBuilder.awarenessScreen(onBack: () -> Unit) {
 /** Bundled guidance tied to current capabilities; no feed, account or network dependency. */
 @Composable
 internal fun AwarenessScreen(onBack: () -> Unit) {
-    SecureXGalleryPage(title = stringResource(R.string.gallery_safety_guide), onBack = onBack, separateBackRow = true) {
+    SecureXGalleryPage(
+        title = stringResource(R.string.gallery_safety_guide),
+        onBack = onBack,
+        separateBackRow = true
+    ) {
         val colors = SecureXTheme.colors
-        Text(stringResource(R.string.gallery_link_where), style = MaterialTheme.typography.titleLarge)
-        Text(stringResource(R.string.gallery_link_explain), color = colors.muted, style = MaterialTheme.typography.bodyMedium)
+        Text(
+            stringResource(R.string.gallery_link_where),
+            style = MaterialTheme.typography.titleLarge
+        )
+        Text(
+            stringResource(R.string.gallery_link_explain),
+            color = colors.muted,
+            style = MaterialTheme.typography.bodyMedium
+        )
         val host = stringResource(R.string.gallery_sample_host)
         SecureXCard {
             Row(
@@ -55,20 +66,37 @@ internal fun AwarenessScreen(onBack: () -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(painterResource(SecureXIcons.Globe), null, Modifier.size(29.dp), tint = colors.blueText)
+                Icon(
+                    painterResource(SecureXIcons.Globe),
+                    null,
+                    Modifier.size(29.dp),
+                    tint = colors.blueText
+                )
                 Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text(
-                        stringResource(R.string.gallery_link_host), color = colors.muted,
+                        stringResource(R.string.gallery_link_host),
+                        color = colors.muted,
                         style = MaterialTheme.typography.labelMedium
                     )
-                    Text(host, style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Ltr))
+                    Text(
+                        host,
+                        style = MaterialTheme.typography.titleLarge.copy(
+                            textDirection = TextDirection.Ltr
+                        )
+                    )
                 }
             }
         }
         Text(
             buildAnnotatedString {
                 append(stringResource(R.string.gallery_sample_prefix))
-                withStyle(SpanStyle(background = colors.amberSoft, color = colors.ink, fontWeight = FontWeight.Bold)) {
+                withStyle(
+                    SpanStyle(
+                        background = colors.amberSoft,
+                        color = colors.ink,
+                        fontWeight = FontWeight.Bold
+                    )
+                ) {
                     append(host)
                 }
                 append(stringResource(R.string.gallery_sample_path))
@@ -88,8 +116,10 @@ internal fun AwarenessScreen(onBack: () -> Unit) {
                 Column(Modifier.padding(vertical = 12.dp)) {
                     Text(stringResource(title), style = MaterialTheme.typography.titleSmall)
                     Text(
-                        stringResource(body), Modifier.padding(top = 4.dp),
-                        style = MaterialTheme.typography.bodySmall, color = colors.muted
+                        stringResource(body),
+                        Modifier.padding(top = 4.dp),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.muted
                     )
                 }
             }

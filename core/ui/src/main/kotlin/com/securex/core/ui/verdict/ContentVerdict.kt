@@ -34,7 +34,10 @@ fun ContentVerdictHero(verdict: Verdict, title: String? = null, description: Str
         else -> verdict.icon
     }
     ContentResultHero(
-        icon, title ?: contentVerdictLabel(verdict), description ?: stringResource(verdict.bodyRes), verdict.tone
+        icon,
+        title ?: contentVerdictLabel(verdict),
+        description ?: stringResource(verdict.bodyRes),
+        verdict.tone
     )
 }
 
@@ -54,11 +57,15 @@ fun ContentVerdictAdvice(verdict: RiskVerdict, message: Boolean = false) {
     }
     val icon = if (tone == Tone.NEUTRAL) SecureXIcons.Info else SecureXIcons.Alert
     val actions = verdict.recommendedActions
-    if (actions == listOf(RecommendedAction.DO_NOT_OPEN, RecommendedAction.VERIFY_THROUGH_OFFICIAL_CHANNEL)) {
+    if (actions ==
+        listOf(RecommendedAction.DO_NOT_OPEN, RecommendedAction.VERIFY_THROUGH_OFFICIAL_CHANNEL)
+    ) {
         ContentNote(icon, stringResource(R.string.content_link_avoid), tone)
     } else {
         actions.forEach { action ->
-            val label = if (message && action == RecommendedAction.VERIFY_THROUGH_OFFICIAL_CHANNEL) {
+            val label = if (message &&
+                action == RecommendedAction.VERIFY_THROUGH_OFFICIAL_CHANNEL
+            ) {
                 R.string.content_verify_message
             } else {
                 action.labelRes
@@ -107,7 +114,10 @@ fun ContentVerdictDetails(
         val evidence = if (topEvidenceShown) verdict.evidence.drop(1) else verdict.evidence
         evidence.forEach { ContentEvidenceRow(it, Tone.NEUTRAL) }
         Text(
-            stringResource(R.string.ui_confidence_label, stringResource(verdict.confidence.labelRes)),
+            stringResource(
+                R.string.ui_confidence_label,
+                stringResource(verdict.confidence.labelRes)
+            ),
             style = MaterialTheme.typography.bodySmall,
             color = colors.muted
         )
@@ -120,7 +130,11 @@ fun ContentVerdictDetails(
             }
         }
         Text(
-            stringResource(R.string.ui_engine_policy, verdict.engine.version, verdict.policyVersion),
+            stringResource(
+                R.string.ui_engine_policy,
+                verdict.engine.version,
+                verdict.policyVersion
+            ),
             style = MaterialTheme.typography.bodySmall,
             color = colors.muted
         )

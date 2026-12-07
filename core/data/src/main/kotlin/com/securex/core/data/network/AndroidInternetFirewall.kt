@@ -46,7 +46,10 @@ class AndroidInternetFirewall @Inject constructor(
                 start(selectedPackages, mode)
                 return
             }
-            check(state.value.status == FirewallStatus.OFF || state.value.status == FirewallStatus.FAILED)
+            check(
+                state.value.status == FirewallStatus.OFF ||
+                    state.value.status == FirewallStatus.FAILED
+            )
             savingRules = true
         }
         withContext(NonCancellable) {
@@ -215,7 +218,11 @@ class AndroidInternetFirewall @Inject constructor(
     override fun watchBlocked(packageName: String) = blockedAttempts.watch(packageName, state)
 
     internal fun recordBlocked(packet: ByteArray, size: Int, run: Long) {
-        if (run == generation && state.value.status == FirewallStatus.ACTIVE) blockedAttempts.record(packet, size)
+        if (run == generation &&
+            state.value.status == FirewallStatus.ACTIVE
+        ) {
+            blockedAttempts.record(packet, size)
+        }
     }
 
     @Synchronized

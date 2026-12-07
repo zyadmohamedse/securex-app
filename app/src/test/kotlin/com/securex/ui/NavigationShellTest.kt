@@ -182,7 +182,12 @@ class NavigationShellTest {
     }
 
     @Test fun fiveLabeledTabsAndHomeSettingsReturnToHome() {
-        assertEquals(listOf("HOME", "DEVICE", "NETWORK", "CONTENT", "SETTINGS"), TopLevelDestination.visible.map { it.name })
+        assertEquals(
+            listOf("HOME", "DEVICE", "NETWORK", "CONTENT", "SETTINGS"),
+            TopLevelDestination.visible.map {
+                it.name
+            }
+        )
         showShell()
         for (label in listOf("Home", "Device", "Network", "Content", "Settings")) {
             compose.onNodeWithText(label).performClick().assertIsSelected()

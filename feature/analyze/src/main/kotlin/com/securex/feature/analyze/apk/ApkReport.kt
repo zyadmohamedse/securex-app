@@ -32,21 +32,38 @@ import com.securex.core.ui.content.ContentSubject
 import com.securex.feature.analyze.R
 
 @Composable
-internal fun ApkReport(report: ApkInspection.Report, state: ApkUiState, onOfficialSource: (ApkReference) -> Unit) {
+internal fun ApkReport(
+    report: ApkInspection.Report,
+    state: ApkUiState,
+    onOfficialSource: (ApkReference) -> Unit
+) {
     val malware = report.malware
     val (icon, title, caption, tone) = when (malware) {
         is ApkMalwareCheck.KnownMatch -> ApkHeadline(
             SecureXIcons.Alert,
-            if (malware.campaign == ApkMalwareCampaign.DROIDWARE_V2) R.string.apk_malware_dataset_match
-            else R.string.apk_malware_match,
+            if (malware.campaign ==
+                ApkMalwareCampaign.DROIDWARE_V2
+            ) {
+                R.string.apk_malware_dataset_match
+            } else {
+                R.string.apk_malware_match
+            },
             R.string.content_apk_match_summary,
             Tone.REVIEW
         )
+
         is ApkMalwareCheck.NoKnownMatch -> ApkHeadline(
-            SecureXIcons.Search, R.string.apk_malware_no_match, R.string.apk_malware_no_match_body, Tone.INFO
+            SecureXIcons.Search,
+            R.string.apk_malware_no_match,
+            R.string.apk_malware_no_match_body,
+            Tone.INFO
         )
+
         ApkMalwareCheck.Unavailable -> ApkHeadline(
-            SecureXIcons.File, R.string.apk_malware_unavailable, R.string.apk_malware_unavailable_body, Tone.CAUTION
+            SecureXIcons.File,
+            R.string.apk_malware_unavailable,
+            R.string.apk_malware_unavailable_body,
+            Tone.CAUTION
         )
     }
     val summary = if (malware is ApkMalwareCheck.NoKnownMatch) {
@@ -61,9 +78,12 @@ internal fun ApkReport(report: ApkInspection.Report, state: ApkUiState, onOffici
     )
     when (malware) {
         is ApkMalwareCheck.KnownMatch -> ApkMatchWarning(malware.campaign)
+
         is ApkMalwareCheck.NoKnownMatch -> ContentNote(
-            SecureXIcons.Info, stringResource(R.string.content_apk_catalog_limit)
+            SecureXIcons.Info,
+            stringResource(R.string.content_apk_catalog_limit)
         )
+
         ApkMalwareCheck.Unavailable -> Unit
     }
     val manifest = report.manifest
@@ -86,8 +106,10 @@ private fun ApkMatchWarning(campaign: ApkMalwareCampaign) {
     ContentNote(SecureXIcons.Alert, warning, Tone.REVIEW)
     ContentSectionTitle(stringResource(R.string.content_apk_match_details))
     ContentRow(
-        SecureXIcons.File, stringResource(R.string.content_apk_full_match),
-        stringResource(R.string.content_apk_match_source, stringResource(campaign.labelRes)), Tone.REVIEW
+        SecureXIcons.File,
+        stringResource(R.string.content_apk_full_match),
+        stringResource(R.string.content_apk_match_source, stringResource(campaign.labelRes)),
+        Tone.REVIEW
     )
 }
 
@@ -115,36 +137,72 @@ private fun ApkManifestDetails(
     Column {
         if (showPublisher) {
             ContentRow(
-                SecureXIcons.Shield, stringResource(title), stringResource(description),
-                tone = if (reference != null && report.publisher != ApkPublisherCheck.MATCH) Tone.CAUTION else Tone.NEUTRAL
+                SecureXIcons.Shield,
+                stringResource(title),
+                stringResource(description),
+                tone = if (reference != null &&
+                    report.publisher != ApkPublisherCheck.MATCH
+                ) {
+                    Tone.CAUTION
+                } else {
+                    Tone.NEUTRAL
+                }
             )
         }
         if (reference != null && report.publisher != ApkPublisherCheck.MATCH) {
             ContentRow(
-                SecureXIcons.Link, stringResource(R.string.apk_official_source),
+                SecureXIcons.Link,
+                stringResource(R.string.apk_official_source),
                 modifier = Modifier.clickable(role = Role.Button) { onOfficialSource(reference) },
                 trailing = {
-                    Icon(painterResource(SecureXIcons.ChevronForward), null, Modifier.size(16.dp), tint = SecureXTheme.colors.muted)
+                    Icon(
+                        painterResource(SecureXIcons.ChevronForward),
+                        null,
+                        Modifier.size(16.dp),
+                        tint = SecureXTheme.colors.muted
+                    )
                 }
             )
         }
         if (state.officialSourceUnavailable) {
-            ContentNote(SecureXIcons.Alert, stringResource(R.string.apk_browser_unavailable), Tone.CAUTION)
+            ContentNote(
+                SecureXIcons.Alert,
+                stringResource(R.string.apk_browser_unavailable),
+                Tone.CAUTION
+            )
         }
         ContentDivider()
         ContentDisclosure(
-            stringResource(if (knownMatch) R.string.content_apk_permissions else R.string.content_apk_declarations_title),
+            stringResource(
+                if (knownMatch) {
+                    R.string.content_apk_permissions
+                } else {
+                    R.string.content_apk_declarations_title
+                }
+            ),
             supporting = if (knownMatch) null else stringResource(report.capabilities.summaryRes)
         ) {
             val colors = SecureXTheme.colors
             val body = MaterialTheme.typography.bodySmall
-            Text(stringResource(R.string.apk_package, report.packageName), style = body, color = colors.ink)
-            Text(stringResource(R.string.apk_version, report.versionCode.toString()), style = body, color = colors.ink)
+            Text(
+                stringResource(R.string.apk_package, report.packageName),
+                style = body,
+                color = colors.ink
+            )
+            Text(
+                stringResource(R.string.apk_version, report.versionCode.toString()),
+                style = body,
+                color = colors.ink
+            )
             if (report.capabilities.isEmpty()) {
                 Text(stringResource(R.string.apk_access_empty), style = body, color = colors.ink)
             }
             if (report.publisher == ApkPublisherCheck.NO_REFERENCE) {
-                Text(stringResource(R.string.apk_no_reference_body), style = body, color = colors.ink)
+                Text(
+                    stringResource(R.string.apk_no_reference_body),
+                    style = body,
+                    color = colors.ink
+                )
             }
             ApkCapability.entries.filter { it in report.capabilities }.forEach {
                 val text = when (it) {

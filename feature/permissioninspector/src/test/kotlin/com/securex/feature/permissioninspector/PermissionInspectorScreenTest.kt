@@ -71,8 +71,16 @@ class PermissionInspectorScreenTest {
         compose.setContent {
             SecureXTheme {
                 PermissionInspectorScreen(
-                    state.value, false, {}, {}, { selected = it }, {},
-                    onSelect = { packageName -> state.value = state.value.copy(selectedPackage = packageName) }
+                    state.value,
+                    false,
+                    {},
+                    {},
+                    { selected = it },
+                    {},
+                    onSelect = { packageName ->
+                        state.value =
+                            state.value.copy(selectedPackage = packageName)
+                    }
                 )
             }
         }
@@ -127,7 +135,10 @@ class PermissionInspectorScreenTest {
         }
         compose.onNodeWithText("Visible apps only · partial coverage").assertExists()
         compose.onNodeWithText("Reader").assertExists()
-        compose.onNodeWithText("Some visible apps could not be read", substring = true).assertDoesNotExist()
+        compose.onNodeWithText(
+            "Some visible apps could not be read",
+            substring = true
+        ).assertDoesNotExist()
         compose.onNodeWithText("\u2066example.reader\u2069").assertDoesNotExist()
     }
 

@@ -34,7 +34,9 @@ class UrlScannerViewModelTest {
         vm.analyze("https://example.com")
         runCurrent()
         assertEquals(
-            UrlScannerUiState.Loading(UrlAnalysisProgress(UrlAnalysisStage.LOCAL_ANALYSIS, "example.com")),
+            UrlScannerUiState.Loading(
+                UrlAnalysisProgress(UrlAnalysisStage.LOCAL_ANALYSIS, "example.com")
+            ),
             vm.uiState.value
         )
         advanceUntilIdle()

@@ -68,7 +68,9 @@ class SmsScannerScreenTest {
         compose.onNodeWithText("example.com").performScrollTo().performClick()
         compose.onNodeWithText("example.com").assertIsDisplayed()
         compose.onNodeWithText("Text before an @ sign").assertDoesNotExist()
-        compose.onNodeWithText("Open the official app to verify the request.").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(
+            "Open the official app to verify the request."
+        ).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Link details").performScrollTo().performClick()
         compose.onNodeWithText("Text before an @ sign").assertExists()
         compose.onNodeWithText("Return to message").performClick()

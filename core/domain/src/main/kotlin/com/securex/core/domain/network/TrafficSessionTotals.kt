@@ -27,9 +27,18 @@ class TrafficSessionTotals {
         if (session != generation || generation == 0L || bytes <= 0) return
         snapshot = when (kind) {
             TrafficEventKind.UPLOAD -> snapshot.copy(uploadBytes = snapshot.uploadBytes.add(bytes))
-            TrafficEventKind.DOWNLOAD -> snapshot.copy(downloadBytes = snapshot.downloadBytes.add(bytes))
-            TrafficEventKind.RULE_DROP -> snapshot.copy(ruleDroppedPackets = snapshot.ruleDroppedPackets.add(1))
-            TrafficEventKind.ENGINE_DROP -> snapshot.copy(engineDroppedPackets = snapshot.engineDroppedPackets.add(1))
+
+            TrafficEventKind.DOWNLOAD -> snapshot.copy(
+                downloadBytes = snapshot.downloadBytes.add(bytes)
+            )
+
+            TrafficEventKind.RULE_DROP -> snapshot.copy(
+                ruleDroppedPackets = snapshot.ruleDroppedPackets.add(1)
+            )
+
+            TrafficEventKind.ENGINE_DROP -> snapshot.copy(
+                engineDroppedPackets = snapshot.engineDroppedPackets.add(1)
+            )
         }
     }
 

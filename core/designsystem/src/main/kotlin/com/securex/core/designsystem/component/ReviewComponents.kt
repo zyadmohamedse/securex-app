@@ -113,10 +113,21 @@ fun SecureXDisclosure(
             .then(if (insetSurface) Modifier else Modifier.border(1.dp, colors.line, shape))
     ) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = if (insetSurface) 48.dp else if (compact) 52.dp else 64.dp)
+            Modifier.fillMaxWidth().heightIn(
+                min = if (insetSurface) {
+                    48.dp
+                } else if (compact) {
+                    52.dp
+                } else {
+                    64.dp
+                }
+            )
                 .semantics { stateDescription = stateLabel }
                 .clickable(role = Role.Button, onClick = onToggle)
-                .padding(horizontal = if (compact) 12.dp else 14.dp, vertical = if (compact) 8.dp else 14.dp),
+                .padding(
+                    horizontal = if (compact) 12.dp else 14.dp,
+                    vertical = if (compact) 8.dp else 14.dp
+                ),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {

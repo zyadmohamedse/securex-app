@@ -58,6 +58,7 @@ internal fun DataControlsScreen(
             DeletionPage(DeletionScope.LINKS, onConfirm, onCancel)
             return
         }
+
         health?.state?.confirm == true -> {
             DeletionPage(DeletionScope.HEALTH, health.onConfirm, health.onCancel)
             return
@@ -144,8 +145,10 @@ internal fun HistoryStatus(state: HistoryUiState, onRetry: () -> Unit) {
     if (state.loading || state.busy) CircularProgressIndicator(color = SecureXTheme.colors.brand)
     if (state.failed) {
         SettingsNote(
-            SecureXIcons.Alert, stringResource(R.string.history_error),
-            SecureXTheme.colors.amberSoft, SecureXTheme.colors.amberText
+            SecureXIcons.Alert,
+            stringResource(R.string.history_error),
+            SecureXTheme.colors.amberSoft,
+            SecureXTheme.colors.amberText
         )
         SecureXPrimaryButton(stringResource(R.string.history_retry), onRetry)
     }

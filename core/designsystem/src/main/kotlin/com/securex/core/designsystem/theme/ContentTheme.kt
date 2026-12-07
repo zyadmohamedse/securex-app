@@ -64,13 +64,28 @@ fun SecureXGalleryTheme(content: @Composable () -> Unit) {
         )
     }
     val type = consumerTypography(LocalConfiguration.current.locales[0].language == "ar")
-    CompositionLocalProvider(LocalSecureXColors provides colors, LocalContentColor provides colors.ink) {
+    CompositionLocalProvider(
+        LocalSecureXColors provides colors,
+        LocalContentColor provides colors.ink
+    ) {
         MaterialTheme(
             colorScheme = colors.toMaterial(),
             typography = type.copy(
-                headlineLarge = type.headlineLarge.copy(fontSize = 29.sp, lineHeight = 1.36.em, fontWeight = FontWeight.Bold),
-                headlineMedium = type.headlineSmall.copy(fontSize = 25.sp, lineHeight = 1.36.em, fontWeight = FontWeight.Bold),
-                titleLarge = type.titleLarge.copy(fontSize = 22.sp, lineHeight = 1.36.em, fontWeight = FontWeight.Bold),
+                headlineLarge = type.headlineLarge.copy(
+                    fontSize = 29.sp,
+                    lineHeight = 1.36.em,
+                    fontWeight = FontWeight.Bold
+                ),
+                headlineMedium = type.headlineSmall.copy(
+                    fontSize = 25.sp,
+                    lineHeight = 1.36.em,
+                    fontWeight = FontWeight.Bold
+                ),
+                titleLarge = type.titleLarge.copy(
+                    fontSize = 22.sp,
+                    lineHeight = 1.36.em,
+                    fontWeight = FontWeight.Bold
+                ),
                 titleMedium = type.titleMedium.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold),
                 titleSmall = type.titleSmall.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold),
                 labelLarge = type.labelLarge.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold),

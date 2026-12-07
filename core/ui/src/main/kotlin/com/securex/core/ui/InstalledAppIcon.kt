@@ -21,7 +21,11 @@ import kotlinx.coroutines.withContext
 
 /** Transient presentation asset only; no inventory cache, saved state or logging. */
 @Composable
-fun InstalledAppIcon(packageName: String, modifier: Modifier = Modifier, showFallback: Boolean = true) {
+fun InstalledAppIcon(
+    packageName: String,
+    modifier: Modifier = Modifier,
+    showFallback: Boolean = true
+) {
     val context = LocalContext.current
     val bitmap by produceState<Bitmap?>(null, packageName) {
         value = null

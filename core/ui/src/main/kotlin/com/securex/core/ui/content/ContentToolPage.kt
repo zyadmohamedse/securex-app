@@ -43,14 +43,15 @@ import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.securex.core.designsystem.R as DesignR
 import com.securex.core.designsystem.component.LocalSecureXCompactPage
 import com.securex.core.designsystem.component.LocalSecureXWorkspaceHeader
 import com.securex.core.designsystem.component.SecureXPage
@@ -60,7 +61,6 @@ import com.securex.core.designsystem.theme.SecureXContentTheme
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.contentSubtle
-import com.securex.core.designsystem.R as DesignR
 
 private val ContentGutter = 19.dp
 
@@ -85,7 +85,9 @@ fun ContentToolPage(
                 footer = actions?.let { footer ->
                     {
                         Column(
-                            Modifier.padding(horizontal = ContentGutter).padding(top = 5.dp, bottom = 11.dp),
+                            Modifier.padding(
+                                horizontal = ContentGutter
+                            ).padding(top = 5.dp, bottom = 11.dp),
                             verticalArrangement = Arrangement.spacedBy(7.dp)
                         ) { footer() }
                     }
@@ -101,26 +103,42 @@ private fun ContentHeader(title: String, onBack: (() -> Unit)?, showWordmark: Bo
     val colors = SecureXTheme.colors
     val heading: @Composable (Modifier) -> Unit = { modifier ->
         Text(
-            title, modifier.semantics { heading() },
-            style = MaterialTheme.typography.headlineLarge, color = colors.ink
+            title,
+            modifier.semantics { heading() },
+            style = MaterialTheme.typography.headlineLarge,
+            color = colors.ink
         )
     }
-    BoxWithConstraints(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = ContentGutter)) {
+    BoxWithConstraints(
+        Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = ContentGutter)
+    ) {
         val wide = maxWidth >= 560.dp
         Column {
             Box(Modifier.fillMaxWidth().heightIn(min = 55.dp)) {
                 if (showWordmark) {
-                    SecureXWordmark(Modifier.align(AbsoluteAlignment.CenterLeft).size(width = 105.dp, height = 28.dp))
+                    SecureXWordmark(
+                        Modifier.align(
+                            AbsoluteAlignment.CenterLeft
+                        ).size(width = 105.dp, height = 28.dp)
+                    )
                 }
                 if (onBack != null) {
                     IconButton(onClick = onBack, modifier = Modifier.align(Alignment.CenterStart)) {
                         Icon(
-                            painterResource(SecureXIcons.ArrowBack), stringResource(DesignR.string.designsystem_back),
-                            Modifier.size(24.dp), tint = colors.ink
+                            painterResource(SecureXIcons.ArrowBack),
+                            stringResource(DesignR.string.designsystem_back),
+                            Modifier.size(24.dp),
+                            tint = colors.ink
                         )
                     }
                 }
-                if (wide) heading(Modifier.align(Alignment.Center).fillMaxWidth().padding(horizontal = 126.dp, vertical = 6.dp))
+                if (wide) {
+                    heading(
+                        Modifier.align(
+                            Alignment.Center
+                        ).fillMaxWidth().padding(horizontal = 126.dp, vertical = 6.dp)
+                    )
+                }
             }
             if (!wide) heading(Modifier.padding(top = 10.dp, bottom = 14.dp))
         }
@@ -195,7 +213,11 @@ fun ContentField(
         color = colors.ink,
         fontSize = 16.sp,
         lineHeight = 1.65.em,
-        fontFamily = if (url) FontFamily.SansSerif else MaterialTheme.typography.bodyLarge.fontFamily,
+        fontFamily = if (url) {
+            FontFamily.SansSerif
+        } else {
+            MaterialTheme.typography.bodyLarge.fontFamily
+        },
         fontWeight = if (url && value.isNotEmpty()) FontWeight.Bold else FontWeight.Normal,
         textDirection = if (url) TextDirection.Ltr else TextDirection.Content,
         textAlign = if (rtl) TextAlign.Right else TextAlign.Left
@@ -225,7 +247,11 @@ fun ContentField(
                 Text(label, color = colors.muted, style = MaterialTheme.typography.bodySmall)
                 Box(Modifier.fillMaxWidth()) {
                     if (value.isEmpty()) {
-                        Text(placeholder, Modifier.fillMaxWidth(), style = textStyle.copy(color = colors.muted))
+                        Text(
+                            placeholder,
+                            Modifier.fillMaxWidth(),
+                            style = textStyle.copy(color = colors.muted)
+                        )
                     }
                     editor()
                 }

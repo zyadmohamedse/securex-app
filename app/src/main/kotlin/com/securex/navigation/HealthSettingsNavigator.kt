@@ -27,9 +27,14 @@ internal fun openHealthSettings(context: Context, action: HealthAction): Boolean
         HealthAction.NETWORK_SETTINGS -> Settings.ACTION_WIRELESS_SETTINGS
     }
     val targets = when {
-        action == HealthAction.DEVELOPER_SETTINGS -> listOf(settingsAction, Settings.ACTION_SETTINGS)
+        action == HealthAction.DEVELOPER_SETTINGS -> listOf(
+            settingsAction,
+            Settings.ACTION_SETTINGS
+        )
+
         action == HealthAction.NETWORK_SETTINGS && Build.VERSION.SDK_INT >= 29 ->
             listOf(Settings.Panel.ACTION_INTERNET_CONNECTIVITY, settingsAction)
+
         else -> listOf(settingsAction)
     }
     return openSettings(context, targets)

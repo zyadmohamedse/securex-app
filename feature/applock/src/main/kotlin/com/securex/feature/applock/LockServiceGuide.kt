@@ -45,16 +45,21 @@ internal fun LockServiceGuide(
         val pinAction = maxHeight >= 580.dp && !large
         val action: @Composable () -> Unit = {
             SecureXPrimaryButton(
-                stringResource(if (accessGranted) R.string.lock_service_review else R.string.lock_guide_open),
+                stringResource(
+                    if (accessGranted) R.string.lock_service_review else R.string.lock_guide_open
+                ),
                 onOpenSettings,
                 icon = R.drawable.lock_ic_external
             )
         }
         SecureXGalleryPage(
-            stringResource(R.string.lock_guide_title), onBack,
+            stringResource(R.string.lock_guide_title),
+            onBack,
             footer = if (pinAction) {
                 { Box(Modifier.padding(start = 18.dp, end = 18.dp, bottom = 10.dp)) { action() } }
-            } else null
+            } else {
+                null
+            }
         ) {
             val colors = SecureXTheme.colors
             val status = when {
@@ -68,16 +73,40 @@ internal fun LockServiceGuide(
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Box(Modifier.size(58.dp).background(colors.galleryHighlight, SecureXShapes.card), Alignment.Center) {
-                    Icon(painterResource(SecureXIcons.Lock), null, Modifier.size(29.dp), tint = colors.ink)
+                Box(
+                    Modifier.size(58.dp).background(colors.galleryHighlight, SecureXShapes.card),
+                    Alignment.Center
+                ) {
+                    Icon(
+                        painterResource(SecureXIcons.Lock),
+                        null,
+                        Modifier.size(29.dp),
+                        tint = colors.ink
+                    )
                 }
                 Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.lock_title), style = MaterialTheme.typography.titleLarge, color = colors.ink)
-                    Text(stringResource(status), style = MaterialTheme.typography.bodySmall, color = colors.muted)
+                    Text(
+                        stringResource(R.string.lock_title),
+                        style = MaterialTheme.typography.titleLarge,
+                        color = colors.ink
+                    )
+                    Text(
+                        stringResource(status),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.muted
+                    )
                 }
             }
-            Text(stringResource(R.string.lock_guide_why), style = MaterialTheme.typography.titleLarge, color = colors.ink)
-            Text(stringResource(R.string.lock_guide_explanation), style = MaterialTheme.typography.bodyMedium, color = colors.muted)
+            Text(
+                stringResource(R.string.lock_guide_why),
+                style = MaterialTheme.typography.titleLarge,
+                color = colors.ink
+            )
+            Text(
+                stringResource(R.string.lock_guide_explanation),
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.muted
+            )
             Text(
                 stringResource(R.string.lock_guide_android),
                 Modifier.padding(top = 8.dp),
@@ -85,12 +114,18 @@ internal fun LockServiceGuide(
                 color = colors.ink
             )
             SecureXGuideSteps(
-                listOf(R.string.lock_guide_step_1, R.string.lock_guide_step_2, R.string.lock_guide_step_3)
+                listOf(
+                    R.string.lock_guide_step_1,
+                    R.string.lock_guide_step_2,
+                    R.string.lock_guide_step_3
+                )
                     .map { stringResource(it) }
             )
             if (launchFailed) {
                 SecureXNote(
-                    SecureXIcons.Alert, stringResource(R.string.lock_guide_launch_failed), tone = Tone.CAUTION
+                    SecureXIcons.Alert,
+                    stringResource(R.string.lock_guide_launch_failed),
+                    tone = Tone.CAUTION
                 )
             }
             if (!pinAction) action()

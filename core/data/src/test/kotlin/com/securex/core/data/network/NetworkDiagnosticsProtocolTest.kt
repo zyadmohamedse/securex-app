@@ -12,7 +12,11 @@ import org.robolectric.annotation.Config
 class NetworkDiagnosticsProtocolTest {
     @Test
     fun throughputRequiresPositiveTimeAndBoundedBytes() {
-        val measured = NetworkDiagnosticsProtocol.throughputMbps(1_000_000, 1_000_000_000, 1_000_000)
+        val measured = NetworkDiagnosticsProtocol.throughputMbps(
+            1_000_000,
+            1_000_000_000,
+            1_000_000
+        )
         assertEquals(8.0, measured)
         assertNull(NetworkDiagnosticsProtocol.throughputMbps(1_000_001, 1_000_000_000, 1_000_000))
         assertNull(NetworkDiagnosticsProtocol.throughputMbps(1_000_000, 0, 1_000_000))

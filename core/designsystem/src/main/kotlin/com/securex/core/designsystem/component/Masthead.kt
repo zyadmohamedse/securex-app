@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -89,17 +90,25 @@ fun SecureXMasthead(
                             if (onBack != null) {
                                 IconButton(
                                     onClick = onBack,
-                                    modifier = if (quietBack || !showWordmark) Modifier else Modifier.background(
-                                        colors.paper,
-                                        androidx.compose.foundation.shape.RoundedCornerShape(14.dp)
-                                    )
-                                        .border(
-                                            1.dp,
-                                            colors.line,
-                                            androidx.compose.foundation.shape.RoundedCornerShape(
+                                    modifier = if (quietBack ||
+                                        !showWordmark
+                                    ) {
+                                        Modifier
+                                    } else {
+                                        Modifier.background(
+                                            colors.paper,
+                                            RoundedCornerShape(
                                                 14.dp
                                             )
                                         )
+                                            .border(
+                                                1.dp,
+                                                colors.line,
+                                                RoundedCornerShape(
+                                                    14.dp
+                                                )
+                                            )
+                                    }
                                 ) {
                                     Icon(
                                         painterResource(SecureXIcons.ArrowBack),

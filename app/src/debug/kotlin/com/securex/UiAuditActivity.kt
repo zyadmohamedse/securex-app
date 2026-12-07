@@ -26,6 +26,7 @@ import androidx.navigation.compose.rememberNavController
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.feature.analyze.AnalyzeDestination
 import com.securex.feature.analyze.DeviceDestination
+import com.securex.feature.analyze.RenderAnalyzeAudit
 import com.securex.feature.home.HomeDestination
 import com.securex.feature.onboarding.navigation.OnboardingGraph
 import com.securex.feature.permissioninspector.PermissionInspectorDestination
@@ -178,7 +179,9 @@ class UiAuditActivity : ComponentActivity() {
         AppLockRepairFixture(name)
         return
     }
-    if (name in setOf("actions-usb-finding", "issue-usb", "timeline-sample", "device-safety-guide")) {
+    if (name in
+        setOf("actions-usb-finding", "issue-usb", "timeline-sample", "device-safety-guide")
+    ) {
         RenderFixture(name)
         return
     }
@@ -221,7 +224,9 @@ class UiAuditActivity : ComponentActivity() {
 
         name == "device-populated" -> RepairDeviceFixture()
 
-        name == "device" || name == "device-guidance" -> com.securex.feature.analyze.RenderAnalyzeAudit(name)
+        name == "device" || name == "device-guidance" -> RenderAnalyzeAudit(
+            name
+        )
 
         name == "content" -> com.securex.feature.urlscanner.RenderUrlscannerAudit(name) {
             com.securex.feature.analyze.ContentOtherTools({}, {})
@@ -242,7 +247,9 @@ class UiAuditActivity : ComponentActivity() {
 
         name.startsWith(
             "url"
-        ) || name.startsWith("qr") -> com.securex.feature.urlscanner.RenderUrlscannerAudit(name, qrPreview)
+        ) || name.startsWith(
+            "qr"
+        ) -> com.securex.feature.urlscanner.RenderUrlscannerAudit(name, qrPreview)
 
         name.startsWith("sms") -> com.securex.feature.smsscanner.RenderSmsscannerAudit(name)
 

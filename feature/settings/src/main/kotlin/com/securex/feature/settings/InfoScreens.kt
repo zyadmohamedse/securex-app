@@ -16,22 +16,26 @@ internal fun CapabilitiesScreen(onBack: () -> Unit) {
         )
         Column {
             SettingsRow(
-                SecureXIcons.Camera, stringResource(R.string.capabilities_camera),
+                SecureXIcons.Camera,
+                stringResource(R.string.capabilities_camera),
                 stringResource(R.string.capabilities_camera_body)
             )
             SettingsDivider()
             SettingsRow(
-                SecureXIcons.Apps, stringResource(R.string.capabilities_apps),
+                SecureXIcons.Apps,
+                stringResource(R.string.capabilities_apps),
                 stringResource(R.string.capabilities_apps_body)
             )
             SettingsDivider()
             SettingsRow(
-                SecureXIcons.Wifi, stringResource(R.string.gallery_capabilities_vpn),
+                SecureXIcons.Wifi,
+                stringResource(R.string.gallery_capabilities_vpn),
                 stringResource(R.string.gallery_capabilities_vpn_body)
             )
             SettingsDivider()
             SettingsRow(
-                SecureXIcons.Lock, stringResource(R.string.gallery_capabilities_accessibility),
+                SecureXIcons.Lock,
+                stringResource(R.string.gallery_capabilities_accessibility),
                 stringResource(R.string.gallery_capabilities_accessibility_body)
             )
         }
@@ -50,23 +54,28 @@ internal fun AboutScreen(onBack: () -> Unit) {
         )
         Column {
             SettingsRow(
-                SecureXIcons.Link, stringResource(R.string.gallery_about_link),
+                SecureXIcons.Link,
+                stringResource(R.string.gallery_about_link),
                 stringResource(R.string.gallery_about_link_body)
             )
             SettingsDivider()
             SettingsRow(
-                SecureXIcons.Message, stringResource(R.string.gallery_about_message),
+                SecureXIcons.Message,
+                stringResource(R.string.gallery_about_message),
                 stringResource(R.string.about_source_message_body)
             )
             SettingsDivider()
             SettingsRow(
-                SecureXIcons.DevicePhone, stringResource(R.string.gallery_about_device),
+                SecureXIcons.DevicePhone,
+                stringResource(R.string.gallery_about_device),
                 stringResource(R.string.about_source_device_body)
             )
         }
         SettingsNote(
-            SecureXIcons.Help, stringResource(R.string.about_uncertain_body),
-            SecureXTheme.colors.sky, SecureXTheme.colors.blueText
+            SecureXIcons.Help,
+            stringResource(R.string.about_uncertain_body),
+            SecureXTheme.colors.sky,
+            SecureXTheme.colors.blueText
         )
     }
 }

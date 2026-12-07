@@ -85,7 +85,10 @@ internal fun DrawScope.drawCheckArtwork(art: ContentArt, colors: SecureXColors, 
             drawPath(checkMessage, colors.paper)
             drawPath(checkMessage, colors.ink, style = outlineStroke)
             drawRoundRect(
-                colors.gold.copy(alpha = .82f + phase * .18f), Offset(38f, 64f), Size(64f, 11f), CornerRadius(3f)
+                colors.gold.copy(alpha = .82f + phase * .18f),
+                Offset(38f, 64f),
+                Size(64f, 11f),
+                CornerRadius(3f)
             )
             drawPath(checkMessageLines, colors.muted, style = fineStroke)
         }
@@ -108,7 +111,15 @@ private fun DrawScope.drawLayer(path: Path, fill: Color, ink: Color) {
     drawPath(path, ink, style = outlineStroke)
 }
 
-private fun DrawScope.plate(x: Float, y: Float, w: Float, h: Float, r: Float, fill: Color, ink: Color) {
+private fun DrawScope.plate(
+    x: Float,
+    y: Float,
+    w: Float,
+    h: Float,
+    r: Float,
+    fill: Color,
+    ink: Color
+) {
     drawRoundRect(fill, Offset(x, y), Size(w, h), CornerRadius(r))
     drawRoundRect(ink, Offset(x, y), Size(w, h), CornerRadius(r), style = outlineStroke)
 }
@@ -121,7 +132,11 @@ private fun DrawScope.drawBadge(glyph: Path, x: Float, y: Float, colors: SecureX
 private fun DrawScope.drawGlyph(glyph: Path, x: Float, y: Float, size: Float, ink: Color) {
     translate(x, y) {
         scale(size / 24f, size / 24f, pivot = Offset.Zero) {
-            drawPath(glyph, ink, style = Stroke(1.8f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+            drawPath(
+                glyph,
+                ink,
+                style = Stroke(1.8f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+            )
         }
     }
 }
@@ -140,7 +155,8 @@ private val apkSheet = path("M34 10h39l16 17v65H34z")
 private val apkFold = path("M73 10v18h16")
 private val apkLines = path("M43 43h33m-33 9h22")
 private val checkBrowserDetails = path("M23 48h94M31 41h2m5 0h2m5 0h2")
-private val checkMessage = path("M31 38h74a8 8 0 0 1 8 8v43a8 8 0 0 1-8 8H56l-18 13V97h-7a8 8 0 0 1-8-8V46a8 8 0 0 1 8-8z")
+private val checkMessage =
+    path("M31 38h74a8 8 0 0 1 8 8v43a8 8 0 0 1-8 8H56l-18 13V97h-7a8 8 0 0 1-8-8V46a8 8 0 0 1 8-8z")
 private val checkMessageLines = path("M38 54h49m-49 16h62m-62 15h41")
 private val apkLower = path("m25 77 45-19 45 19-45 22z")
 private val apkMiddle = path("m25 68 45-19 45 19-45 22z")

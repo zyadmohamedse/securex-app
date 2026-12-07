@@ -19,16 +19,30 @@ fun RenderApkGalleryFixture(name: String) {
         capabilities = setOf(ApkCapability.READ_SMS)
     )
     val state = when (name) {
-        "apk-working" -> ApkUiState(working = true, stage = ApkInspectionStage.FINGERPRINT, displayName = "sample.apk")
+        "apk-working" -> ApkUiState(
+            working = true,
+            stage = ApkInspectionStage.FINGERPRINT,
+            displayName = "sample.apk"
+        )
+
         "apk-result" -> ApkUiState(
             displayName = "sample.apk",
-            result = ApkInspection.Report(ApkMalwareCheck.NoKnownMatch(124_770, "fixture"), manifest)
+            result = ApkInspection.Report(
+                ApkMalwareCheck.NoKnownMatch(124_770, "fixture"),
+                manifest
+            )
         )
+
         "apk-match" -> ApkUiState(
             displayName = "sample.apk",
-            result = ApkInspection.Report(ApkMalwareCheck.KnownMatch(ApkMalwareCampaign.ZIMPERIUM_ZLABS, "fixture"), manifest)
+            result = ApkInspection.Report(
+                ApkMalwareCheck.KnownMatch(ApkMalwareCampaign.ZIMPERIUM_ZLABS, "fixture"),
+                manifest
+            )
         )
+
         "apk-unreadable" -> ApkUiState(result = ApkInspection.Unreadable)
+
         else -> ApkUiState()
     }
     ApkInspectionScreen(state, {}, {}, {}, {}, animateScan = false)

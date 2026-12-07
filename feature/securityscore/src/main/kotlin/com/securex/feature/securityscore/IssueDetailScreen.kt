@@ -1,13 +1,14 @@
 package com.securex.feature.securityscore
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -16,11 +17,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -28,16 +28,16 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
-import com.securex.core.designsystem.component.SecureXNote
-import com.securex.core.designsystem.component.SecureXGuideSteps
 import com.securex.core.designsystem.component.SecureXGalleryPage
+import com.securex.core.designsystem.component.SecureXGuideSteps
+import com.securex.core.designsystem.component.SecureXNote
+import com.securex.core.designsystem.component.SecureXPrimaryButton
 import com.securex.core.designsystem.component.SecureXScopeCaption
 import com.securex.core.designsystem.component.SecureXSectionTitle
-import com.securex.core.designsystem.component.SecureXPrimaryButton
 import com.securex.core.designsystem.icon.SecureXIcons
-import com.securex.core.designsystem.theme.secureXDateTime
-import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.SecureXShapes
+import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.designsystem.theme.secureXDateTime
 import com.securex.core.domain.health.isReconfirmed
 import com.securex.core.model.health.HealthAction
 import com.securex.core.model.health.HealthCheckId
@@ -95,14 +95,22 @@ internal fun IssueDetailScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     if (actionFailed) {
-                        SecureXScopeCaption(SecureXIcons.Alert, stringResource(HealthR.string.health_settings_failed))
+                        SecureXScopeCaption(
+                            SecureXIcons.Alert,
+                            stringResource(HealthR.string.health_settings_failed)
+                        )
                     }
                     DeveloperSettingsActions(onAction)
                 }
             }
         ) {
             if (state.loading || state.failed) HealthSummaryCard(state)
-            if (state.failed) SecureXPrimaryButton(stringResource(HealthR.string.health_retry), onRetry)
+            if (state.failed) {
+                SecureXPrimaryButton(
+                    stringResource(HealthR.string.health_retry),
+                    onRetry
+                )
+            }
             val colors = SecureXTheme.colors
             Column(
                 Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 7.dp),
@@ -111,7 +119,10 @@ internal fun IssueDetailScreen(
                 HorizontalDivider(color = colors.line)
                 SecureXScopeCaption(
                     SecureXIcons.Clock,
-                    stringResource(R.string.gallery_observed_when, deviceReviewWhen(issue.observedAtMillis))
+                    stringResource(
+                        R.string.gallery_observed_when,
+                        deviceReviewWhen(issue.observedAtMillis)
+                    )
                 )
                 Row(
                     Modifier.fillMaxWidth().padding(bottom = 4.dp),
@@ -123,8 +134,10 @@ internal fun IssueDetailScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            painterResource(R.drawable.device_ic_usb), null,
-                            Modifier.size(33.dp), tint = colors.amberText
+                            painterResource(R.drawable.device_ic_usb),
+                            null,
+                            Modifier.size(33.dp),
+                            tint = colors.amberText
                         )
                     }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -134,8 +147,13 @@ internal fun IssueDetailScreen(
                         )
                         Text(
                             stringResource(
-                                if (state.snapshot?.isReconfirmed(issue) == true) R.string.gallery_usb_was_on
-                                else R.string.gallery_previous_short
+                                if (state.snapshot?.isReconfirmed(issue) ==
+                                    true
+                                ) {
+                                    R.string.gallery_usb_was_on
+                                } else {
+                                    R.string.gallery_previous_short
+                                }
                             ),
                             style = MaterialTheme.typography.bodyMedium,
                             color = colors.amberText
@@ -144,7 +162,10 @@ internal fun IssueDetailScreen(
                 }
             }
             HorizontalDivider(color = colors.line)
-            SecureXSectionTitle(stringResource(R.string.gallery_usb_when), Modifier.padding(top = 4.dp))
+            SecureXSectionTitle(
+                stringResource(R.string.gallery_usb_when),
+                Modifier.padding(top = 4.dp)
+            )
             Text(
                 stringResource(R.string.device_usb_advice),
                 color = colors.muted,

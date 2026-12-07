@@ -25,15 +25,18 @@ fun RenderPermissioninspectorAudit(name: String) {
             listOf(
                 reader,
                 reader.copy(
-                    packageName = "org.example.messages", displayName = stringResource(R.string.audit_permission_messages),
+                    packageName = "org.example.messages",
+                    displayName = stringResource(R.string.audit_permission_messages),
                     grantedClusters = setOf(PermissionCluster.CONTACTS)
                 ),
                 reader.copy(
-                    packageName = "org.example.calendar", displayName = stringResource(R.string.audit_permission_calendar),
+                    packageName = "org.example.calendar",
+                    displayName = stringResource(R.string.audit_permission_calendar),
                     grantedClusters = emptySet()
                 ),
                 reader.copy(
-                    packageName = "org.example.camera", displayName = stringResource(R.string.audit_permission_camera),
+                    packageName = "org.example.camera",
+                    displayName = stringResource(R.string.audit_permission_camera),
                     grantedClusters = emptySet()
                 )
             ),

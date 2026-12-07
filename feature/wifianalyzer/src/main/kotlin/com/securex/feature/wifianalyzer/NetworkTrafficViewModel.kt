@@ -25,7 +25,8 @@ internal data class NetworkTrafficUi(
 )
 
 @HiltViewModel
-internal class NetworkTrafficViewModel @Inject constructor(private val readings: TrafficReadings) : ViewModel() {
+internal class NetworkTrafficViewModel @Inject constructor(private val readings: TrafficReadings) :
+    ViewModel() {
     private val mutable = MutableStateFlow(NetworkTrafficUi())
     val state = mutable.asStateFlow()
     private var sampler: Job? = null

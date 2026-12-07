@@ -42,7 +42,15 @@ import com.securex.core.designsystem.theme.gallerySubtle
 internal fun SettingsSectionTitle(title: String, onOpen: (() -> Unit)? = null) {
     Row(
         Modifier.fillMaxWidth()
-            .then(if (onOpen == null) Modifier else Modifier.clickable(role = Role.Button, onClick = onOpen))
+            .then(
+                if (onOpen ==
+                    null
+                ) {
+                    Modifier
+                } else {
+                    Modifier.clickable(role = Role.Button, onClick = onOpen)
+                }
+            )
             .padding(top = 5.dp, bottom = 1.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -93,8 +101,11 @@ internal fun SettingsRow(
                 )
             }
         }
-        if (trailing != null) trailing()
-        else if (onClick != null) SettingsEndIcon(SecureXIcons.ChevronForward)
+        if (trailing != null) {
+            trailing()
+        } else if (onClick != null) {
+            SettingsEndIcon(SecureXIcons.ChevronForward)
+        }
     }
 }
 
@@ -122,7 +133,12 @@ internal fun SettingsChoiceRow(
         icon,
         title,
         supporting,
-        modifier = Modifier.selectable(selected, enabled = enabled, role = Role.RadioButton, onClick = onSelect),
+        modifier = Modifier.selectable(
+            selected,
+            enabled = enabled,
+            role = Role.RadioButton,
+            onClick = onSelect
+        ),
         enabled = enabled,
         trailing = {
             val shape = SecureXShapes.pill
@@ -133,7 +149,12 @@ internal fun SettingsChoiceRow(
                 Alignment.Center
             ) {
                 if (selected) {
-                    Icon(painterResource(SecureXIcons.Check), null, Modifier.size(13.dp), tint = colors.onGold)
+                    Icon(
+                        painterResource(SecureXIcons.Check),
+                        null,
+                        Modifier.size(13.dp),
+                        tint = colors.onGold
+                    )
                 }
             }
         }
@@ -180,7 +201,11 @@ internal fun SettingsSegments(
                 labels.indices.forEach { option(it, Modifier.fillMaxWidth()) }
             }
         } else {
-            Row(panel, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Top) {
+            Row(
+                panel,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.Top
+            ) {
                 labels.indices.forEach { option(it, Modifier.weight(1f)) }
             }
         }
@@ -201,7 +226,16 @@ internal fun SettingsNote(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.Top
     ) {
-        Icon(painterResource(icon), null, Modifier.padding(top = 1.dp).size(18.dp), tint = foreground)
-        Text(text, style = MaterialTheme.typography.bodySmall.copy(lineHeight = 1.62.em), color = foreground)
+        Icon(
+            painterResource(icon),
+            null,
+            Modifier.padding(top = 1.dp).size(18.dp),
+            tint = foreground
+        )
+        Text(
+            text,
+            style = MaterialTheme.typography.bodySmall.copy(lineHeight = 1.62.em),
+            color = foreground
+        )
     }
 }

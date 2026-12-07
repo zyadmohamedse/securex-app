@@ -1,6 +1,7 @@
 ﻿package com.securex.feature.settings
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -12,7 +13,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.compose.material3.MaterialTheme
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.withLatinDigits
@@ -28,8 +28,12 @@ import java.util.Date
 internal fun HistoryRoute(onBack: () -> Unit, viewModel: HistoryViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     HistoryScreen(
-        state, onBack, viewModel::requestClear, viewModel::confirmClear,
-        viewModel::cancelClear, viewModel::retry
+        state,
+        onBack,
+        viewModel::requestClear,
+        viewModel::confirmClear,
+        viewModel::cancelClear,
+        viewModel::retry
     )
 }
 
@@ -48,7 +52,9 @@ internal fun HistoryScreen(
     }
     val zone = ZoneId.systemDefault()
     val grouped = remember(state.entries, zone) {
-        state.entries.groupBy { Instant.ofEpochMilli(it.checkedAtMillis).atZone(zone).toLocalDate() }
+        state.entries.groupBy {
+            Instant.ofEpochMilli(it.checkedAtMillis).atZone(zone).toLocalDate()
+        }
     }
     val today = LocalDate.now(zone)
     var expanded by rememberSaveable { mutableStateOf<Long?>(null) }
@@ -64,11 +70,13 @@ internal fun HistoryScreen(
             SettingsNote(SecureXIcons.Info, stringResource(R.string.history_empty_body))
         }
         for ((day, entries) in grouped) {
-            SettingsSectionTitle(when (day) {
-                today -> stringResource(R.string.gallery_history_today)
-                today.minusDays(1) -> stringResource(R.string.gallery_history_yesterday)
-                else -> historyDate(entries.first().checkedAtMillis)
-            })
+            SettingsSectionTitle(
+                when (day) {
+                    today -> stringResource(R.string.gallery_history_today)
+                    today.minusDays(1) -> stringResource(R.string.gallery_history_yesterday)
+                    else -> historyDate(entries.first().checkedAtMillis)
+                }
+            )
             Column {
                 entries.forEachIndexed { index, entry ->
                     if (index > 0) SettingsDivider()
@@ -81,7 +89,8 @@ internal fun HistoryScreen(
         SettingsNote(SecureXIcons.Info, stringResource(R.string.gallery_history_retention))
         if (state.entries.isNotEmpty()) {
             SettingsRow(
-                SecureXIcons.Trash, stringResource(R.string.history_clear),
+                SecureXIcons.Trash,
+                stringResource(R.string.history_clear),
                 enabled = !state.busy && !state.failed && !state.loading,
                 onClick = onClear
             )
@@ -93,7 +102,10 @@ internal fun HistoryScreen(
 private fun HistoryRow(entry: UrlHistoryEntry, expanded: Boolean, onExpand: () -> Unit) {
     val colors = SecureXTheme.colors
     val locale = LocalConfiguration.current.locales[0].withLatinDigits()
-    val time = DateFormat.getTimeInstance(DateFormat.SHORT, locale).format(Date(entry.checkedAtMillis))
+    val time = DateFormat.getTimeInstance(
+        DateFormat.SHORT,
+        locale
+    ).format(Date(entry.checkedAtMillis))
     val label = when (entry.verdict) {
         Verdict.UNCERTAIN -> R.string.history_uncertain
         Verdict.SUSPICIOUS -> R.string.history_suspicious
@@ -113,7 +125,9 @@ private fun HistoryRow(entry: UrlHistoryEntry, expanded: Boolean, onExpand: () -
     )
     val details = if (expanded) {
         "\n" + stringResource(R.string.history_versions, entry.engineVersion, entry.policyVersion)
-    } else ""
+    } else {
+        ""
+    }
     SettingsRow(
         SecureXIcons.Link,
         title = "\u2066${entry.host}\u2069",
@@ -126,6 +140,8 @@ private fun HistoryRow(entry: UrlHistoryEntry, expanded: Boolean, onExpand: () -
 }
 
 @Composable
-private fun historyDate(millis: Long): String =
-    DateFormat.getDateInstance(DateFormat.MEDIUM, LocalConfiguration.current.locales[0].withLatinDigits())
-        .format(Date(millis))
+private fun historyDate(millis: Long): String = DateFormat.getDateInstance(
+    DateFormat.MEDIUM,
+    LocalConfiguration.current.locales[0].withLatinDigits()
+)
+    .format(Date(millis))

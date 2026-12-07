@@ -23,7 +23,9 @@ class TrafficSampleTest {
             assertEquals(start, windows.first().startMillis)
             assertEquals(now, windows.last().endMillis)
             assertEquals(now - start, windows.sumOf { it.endMillis - it.startMillis })
-            windows.zipWithNext().forEach { (left, right) -> assertEquals(left.endMillis, right.startMillis) }
+            windows.zipWithNext().forEach { (left, right) ->
+                assertEquals(left.endMillis, right.startMillis)
+            }
         }
         assertEquals(emptyList<TrafficWindow>(), TrafficPeriod.TODAY.windows(today, zone))
     }

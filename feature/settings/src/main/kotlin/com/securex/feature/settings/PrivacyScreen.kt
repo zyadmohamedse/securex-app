@@ -28,22 +28,26 @@ internal fun PrivacyScreen(onBack: () -> Unit) {
         )
         Column {
             SettingsRow(
-                SecureXIcons.Globe, stringResource(R.string.gallery_privacy_url),
+                SecureXIcons.Globe,
+                stringResource(R.string.gallery_privacy_url),
                 stringResource(R.string.gallery_privacy_url_body)
             )
             SettingsDivider()
             SettingsRow(
-                SecureXIcons.DevicePhone, stringResource(R.string.gallery_privacy_local),
+                SecureXIcons.DevicePhone,
+                stringResource(R.string.gallery_privacy_local),
                 stringResource(R.string.gallery_privacy_local_body)
             )
             SettingsDivider()
             SettingsRow(
-                SecureXIcons.Database, stringResource(R.string.gallery_privacy_history),
+                SecureXIcons.Database,
+                stringResource(R.string.gallery_privacy_history),
                 stringResource(R.string.gallery_privacy_history_body)
             )
             SettingsDivider()
             SettingsRow(
-                SecureXIcons.Wifi, stringResource(R.string.gallery_privacy_network),
+                SecureXIcons.Wifi,
+                stringResource(R.string.gallery_privacy_network),
                 stringResource(R.string.gallery_privacy_network_body)
             )
         }

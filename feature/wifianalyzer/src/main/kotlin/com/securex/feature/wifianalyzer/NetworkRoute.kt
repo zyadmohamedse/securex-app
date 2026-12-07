@@ -3,8 +3,8 @@ package com.securex.feature.wifianalyzer
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.provider.Settings
 import android.net.VpnService
+import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -34,16 +34,15 @@ import com.securex.core.designsystem.component.LocalSecureXCompactPage
 import com.securex.core.designsystem.component.LocalSecureXWorkspaceHeader
 import com.securex.core.designsystem.theme.SecureXNetworkTheme
 import com.securex.core.domain.network.FirewallApp
-import com.securex.core.domain.network.FirewallStatus
 import com.securex.core.domain.network.FirewallMode
-import kotlinx.serialization.Serializable
+import com.securex.core.domain.network.FirewallStatus
 import kotlin.reflect.KClass
+import kotlinx.serialization.Serializable
 
 @Serializable
 data object WifiAnalyzerDestination
 
 fun NavController.navigateToWifiAnalyzer() = navigate(WifiAnalyzerDestination)
-
 
 fun NavGraphBuilder.wifiAnalyzerScreen(
     onBack: (() -> Unit)?,
@@ -76,13 +75,21 @@ fun NavGraphBuilder.wifiAnalyzerScreen(
         var showFirewallConsent by rememberSaveable { mutableStateOf(false) }
         val permission =
             rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-                if (it.resultCode == Activity.RESULT_OK) internet.start()
-                else internet.consentDenied()
+                if (it.resultCode == Activity.RESULT_OK) {
+                    internet.start()
+                } else {
+                    internet.consentDenied()
+                }
             }
         var trafficSettingsFailed by remember { mutableStateOf(false) }
-        val usageSettings = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-            if (panel in setOf(NetworkPanel.ACTIVITY, NetworkPanel.APP_ACTIVITY)) trafficModel.load(access.apps)
-        }
+        val usageSettings =
+            rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+                if (panel in
+                    setOf(NetworkPanel.ACTIVITY, NetworkPanel.APP_ACTIVITY)
+                ) {
+                    trafficModel.load(access.apps)
+                }
+            }
         val openUsageSettings: () -> Unit = {
             try {
                 usageSettings.launch(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
@@ -95,7 +102,7 @@ fun NavGraphBuilder.wifiAnalyzerScreen(
         }
         val sampleTraffic = panel == NetworkPanel.HUB
         val activityFlow = panel in setOf(NetworkPanel.ACTIVITY, NetworkPanel.APP_ACTIVITY) ||
-            panel == NetworkPanel.APPS && appsParent == NetworkPanel.APP_ACTIVITY
+            (panel == NetworkPanel.APPS && appsParent == NetworkPanel.APP_ACTIVITY)
         LifecycleEventEffect(Lifecycle.Event.ON_START) {
             if (sampleTraffic) trafficModel.sampleWhileVisible()
         }
@@ -108,7 +115,9 @@ fun NavGraphBuilder.wifiAnalyzerScreen(
             if (!activityFlow) trafficModel.clearUsage()
         }
         LaunchedEffect(panel, access.loaded, access.failed) {
-            if (panel == NetworkPanel.ACTIVITY && access.loaded && !access.failed && traffic.usage == null) {
+            if (panel == NetworkPanel.ACTIVITY && access.loaded && !access.failed &&
+                traffic.usage == null
+            ) {
                 trafficModel.load(access.apps)
             }
         }
@@ -134,8 +143,16 @@ fun NavGraphBuilder.wifiAnalyzerScreen(
         }
         BackHandler(panel != NetworkPanel.HUB, onBack = back)
         LaunchedEffect(panel) {
-            if (panel in setOf(NetworkPanel.APPS, NetworkPanel.ACTIVITY) && !access.loaded) internet.load()
-            if (panel == NetworkPanel.APP_ACTIVITY && activityApp == null) panel = NetworkPanel.ACTIVITY
+            if (panel in setOf(NetworkPanel.APPS, NetworkPanel.ACTIVITY) &&
+                !access.loaded
+            ) {
+                internet.load()
+            }
+            if (panel == NetworkPanel.APP_ACTIVITY &&
+                activityApp == null
+            ) {
+                panel = NetworkPanel.ACTIVITY
+            }
         }
         DisposableEffect(panel, onFocusChanged) {
             onFocusChanged(!panel.isRoot)
@@ -147,7 +164,6 @@ fun NavGraphBuilder.wifiAnalyzerScreen(
                 if (request == null) internet.start() else permission.launch(request)
             } catch (_: RuntimeException) {
                 internet.consentDenied()
-
             }
         }
         if (showFirewallConsent) {
@@ -188,7 +204,9 @@ fun NavGraphBuilder.wifiAnalyzerScreen(
             Crossfade(targetState = panel, label = "network-workspace") { visiblePanel ->
                 val header: (@Composable () -> Unit)? = if (visiblePanel.isRoot) {
                     { NetworkGalleryHeader(visiblePanel, selectRoot, onBack) }
-                } else null
+                } else {
+                    null
+                }
                 CompositionLocalProvider(
                     LocalSecureXWorkspaceHeader provides header,
                     LocalSecureXCompactPage provides true
@@ -206,28 +224,42 @@ fun NavGraphBuilder.wifiAnalyzerScreen(
                         )
 
                         NetworkPanel.APP_ACTIVITY -> activityApp?.let { app ->
-                            AppTrafficScreen(app, traffic, back, onRefresh = { trafficModel.load(access.apps) },
-                                onUsageSettings = openUsageSettings, usageSettingsFailed = trafficSettingsFailed,
+                            AppTrafficScreen(
+                                app, traffic, back, onRefresh = {
+                                    trafficModel.load(access.apps)
+                                },
+                                onUsageSettings = openUsageSettings,
+                                usageSettingsFailed = trafficSettingsFailed,
                                 blocked = { internet.watchBlocked(app.packageName) },
                                 isBlocked = firewall.status == FirewallStatus.ACTIVE &&
-                                    ((app.packageName in firewall.selectedPackages) == (firewall.mode == FirewallMode.BLOCK_SELECTED)),
-                                blockEnabled = access.loaded && !access.saving && !access.failed && firewall.status in setOf(
-                                    FirewallStatus.ACTIVE,
-                                    FirewallStatus.OFF,
-                                    FirewallStatus.FAILED),
+                                    (
+                                        (app.packageName in firewall.selectedPackages) ==
+                                            (firewall.mode == FirewallMode.BLOCK_SELECTED)
+                                        ),
+                                blockEnabled =
+                                    access.loaded && !access.saving && !access.failed &&
+                                        firewall.status in setOf(
+                                            FirewallStatus.ACTIVE,
+                                            FirewallStatus.OFF,
+                                            FirewallStatus.FAILED
+                                        ),
                                 onRange = { trafficModel.load(access.apps, it) },
                                 actionFailed = access.saveFailed || access.consentFailed ||
-                                    firewall.status == FirewallStatus.FAILED) {
+                                    firewall.status == FirewallStatus.FAILED
+                            ) {
                                 internet.blockApp(app.packageName) { showFirewallConsent = true }
                             }
                         }
 
                         NetworkPanel.ACTIVITY -> InternetActivityScreen(
                             firewall, back,
-                            traffic = traffic, apps = access.apps, appsReady = access.loaded && !access.failed,
+                            traffic = traffic, apps = access.apps,
+                            appsReady =
+                                access.loaded && !access.failed,
                             onLoadUsage = { trafficModel.load(access.apps, it) },
                             onRetryApps = internet::load, appsFailed = access.failed,
-                            onUsageSettings = openUsageSettings, usageSettingsFailed = trafficSettingsFailed,
+                            onUsageSettings = openUsageSettings,
+                            usageSettingsFailed = trafficSettingsFailed,
                             onAppActivity = { app ->
                                 activityApp = app
                                 panel = NetworkPanel.APP_ACTIVITY
@@ -244,7 +276,8 @@ fun NavGraphBuilder.wifiAnalyzerScreen(
                         )
 
                         NetworkPanel.TOOLS -> NetworkTools(
-                            go = { panel = it }, options = options,
+                            go = { panel = it },
+                            options = options,
                             guide = { dns ->
                                 additionalParent = NetworkPanel.TOOLS
                                 showPrivateDns = dns
@@ -253,7 +286,8 @@ fun NavGraphBuilder.wifiAnalyzerScreen(
                         )
 
                         NetworkPanel.SPEED, NetworkPanel.PUBLIC_IP -> NetworkMeasurementScreen(
-                            speed = visiblePanel == NetworkPanel.SPEED, back = back
+                            speed = visiblePanel == NetworkPanel.SPEED,
+                            back = back
                         )
 
                         NetworkPanel.DEVICES -> NetworkDevicesRoute(onBack = back)
@@ -310,7 +344,9 @@ fun NavGraphBuilder.wifiAnalyzerScreen(
 
                         NetworkPanel.SCANS -> WifiAnalyzerScreen(
                             state = state, settingsFailed = settingsFailed, onBack = back,
-                            onRefresh = { viewModel.refresh(basicOnly = true) }, onRetry = viewModel::reload,
+                            onRefresh = {
+                                viewModel.refresh(basicOnly = true)
+                            }, onRetry = viewModel::reload,
                             onIssue = onIssue, onSettings = { settingsFailed = !onSettings() },
                             session = session,
                             onScan = { online ->

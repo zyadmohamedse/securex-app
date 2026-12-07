@@ -29,13 +29,13 @@ import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.contentHighlight
 import com.securex.core.model.UrlLookupQuota
+import com.securex.core.ui.R as UiR
 import com.securex.core.ui.content.ContentButton
 import com.securex.core.ui.content.ContentButtonStyle
 import com.securex.core.ui.content.ContentNote
 import com.securex.core.ui.content.ContentResultHero
 import com.securex.core.ui.content.ContentSubject
 import com.securex.core.ui.content.ContentToolPage
-import com.securex.core.ui.R as UiR
 
 @Composable
 internal fun DecodedQrPage(
@@ -51,9 +51,16 @@ internal fun DecodedQrPage(
         title = stringResource(R.string.content_qr_decoded_title),
         onBack = onBack,
         actions = {
-            ContentButton(stringResource(R.string.urlscanner_analyze), SecureXIcons.Search, onAnalyze)
             ContentButton(
-                stringResource(R.string.content_qr_another), SecureXIcons.Qr, onScanAgain, ContentButtonStyle.TEXT
+                stringResource(R.string.urlscanner_analyze),
+                SecureXIcons.Search,
+                onAnalyze
+            )
+            ContentButton(
+                stringResource(R.string.content_qr_another),
+                SecureXIcons.Qr,
+                onScanAgain,
+                ContentButtonStyle.TEXT
             )
         }
     ) {
@@ -63,12 +70,28 @@ internal fun DecodedQrPage(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(Modifier.size(64.dp).background(colors.contentHighlight, SecureXShapes.control), Alignment.Center) {
-                Icon(painterResource(SecureXIcons.Qr), null, Modifier.size(48.dp), tint = colors.ink)
+            Box(
+                Modifier.size(64.dp).background(colors.contentHighlight, SecureXShapes.control),
+                Alignment.Center
+            ) {
+                Icon(
+                    painterResource(SecureXIcons.Qr),
+                    null,
+                    Modifier.size(48.dp),
+                    tint = colors.ink
+                )
             }
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.content_qr_read), style = MaterialTheme.typography.titleLarge, color = colors.ink)
-                Text(stringResource(R.string.content_qr_closed), style = MaterialTheme.typography.bodySmall, color = colors.muted)
+                Text(
+                    stringResource(R.string.content_qr_read),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = colors.ink
+                )
+                Text(
+                    stringResource(R.string.content_qr_closed),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.muted
+                )
             }
         }
         ContentSubject(decoded.host, stringResource(UiR.string.ui_destination_host))
@@ -92,7 +115,13 @@ private fun QrAddressLine(url: String, canonicalHost: String) {
             url.getOrNull(prefix + canonicalHost.length).let { it == null || it in "/?#:" }
         ) {
             append(url.substring(0, prefix))
-            withStyle(SpanStyle(color = colors.ink, background = colors.contentHighlight, fontWeight = FontWeight.Bold)) {
+            withStyle(
+                SpanStyle(
+                    color = colors.ink,
+                    background = colors.contentHighlight,
+                    fontWeight = FontWeight.Bold
+                )
+            ) {
                 append(canonicalHost)
             }
             append(url.substring(prefix + canonicalHost.length))
@@ -112,17 +141,23 @@ private fun QrAddressLine(url: String, canonicalHost: String) {
 @Composable
 internal fun UnsupportedQrPage(onScanAgain: () -> Unit, onManual: () -> Unit, onBack: () -> Unit) {
     ContentToolPage(
-        title = stringResource(R.string.qr_title), onBack = onBack,
+        title = stringResource(R.string.qr_title),
+        onBack = onBack,
         actions = {
             ContentButton(stringResource(R.string.content_qr_another), SecureXIcons.Qr, onScanAgain)
             ContentButton(
-                stringResource(R.string.content_qr_manually), SecureXIcons.Link, onManual, ContentButtonStyle.OUTLINE
+                stringResource(R.string.content_qr_manually),
+                SecureXIcons.Link,
+                onManual,
+                ContentButtonStyle.OUTLINE
             )
         }
     ) {
         ContentResultHero(
-            SecureXIcons.Qr, stringResource(R.string.content_qr_unsupported_title),
-            stringResource(R.string.content_qr_unsupported_body), Tone.INFO
+            SecureXIcons.Qr,
+            stringResource(R.string.content_qr_unsupported_title),
+            stringResource(R.string.content_qr_unsupported_body),
+            Tone.INFO
         )
         ContentNote(SecureXIcons.Info, stringResource(R.string.urlscanner_error_unsupported_scheme))
     }

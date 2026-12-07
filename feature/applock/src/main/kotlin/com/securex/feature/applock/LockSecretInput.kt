@@ -97,8 +97,11 @@ private fun LockSecretInputContent(
             repeat(6) { index ->
                 Box(
                     Modifier.padding(7.dp).size(12.dp).then(
-                        if (index < state.digits) Modifier.background(colors.ink, CircleShape)
-                        else Modifier.border(1.dp, colors.muted, CircleShape)
+                        if (index < state.digits) {
+                            Modifier.background(colors.ink, CircleShape)
+                        } else {
+                            Modifier.border(1.dp, colors.muted, CircleShape)
+                        }
                     )
                 )
             }
@@ -118,7 +121,7 @@ private fun LockSecretInputContent(
                             onClick = { onDigit(digit) },
                             enabled = !state.busy,
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                        .background(keyTile, SecureXShapes.control)
+                                .background(keyTile, SecureXShapes.control)
                         ) {
                             Text(
                                 secureXNumber(digit),

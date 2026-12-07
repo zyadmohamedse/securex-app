@@ -42,20 +42,34 @@ internal fun DeviceAdditionalScreen(onBack: () -> Unit) {
     SecureXGalleryPage(title = title, onBack = onBack, separateBackRow = true) {
         val colors = SecureXTheme.colors
         Box(
-            Modifier.fillMaxWidth().heightIn(min = 128.dp).background(colors.amberSoft, SecureXShapes.card),
+            Modifier.fillMaxWidth().heightIn(
+                min = 128.dp
+            ).background(colors.amberSoft, SecureXShapes.card),
             contentAlignment = Alignment.Center
         ) {
             Box(contentAlignment = Alignment.BottomEnd) {
-                Icon(painterResource(SecureXIcons.DevicePhone), null, Modifier.size(72.dp), tint = colors.ink)
                 Icon(
-                    painterResource(SecureXIcons.Clock), null,
-                    Modifier.size(29.dp).background(colors.gold, androidx.compose.foundation.shape.CircleShape),
+                    painterResource(SecureXIcons.DevicePhone),
+                    null,
+                    Modifier.size(72.dp),
+                    tint = colors.ink
+                )
+                Icon(
+                    painterResource(SecureXIcons.Clock),
+                    null,
+                    Modifier.size(
+                        29.dp
+                    ).background(colors.gold, androidx.compose.foundation.shape.CircleShape),
                     tint = colors.onGold
                 )
             }
         }
         SecureXSectionTitle(stringResource(R.string.device_update_title))
-        Text(stringResource(R.string.device_update_intro), style = MaterialTheme.typography.bodySmall, color = colors.muted)
+        Text(
+            stringResource(R.string.device_update_intro),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.muted
+        )
         SecureXGuideSteps(
             listOf(
                 stringResource(R.string.device_open_settings),
@@ -67,7 +81,10 @@ internal fun DeviceAdditionalScreen(onBack: () -> Unit) {
         val collapsed = stringResource(UiR.string.redesign_collapsed)
         SecureXManualAccordion(
             stringResource(R.string.device_screen_lock_title),
-            expanded, collapsed, SecureXIcons.Lock, flat = true
+            expanded,
+            collapsed,
+            SecureXIcons.Lock,
+            flat = true
         ) {
             SecureXGuideSteps(
                 listOf(
@@ -80,7 +97,10 @@ internal fun DeviceAdditionalScreen(onBack: () -> Unit) {
         HorizontalDivider(color = colors.line)
         SecureXManualAccordion(
             stringResource(R.string.device_developer_title),
-            expanded, collapsed, SecureXIcons.Settings, flat = true
+            expanded,
+            collapsed,
+            SecureXIcons.Settings,
+            flat = true
         ) {
             SecureXGuideSteps(
                 listOf(

@@ -16,7 +16,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
 @HiltViewModel
-internal class DevicePermissionIconsViewModel @Inject constructor(inspector: AppInspector) : ViewModel() {
+internal class DevicePermissionIconsViewModel @Inject constructor(inspector: AppInspector) :
+    ViewModel() {
     val inspection = inspector.latest
 }
 

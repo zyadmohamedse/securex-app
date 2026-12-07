@@ -1,8 +1,8 @@
 package com.securex.feature.securityscore
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -12,12 +12,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
+import com.securex.core.designsystem.component.SecureXGalleryPage
+import com.securex.core.designsystem.component.SecureXListDivider
+import com.securex.core.designsystem.component.SecureXListGroup
 import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXNote
 import com.securex.core.designsystem.component.SecureXPrimaryButton
-import com.securex.core.designsystem.component.SecureXListDivider
-import com.securex.core.designsystem.component.SecureXListGroup
-import com.securex.core.designsystem.component.SecureXGalleryPage
 import com.securex.core.designsystem.component.SecureXScopeCaption
 import com.securex.core.designsystem.component.SecureXSectionTitle
 import com.securex.core.designsystem.component.Tone
@@ -98,7 +98,9 @@ internal fun HealthTimelineScreen(
     onRetry: () -> Unit
 ) {
     SecureXGalleryPage(
-        title = stringResource(R.string.gallery_timeline_title), onBack = onBack, separateBackRow = true
+        title = stringResource(R.string.gallery_timeline_title),
+        onBack = onBack,
+        separateBackRow = true
     ) {
         if (state.events.isNotEmpty()) {
             DeviceReviewLead(
@@ -123,7 +125,9 @@ internal fun HealthTimelineScreen(
                 stringResource(R.string.timeline_empty)
             )
 
-            else -> state.events.groupBy { secureXDate(it.assessedAtMillis) }.values.forEach { events ->
+            else -> state.events.groupBy {
+                secureXDate(it.assessedAtMillis)
+            }.values.forEach { events ->
                 SecureXSectionTitle(
                     deviceReviewDay(events.first().assessedAtMillis, includeTodayDate = true),
                     Modifier.padding(top = 8.dp)
@@ -133,13 +137,21 @@ internal fun HealthTimelineScreen(
                         if (index > 0) SecureXListDivider()
                         val (badge, caption, tone) = when (event.change) {
                             HealthChange.FINDING_OPENED -> Triple(
-                                R.string.gallery_timeline_finding, R.string.gallery_timeline_finding_caption, Tone.CAUTION
+                                R.string.gallery_timeline_finding,
+                                R.string.gallery_timeline_finding_caption,
+                                Tone.CAUTION
                             )
+
                             HealthChange.FINDING_CLEARED -> Triple(
-                                R.string.gallery_timeline_verified, R.string.gallery_timeline_verified_caption, Tone.POSITIVE
+                                R.string.gallery_timeline_verified,
+                                R.string.gallery_timeline_verified_caption,
+                                Tone.POSITIVE
                             )
+
                             HealthChange.CHECK_CHANGED -> Triple(
-                                R.string.gallery_timeline_changed, R.string.gallery_timeline_changed_caption, Tone.NEUTRAL
+                                R.string.gallery_timeline_changed,
+                                R.string.gallery_timeline_changed_caption,
+                                Tone.NEUTRAL
                             )
                         }
                         val usb = event.checkId == HealthCheckId.USB_DEBUGGING
@@ -164,6 +176,9 @@ internal fun HealthTimelineScreen(
                 }
             }
         }
-        SecureXScopeCaption(SecureXIcons.Database, stringResource(R.string.gallery_timeline_storage))
+        SecureXScopeCaption(
+            SecureXIcons.Database,
+            stringResource(R.string.gallery_timeline_storage)
+        )
     }
 }

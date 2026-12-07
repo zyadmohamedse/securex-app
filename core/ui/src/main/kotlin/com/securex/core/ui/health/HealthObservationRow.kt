@@ -33,9 +33,9 @@ import com.securex.core.designsystem.component.colors
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.model.health.CheckOutcome
 import com.securex.core.model.health.HealthCheck
 import com.securex.core.model.health.HealthCheckId
-import com.securex.core.model.health.CheckOutcome
 import com.securex.core.ui.R
 
 val HealthCheckId.icon: Int get() = when (this) {
@@ -63,11 +63,15 @@ fun HealthObservationRow(
     icon: Int = check.id.icon
 ) {
     var expanded by remember(check.id) { mutableStateOf(false) }
-    val tone = (if (compact && check.id == HealthCheckId.DEVELOPER_OPTIONS && check.outcome == CheckOutcome.PASS) {
-        Tone.NEUTRAL
-    } else {
-        check.outcome.tone
-    }).colors()
+    val tone = (
+        if (compact && check.id == HealthCheckId.DEVELOPER_OPTIONS &&
+            check.outcome == CheckOutcome.PASS
+        ) {
+            Tone.NEUTRAL
+        } else {
+            check.outcome.tone
+        }
+        ).colors()
     val status = checkStatus(check)
     val description =
         stringResource(if (expanded) R.string.redesign_expanded else R.string.redesign_collapsed)
@@ -76,12 +80,17 @@ fun HealthObservationRow(
             Modifier.fillMaxWidth().semantics { stateDescription = description }
                 .clickable(role = Role.Button) { expanded = !expanded }
                 .heightIn(min = if (compact) 65.dp else 0.dp)
-                .padding(horizontal = if (compact) 12.dp else 0.dp, vertical = if (compact) 7.dp else 10.dp),
+                .padding(
+                    horizontal = if (compact) 12.dp else 0.dp,
+                    vertical = if (compact) 7.dp else 10.dp
+                ),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
-                Modifier.size(if (compact) 36.dp else 40.dp).background(tone.container, SecureXShapes.control),
+                Modifier.size(
+                    if (compact) 36.dp else 40.dp
+                ).background(tone.container, SecureXShapes.control),
                 Alignment.Center
             ) {
                 if (busy) {
@@ -116,19 +125,29 @@ fun HealthObservationRow(
             }
             when {
                 !compact || expanded -> Icon(
-                    painterResource(if (expanded) SecureXIcons.Info else SecureXIcons.ChevronForward),
+                    painterResource(
+                        if (expanded) SecureXIcons.Info else SecureXIcons.ChevronForward
+                    ),
                     null,
                     Modifier.size(18.dp),
                     tint = SecureXTheme.colors.muted
                 )
+
                 check.outcome == CheckOutcome.WARNING || check.outcome == CheckOutcome.FAIL -> Text(
                     stringResource(R.string.health_review),
-                    Modifier.background(tone.container, SecureXShapes.control).padding(horizontal = 9.dp, vertical = 5.dp),
+                    Modifier.background(
+                        tone.container,
+                        SecureXShapes.control
+                    ).padding(horizontal = 9.dp, vertical = 5.dp),
                     style = MaterialTheme.typography.labelSmall,
                     color = tone.accent
                 )
+
                 check.id == HealthCheckId.SECURE_LOCK && check.outcome == CheckOutcome.PASS -> Icon(
-                    painterResource(SecureXIcons.Check), null, Modifier.size(16.dp), tint = tone.accent
+                    painterResource(SecureXIcons.Check),
+                    null,
+                    Modifier.size(16.dp),
+                    tint = tone.accent
                 )
             }
         }

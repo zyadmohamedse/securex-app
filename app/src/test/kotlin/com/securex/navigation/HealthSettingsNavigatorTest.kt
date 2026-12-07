@@ -57,7 +57,10 @@ class HealthSettingsNavigatorTest {
                 this.failure = failure
             }
             assertTrue(openHealthSettings(context, HealthAction.DEVELOPER_SETTINGS))
-            assertEquals(listOf(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS, Settings.ACTION_SETTINGS), context.attempts)
+            assertEquals(
+                listOf(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS, Settings.ACTION_SETTINGS),
+                context.attempts
+            )
             assertNull(context.captured?.data)
             assertNull(context.captured?.extras)
         }

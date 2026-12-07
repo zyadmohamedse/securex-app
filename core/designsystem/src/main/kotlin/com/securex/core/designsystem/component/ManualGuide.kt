@@ -71,7 +71,9 @@ fun SecureXManualAccordion(
     var expanded by rememberSaveable(title) { mutableStateOf(initiallyOpen) }
     val state = if (expanded) expandedLabel else collapsedLabel
     val turn = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -90f else 90f
-    val surface = if (flat) Modifier else {
+    val surface = if (flat) {
+        Modifier
+    } else {
         Modifier.clip(SecureXShapes.control).background(
             Brush.verticalGradient(listOf(c.amberSoft.copy(alpha = .32f), c.paper))
         )
@@ -176,9 +178,13 @@ fun SecureXGuideSteps(steps: List<String>) {
                     style = MaterialTheme.typography.labelLarge,
                     color = colors.goldText
                 )
-                Text(step, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = colors.ink)
+                Text(
+                    step,
+                    Modifier.weight(1f),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.ink
+                )
             }
         }
     }
 }
-

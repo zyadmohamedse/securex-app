@@ -58,7 +58,9 @@ class ConsumerWelcomeRenderTest {
             }
         }
         val resources = RuntimeEnvironment.getApplication().resources
-        val welcomeTitle = compose.onNodeWithText(resources.getString(R.string.onboarding_fidelity_welcome_title))
+        val welcomeTitle = compose.onNodeWithText(
+            resources.getString(R.string.onboarding_fidelity_welcome_title)
+        )
         val setupTitle = compose.onNodeWithText(resources.getString(R.string.intro_access_title))
         val explore = compose.onNodeWithText(resources.getString(R.string.intro_explore_setup))
         val welcomeBounds = welcomeTitle.getUnclippedBoundsInRoot()

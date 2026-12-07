@@ -61,7 +61,8 @@ internal fun DeviceScanDial(stage: Int, completed: Set<Int>, icon: Int, moving: 
                 rotate(tick * 6f, origin) {
                     drawLine(
                         colors.ink.copy(alpha = if (major) .8f else .35f),
-                        Offset(100f, 9f), Offset(100f, if (major) 16f else 12f)
+                        Offset(100f, 9f),
+                        Offset(100f, if (major) 16f else 12f)
                     )
                 }
             }
@@ -73,8 +74,12 @@ internal fun DeviceScanDial(stage: Int, completed: Set<Int>, icon: Int, moving: 
                     else -> colors.line
                 }
                 drawArc(
-                    color, index * 120f - 90f, 112f, false,
-                    Offset(17f, 17f), Size(166f, 166f),
+                    color,
+                    index * 120f - 90f,
+                    112f,
+                    false,
+                    Offset(17f, 17f),
+                    Size(166f, 166f),
                     style = Stroke(5f, cap = StrokeCap.Round)
                 )
             }
@@ -95,12 +100,18 @@ private fun DrawScope.drawHandset(colors: SecureXColors, glyph: Painter, sweep: 
     rotate(-9f, Offset(90f, 75f)) {
         drawRoundRect(colors.galleryHighlight, Offset(55f, 14f), Size(71f, 119f), CornerRadius(13f))
         drawRoundRect(
-            colors.galleryGoldLine, Offset(55f, 14f), Size(71f, 119f), CornerRadius(13f),
+            colors.galleryGoldLine,
+            Offset(55f, 14f),
+            Size(71f, 119f),
+            CornerRadius(13f),
             style = Stroke(1.8f)
         )
         drawRoundRect(colors.paper, Offset(48f, 8f), Size(71f, 119f), CornerRadius(13f))
         drawRoundRect(
-            colors.ink, Offset(48f, 8f), Size(71f, 119f), CornerRadius(13f),
+            colors.ink,
+            Offset(48f, 8f),
+            Size(71f, 119f),
+            CornerRadius(13f),
             style = Stroke(2.6f)
         )
         drawLine(colors.ink, Offset(74f, 15f), Offset(93f, 15f), 2.6f, StrokeCap.Round)
@@ -113,7 +124,12 @@ private fun DrawScope.drawHandset(colors: SecureXColors, glyph: Painter, sweep: 
             val y = 78f + index * 9f
             drawLine(colors.muted, Offset(62f, y), Offset(62f + length, y), 2.4f, StrokeCap.Round)
         }
-        drawRoundRect(colors.gold.copy(alpha = .35f), Offset(38f, 65f + sweep), Size(91f, 10f), CornerRadius(3f))
+        drawRoundRect(
+            colors.gold.copy(alpha = .35f),
+            Offset(38f, 65f + sweep),
+            Size(91f, 10f),
+            CornerRadius(3f)
+        )
         val y = 75f + sweep
         drawLine(colors.goldText, Offset(36f, y), Offset(131f, y), 2.5f, StrokeCap.Round)
         drawCircle(colors.ink, 3.5f, Offset(131f, y))

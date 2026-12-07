@@ -16,7 +16,11 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [28], qualifiers = "en-w390dp-h844dp-mdpi", application = android.app.Application::class)
+@Config(
+    sdk = [28],
+    qualifiers = "en-w390dp-h844dp-mdpi",
+    application = android.app.Application::class
+)
 class OnboardingAccessTest {
     @get:Rule val compose = createComposeRule()
 
@@ -54,7 +58,9 @@ class OnboardingAccessTest {
         node(R.string.intro_firewall).performScrollTo().performClick()
         node(R.string.intro_app_lock).performScrollTo().performClick()
         node(R.string.setup_continue).performClick()
-        compose.runOnIdle { assertEquals(listOf("camera", "usage", "firewall", "app lock", "home"), actions) }
+        compose.runOnIdle {
+            assertEquals(listOf("camera", "usage", "firewall", "app lock", "home"), actions)
+        }
     }
 
     private fun node(resource: Int) =

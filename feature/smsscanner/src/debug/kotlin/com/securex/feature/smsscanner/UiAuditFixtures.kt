@@ -1,5 +1,6 @@
 package com.securex.feature.smsscanner
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import com.securex.core.domain.sms.SmsAnalysisStage
 import com.securex.core.model.Confidence
 import com.securex.core.model.EngineInfo
@@ -15,7 +16,6 @@ import com.securex.core.model.SmsLinkCheck
 import com.securex.core.model.SmsLinkStatus
 import com.securex.core.model.UrlAnalysisResult
 import com.securex.core.model.Verdict
-import androidx.compose.ui.res.stringResource
 /** Debug-only synthetic UI fixtures. No detector, storage or platform assessment runs. */
 @Composable
 fun RenderSmsscannerAudit(name: String) {

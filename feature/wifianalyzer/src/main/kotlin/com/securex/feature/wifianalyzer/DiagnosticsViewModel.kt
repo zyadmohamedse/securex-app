@@ -34,7 +34,12 @@ internal class DiagnosticsViewModel @Inject constructor(
         job = viewModelScope.launch {
             val rate = if (speed) diagnostics.speed() else null
             val egress = if (speed) null else diagnostics.publicIp()
-            mutable.value = DiagnosticsUi(failed = rate == null && egress == null, speed = rate, egress = egress)
+            mutable.value =
+                DiagnosticsUi(
+                    failed = rate == null && egress == null,
+                    speed = rate,
+                    egress = egress
+                )
         }
     }
 

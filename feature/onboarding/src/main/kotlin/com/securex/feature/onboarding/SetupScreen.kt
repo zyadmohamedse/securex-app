@@ -72,7 +72,11 @@ internal fun SetupScreen(
                     icon = if (usageGranted) SecureXIcons.Check else SecureXIcons.Wifi,
                     title = stringResource(R.string.intro_usage),
                     supporting = stringResource(
-                        if (usageGranted) R.string.intro_access_granted else R.string.intro_usage_detail
+                        if (usageGranted) {
+                            R.string.intro_access_granted
+                        } else {
+                            R.string.intro_usage_detail
+                        }
                     ),
                     tone = if (usageGranted) Tone.POSITIVE else Tone.NEUTRAL,
                     onClick = onUsageSettings.takeUnless { usageGranted },
@@ -107,7 +111,12 @@ internal fun SetupScreen(
 }
 
 @Composable
-private fun CameraAccess(granted: Boolean, denied: Boolean, enabled: Boolean, onRequest: () -> Unit) {
+private fun CameraAccess(
+    granted: Boolean,
+    denied: Boolean,
+    enabled: Boolean,
+    onRequest: () -> Unit
+) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -115,7 +124,10 @@ private fun CameraAccess(granted: Boolean, denied: Boolean, enabled: Boolean, on
             horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(R.string.intro_camera), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.intro_camera),
+                    style = MaterialTheme.typography.titleMedium
+                )
                 Text(
                     stringResource(R.string.intro_camera_detail),
                     style = MaterialTheme.typography.bodySmall,
@@ -125,10 +137,17 @@ private fun CameraAccess(granted: Boolean, denied: Boolean, enabled: Boolean, on
             ContentIllustration(ContentArt.QR, Modifier.size(86.dp, 70.dp))
         }
         if (granted) {
-            SecureXNote(SecureXIcons.Check, stringResource(R.string.intro_access_granted), tone = Tone.POSITIVE)
+            SecureXNote(
+                SecureXIcons.Check,
+                stringResource(R.string.intro_access_granted),
+                tone = Tone.POSITIVE
+            )
         } else {
             SecureXSecondaryButton(
-                stringResource(R.string.intro_allow_camera), onRequest, enabled, SecureXIcons.Camera
+                stringResource(R.string.intro_allow_camera),
+                onRequest,
+                enabled,
+                SecureXIcons.Camera
             )
             if (denied) {
                 SecureXScopeCaption(SecureXIcons.Info, stringResource(R.string.intro_camera_denied))

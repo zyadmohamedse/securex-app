@@ -45,7 +45,10 @@ class AndroidLocalDeviceDiscovery @Inject constructor(
                 return null
             }
             val properties = manager.getLinkProperties(network) ?: return null
-            val routes = properties.routes.filter { !it.hasGateway() && it.destination.prefixLength > 0 }
+            val routes = properties.routes.filter {
+                !it.hasGateway() &&
+                    it.destination.prefixLength > 0
+            }
             if (routes.isEmpty() || manager.activeNetwork != network) return null
             val addresses = properties.linkAddresses.asSequence().map { it.address }
                 .filterNot { it.isAnyLocalAddress || it.isLoopbackAddress || it.isLinkLocalAddress }
@@ -72,10 +75,7 @@ class AndroidLocalDeviceDiscovery @Inject constructor(
     }
 
     @RequiresApi(34)
-    private suspend fun browse(
-        manager: NsdManager,
-        scope: WifiScope
-    ): DeviceDiscoveryResult {
+    private suspend fun browse(manager: NsdManager, scope: WifiScope): DeviceDiscoveryResult {
         val network = scope.network
         val devices = linkedMapOf<String, VisibleDevice>()
         val callbacks = mutableListOf<NsdManager.ServiceInfoCallback>()
@@ -108,7 +108,8 @@ class AndroidLocalDeviceDiscovery @Inject constructor(
                         override fun onServiceUpdated(info: NsdServiceInfo) {
                             if (finished || info.network != network) return
                             val name = info.serviceName.take(128).filterNot {
-                                it.isISOControl() || Character.getType(it) == Character.FORMAT.toInt()
+                                it.isISOControl() ||
+                                    Character.getType(it) == Character.FORMAT.toInt()
                             }.trim().ifEmpty { null }
                             for (address in info.hostAddresses.take(MAX_ADDRESSES_PER_UPDATE)) {
                                 if (address.isAnyLocalAddress || address.isLoopbackAddress ||
@@ -138,14 +139,24 @@ class AndroidLocalDeviceDiscovery @Inject constructor(
                     }
                 }
                 val listener = object : NsdManager.DiscoveryListener {
-                    override fun onDiscoveryStarted(serviceType: String) { registered++ }
-                    override fun onStartDiscoveryFailed(serviceType: String, errorCode: Int) { failed++ }
+                    override fun onDiscoveryStarted(serviceType: String) {
+                        registered++
+                    }
+                    override fun onStartDiscoveryFailed(serviceType: String, errorCode: Int) {
+                        failed++
+                    }
                     override fun onServiceFound(service: NsdServiceInfo) = track(service)
                     override fun onServiceLost(service: NsdServiceInfo) = Unit
                     override fun onDiscoveryStopped(serviceType: String) = Unit
                     override fun onStopDiscoveryFailed(serviceType: String, errorCode: Int) = Unit
                 }
-                manager.discoverServices(type, NsdManager.PROTOCOL_DNS_SD, network, context.mainExecutor, listener)
+                manager.discoverServices(
+                    type,
+                    NsdManager.PROTOCOL_DNS_SD,
+                    network,
+                    context.mainExecutor,
+                    listener
+                )
                 listeners += listener
             }
             repeat(32) {

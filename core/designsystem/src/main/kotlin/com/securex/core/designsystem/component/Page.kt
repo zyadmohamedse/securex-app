@@ -15,8 +15,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.theme.SecureXSpacing
 import com.securex.core.designsystem.theme.SecureXTheme
 val LocalSecureXCompactPage = staticCompositionLocalOf { false }
@@ -48,8 +48,16 @@ fun SecureXPage(
     val gutter = horizontalPadding ?: if (compact) 16.dp else SecureXSpacing.page
     Column(Modifier.fillMaxSize().background(containerColor)) {
         val workspace = LocalSecureXWorkspaceHeader.current
-        if (workspace != null) workspace()
-        else SecureXMasthead(title = title, onBack = onBack, titleIcon = titleIcon, showWordmark = showWordmark)
+        if (workspace != null) {
+            workspace()
+        } else {
+            SecureXMasthead(
+                title = title,
+                onBack = onBack,
+                titleIcon = titleIcon,
+                showWordmark = showWordmark
+            )
+        }
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(
                 start = gutter,
@@ -57,7 +65,9 @@ fun SecureXPage(
                 top = 5.dp,
                 bottom = 20.dp
             ),
-            verticalArrangement = Arrangement.spacedBy(if (compact) minOf(itemSpacing, 10.dp) else itemSpacing),
+            verticalArrangement = Arrangement.spacedBy(
+                if (compact) minOf(itemSpacing, 10.dp) else itemSpacing
+            ),
             content = content
         )
         footer?.invoke()
@@ -78,11 +88,24 @@ fun SecureXLazyPage(
     val gutter = horizontalPadding ?: if (compact) 16.dp else SecureXSpacing.page
     Column(Modifier.fillMaxSize().background(SecureXTheme.colors.canvas)) {
         val workspace = LocalSecureXWorkspaceHeader.current
-        if (workspace != null) workspace() else SecureXMasthead(title = title, onBack = onBack, quietBack = quietBack)
+        if (workspace !=
+            null
+        ) {
+            workspace()
+        } else {
+            SecureXMasthead(title = title, onBack = onBack, quietBack = quietBack)
+        }
         LazyColumn(
             Modifier.weight(1f),
-            contentPadding = PaddingValues(start = gutter, end = gutter, top = 5.dp, bottom = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(if (compact) minOf(itemSpacing, 10.dp) else itemSpacing),
+            contentPadding = PaddingValues(
+                start = gutter,
+                end = gutter,
+                top = 5.dp,
+                bottom = 20.dp
+            ),
+            verticalArrangement = Arrangement.spacedBy(
+                if (compact) minOf(itemSpacing, 10.dp) else itemSpacing
+            ),
             content = content
         )
         footer?.invoke()
