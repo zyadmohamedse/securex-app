@@ -37,7 +37,7 @@ class CameraPermissionDeviceTest {
             )
             assertNotNull("Content tab unavailable after fresh target launch", content)
             content.parent.click()
-            val qr = By.text(Pattern.compile("QR code|رمز الاستجابة السريعة"))
+            val qr = By.text(Pattern.compile("QR code|رمز QR"))
             var row = device.wait(Until.findObject(qr), 2_000)
             if (row == null) {
                 row = device.findObject(By.scrollable(true))

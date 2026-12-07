@@ -4,6 +4,7 @@ import com.securex.core.model.UrlLookupQuota
 import com.securex.core.model.UrlReputation
 import com.securex.core.model.UrlReputationStatus
 
+/** Optional online evidence. Callers preserve local analysis when the adapter fails. */
 interface UrlReputationLookup {
     val configured: Boolean
     suspend fun quota(): UrlLookupQuota?

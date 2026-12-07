@@ -1,5 +1,7 @@
 # SecureX — Build & Learning Roadmap
 
+**7 December Phase 9 maintenance:** See the [engineering and handset test record](learning/phase-9-engineering-cleanup-2026-12-07.md) for the URL fallback repair, device test updates and remaining verification.
+
 **APK malware catalog version 3 (Phase 9)** supports up to 200,000 records.
 The standard catalog combines 85 ESET fingerprints with 124,685 Droidware
 v2 malware-labeled fingerprints. The private debug build can also use

@@ -1,9 +1,11 @@
-"""Negative probes for release gate failures, using synthetic XML/JSON only."""
+"""Negative probes for release gate failures, using synthetic inputs."""
 import copy
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 import xml.etree.ElementTree as ET
 
-from release_privacy_check import ANDROID, PERMISSIONS, accessibility_errors, backup_errors, manifest_errors, schema_errors
+from release_privacy_check import ANDROID, PERMISSIONS, accessibility_errors, backup_errors, logging_errors, manifest_errors, schema_errors
 
 
 class ReleasePrivacyGateTest(unittest.TestCase):
@@ -96,6 +98,20 @@ class ReleasePrivacyGateTest(unittest.TestCase):
         self.assertEqual([], manifest_errors(root))
         ET.SubElement(app, "receiver", {ANDROID + "name": "androidx.profileinstaller.ProfileInstallReceiver", ANDROID + "exported": "true", ANDROID + "permission": "android.permission.DUMP"})
         self.assertTrue(manifest_errors(root))
+
+
+    def test_logging_in_main_and_release_is_reported_but_debug_is_ignored(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            paths = [f"core/data/src/{variant}/kotlin/Diagnostics.kt" for variant in ("main", "release", "debug")]
+            for path in paths:
+                source = root / path
+                source.parent.mkdir(parents=True)
+                source.write_text('fun diagnostic() { Log.d("Fixture", "synthetic") }', encoding="utf-8")
+            self.assertEqual(
+                [f"Production logging requires review: {path}" for path in paths[:2]],
+                logging_errors(root),
+            )
 
 
 if __name__ == "__main__":

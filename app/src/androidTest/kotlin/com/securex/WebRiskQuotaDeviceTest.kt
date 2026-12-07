@@ -4,9 +4,9 @@ import android.content.Intent
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.AndroidComposeTestRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -42,6 +42,7 @@ class WebRiskQuotaDeviceTest {
         org.junit.Assume.assumeTrue(
             InstrumentationRegistry.getArguments().getString("webRiskPilot") == "true"
         )
+        compose.awaitHome()
         share("http://testsafebrowsing.appspot.com/s/phishing.html")
         val scan = label(UrlR.string.urlscanner_analyze)
         val lastRemaining = allowance(1)
@@ -75,13 +76,12 @@ class WebRiskQuotaDeviceTest {
 
     private fun label(id: Int): String = compose.activity.getString(id)
 
-    private fun allowance(remaining: Int): String =
-        String.format(
-            compose.activity.resources.configuration.locales[0].withLatinDigits(),
-            label(UrlR.string.urlscanner_online_remaining),
-            remaining,
-            50
-        )
+    private fun allowance(remaining: Int): String = String.format(
+        compose.activity.resources.configuration.locales[0].withLatinDigits(),
+        label(UrlR.string.urlscanner_online_remaining),
+        remaining,
+        50
+    )
 
     private fun await(label: String) = compose.waitUntil(25_000) {
         compose.onAllNodesWithText(label)

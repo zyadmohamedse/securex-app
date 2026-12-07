@@ -14,6 +14,8 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.securex.feature.smsscanner.R as SmsR
+import com.securex.feature.urlscanner.R as UrlR
 import org.junit.Assert.assertNull
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
@@ -44,15 +46,9 @@ class ReleaseNavigationDeviceTest {
         hasText(label(id)) and SemanticsMatcher.keyIsDefined(SemanticsProperties.Selected)
     )
 
-    private fun awaitHome() {
-        compose.waitUntil(timeoutMillis = 15_000) {
-            compose.onAllNodesWithText(label(R.string.nav_home)).fetchSemanticsNodes().isNotEmpty()
-        }
-    }
-
     @Test
     fun apkCheckOpensFromContentWithExplicitReferenceChoice() {
-        awaitHome()
+        compose.awaitHome()
         tab(R.string.nav_content).performClick()
         val title = label(com.securex.feature.analyze.R.string.apk_check_title)
         compose.onNodeWithText(title).performScrollTo().performClick()
@@ -71,23 +67,23 @@ class ReleaseNavigationDeviceTest {
             compose.activity.checkSelfPermission(android.Manifest.permission.CAMERA) ==
                 android.content.pm.PackageManager.PERMISSION_GRANTED
         )
-        awaitHome()
+        compose.awaitHome()
         repeat(2) {
             if (it == 0) tab(R.string.nav_content).performClick()
-            compose.onNodeWithText(label(com.securex.feature.urlscanner.R.string.content_segment_qr))
+            compose.onNodeWithText(label(UrlR.string.content_segment_qr))
                 .performScrollTo().performClick()
-            compose.onNodeWithText(label(com.securex.feature.urlscanner.R.string.qr_allow))
+            compose.onNodeWithText(label(UrlR.string.qr_allow))
                 .assertDoesNotExist()
-            compose.onNodeWithText(label(com.securex.feature.urlscanner.R.string.content_qr_manually))
+            compose.onNodeWithText(label(UrlR.string.content_qr_manually))
                 .assertExists()
-            compose.activityRule.scenario.onActivity { activity -> activity.onBackPressedDispatcher.onBackPressed() }
+            compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
             tab(R.string.nav_content).assertIsSelected()
         }
     }
 
     @Test
     fun fiveTabsAndFocusedDataControlsRestoreToSettings() {
-        awaitHome()
+        compose.awaitHome()
         val dataControls = label(com.securex.feature.settings.R.string.data_title)
         val historyConsent = label(com.securex.feature.settings.R.string.history_enable)
         for (destination in listOf(
@@ -113,7 +109,7 @@ class ReleaseNavigationDeviceTest {
 
     @Test
     fun externalTextIsRemovedFromActivityIntentAndRepeatedSharesOwnContent() {
-        awaitHome()
+        compose.awaitHome()
         fun share(text: String, title: Int) {
             compose.activityRule.scenario.onActivity {
                 it.startActivity(
@@ -132,9 +128,9 @@ class ReleaseNavigationDeviceTest {
                 assertNull(it.intent.getCharSequenceExtra(Intent.EXTRA_TEXT))
             }
         }
-        val link = com.securex.feature.urlscanner.R.string.urlscanner_title
+        val link = UrlR.string.urlscanner_title
         share("https://example.com/phase9?synthetic=one", link)
         share("https://example.com/phase9?synthetic=two", link)
-        share("Synthetic message: inspect https://example.com/phase9", com.securex.feature.smsscanner.R.string.smsscanner_title)
+        share("Synthetic message: inspect https://example.com/phase9", SmsR.string.smsscanner_title)
     }
 }

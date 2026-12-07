@@ -135,6 +135,21 @@ def accessibility_errors(root: ET.Element) -> list[str]:
     return errors
 
 
+def logging_errors(repository: Path) -> list[str]:
+    # Comments can trigger the source gate. Report only paths, never the matching text.
+    logging = re.compile(r"\b(?:Log\s*\.\s*[vdiewtf]+\s*\(|println\s*\(|printStackTrace\s*\(|System\.(?:out|err)\.)")
+    source_directories = [repository / "app/src"]
+    for area in ("core", "feature"):
+        source_directories.extend((repository / area).glob("*/src"))
+    errors = []
+    for directory in source_directories:
+        for source_set in ("main", "release"):
+            for source in sorted((directory / source_set).rglob("*.kt")):
+                if logging.search(source.read_text(encoding="utf-8")):
+                    errors.append(f"Production logging requires review: {source.relative_to(repository).as_posix()}")
+    return errors
+
+
 def audit(repository: Path) -> list[str]:
     errors = []
     manifest = repository / "app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml"
@@ -144,13 +159,7 @@ def audit(repository: Path) -> list[str]:
         errors.extend(backup_errors(ET.parse(repository / "app/src/main/res/xml" / name).getroot()))
     for schema in ("com.securex.core.data.health.HealthDatabase/2.json", "com.securex.core.data.history.UrlHistoryDatabase/1.json"):
         errors.extend(schema_errors(json.loads((repository / "core/data/schemas" / schema).read_text(encoding="utf-8"))))
-    # Deliberately conservative source gate. Comments can trigger review; do not print their contents.
-    logging = re.compile(r"\b(?:Log\s*\.\s*[vdiewtf]+\s*\(|println\s*\(|printStackTrace\s*\(|System\.(?:out|err)\.)")
-    for area in ("app", "core", "feature"):
-        for source in (repository / area).rglob("*.kt"):
-            if "/src/main/" in source.as_posix() and "/build/" not in source.as_posix():
-                if logging.search(source.read_text(encoding="utf-8")):
-                    errors.append(f"Production logging requires review: {source.relative_to(repository).as_posix()}")
+    errors.extend(logging_errors(repository))
     mapping = repository / "app/build/outputs/mapping/release/mapping.txt"
     if not mapping.is_file() or mapping.stat().st_size == 0:
         errors.append("Release shrinking mapping missing")

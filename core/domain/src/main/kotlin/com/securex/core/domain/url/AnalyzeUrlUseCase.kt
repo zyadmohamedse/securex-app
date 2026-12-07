@@ -5,8 +5,8 @@ import com.securex.core.domain.policy.RiskVerdictPolicy
 import com.securex.core.model.UrlAnalysisResult
 import com.securex.core.model.UrlLookupQuota
 import com.securex.core.model.UrlReputation
-import java.time.Instant
 import com.securex.core.model.UrlReputationStatus
+import java.time.Instant
 import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 
@@ -24,7 +24,13 @@ class AnalyzeUrlUseCase @Inject constructor(
 ) {
     val onlineConfigured: Boolean get() = reputation.configured
 
-    suspend fun onlineQuota() = reputation.quota()
+    suspend fun onlineQuota(): UrlLookupQuota? = try {
+        reputation.quota()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        null
+    }
 
     suspend operator fun invoke(
         rawInput: String,
@@ -47,7 +53,9 @@ class AnalyzeUrlUseCase @Inject constructor(
         }
         val onlineResult = when {
             !online -> null
+
             parsed.hasUserInfo -> UrlReputation(UrlReputationStatus.UNAVAILABLE)
+
             cachedQuota?.remaining == 0 &&
                 Instant.now().epochSecond < cachedQuota.resetEpochSeconds ->
                 UrlReputation(UrlReputationStatus.LIMIT_REACHED, cachedQuota)
@@ -56,7 +64,13 @@ class AnalyzeUrlUseCase @Inject constructor(
                 if (reputation.configured) {
                     onProgress(UrlAnalysisProgress(UrlAnalysisStage.REPUTATION, parsed.asciiHost))
                 }
-                reputation.lookup(parsed.analytical.substringBefore('#'))
+                try {
+                    reputation.lookup(parsed.analytical.substringBefore('#'))
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    UrlReputation(status = UrlReputationStatus.UNAVAILABLE)
+                }
             }
         }
         return UrlAnalysisOutcome.Success(

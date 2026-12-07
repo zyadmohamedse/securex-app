@@ -2,7 +2,6 @@ package com.securex.core.data.network
 
 import android.content.Context
 import android.content.pm.ApplicationInfo
-import android.util.Log
 import com.securex.core.domain.url.UrlReputationLookup
 import com.securex.core.model.UrlLookupQuota
 import com.securex.core.model.UrlReputation
@@ -34,10 +33,11 @@ class LocalPilotUrlReputationLookup @Inject constructor(@ApplicationContext cont
     private val hostedEndpoint = File(hostedDirectory, "endpoint.txt")
     private val hostedToken = File(hostedDirectory, "client-token.txt")
     private val debuggable = context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
+    private val hostedConfigured: Boolean
+        get() = hostedEndpoint.isFile && hostedToken.isFile
 
     override val configured: Boolean
-        get() = debuggable && (hostedEndpoint.isFile && hostedToken.isFile ||
-            certificate.isFile && token.isFile)
+        get() = debuggable && (hostedConfigured || (certificate.isFile && token.isFile))
 
     override suspend fun quota(): UrlLookupQuota? = request().second?.readQuota()
 
@@ -55,24 +55,24 @@ class LocalPilotUrlReputationLookup @Inject constructor(@ApplicationContext cont
 
             else -> UrlReputationStatus.UNAVAILABLE
         }
-        return UrlReputation(status, body?.readQuota())
+        return UrlReputation(status = status, quota = body?.readQuota())
     }
 
     private suspend fun request(url: String? = null): Pair<Int, JSONObject?> =
         withContext(Dispatchers.IO) {
             if (!configured) return@withContext 0 to null
-            val hosted = hostedEndpoint.isFile && hostedToken.isFile
+            val hosted = hostedConfigured
             val operation = if (url == null) "quota" else "lookup"
             try {
                 val credential = (if (hosted) hostedToken else token).readText().trim()
-                if (!credential.matches(Regex("[A-Za-z0-9_-]{32,128}"))) {
-                    if (hosted) logHostedResult(operation, "invalid credential format")
+                if (!credential.matches(CREDENTIAL_FORMAT)) {
+                    if (hosted) logHostedPilotResult(operation, "invalid credential format")
                     return@withContext 0 to null
                 }
                 val base = if (hosted) {
                     hostedEndpoint.readText().trim().trimEnd('/').also {
                         if (!HOSTED_BASE.matches(it)) {
-                            logHostedResult(operation, "invalid endpoint")
+                            logHostedPilotResult(operation, "invalid endpoint")
                             return@withContext 0 to null
                         }
                     }
@@ -81,8 +81,11 @@ class LocalPilotUrlReputationLookup @Inject constructor(@ApplicationContext cont
                 }
                 val suffix = if (url == null) "/quota" else ""
                 val endpoint = URL("$base/v1/url-reputation$suffix")
-                val connection = (if (hosted) endpoint.openConnection() else
-                    endpoint.openConnection(Proxy.NO_PROXY)) as HttpsURLConnection
+                val connection = if (hosted) {
+                    endpoint.openConnection() as HttpsURLConnection
+                } else {
+                    endpoint.openConnection(Proxy.NO_PROXY) as HttpsURLConnection
+                }
                 try {
                     if (!hosted) connection.sslSocketFactory = localSecurity().socketFactory
                     connection.instanceFollowRedirects = false
@@ -115,27 +118,23 @@ class LocalPilotUrlReputationLookup @Inject constructor(@ApplicationContext cont
                     }
                     if (hosted) {
                         val quota = if (reply?.readQuota() == null) "missing" else "parsed"
-                        logHostedResult(operation, "HTTP $code, quota $quota")
+                        logHostedPilotResult(operation, "HTTP $code, quota $quota")
                     }
                     code to reply
                 } finally {
                     connection.disconnect()
                 }
             } catch (error: IOException) {
-                if (hosted) logHostedResult(operation, error.javaClass.simpleName)
+                if (hosted) logHostedPilotResult(operation, error.javaClass.simpleName)
                 0 to null
             } catch (error: GeneralSecurityException) {
-                if (hosted) logHostedResult(operation, error.javaClass.simpleName)
+                if (hosted) logHostedPilotResult(operation, error.javaClass.simpleName)
                 0 to null
             } catch (_: JSONException) {
-                if (hosted) logHostedResult(operation, "invalid JSON response")
+                if (hosted) logHostedPilotResult(operation, "invalid JSON response")
                 0 to null
             }
         }
-
-    private fun logHostedResult(operation: String, outcome: String) {
-        Log.d("SecureXUrlPilot", "$operation: $outcome")
-    }
 
     private fun localSecurity(): SSLContext {
         val cert = certificate.inputStream().use {
@@ -153,6 +152,7 @@ class LocalPilotUrlReputationLookup @Inject constructor(@ApplicationContext cont
     }
 
     private companion object {
+        val CREDENTIAL_FORMAT = Regex("[A-Za-z0-9_-]{32,128}")
         val HOSTED_BASE = Regex(
             "https://securex-webrisk-pilot-[a-z0-9-]+\\.[a-z0-9-]+\\.run\\.app"
         )

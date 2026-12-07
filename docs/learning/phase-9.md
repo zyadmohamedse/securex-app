@@ -559,6 +559,12 @@ checked policy construction, stored-code contracts, cancellation/scale tests, ar
 style cleanup and dependency/build integrity. See the [repair review and revised ratings](../audits/2026-10-17-engineering-repair-review.md)
 for current evidence and pending device acceptance. Earlier results in this guide retain their dates.
 
+## Engineering cleanup and handset testing · 7 December 2026
+
+The [engineering and handset test record](phase-9-engineering-cleanup-2026-12-07.md)
+explains the URL fallback, first-run instrumentation setup and benchmark navigation changes.
+It contains the current evidence and the remaining handset and release checks.
+
 ## Device scan and Developer options review · 23 November 2026
 
 The [revised gallery](../../new%20designs/app-journeys-2026-11-22/index.html) contains Arabic portrait proposals. The [scan motion study](../../new%20designs/app-journeys-2026-11-22/scan-motion.html) lets a reviewer choose a sample provider stage and pause the sweep. In Compose the existing refresh provider events should select each stage. A completed read can still produce a warning or an unavailable observation. The Home examples distinguish a first scan from a timestamped finding.

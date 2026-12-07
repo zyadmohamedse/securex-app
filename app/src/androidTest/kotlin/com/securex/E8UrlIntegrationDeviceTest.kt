@@ -4,11 +4,12 @@ import android.content.Intent
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.AndroidComposeTestRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -40,6 +41,7 @@ class E8UrlIntegrationDeviceTest {
 
     @Test
     fun realDetectorAndScreenUseLocalCoverage() {
+        compose.awaitHome()
         val detector = E8UrlThreatDetector(context)
         runBlocking {
             assertEquals(
@@ -87,16 +89,17 @@ class E8UrlIntegrationDeviceTest {
         val analyze = compose.activity.getString(
             com.securex.feature.urlscanner.R.string.urlscanner_analyze
         )
+        val scanButton = hasText(analyze) and hasClickAction()
         compose.waitUntil(20_000) {
-            compose.onAllNodesWithText(analyze)
+            compose.onAllNodes(scanButton)
                 .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
         }
-        compose.onAllNodesWithText(analyze)[0].performScrollTo().performClick()
-        val coverage = compose.activity.getString(
-            com.securex.feature.urlscanner.R.string.urlscanner_edit
+        compose.onNode(scanButton).performClick()
+        val resultTitle = compose.activity.getString(
+            com.securex.feature.urlscanner.R.string.content_link_result
         )
         compose.waitUntil(20_000) {
-            compose.onAllNodesWithText(coverage)
+            compose.onAllNodesWithText(resultTitle)
                 .fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
         }
         compose.waitForIdle()

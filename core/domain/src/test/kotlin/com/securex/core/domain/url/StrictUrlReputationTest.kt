@@ -7,13 +7,18 @@ import com.securex.core.model.EngineInfo
 import com.securex.core.model.EngineKind
 import com.securex.core.model.EvidenceType
 import com.securex.core.model.ThreatSignal
+import com.securex.core.model.UrlAnalysisResult
 import com.securex.core.model.UrlLookupQuota
 import com.securex.core.model.UrlReputation
 import com.securex.core.model.UrlReputationStatus
 import com.securex.core.model.Verdict
+import java.io.IOException
 import java.time.Instant
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -50,6 +55,24 @@ class StrictUrlReputationTest {
         )
     }
 
+    @Test fun adapterFailurePreservesLocalWarningAndLeavesQuotaUnknown() = runTest {
+        val lookup = Lookup(failure = IOException())
+        val useCase = analyzer(lookup, Verdict.PHISHING)
+        val result = (useCase(url, online = true) as UrlAnalysisOutcome.Success).result
+
+        assertEquals(Verdict.PHISHING, result.verdict.verdict)
+        assertEquals(UrlReputationStatus.UNAVAILABLE, result.reputation?.status)
+        assertNull(useCase.onlineQuota())
+    }
+
+    @Test fun adapterCancellationPropagatesFromBothOnlineOperations() = runTest {
+        val cancelled = CancellationException()
+        val useCase = analyzer(Lookup(failure = cancelled), Verdict.PHISHING)
+
+        assertSame(cancelled, runCatching { useCase.onlineQuota() }.exceptionOrNull())
+        assertSame(cancelled, runCatching { useCase(url, online = true) }.exceptionOrNull())
+    }
+
     @Test fun exhaustedQuotaDoesNotSubmitUrlAndExpiredQuotaUsesBackendAgain() = runTest {
         val lookup = Lookup(UrlReputationStatus.NO_MATCH)
         val now = Instant.now().epochSecond
@@ -65,20 +88,44 @@ class StrictUrlReputationTest {
         lookup: Lookup,
         local: Verdict = Verdict.NO_SIGNIFICANT_RISK,
         quota: UrlLookupQuota? = null
-    ) = (AnalyzeUrlUseCase(
+    ): UrlAnalysisResult {
+        val useCase = analyzer(lookup, local)
+        return (
+            useCase(
+                url,
+                online = true,
+                cachedQuota = quota
+            ) as UrlAnalysisOutcome.Success
+            ).result
+    }
+
+    private fun analyzer(lookup: UrlReputationLookup, local: Verdict) = AnalyzeUrlUseCase(
         object : UrlThreatDetector {
             override suspend fun analyze(url: String) = ThreatSignal(
-                local, Confidence.LOW, emptyList(), EngineInfo(EngineKind.ON_DEVICE_MODEL, "test")
+                local,
+                Confidence.LOW,
+                emptyList(),
+                EngineInfo(EngineKind.ON_DEVICE_MODEL, "test")
             )
-        }, RiskVerdictPolicy(), reputation = lookup
-    )(url, online = true, cachedQuota = quota) as UrlAnalysisOutcome.Success).result
+        },
+        RiskVerdictPolicy(),
+        reputation = lookup
+    )
 
-    private class Lookup(private val status: UrlReputationStatus) : UrlReputationLookup {
+    private class Lookup(
+        private val status: UrlReputationStatus = UrlReputationStatus.UNAVAILABLE,
+        private val failure: Exception? = null
+    ) : UrlReputationLookup {
         val urls = mutableListOf<String>()
         override val configured = true
-        override suspend fun quota(): UrlLookupQuota? = null
+        override suspend fun quota(): UrlLookupQuota? {
+            failure?.let { throw it }
+            return null
+        }
+
         override suspend fun lookup(url: String): UrlReputation {
             urls += url
+            failure?.let { throw it }
             return UrlReputation(status)
         }
     }

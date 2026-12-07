@@ -1,9 +1,17 @@
 # Phase 9 release gate ledger
 
+7 December engineering and handset checks. The standard debug build ran on a Galaxy A16.
+The current source, test coverage and remaining checks are in the
+[engineering and handset test record](../learning/phase-9-engineering-cleanup-2026-12-07.md).
+
+7 December URL pilot privacy repair. Diagnostic logging lives in the debug source set and the
+release variant supplies an empty implementation. The static privacy check and its 10 regression
+tests passed. [Implementation note](../learning/phase-url-combined-scan.md#pilot-diagnostic-logging)
+
 4 December cross-tab visual polish. The current debug APK signature, 176 focused
 Android host tests, full-app debug lint and the unsigned R8 APK build verified.
-The static privacy gate still flags the URL pilot's debug logging in the main
-source set. Current-build handset acceptance and Play signing and declarations
+The privacy check had flagged the URL pilot's debug logging in the main source set.
+Current-build handset acceptance and Play signing and declarations
 remain open. [Visual review and verification](../learning/phase-3-gallery-device.md)
 
 3 November Network field repair: [field observations and current receipts](../learning/phase-9-network-repair-2026-11-03.md).

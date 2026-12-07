@@ -1,9 +1,15 @@
 # SecureX
 
+SecureX is a privacy-first Android security-health app and graduation project.
+The current app has five destinations: Home, Device, Network, Content and Settings.
+Actions are available from the relevant checks and findings. The [Phase 9 engineering
+and handset test record](docs/learning/phase-9-engineering-cleanup-2026-12-07.md) lists
+the current verification and the checks that still need the owner or another device.
+
 **18 November repository snapshot:** current application source, tests, build tooling,
 architecture decisions, learning guides and authored design references are backed up
-in the private application repository. The bundled local E8 URL detector is wired
-through `core:ml`; live Web Risk and the server-backed URL workflow remain pending.
+in the private application repository. This snapshot predates the current allowlisted
+debug reputation pilot.
 See [the backup guide](docs/learning/github-backup-update-2026-11-18.md) for scope,
 verification and the separate ML/data backup limitations.
 
@@ -65,17 +71,16 @@ The 21 October consumer design port applies the approved dashboard, grouped app 
 Content workspace and inline Settings to native Compose. See
 [the port and validation guide](docs/learning/phase-9-consumer-native-port.md).
 
-Privacy-first Android security-health companion (graduation project). User-initiated server-backed URL phishing detection is planned under [ADR-0016](docs/adr/0016-server-backed-url-phishing-detection.md).
-
 **21 October extension:** Device now includes local PIN/pattern App Lock with optional supported system biometrics, an opt-in Accessibility service, encrypted selected-app configuration and explicit biometric/recovery-code reset. Source/build verification and device/release acceptance are separate; see [the App Lock guide](docs/learning/phase-9-app-lock-extension.md) and [ADR-0013](docs/adr/0013-app-lock-capability-proposal.md). This is additional, bypassable privacy protection, not OS encryption or protection of notifications/recents.
 
-- **Checks URLs** with the bundled local E8 engine. SMS analysis remains limited to the implemented local rules; a real SMS model is not integrated.
+- **Checks URLs** with the bundled local E8 engine. An enrolled debug build can also submit a link for reputation checking when the user chooses **Check link** after disclosure. [URL pilot scope](docs/learning/phase-url-combined-scan.md) · [ADR-0016](docs/adr/0016-server-backed-url-phishing-detection.md).
+- **Checks SMS** using local rules.
 - **Explains** evidence and coverage limits in Arabic and English. Device settings, passive network posture and scoped app observations feed a coverage-first dashboard.
-- **Explicit network access:** optional consented gateway/HTTPS tests and a local app firewall; no user content is uploaded. Scope and local retention are disclosed in Settings → Privacy policy.
+- **Explicit network access** supports optional gateway and HTTPS tests. App firewall settings and health records stay on the phone. Settings → Privacy policy explains scope and retention.
 
 | | |
 |---|---|
-| Status | Phases 1–8 implemented; Phase 9 host hardening and release preparation implemented and checked, with device/release acceptance still open. Verification is recorded in each phase guide. Local E8 URL integration is present; remaining device/release acceptance, a real SMS model, live server/Web Risk integration and participant studies are pending. |
+| Status | Phase 9 hardening and release preparation are in progress. Remaining handset, participant, signing and Play gates are tracked in the [release ledger](docs/release/phase-9-gates.md). |
 | Stack | Kotlin · Jetpack Compose · Material 3 · MVVM · Clean Architecture · Hilt · Navigation Compose · Coroutines/Flow |
 | Plan | [docs/ROADMAP.md](docs/ROADMAP.md) |
 | Architecture decisions | [docs/adr/](docs/adr/) |
@@ -117,9 +122,8 @@ original 7.8/10 engineering judgment. The subsequent [repair review](docs/audits
 and [repair learning guide](docs/learning/engineering-repairs-cycle-3.md) cover all nine findings,
 updated 8.4/10 overall judgment and explicit pending device/scalability evidence.
 
-Navigation and Actions: [Phase 8 learning guide](docs/learning/phase-8.md) explains every changed code area,
-design choice, migration and test. Home / Device / Network / Content / Actions share labeled navigation,
-with Settings on each primary destination. Overall scoring remains deferred under
+The [Phase 8 learning guide](docs/learning/phase-8.md) explains the findings projection, historical
+navigation and health migration. Overall scoring remains deferred under
 [ADR-0011](docs/adr/0011-security-navigation-and-action-center.md).
 
 The final-reference native UI refinement (14–15 October) is recorded in the

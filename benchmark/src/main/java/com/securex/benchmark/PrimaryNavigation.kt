@@ -18,7 +18,7 @@ internal fun primaryNavigation(device: UiDevice) {
         "Device|الجهاز",
         "Network|الشبكة",
         "Content|المحتوى",
-        "Actions|الإجراءات",
+        "Settings|الإعدادات",
         "Home|الرئيسية"
     )) {
         val pattern = Pattern.compile(label)

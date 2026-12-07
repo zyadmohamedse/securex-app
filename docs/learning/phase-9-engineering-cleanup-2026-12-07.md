@@ -1,0 +1,52 @@
+# Phase 9 engineering cleanup and handset testing
+
+7 December 2026. This maintenance pass covers the current Android app and its test tooling.
+The Android modules and risk policy follow the existing roadmap and ADRs.
+
+## Findings and repairs
+
+| Finding | Impact and repair |
+| --- | --- |
+| A reputation adapter exception escaped `AnalyzeUrlUseCase` | A completed local check could be lost, leaving the URL screen without its result. The use case translates lookup failure to unavailable reputation and quota-read failure to unknown quota. It rethrows cancellation from both operations. The existing policy still determines the verdict. |
+| Pilot diagnostics lived in a shared Android source set | The existing privacy repair supplies the logging implementation from `core:data` debug and an empty implementation from release. The static gate now checks shared and release Kotlin sources and tests that debug diagnostics are excluded. See the [pilot implementation note](phase-url-combined-scan.md#pilot-diagnostic-logging). |
+| Real-app tests depended on a previously set-up installation and historical URL controls | The navigation and link tests can complete the welcome screen through its normal localized action. The E8 test presses the fixed scan control and waits for the result title shared by all verdicts and reputation states. Optional access and consent remain under their own controls. |
+| External tests used historical navigation labels | The primary journey follows Home, Device, Network, Content and Settings. The camera test uses the current Arabic label for the QR tab. |
+| The README mixed historical and current feature scope | Its introduction describes the current navigation and the user-initiated debug reputation pilot. Dated entries retain historical context. |
+
+## Remaining engineering work
+
+- The repository-wide Kotlin style gate reports 6,919 findings across 149 files. The Kotlin files changed in this maintenance pass have zero findings. The remaining debt spans multiple modules, so review it in dedicated formatting changes that are easy to compare and test.
+- `AppLockActivity` coordinates authentication, target lifecycle, keyboard/input handling and rendering. These responsibilities make rotation and biometric changes difficult to review. Use the existing handset regressions to characterize those paths before extracting any coordinator.
+- `DeviceAssessmentGallery` and `NetworkRoute` each carry several presentation responsibilities. Keep the galleries, route state and settings handoffs independently testable when changing their existing behavior. Prioritize boundaries where two user flows actually share logic.
+- Debug fixture rendering, real handset behavior, Android startup/frame measurements and detection evaluation provide different evidence. Keep each test attached to the flow and build variant it exercises. Compare performance only after declaring a repeatable handset and compilation-state baseline.
+
+## Verification and handoff
+
+The standard debug build (`0.2.0`) installed on a Samsung Galaxy A16 (SM-A165F, Android 14/API 34).
+The installed base APK matched the host SHA-256
+`0247f6a0297ccbf94f0c4a03a9094930feecd45a8dfacd8950d043df2bbea02f`.
+The in-app flow completed first-run setup. The tests used synthetic content and restored Camera
+permission to its initial state after QR re-entry. The regular APK and the instrumentation APK
+were built and installed separately.
+
+The real-device startup, installed permission allowlist, five tabs, Settings recreation, APK entry,
+QR re-entry, repeat share, isolated migration/deletion and App Lock tests passed. A separate OS
+process-death check confirmed the old process exited and the synthetic URL and SMS did not reappear
+after app relaunch. The external camera test denied Android's actual permission prompt, opened
+Android Settings, granted Camera with ADB and verified the in-app recovery after resuming. Camera
+permission and its request flags returned to their initial values after the test. The E8 integration
+test passed after updating the scan and result selectors. The live quota-limit test still needs a
+dedicated enrolled pilot account and its isolated backend fixture.
+
+The Android file picker opened a temporary copy of the signed debug APK for inspection. SecureX
+showed no known match and a catalog count of 124,770 fingerprints. The fixture was removed from
+Downloads after the check. Ten on-device fixture runs rendered eight representative screens per
+configuration across Arabic and English, light and dark, 200% text, narrow and landscape layouts.
+Those captures exercise the configured layouts. Owner review of TalkBack announcements and
+physical QR decoding under different camera conditions is still pending.
+
+The domain reputation suite passed all six tests, including adapter failure and cancellation.
+The 19 Python regressions and four local network fixture tests passed. The initial host run ran out
+of disk space, so the verification was split after clearing regenerable Gradle output caches.
+
+The [release ledger](../release/phase-9-gates.md) tracks signing, Play delivery, other Android versions and OEMs, and the participant study.
