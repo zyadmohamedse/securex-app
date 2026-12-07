@@ -7,23 +7,19 @@ import org.gradle.api.artifacts.ProjectDependency
 /** Reject forbidden production edges at configuration time, including variant configurations. */
 internal fun Project.installArchitectureGuard() {
     val allowed = when {
+        // External test APK uses package/UI, no app/core imports.
         path == ":benchmark" -> emptySet()
 
-        // External test APK uses package/UI, no app/core imports.
+        // Composition root may wire features and adapters.
         path == ":app" -> null
 
-        // Composition root may wire features and adapters.
-        // ADR-0013: App Lock presentation has the same explicit feature-only edges.
-        path == ":feature:applock" -> setOf(
+        // Includes App Lock presentation under ADR-0013.
+        path.startsWith(":feature:") -> setOf(
             ":core:model",
             ":core:domain",
             ":core:ui",
             ":core:designsystem"
         )
-
-        path.startsWith(
-            ":feature:"
-        ) -> setOf(":core:model", ":core:domain", ":core:ui", ":core:designsystem")
 
         path == ":core:model" || path == ":core:designsystem" -> emptySet()
 

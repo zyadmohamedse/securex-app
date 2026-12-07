@@ -3,7 +3,6 @@ package com.securex.applock
 import android.app.KeyguardManager
 import android.content.Intent
 import android.graphics.Bitmap
-import android.hardware.biometrics.BiometricPrompt
 import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
@@ -32,8 +31,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toBitmap
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.securex.core.designsystem.theme.SecureXTheme
@@ -83,6 +82,11 @@ class AppLockActivity : AppCompatActivity() {
             leave()
             return
         }
+        observeTheme()
+        renderLockScreen()
+    }
+
+    private fun observeTheme() {
         lifecycleScope.launch {
             try {
                 preferences.preferences.collect {
@@ -99,6 +103,9 @@ class AppLockActivity : AppCompatActivity() {
                 themeLoading = false
             }
         }
+    }
+
+    private fun renderLockScreen() {
         setContent {
             val state by viewModel.state.collectAsStateWithLifecycle()
             val lifecycleState by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
@@ -138,11 +145,11 @@ class AppLockActivity : AppCompatActivity() {
                 themeLoading,
                 lifecycleState
             ) {
-                if (enforcing && lifecycleState == androidx.lifecycle.Lifecycle.State.RESUMED &&
+                if (enforcing && lifecycleState == Lifecycle.State.RESUMED &&
                     state.stage == LockStage.AUTHENTICATE &&
                     !state.busy && !state.configuration.loading && !themeLoading &&
                     state.configuration.biometrics && !state.configuration.readFailed &&
-                    biometricsAvailable() && !automaticBiometricOffered
+                    hasAppLockBiometrics() && !automaticBiometricOffered
                 ) {
                     automaticBiometricOffered = true
                     biometric()
@@ -160,9 +167,9 @@ class AppLockActivity : AppCompatActivity() {
                         serviceEnabled = ready,
                         serviceAccessGranted = serviceAccessGranted,
                         serviceLaunchBlocked = launchBlocked,
-                        biometricAvailable = biometricsAvailable(),
+                        biometricAvailable = hasAppLockBiometrics(),
                         resetBiometricAvailable =
-                            Build.VERSION.SDK_INT >= 30 && biometricsAvailable(),
+                            Build.VERSION.SDK_INT >= 30 && hasAppLockBiometrics(),
                         targetLabel = targetName,
                         targetPackage = pending,
                         excludedPackages = exclusions,
@@ -305,7 +312,7 @@ class AppLockActivity : AppCompatActivity() {
         ) {
             return
         }
-        if (!biometricsAvailable() || (
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P || !hasAppLockBiometrics() || (
                 reset &&
                     (Build.VERSION.SDK_INT < 30 || viewModel.state.value.stage != LockStage.RESET)
                 )
@@ -318,60 +325,35 @@ class AppLockActivity : AppCompatActivity() {
         val requestedTarget = challenge.packageName
         val cancel = CancellationSignal().also { signal = it }
         AppLockRuntime.biometricPromptActive = true
-        val executor = ContextCompat.getMainExecutor(this)
-        val builder = BiometricPrompt.Builder(this)
-            .setTitle(
-                getString(
-                    if (reset) LockR.string.lock_reset_biometric else LockR.string.lock_biometric
-                )
-            )
-            .setSubtitle(getString(LockR.string.lock_title))
-            .setNegativeButton(getString(LockR.string.lock_cancel), executor) { _, _ ->
-                biometricCancelled(session)
-            }
-        if (Build.VERSION.SDK_INT >= 30) {
-            builder.setAllowedAuthenticators(
-                android.hardware.biometrics.BiometricManager.Authenticators.BIOMETRIC_STRONG
-            )
-        }
-        builder.build().authenticate(
-            cancel,
-            executor,
-            object : BiometricPrompt.AuthenticationCallback() {
-                override fun onAuthenticationFailed() {
-                    if (session == promptSession && !isFinishing && !isDestroyed &&
-                        lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
-                    ) {
-                        viewModel.biometricRejected()
-                    }
-                }
-                override fun onAuthenticationSucceeded(
-                    result: BiometricPrompt.AuthenticationResult
+        showAppLockBiometricPrompt(
+            title = if (reset) LockR.string.lock_reset_biometric else LockR.string.lock_biometric,
+            cancellation = cancel,
+            onCancelled = { biometricCancelled(session) },
+            onRejected = {
+                if (session == promptSession && !isFinishing && !isDestroyed &&
+                    lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
                 ) {
-                    if (!lifecycle.currentState.isAtLeast(
-                            androidx.lifecycle.Lifecycle.State.STARTED
-                        ) ||
-                        isFinishing || isDestroyed
-                    ) {
-                        return
-                    }
-                    if (session != promptSession ||
-                        requestedTarget != repository.pendingPackage.value
-                    ) {
-                        return
-                    }
-                    promptSession++
-                    AppLockRuntime.biometricPromptActive = false
-                    signal = null
-                    if (reset) {
-                        viewModel.resetSucceeded(challenge)
-                    } else {
-                        viewModel.biometricSucceeded(challenge)
-                    }
+                    viewModel.biometricRejected()
                 }
-                override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
-                    if (session != promptSession) return
-                    biometricCancelled(session)
+            },
+            onAuthenticated = authenticated@{
+                if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) ||
+                    isFinishing || isDestroyed
+                ) {
+                    return@authenticated
+                }
+                if (session != promptSession ||
+                    requestedTarget != repository.pendingPackage.value
+                ) {
+                    return@authenticated
+                }
+                promptSession++
+                AppLockRuntime.biometricPromptActive = false
+                signal = null
+                if (reset) {
+                    viewModel.resetSucceeded(challenge)
+                } else {
+                    viewModel.biometricSucceeded(challenge)
                 }
             }
         )
@@ -385,28 +367,6 @@ class AppLockActivity : AppCompatActivity() {
         viewModel.platformAuthFailed()
     }
 
-    @Suppress("DEPRECATION")
-    private fun biometricsAvailable(): Boolean = when {
-        Build.VERSION.SDK_INT >= 30 -> getSystemService(
-            android.hardware.biometrics.BiometricManager::class.java
-        )
-            .canAuthenticate(
-                android.hardware.biometrics.BiometricManager.Authenticators.BIOMETRIC_STRONG
-            ) ==
-            android.hardware.biometrics.BiometricManager.BIOMETRIC_SUCCESS
-
-        Build.VERSION.SDK_INT >= 29 -> getSystemService(
-            android.hardware.biometrics.BiometricManager::class.java
-        )
-            .canAuthenticate() == android.hardware.biometrics.BiometricManager.BIOMETRIC_SUCCESS
-
-        Build.VERSION.SDK_INT >= 28 -> packageManager.hasSystemFeature(
-            "android.hardware.fingerprint"
-        ) &&
-            getSystemService(KeyguardManager::class.java).isDeviceSecure
-
-        else -> false
-    }
     private fun leave() {
         repository.clearSession()
         if (enforcing) {

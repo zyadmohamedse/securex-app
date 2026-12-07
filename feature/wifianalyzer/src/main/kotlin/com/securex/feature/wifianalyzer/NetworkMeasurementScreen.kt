@@ -266,7 +266,7 @@ internal fun MeasurementResult(speed: Boolean, ui: DiagnosticsUi, link: NetworkL
                 SecureXListDivider()
                 MeasurementFact(R.string.gallery_provider, organization ?: unavailable)
             }
-            if (region != null && countryCode != null) CountryOutline(countryCode, region)
+            if (region != null) CountryOutline(countryCode, region)
         }
     }
 }

@@ -50,6 +50,12 @@ class ArchitectureGuardTest {
 
     @Test fun allowedFeatureUiEdge() = runEdge(":feature:home", ":core:ui", "implementation", true)
 
+    @Test fun allowedAppLockDesignEdge() =
+        runEdge(":feature:applock", ":core:designsystem", "implementation", true)
+
+    @Test fun forbiddenAppLockAdapterEdge() =
+        runEdge(":feature:applock", ":core:data", "releaseImplementation", false)
+
     @Test fun allowedTestingFixture() =
         runEdge(":feature:home", ":core:testing", "testImplementation", true)
 

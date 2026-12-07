@@ -132,7 +132,7 @@ internal fun NetworkScanVisuals(
             else -> HealthR.string.network_checkup_incomplete
         }
 
-        else -> first?.title ?: R.string.network_ref_completed
+        else -> first.title
     }
     Column(
         Modifier.fillMaxWidth().padding(vertical = 18.dp, horizontal = 8.dp),

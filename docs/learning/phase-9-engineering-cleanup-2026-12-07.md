@@ -16,9 +16,28 @@ The Android modules and risk policy follow the existing roadmap and ADRs.
 
 ## Remaining engineering work
 
-- `AppLockActivity` coordinates authentication, target lifecycle, keyboard/input handling and rendering. These responsibilities make rotation and biometric changes difficult to review. Use the existing handset regressions to characterize those paths before extracting any coordinator.
 - `DeviceAssessmentGallery` and `NetworkRoute` each carry several presentation responsibilities. Keep the galleries, route state and settings handoffs independently testable when changing their existing behavior. Prioritize boundaries where two user flows actually share logic.
 - Debug fixture rendering, real handset behavior, Android startup/frame measurements and detection evaluation provide different evidence. Keep each test attached to the flow and build variant it exercises. Compare performance only after declaring a repeatable handset and compilation-state baseline.
+
+## Code organization follow-up
+
+The Gradle module guard gives features a shared presentation boundary, reserves Android adapters
+for their core modules, and lets `app` compose the full graph. App Lock now uses the same feature
+rule directly. The Gradle TestKit cases cover permission to use the design system and rejection
+of a release dependency on `core:data`.
+
+`AppLockActivity.onCreate` starts theme observation and renders the screen through named methods.
+`AppLockBiometrics.kt` checks Android capability, builds the prompt and delivers its callbacks.
+The activity owns the authorization challenge and evaluates prompt generation, lifecycle and
+target before passing a success to the ViewModel. Review the prompt on supported physical devices
+for actual biometric, cancellation, and rotation behavior.
+
+The nine architecture contracts, Kotlin style check, 19 Python regressions and four network
+fixtures passed locally. The biometric adapter compiled against the project Kotlin version and
+Android SDK. The source logging check passed for shared and release Kotlin.
+Kotlin also identified redundant null checks in the Network country outline and result title.
+Those branches now use the compiler's nullability guarantees. The final `:app:compileDebugKotlin`
+and `ktlintCheck` Gradle tasks passed after these edits.
 
 ## Verification and handoff
 
