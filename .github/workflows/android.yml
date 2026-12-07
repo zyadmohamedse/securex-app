@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+env:
+  # Match the release verification heap in tools/verify.ps1 for hosted Android builds.
+  SECUREX_CI_GRADLE_JVM_ARGS: -Xmx1536m -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Dfile.encoding=UTF-8
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -37,16 +41,16 @@ jobs:
         run: python3 tools/test_dependency_locking.py
 
       - name: Build debug APK
-        run: ./gradlew --dependency-verification strict assembleDebug
+        run: ./gradlew "-Dorg.gradle.jvmargs=$SECUREX_CI_GRADLE_JVM_ARGS" --dependency-verification strict assembleDebug
 
       - name: Build release APK (including shrinking)
-        run: ./gradlew --dependency-verification strict assembleRelease
+        run: ./gradlew "-Dorg.gradle.jvmargs=$SECUREX_CI_GRADLE_JVM_ARGS" --dependency-verification strict assembleRelease
 
       - name: Unit tests
-        run: ./gradlew --dependency-verification strict testDebugUnitTest :core:domain:test :core:model:test :core:testing:test :core:security:test --no-parallel --max-workers=2
+        run: ./gradlew "-Dorg.gradle.jvmargs=$SECUREX_CI_GRADLE_JVM_ARGS" --dependency-verification strict testDebugUnitTest :core:domain:test :core:model:test :core:testing:test :core:security:test --no-parallel --max-workers=2
 
       - name: Android lint
-        run: ./gradlew --dependency-verification strict lintDebug
+        run: ./gradlew "-Dorg.gradle.jvmargs=$SECUREX_CI_GRADLE_JVM_ARGS" --dependency-verification strict lintDebug
 
       - name: Domain branch coverage report
         run: ./gradlew --dependency-verification strict :core:domain:jacocoTestReport
@@ -55,7 +59,7 @@ jobs:
         run: ./gradlew --dependency-verification strict ktlintCheck
 
       - name: Build instrumented test and benchmark APKs
-        run: ./gradlew --dependency-verification strict :app:assembleDebugAndroidTest :app:assembleBenchmark :benchmark:assembleBenchmark
+        run: ./gradlew "-Dorg.gradle.jvmargs=$SECUREX_CI_GRADLE_JVM_ARGS" --dependency-verification strict :app:assembleDebugAndroidTest :app:assembleBenchmark :benchmark:assembleBenchmark
 
       - name: Release privacy invariants and negative probes
         run: |
@@ -94,7 +98,7 @@ jobs:
           api-level: 30
           arch: x86_64
           disable-animations: true
-          script: ./gradlew --dependency-verification strict :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.securex.DeviceStartupTest,com.securex.ReleaseNavigationDeviceTest,com.securex.StorageBoundaryDeviceTest --no-parallel --max-workers=2
+          script: ./gradlew "-Dorg.gradle.jvmargs=$SECUREX_CI_GRADLE_JVM_ARGS" --dependency-verification strict :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.securex.DeviceStartupTest,com.securex.ReleaseNavigationDeviceTest,com.securex.StorageBoundaryDeviceTest --no-parallel --max-workers=2
       - name: Upload smoke reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
