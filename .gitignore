@@ -9,14 +9,10 @@ captures/
 .externalNativeBuild/
 .cxx/
 
-# Build outputs
+# Packaged apps, generated previews, and local verification evidence
 *.apk
 *.aab
-/output/tmp/
-# Local Phase 9 test transcripts/helpers can contain device/tool diagnostics.
-/output/phase-9-*
-/output/platform-audit-*
-/output/engineering-*
+/output/
 
 # Local JVM crash diagnostics contain machine details, not application source.
 hs_err_pid*.log
@@ -36,10 +32,5 @@ __pycache__/
 # OS files
 .DS_Store
 Thumbs.db
-
 # The ML workspace is a separate git repository with its own history
 /SecureX-ML/
-
-# Generated previews, browser profiles, device captures and diagnostic transcripts.
-# Keep authored source/designs and reviewed documentation in Git instead.
-/output/
