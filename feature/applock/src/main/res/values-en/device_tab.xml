@@ -11,7 +11,7 @@
     <string name="device_lock_title">App Lock</string>
     <string name="device_lock_loading">Loading App Lock settings…</string>
     <string name="device_lock_read_failed">Could not read App Lock settings</string>
-    <string name="device_lock_setup">Set up App Lock to choose apps</string>
+    <string name="device_lock_setup">Choose apps and an unlock method</string>
     <string name="device_lock_disconnected">App Lock service disconnected</string>
     <string name="device_lock_access_off">App Lock service is off in Android</string>
     <string name="device_lock_choose">Choose apps</string>

@@ -60,15 +60,20 @@ internal fun SmsResultPage(
         }
     ) {
         val sender = stringResource(R.string.content_message_sender)
-        if (verdict.verdict == Verdict.SUSPICIOUS) {
-            ContentResultHero(
+        when (verdict.verdict) {
+            Verdict.SUSPICIOUS -> ContentResultHero(
                 SecureXIcons.Message,
                 stringResource(R.string.content_message_review),
                 sender,
                 Tone.CAUTION
             )
-        } else {
-            ContentVerdictHero(verdict.verdict, description = sender)
+
+            Verdict.UNCERTAIN -> ContentVerdictHero(
+                verdict.verdict,
+                title = stringResource(R.string.content_message_review)
+            )
+
+            else -> ContentVerdictHero(verdict.verdict, description = sender)
         }
         ContentVerdictAdvice(verdict, message = true)
         if (result.detectorFailed) {

@@ -1,16 +1,9 @@
 package com.securex.feature.securityscore
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -25,7 +18,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -34,6 +26,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.securex.core.designsystem.component.SecureXCard
+import com.securex.core.designsystem.component.SecureXListGroup
 import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXNote
 import com.securex.core.designsystem.component.SecureXPrimaryButton
@@ -42,7 +35,6 @@ import com.securex.core.designsystem.component.SecureXScopeCaption
 import com.securex.core.designsystem.component.SecureXSecondaryButton
 import com.securex.core.designsystem.component.SecureXSectionTitle
 import com.securex.core.designsystem.icon.SecureXIcons
-import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.secureXDateTime
 import com.securex.core.model.health.CheckOutcome
@@ -51,7 +43,6 @@ import com.securex.core.model.health.HealthCheckId
 import com.securex.core.model.health.SecurityDomain
 import com.securex.core.ui.R as HealthR
 import com.securex.core.ui.health.HealthCheckList
-import com.securex.core.ui.health.HealthCoverageStrip
 import com.securex.core.ui.health.HealthScaffold
 import com.securex.core.ui.health.HealthSummaryCard
 import com.securex.core.ui.health.HealthUiState
@@ -226,21 +217,13 @@ fun DeviceRefreshControl(onDetails: () -> Unit, onAssessment: () -> Unit) {
 }
 
 @Composable
-fun DevicePermissionCaption() {
+fun DevicePermissionCaption(): String {
     val viewModel: SecurityHealthViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val observed = state.reviewCount(SecurityDomain.PRIVACY) > 0 ||
         state.reviewCount(SecurityDomain.APPLICATION_TRUST) > 0
-    Text(
-        stringResource(
-            if (observed) {
-                R.string.device_access_review_short
-            } else {
-                R.string.device_permission_examples
-            }
-        ),
-        style = MaterialTheme.typography.bodySmall,
-        color = SecureXTheme.colors.muted
+    return stringResource(
+        if (observed) R.string.device_access_review_short else R.string.device_permission_examples
     )
 }
 
@@ -259,195 +242,117 @@ internal fun DeviceAssessmentCard(
     onProgress: (() -> Unit)? = null
 ) {
     val colors = SecureXTheme.colors
-    val snapshot = state.snapshot
-    val review = state.reviewCount(SecurityDomain.DEVICE_PROTECTION) > 0
-    val completed = snapshot != null && snapshot.policyVersion == state.summary?.policyVersion &&
-        snapshot.checks.filter {
-            it.outcome == CheckOutcome.PASS
-        }.map { it.id }.containsAll(basicDeviceChecks)
-    val displayResult = snapshot != null && !state.loading && !state.busy && !state.failed
-    val screenLockMissing = snapshot?.checks.orEmpty().any {
-        it.id == HealthCheckId.SECURE_LOCK && it.outcome == CheckOutcome.FAIL
-    }
-    val usbEnabled = snapshot?.checks.orEmpty().any {
-        it.id == HealthCheckId.USB_DEBUGGING && it.outcome == CheckOutcome.WARNING
-    }
-    val cardColor = when {
-        !displayResult -> colors.paper
-        review -> colors.amberSoft
-        completed -> colors.mint
-        else -> colors.paper
-    }
-    SecureXCard(containerColor = cardColor, contentPadding = 12.dp) {
-        if (state.busy || state.loading) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
-            ) {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(24.dp),
-                    strokeWidth = 2.dp,
-                    color = colors.blueText
-                )
-                Text(
-                    stringResource(
-                        if (state.busy) {
-                            R.string.device_assessment_running
-                        } else {
-                            HealthR.string.health_visual_loading
-                        }
-                    ),
-                    style = MaterialTheme.typography.titleSmall
-                )
-            }
-            if (state.busy && onProgress != null) {
-                SecureXSecondaryButton(stringResource(R.string.gallery_device_scan), onProgress)
-            }
-            return@SecureXCard
-        }
-        if (displayResult) {
-            val accent = when {
-                review -> colors.amberText
-                completed -> colors.mint
-                else -> colors.blueText
-            }
-            val container = when {
-                review -> colors.amberSoft
-                completed -> colors.greenText
-                else -> colors.sky
-            }
-            Box(
-                Modifier.align(Alignment.CenterHorizontally).size(58.dp)
-                    .background(container, CircleShape)
-                    .then(if (review) Modifier.border(1.dp, accent, CircleShape) else Modifier),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    painterResource(
-                        when {
-                            review -> SecureXIcons.Alert
-                            completed -> SecureXIcons.Check
-                            else -> SecureXIcons.Info
-                        }
-                    ),
-                    contentDescription = null,
-                    modifier = Modifier.size(32.dp),
-                    tint = accent
-                )
-            }
-            Text(
-                stringResource(
-                    when {
-                        review && screenLockMissing -> R.string.device_assessment_lock_missing
-                        review && usbEnabled -> R.string.device_assessment_usb_enabled
-                        review -> R.string.device_assessment_review
-                        completed -> R.string.device_assessment_clear
-                        else -> R.string.device_assessment_partial
-                    }
-                ),
-                modifier = Modifier.align(Alignment.CenterHorizontally),
-                style = MaterialTheme.typography.headlineSmall,
-                textAlign = TextAlign.Center,
-                color = colors.ink
-            )
-            if ((completed && !review) || (review && (screenLockMissing || usbEnabled))) {
-                Text(
-                    stringResource(
-                        when {
-                            review && screenLockMissing -> R.string.device_assessment_lock_advice
-                            review && usbEnabled -> R.string.device_usb_advice
-                            else -> R.string.device_assessment_clear_scope
-                        }
-                    ),
-                    modifier = Modifier.align(Alignment.CenterHorizontally),
-                    textAlign = TextAlign.Center,
-                    color = colors.muted
-                )
-            }
-            Text(
-                stringResource(
-                    HealthR.string.health_checked_at,
-                    "\u2066${secureXDateTime(
-                        checkNotNull(snapshot).checkedAtMillis,
-                        short = true
-                    )}\u2069"
-                ),
-                modifier = Modifier.align(Alignment.CenterHorizontally),
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.muted
-            )
-        } else if (state.failed && snapshot == null) {
-            SecureXNote(SecureXIcons.Alert, stringResource(state.failureMessageRes))
-        } else {
-            if (snapshot == null && !state.failed) {
+    Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+        SecureXCard(contentPadding = 14.dp) {
+            if (state.loading || state.busy) {
                 Row(
-                    Modifier.fillMaxWidth().heightIn(min = 96.dp)
-                        .background(colors.amberSoft, SecureXShapes.control).padding(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
                 ) {
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            stringResource(R.string.gallery_device_scan),
-                            style = MaterialTheme.typography.titleLarge
-                        )
-                    }
-                    Box(contentAlignment = Alignment.BottomEnd) {
-                        Icon(
-                            painterResource(SecureXIcons.DevicePhone),
-                            null,
-                            Modifier.size(58.dp),
-                            tint = colors.ink
-                        )
-                        Icon(
-                            painterResource(SecureXIcons.Scan),
-                            null,
-                            Modifier.size(
-                                28.dp
-                            ).background(colors.gold, SecureXShapes.control).padding(5.dp),
-                            tint = colors.onGold
-                        )
-                    }
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(24.dp),
+                        strokeWidth = 2.dp,
+                        color = colors.blueText
+                    )
+                    Text(
+                        stringResource(
+                            if (state.busy) R.string.device_assessment_running else HealthR.string.health_visual_loading
+                        ),
+                        style = MaterialTheme.typography.titleSmall
+                    )
+                }
+                if (state.busy && onProgress != null) {
+                    SecureXSecondaryButton(stringResource(R.string.gallery_device_scan), onProgress)
+                }
+            } else {
+                DeviceScanEntryArtwork()
+                if (state.failed) {
+                    SecureXNote(SecureXIcons.Alert, stringResource(state.failureMessageRes))
+                    SecureXPrimaryButton(stringResource(HealthR.string.health_retry), onRetry)
+                } else {
+                    SecureXPrimaryButton(
+                        stringResource(R.string.device_start_scan),
+                        onRefresh,
+                        icon = SecureXIcons.Scan,
+                        containerColor = colors.gold,
+                        contentColor = colors.onGold
+                    )
                 }
             }
-            HealthCoverageStrip(state, SecurityDomain.DEVICE_PROTECTION)
         }
-        if (snapshot == null && !state.failed) {
-            SecureXScopeCaption(SecureXIcons.Info, stringResource(R.string.device_assessment_scope))
+        if (!state.loading && !state.busy && (!state.failed || state.snapshot != null)) {
+            DeviceAssessmentReading(state, onDetails)
         }
-        if (state.failed) {
-            SecureXPrimaryButton(stringResource(HealthR.string.health_retry), onRetry)
-        } else if (displayResult && review && onDetails != null) {
-            SecureXPrimaryButton(
-                stringResource(
-                    if (usbEnabled && !screenLockMissing) {
-                        R.string.device_assessment_usb_action
-                    } else {
-                        R.string.device_assessment_details
-                    }
-                ),
-                onDetails
+    }
+}
+
+@Composable
+private fun DeviceAssessmentReading(state: HealthUiState, onDetails: (() -> Unit)?) {
+    val snapshot = state.snapshot
+    val colors = SecureXTheme.colors
+    SecureXListGroup(framed = false) {
+        if (snapshot == null) {
+            SecureXNavRow(
+                SecureXIcons.Clock,
+                stringResource(HealthR.string.health_visual_not_checked),
+                supporting = stringResource(R.string.device_assessment_scope),
+                compact = true,
+                plainIcon = true
             )
-            TextButton(
-                onClick = onRefresh,
-                modifier = Modifier.align(Alignment.CenterHorizontally)
-            ) {
-                Text(stringResource(R.string.device_assessment_repeat))
-            }
-        } else if (displayResult) {
-            SecureXSecondaryButton(stringResource(R.string.device_assessment_repeat), onRefresh)
-        } else {
-            SecureXPrimaryButton(stringResource(HealthR.string.health_refresh), onRefresh)
+            return@SecureXListGroup
         }
-        if (snapshot != null && onDetails != null && !(displayResult && review)) {
-            TextButton(
-                onClick = onDetails,
-                modifier = Modifier.align(Alignment.CenterHorizontally)
-            ) {
-                Text(stringResource(R.string.device_assessment_details))
-            }
+        val review = state.reviewCount(SecurityDomain.DEVICE_PROTECTION) > 0
+        val completed = snapshot.policyVersion == state.summary?.policyVersion &&
+            snapshot.checks.filter {
+                it.outcome == CheckOutcome.PASS
+            }.map { it.id }.containsAll(basicDeviceChecks)
+        val screenLockMissing = snapshot.checks.any {
+            it.id == HealthCheckId.SECURE_LOCK && it.outcome == CheckOutcome.FAIL
         }
+        val usbEnabled = snapshot.checks.any {
+            it.id == HealthCheckId.USB_DEBUGGING && it.outcome == CheckOutcome.WARNING
+        }
+        val title = when {
+            review && screenLockMissing -> R.string.device_assessment_lock_missing
+            review && usbEnabled -> R.string.device_usb_needs_review
+            review -> R.string.device_assessment_review
+            completed -> R.string.device_assessment_clear
+            else -> R.string.device_assessment_partial
+        }
+        val icon = when {
+            review && !screenLockMissing && usbEnabled -> R.drawable.device_ic_usb
+            review && screenLockMissing -> SecureXIcons.Lock
+            review -> SecureXIcons.Alert
+            completed -> SecureXIcons.Check
+            else -> SecureXIcons.Info
+        }
+        val accent = when {
+            review -> colors.amberText
+            completed -> colors.greenText
+            else -> colors.muted
+        }
+        val time = "\u2066${secureXDateTime(snapshot.checkedAtMillis, short = true)}\u2069"
+        val supporting = stringResource(
+            if (onDetails !=
+                null
+            ) {
+                R.string.device_reading_details
+            } else {
+                HealthR.string.health_checked_at
+            },
+            time
+        )
+        SecureXNavRow(
+            icon,
+            stringResource(title),
+            supporting = supporting,
+            onClick = onDetails,
+            compact = true,
+            leading = {
+                Icon(painterResource(icon), null, Modifier.size(23.dp), tint = accent)
+            }
+        )
     }
 }
 

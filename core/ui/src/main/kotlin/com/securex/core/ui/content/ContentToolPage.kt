@@ -28,7 +28,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
@@ -55,7 +54,7 @@ import com.securex.core.designsystem.R as DesignR
 import com.securex.core.designsystem.component.LocalSecureXCompactPage
 import com.securex.core.designsystem.component.LocalSecureXWorkspaceHeader
 import com.securex.core.designsystem.component.SecureXPage
-import com.securex.core.designsystem.component.SecureXWordmark
+import com.securex.core.designsystem.component.SecureXRootMasthead
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXContentTheme
 import com.securex.core.designsystem.theme.SecureXShapes
@@ -75,7 +74,13 @@ fun ContentToolPage(
 ) {
     SecureXContentTheme {
         CompositionLocalProvider(
-            LocalSecureXWorkspaceHeader provides { ContentHeader(title, onBack, showWordmark) },
+            LocalSecureXWorkspaceHeader provides {
+                if (showWordmark && onBack == null) {
+                    SecureXRootMasthead(title)
+                } else {
+                    ContentHeader(title, onBack)
+                }
+            },
             LocalSecureXCompactPage provides false
         ) {
             SecureXPage(
@@ -99,7 +104,7 @@ fun ContentToolPage(
 }
 
 @Composable
-private fun ContentHeader(title: String, onBack: (() -> Unit)?, showWordmark: Boolean) {
+private fun ContentHeader(title: String, onBack: (() -> Unit)?) {
     val colors = SecureXTheme.colors
     val heading: @Composable (Modifier) -> Unit = { modifier ->
         Text(
@@ -115,13 +120,6 @@ private fun ContentHeader(title: String, onBack: (() -> Unit)?, showWordmark: Bo
         val wide = maxWidth >= 560.dp
         Column {
             Box(Modifier.fillMaxWidth().heightIn(min = 55.dp)) {
-                if (showWordmark) {
-                    SecureXWordmark(
-                        Modifier.align(
-                            AbsoluteAlignment.CenterLeft
-                        ).size(width = 105.dp, height = 28.dp)
-                    )
-                }
                 if (onBack != null) {
                     IconButton(onClick = onBack, modifier = Modifier.align(Alignment.CenterStart)) {
                         Icon(

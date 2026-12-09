@@ -13,6 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
@@ -30,6 +31,9 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.component.SecureXBottomBar
@@ -91,14 +95,48 @@ class NativeConsumerGalleryRenderTest {
     @Config(qualifiers = "ar-w390dp-h844dp-mdpi")
     fun arabicFirstRun() = renderFirstRun("ar", LayoutDirection.Rtl)
 
+    @Test fun englishDeviceTabReviewRenders() = renderDeviceTabReview("en", LayoutDirection.Ltr)
+
+    @Test
+    @Config(qualifiers = "ar-w390dp-h844dp-mdpi")
+    fun arabicDeviceTabReviewRenders() = renderDeviceTabReview("ar", LayoutDirection.Rtl)
+
+    private fun renderDeviceTabReview(locale: String, direction: LayoutDirection) {
+        val scenario = mutableStateOf("device-root")
+        val dark = mutableStateOf(false)
+        compose.setContent {
+            CompositionLocalProvider(LocalLayoutDirection provides direction) {
+                SecureXTheme(darkTheme = dark.value) {
+                    key(scenario.value, dark.value) { Gallery(scenario.value) }
+                }
+            }
+        }
+        val resources = RuntimeEnvironment.getApplication().resources
+        val output = outputDirectory("output/device-phase-3/native")
+        for (night in listOf(false, true)) {
+            for (case in listOf("device-root", "device-root-finding")) {
+                compose.runOnIdle {
+                    dark.value = night
+                    scenario.value = case
+                }
+                val theme = if (night) "dark" else "light"
+                val guide = resources.getString(com.securex.feature.analyze.R.string.device_guide)
+                compose.onNodeWithText(guide).assertExists()
+                saveCapture(File(output, "$locale-$theme-$case.png"))
+                if (case == "device-root-finding") {
+                    compose.onNodeWithText(guide).performScrollTo().assertIsDisplayed()
+                    saveCapture(File(output, "$locale-$theme-device-root-tools.png"))
+                }
+            }
+        }
+    }
+
     private fun renderFirstRun(locale: String, direction: LayoutDirection) {
         val resources = RuntimeEnvironment.getApplication().resources
         val brand = resources.getString(
             com.securex.core.designsystem.R.string.designsystem_brand_name
         )
-        val explore = resources.getString(
-            com.securex.feature.onboarding.R.string.intro_explore_setup
-        )
+        val next = resources.getString(com.securex.feature.onboarding.R.string.consumer_next)
         val finish = resources.getString(com.securex.feature.onboarding.R.string.setup_continue)
         val dark = mutableStateOf(false)
         val finished = mutableStateOf(false)
@@ -119,7 +157,7 @@ class NativeConsumerGalleryRenderTest {
             }
         }
         val output = outputDirectory("output/final-polish/first-run")
-        val steps = listOf("welcome" to explore, "access" to finish)
+        val steps = listOf("welcome" to next, "access" to finish)
         for (theme in listOf(false, true)) {
             compose.runOnIdle {
                 finished.value = false
@@ -334,7 +372,8 @@ class NativeConsumerGalleryRenderTest {
         }
         val output = outputDirectory("output/consumer-fidelity/native")
         val cases = mapOf(
-            "home" to "home", "device" to "device", "apps" to "permissions",
+            "home" to "home", "device" to "device", "network-overview" to "network-overview",
+            "apps" to "permissions",
             "content" to "content", "sms" to "content-message-input",
             "url-result" to "content-link-result",
             "sms-result" to "content-message-result", "qr-permission" to "content-qr-permission",
@@ -363,9 +402,23 @@ class NativeConsumerGalleryRenderTest {
                         com.securex.core.designsystem.R.string.designsystem_brand_name
                     )
                 )
-                if (fixture in setOf("home", "device", "content", "settings")) {
+                if (fixture in setOf("home", "device", "network-overview", "content", "settings")) {
                     wordmark.assertIsDisplayed()
                     assertTrue(wordmark.getUnclippedBoundsInRoot().right < 195.dp)
+                    val title = when (fixture) {
+                        "home" -> com.securex.feature.home.R.string.home_tab
+                        "device" -> com.securex.feature.analyze.R.string.device_title
+                        "network-overview" -> com.securex.feature.wifianalyzer.R.string.network_scan_title
+                        "content" -> com.securex.feature.urlscanner.R.string.content_title
+                        else -> com.securex.feature.settings.R.string.consumer_settings_title
+                    }
+                    val layouts = mutableListOf<TextLayoutResult>()
+                    compose.onNode(
+                        hasText(resources.getString(title)) and
+                            SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading)
+                    ).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+                    val layout = layouts.single()
+                    assertEquals(layout.size.width.toFloat(), layout.getLineRight(0), 1f)
                 } else {
                     wordmark.assertDoesNotExist()
                 }

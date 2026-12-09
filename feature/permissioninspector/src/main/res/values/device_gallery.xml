@@ -1,6 +1,9 @@
 <resources>
     <string name="gallery_apps_visible">تطبيقات ظاهرة</string>
-    <string name="gallery_apps_review">للمراجعة</string>
+    <string name="gallery_apps_special_enabled">وصول خاص مفعّل</string>
+    <string name="gallery_apps_access_explanation">قد تحتاج ميزات التطبيقات العادية إلى أذونات مثل الميكروفون والوسائط. تعرض قائمة الوصول الخاص ما أبلغ Android عن تفعيله.</string>
+    <string name="gallery_apps_special_empty">لم يُبلّغ Android عن وصول خاص مفعّل للتطبيقات الظاهرة. راجع إعدادات Android للاطلاع على القائمة الكاملة.</string>
+    <string name="gallery_app_reported_access">الوصول المُبلّغ عن تفعيله: %1$s</string>
     <string name="gallery_apps_all">الكل</string>
     <string name="gallery_apps_no_match">لا توجد تطبيقات مطابقة.</string>
     <string name="gallery_apps_groups">تصفّح حسب الإذن</string>

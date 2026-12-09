@@ -8,6 +8,11 @@ each finding. The interface supports Arabic by default, English, and light and d
 [release gate ledger](docs/release/phase-9-gates.md) for device, accessibility, signing, and Play
 readiness.
 
+**9 December field-test fixes** · Device Permissions lists reported enabled special access and
+keeps ordinary grants browsable by permission. Network Overview and Activity show adaptive live
+traffic rates, and Activity shows the byte counts behind each reading.
+[Implementation and verification](docs/learning/phase-9-permission-traffic-2026-12-09.md).
+
 ## What SecureX does
 
 | Workspace | What you can do |

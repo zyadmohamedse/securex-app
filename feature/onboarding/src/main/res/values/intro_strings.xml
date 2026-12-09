@@ -1,6 +1,5 @@
 <resources>
     <string name="intro_welcome_headline">افحص هاتفك وشبكتك</string>
-    <string name="intro_explore_setup">استكشف الإعداد الاختياري</string>
     <string name="intro_access_title">إعداد الوصول</string>
     <string name="intro_access_optional">اختر ما تحتاجه. يمكنك إعداد الباقي لاحقًا.</string>
     <string name="intro_other_access">ميزات اختيارية</string>

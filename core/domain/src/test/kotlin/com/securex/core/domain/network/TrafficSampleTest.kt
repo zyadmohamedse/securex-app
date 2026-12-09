@@ -42,6 +42,15 @@ class TrafficSampleTest {
         assertNull(TrafficSample(TrafficBytes(0, 6_000), 2040).rateSince(earlier))
     }
 
+    @Test fun keepsExactBytesForSubKilobyteSamples() {
+        val next = TrafficSample(TrafficBytes(1_401, 2_001), 2040)
+        val rate = requireNotNull(next.rateSince(earlier))
+        assertEquals(TrafficBytes(401, 1), rate.sampledBytes)
+        assertEquals(.001604, rate.downloadMbps, .000000001)
+        assertEquals(.000004, rate.uploadMbps, .000000001)
+        assertEquals(TrafficBytes(0, 0), earlier.copy(elapsedMillis = 2040).rateSince(earlier)?.sampledBytes)
+    }
+
     @Test fun neverSubtractsCountersAcrossInterfaces() {
         val next = TrafficSample(TrafficBytes(2_000, 3_000), 2040, interfaceToken = 100)
         assertNull(next.rateSince(earlier))

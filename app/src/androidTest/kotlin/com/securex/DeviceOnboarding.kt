@@ -18,11 +18,21 @@ internal fun AndroidComposeTestRule<ActivityScenarioRule<MainActivity>, MainActi
     val continueToHome = onAllNodes(
         hasText(activity.getString(OnboardingR.string.setup_continue)) and hasClickAction()
     )
+    val next = onAllNodes(
+        hasText(activity.getString(OnboardingR.string.consumer_next)) and hasClickAction()
+    )
     waitUntil(15_000) {
         home.fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() ||
+            next.fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() ||
             continueToHome.fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
     }
     if (home.fetchSemanticsNodes(atLeastOneRootRequired = false).isEmpty()) {
+        if (next.fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()) {
+            next[0].performClick()
+            waitUntil(15_000) {
+                continueToHome.fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+            }
+        }
         continueToHome[0].performClick()
         waitUntil(15_000) { home.fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() }
     }

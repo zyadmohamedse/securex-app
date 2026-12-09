@@ -1,6 +1,9 @@
 <resources>
     <string name="traffic_live_title">حركة الجهاز الآن</string>
-    <string name="traffic_live_scope">جميع الواجهات · عيّنة كل ثانيتين</string>
+    <string name="traffic_live_scope">عدّادات الجهاز بالكامل · قراءة كل ثانيتين</string>
+    <string name="traffic_live_connection_scope">الاتصال الحالي · قراءة كل ثانيتين</string>
+    <string name="traffic_sample_bytes">%1$s منذ القراءة السابقة</string>
+    <string name="traffic_usage_delay">قد يتأخر تحديث إجماليات التطبيقات التي يسجّلها Android عن قراءات الحركة المباشرة.</string>
     <string name="traffic_live_wait">جارٍ قياس الحركة…</string>
     <string name="traffic_down_value">↓ %1$s</string>
     <string name="traffic_up_value">↑ %1$s</string>

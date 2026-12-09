@@ -65,6 +65,7 @@ class SmsScannerScreenTest {
                 )
             }
         }
+        compose.onNodeWithText("Verify before acting").assertIsDisplayed()
         compose.onNodeWithText("example.com").performScrollTo().performClick()
         compose.onNodeWithText("example.com").assertIsDisplayed()
         compose.onNodeWithText("Text before an @ sign").assertDoesNotExist()
@@ -76,6 +77,44 @@ class SmsScannerScreenTest {
         compose.onNodeWithText("Return to message").performClick()
         compose.onNodeWithText("Message result").assertIsDisplayed()
         compose.onNodeWithText("Clear text and result").assertIsDisplayed()
+    }
+
+    @Test fun `inconclusive message shows English verification guidance`() {
+        showUncertainResult()
+        compose.onNodeWithText("Verify before acting").assertIsDisplayed()
+        compose.onNodeWithText("There is not enough evidence for a reliable conclusion.").assertIsDisplayed()
+        compose.onNodeWithText("Open the official app to verify the request.").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    @Config(sdk = [28], qualifiers = "ar-ldrtl", application = android.app.Application::class)
+    fun `inconclusive message shows Arabic verification guidance`() {
+        showUncertainResult()
+        compose.onNodeWithText("تحقّق قبل اتخاذ إجراء").assertIsDisplayed()
+        compose.onNodeWithText("افتح تطبيق الجهة الرسمي للتحقق من الطلب.").performScrollTo().assertIsDisplayed()
+    }
+
+    private fun showUncertainResult() {
+        val result = SmsAnalysisResult(
+            message = "Fixture",
+            verdict = RiskVerdict(
+                verdict = Verdict.UNCERTAIN,
+                severity = Severity.LOW,
+                confidence = Confidence.LOW,
+                evidence = emptyList(),
+                recommendedActions = listOf(RecommendedAction.VERIFY_THROUGH_OFFICIAL_CHANNEL),
+                engine = EngineInfo(EngineKind.LOCAL_RULES, "sms-rules-1"),
+                policyVersion = "1.1"
+            ),
+            links = emptyList(),
+            omittedLinkCount = 0,
+            detectorFailed = false
+        )
+        compose.setContent {
+            SecureXTheme {
+                SmsResultPage(SmsScannerUiState.Success(result), {}, {}, {})
+            }
+        }
     }
 
     @Test fun `prefilled text waits for the explicit review action`() {

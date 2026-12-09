@@ -1,6 +1,5 @@
 <resources>
     <string name="intro_welcome_headline">Check your phone and network</string>
-    <string name="intro_explore_setup">Explore optional setup</string>
     <string name="intro_access_title">Set up access</string>
     <string name="intro_access_optional">Choose what you need. You can set up the rest later.</string>
     <string name="intro_other_access">Optional features</string>

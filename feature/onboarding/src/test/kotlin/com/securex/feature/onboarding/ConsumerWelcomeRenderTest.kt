@@ -52,7 +52,7 @@ class ConsumerWelcomeRenderTest {
                     if (exploring.value) {
                         SetupScreen(onContinue = {}, onBack = { exploring.value = false })
                     } else {
-                        WelcomeScreen(onContinue = {}, onExploreSetup = { exploring.value = true })
+                        WelcomeScreen { exploring.value = true }
                     }
                 }
             }
@@ -62,9 +62,9 @@ class ConsumerWelcomeRenderTest {
             resources.getString(R.string.onboarding_fidelity_welcome_title)
         )
         val setupTitle = compose.onNodeWithText(resources.getString(R.string.intro_access_title))
-        val explore = compose.onNodeWithText(resources.getString(R.string.intro_explore_setup))
+        val next = compose.onNodeWithText(resources.getString(R.string.consumer_next))
         val welcomeBounds = welcomeTitle.getUnclippedBoundsInRoot()
-        explore.performClick()
+        next.performClick()
         val setupBounds = setupTitle.getUnclippedBoundsInRoot()
         val root = generateSequence(File(System.getProperty("user.dir"))) { it.parentFile }
             .take(6).first { File(it, "settings.gradle.kts").isFile }
@@ -77,7 +77,7 @@ class ConsumerWelcomeRenderTest {
             val prefix = "$locale-${if (theme) "dark" else "light"}"
             assertEquals(welcomeBounds, welcomeTitle.getUnclippedBoundsInRoot())
             save(File(output, "$prefix-welcome.png"))
-            explore.performClick()
+            next.performClick()
             assertEquals(setupBounds, setupTitle.getUnclippedBoundsInRoot())
             save(File(output, "$prefix-access.png"))
         }

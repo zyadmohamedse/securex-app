@@ -9,7 +9,7 @@
     <string name="content_message_check_links_body">Identify and check web addresses in the text</string>
     <string name="content_message_subject">Selected text</string>
     <string name="content_message_on_phone">The text is checked on your phone.</string>
-    <string name="content_message_review">Message worth reviewing</string>
+    <string name="content_message_review">Verify before acting</string>
     <string name="content_message_sender">The sender’s identity is unverified.</string>
     <string name="content_message_link">Link in the message</string>
     <string name="content_message_link_subject">Destination extracted from the message text</string>

@@ -22,18 +22,17 @@ data class InspectorUiState(
     val failed: Boolean = false,
     val newlyVisible: Set<String> = emptySet(),
     val query: String = "",
-    val reviewOnly: Boolean = false,
+    val enabledSpecialAccessOnly: Boolean = false,
     val selectedPackage: String? = null,
     val focusedCluster: com.securex.core.model.PermissionCluster? = null
 )
 
-internal fun InspectorUiState.reviewApps() = report?.apps.orEmpty().filter {
-    it.grantedClusters.isNotEmpty() || it.reportedEnabledSpecialAccess.isNotEmpty() ||
-        it.declaredSpecialAccess.isNotEmpty()
+internal fun InspectorUiState.appsWithReportedSpecialAccess() = report?.apps.orEmpty().filter {
+    it.reportedEnabledSpecialAccess.isNotEmpty()
 }
 
 internal fun InspectorUiState.visibleApps() =
-    (if (reviewOnly) reviewApps() else report?.apps.orEmpty()).filter {
+    (if (enabledSpecialAccessOnly) appsWithReportedSpecialAccess() else report?.apps.orEmpty()).filter {
         it.packageName.contains(query, ignoreCase = true) ||
             it.displayName.orEmpty().contains(query, ignoreCase = true)
     }
@@ -76,8 +75,8 @@ class PermissionInspectorViewModel @Inject constructor(
     fun search(query: String) {
         mutable.update { it.copy(query = query.take(120)) }
     }
-    fun filter(reviewOnly: Boolean) {
-        mutable.update { it.copy(reviewOnly = reviewOnly) }
+    fun filter(enabledSpecialAccessOnly: Boolean) {
+        mutable.update { it.copy(enabledSpecialAccessOnly = enabledSpecialAccessOnly) }
     }
     fun select(packageName: String?) {
         mutable.update { it.copy(selectedPackage = packageName, focusedCluster = null) }

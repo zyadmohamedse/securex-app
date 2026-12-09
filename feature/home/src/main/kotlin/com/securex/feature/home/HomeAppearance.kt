@@ -28,6 +28,3 @@ internal val SecureXColors.homeAction: Color
 
 internal val SecureXColors.homeGlyphAccent: Color
     get() = if (isDark) amber else Color(0xFFFCB220)
-
-internal val SecureXColors.homeActionOutline: Color
-    get() = lerp(line, muted, 0.53f)

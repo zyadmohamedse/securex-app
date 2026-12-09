@@ -222,6 +222,8 @@ class UiAuditActivity : ComponentActivity() {
     when {
         name.startsWith("home") -> com.securex.feature.home.RenderHomeAudit(name)
 
+        name.startsWith("device-root") -> DeviceTabAuditFixture(name)
+
         name == "device-populated" -> RepairDeviceFixture()
 
         name == "device" || name == "device-guidance" -> RenderAnalyzeAudit(

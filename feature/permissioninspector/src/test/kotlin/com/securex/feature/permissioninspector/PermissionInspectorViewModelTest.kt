@@ -5,6 +5,8 @@ import com.securex.core.domain.health.RunSecurityHealthRefresh
 import com.securex.core.model.AppInspection
 import com.securex.core.model.InspectedApp
 import com.securex.core.model.InstallSourceStatus
+import com.securex.core.model.PermissionCluster
+import com.securex.core.model.SpecialAccess
 import com.securex.core.testing.FakeAppInspector
 import com.securex.core.testing.FakeHealthClock
 import com.securex.core.testing.FakeHealthRepository
@@ -38,31 +40,38 @@ class PermissionInspectorViewModelTest {
     private fun app(name: String) =
         InspectedApp(name, emptySet(), emptySet(), InstallSourceStatus.UNKNOWN)
 
-    @Test fun reviewSearchUsesLabelsWithoutConfusingDeclarationsWithEnabledAccess() = runTest {
+    @Test fun enabledAccessFilterUsesReportedGrantsAndSearchesLabels() = runTest {
         val camera = app(
             "example.camera"
         ).copy(
-            grantedClusters = setOf(com.securex.core.model.PermissionCluster.CAMERA),
+            grantedClusters = setOf(PermissionCluster.CAMERA, PermissionCluster.MICROPHONE, PermissionCluster.MEDIA),
             displayName = "Document reader"
         )
         val declared = app(
             "example.declared"
-        ).copy(declaredSpecialAccess = setOf(com.securex.core.model.SpecialAccess.OVERLAY))
+        ).copy(declaredSpecialAccess = setOf(SpecialAccess.OVERLAY))
+        val enabled = app("example.enabled").copy(
+            reportedEnabledSpecialAccess = setOf(SpecialAccess.NOTIFICATION_LISTENER),
+            displayName = "Notification helper"
+        )
         val inspector = FakeAppInspector().apply {
-            report = AppInspection(listOf(camera, declared, app("example.plain")), true)
+            report = AppInspection(listOf(camera, declared, enabled, app("example.plain")), true)
         }
         val vm = createViewModel(inspector)
         vm.refresh()
         advanceUntilIdle()
-        assertEquals(3, vm.state.value.visibleApps().size)
+        assertEquals(4, vm.state.value.visibleApps().size)
         vm.filter(true)
-        assertEquals(listOf(camera, declared), vm.state.value.visibleApps())
-        assertTrue(declared.reportedEnabledSpecialAccess.isEmpty())
+        assertEquals(listOf(enabled), vm.state.value.visibleApps())
+        vm.search("DOCUMENT")
+        assertTrue(vm.state.value.visibleApps().isEmpty())
+        vm.search("HELPER")
+        assertEquals(listOf(enabled), vm.state.value.visibleApps())
+        vm.filter(false)
         vm.search("DOCUMENT")
         assertEquals(listOf(camera), vm.state.value.visibleApps())
-        vm.filter(false)
         vm.search("")
-        assertEquals(3, vm.state.value.visibleApps().size)
+        assertEquals(4, vm.state.value.visibleApps().size)
         vm.select(camera.packageName)
         vm.focus(com.securex.core.model.PermissionCluster.CAMERA)
         inspector.failure = IllegalStateException()

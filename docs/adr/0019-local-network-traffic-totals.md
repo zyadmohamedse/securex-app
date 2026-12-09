@@ -23,3 +23,12 @@ The introduction does not query traffic totals. The chart places real window lab
 on its timeline and breaks both traces where Android has no data.
 
 Activity queries Android usage summaries for the selected five minutes, hour or local calendar day. The request uses up to six adjacent windows, with the same Usage Access grant and visible-app scope as the app rankings. Android can estimate across its own collection intervals or report data later. The chart leaves absent intervals blank, and the period totals and app rankings come from the returned windows. The Overview still uses the current device rate while visible. Nothing is persisted.
+
+## Small traffic readings — 9 December 2026
+
+Overview and Activity share the foreground sampler. Live rates use B/s, KB/s, MB/s or GB/s and
+Activity displays the exact received and sent byte deltas for the latest valid sample. Counter resets,
+counter-source changes and unavailable readings require a fresh comparable pair. Android usage
+summaries still supply the independent period and per-app totals. Their labels preserve the exact
+byte counts that Android returned. Android may report them with a delay and approximate a selected
+window. See the [Phase 9 learning guide](../learning/phase-9-permission-traffic-2026-12-09.md).

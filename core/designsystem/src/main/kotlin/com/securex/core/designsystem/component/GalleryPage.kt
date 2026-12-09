@@ -17,7 +17,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -85,8 +84,10 @@ private fun GalleryFrame(
     SecureXGalleryTheme {
         CompositionLocalProvider(
             LocalSecureXWorkspaceHeader provides {
-                if (onBack == null || separateBackRow) {
-                    SecureXGalleryHeading(title, onBack, showWordmark)
+                if (onBack == null && showWordmark) {
+                    SecureXRootMasthead(title)
+                } else if (onBack == null || separateBackRow) {
+                    SecureXGalleryHeading(title, onBack)
                 } else {
                     SecureXMasthead(
                         title,
@@ -102,16 +103,8 @@ private fun GalleryFrame(
 
 /** Align the title with page content. Focused boards can give Back its own row. */
 @Composable
-private fun SecureXGalleryHeading(title: String, onBack: (() -> Unit)?, showWordmark: Boolean) {
+private fun SecureXGalleryHeading(title: String, onBack: (() -> Unit)?) {
     Column(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.statusBars)) {
-        if (showWordmark) {
-            Box(
-                Modifier.fillMaxWidth().heightIn(min = 55.dp).padding(horizontal = GalleryGutter),
-                contentAlignment = AbsoluteAlignment.CenterLeft
-            ) {
-                SecureXWordmark()
-            }
-        }
         if (onBack != null) {
             Box(
                 Modifier.fillMaxWidth().heightIn(min = 55.dp).padding(horizontal = 16.dp),

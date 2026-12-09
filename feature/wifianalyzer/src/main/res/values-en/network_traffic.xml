@@ -1,6 +1,9 @@
 <resources>
     <string name="traffic_live_title">Live device traffic</string>
-    <string name="traffic_live_scope">All interfaces · sampled every 2 seconds</string>
+    <string name="traffic_live_scope">Device-wide counters · sampled every 2 seconds</string>
+    <string name="traffic_live_connection_scope">Current connection · sampled every 2 seconds</string>
+    <string name="traffic_sample_bytes">%1$s since the last sample</string>
+    <string name="traffic_usage_delay">Android’s recorded app totals can update later than live traffic.</string>
     <string name="traffic_live_wait">Measuring traffic…</string>
     <string name="traffic_down_value">↓ %1$s</string>
     <string name="traffic_up_value">↑ %1$s</string>

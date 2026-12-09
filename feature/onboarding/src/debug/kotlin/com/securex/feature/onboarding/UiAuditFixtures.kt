@@ -13,10 +13,10 @@ fun RenderOnboardingAudit(name: String, onFinished: () -> Unit = {}) {
         if (exploring) {
             SetupScreen(onContinue = onFinished, onBack = { exploring = false })
         } else {
-            WelcomeScreen(onContinue = onFinished, onExploreSetup = { exploring = true })
+            WelcomeScreen { exploring = true }
         }
     } else if (name == "welcome") {
-        WelcomeScreen(onContinue = {}, onExploreSetup = {})
+        WelcomeScreen {}
     } else {
         SetupScreen(
             {},

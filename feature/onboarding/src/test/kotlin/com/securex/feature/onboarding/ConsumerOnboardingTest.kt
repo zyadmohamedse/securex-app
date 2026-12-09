@@ -57,25 +57,20 @@ class ConsumerOnboardingTest {
         compose.onNodeWithText("Continue to Home").performScrollTo().assertIsDisplayed()
     }
 
-    @Test fun welcomeCanContinueDirectlyAndExploreSetupSeparately() {
-        val state = mutableStateOf(OnboardingUiState())
-        val actions = mutableListOf<String>()
+    @Test fun welcomeUsesNextToOpenTheOptionalAccessPage() {
+        val setup = mutableStateOf(false)
+        var saves = 0
         compose.setContent {
             SecureXTheme {
-                WelcomeScreen(
-                    onContinue = { actions += "home" },
-                    onExploreSetup = { actions += "setup" },
-                    state = state.value
-                )
+                if (setup.value) SetupScreen({ saves++ }, { setup.value = false })
+                else WelcomeScreen { setup.value = true }
             }
         }
-        compose.onNodeWithText("Continue to Home").assertIsDisplayed().performClick()
-        compose.onNodeWithText("Explore optional setup").assertIsDisplayed().performClick()
-        compose.runOnIdle {
-            assertEquals(listOf("home", "setup"), actions)
-            state.value = OnboardingUiState(busy = true)
-        }
-        compose.onNodeWithText("Continue to Home").assertIsNotEnabled()
-        compose.onNodeWithText("Explore optional setup").assertIsNotEnabled()
+        compose.onNodeWithText("Continue to Home").assertDoesNotExist()
+        compose.onNodeWithText("Next").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Set up access").assertIsDisplayed()
+        compose.runOnIdle { assertEquals(0, saves) }
+        compose.onNodeWithText("Continue to Home").performClick()
+        compose.runOnIdle { assertEquals(1, saves) }
     }
 }

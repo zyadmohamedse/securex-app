@@ -34,7 +34,7 @@ class HealthScreenTest {
             }
         }
         compose.onNodeWithText("Checking phone settings, apps and connection…").assertExists()
-        compose.onNodeWithText("Refresh assessment").assertDoesNotExist()
+        compose.onNodeWithText("Start device scan").assertDoesNotExist()
         compose.onNodeWithText("Scan details").assertDoesNotExist()
     }
 
@@ -74,7 +74,7 @@ class HealthScreenTest {
         compose.onNodeWithText("Not checked yet").assertExists()
         compose.onNodeWithText("default network", substring = true).assertExists()
         compose.runOnIdle { assertEquals(0, refreshes) }
-        compose.onNodeWithText("Refresh assessment").performClick()
+        compose.onNodeWithText("Start device scan").performClick()
         compose.runOnIdle { assertEquals(1, refreshes) }
     }
 
@@ -94,7 +94,7 @@ class HealthScreenTest {
             substring = true
         ).assertExists()
         compose.onNodeWithText("Not checked yet").assertDoesNotExist()
-        compose.onNodeWithText("Refresh assessment").assertDoesNotExist()
+        compose.onNodeWithText("Start device scan").assertDoesNotExist()
         compose.onNodeWithText("Retry").performClick()
         compose.runOnIdle { assertEquals(1, retries) }
     }

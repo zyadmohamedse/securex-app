@@ -67,3 +67,16 @@ internal fun RepairDeviceFixture() {
         )
     })
 }
+
+/** Full Device tab backed by synthetic assessment and App Lock states. */
+@Composable
+internal fun DeviceTabAuditFixture(name: String) {
+    com.securex.feature.analyze.DeviceScreen(
+        onPermissions = {},
+        refreshContent = { com.securex.feature.securityscore.RenderSecurityscoreAudit(name) },
+        lockContent = { com.securex.feature.applock.RenderDeviceAppLockAudit() },
+        onAdditional = {},
+        onFindings = {},
+        onGuide = {}
+    )
+}

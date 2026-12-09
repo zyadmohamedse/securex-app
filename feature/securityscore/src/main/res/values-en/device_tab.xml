@@ -1,4 +1,7 @@
 <resources>
+    <string name="device_start_scan">Start device scan</string>
+    <string name="device_usb_needs_review">USB debugging needs review</string>
+    <string name="device_reading_details">Last checked %1$s · Device protection</string>
     <string name="device_assessment_review">Settings to review</string>
     <string name="device_assessment_clear">No action needed</string>
     <string name="device_assessment_partial">Limited scan result</string>

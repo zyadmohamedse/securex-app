@@ -1,6 +1,5 @@
 package com.securex.feature.home
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -16,17 +15,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.scale
-import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -83,20 +75,20 @@ internal fun HomeSupportingLinks(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(SecureXSpacing.xs)) {
         HomeSupportingLink(
-            HomeUtilityGlyph.GUIDE,
+            QuickMark.GUIDE,
             R.string.home_guide_title,
             R.string.home_summary_guide_caption,
             onGuide
         )
         HomeSupportingLink(
-            HomeUtilityGlyph.APPS,
+            QuickMark.APPS,
             R.string.home_domain_apps,
             R.string.home_summary_apps_caption,
             onAppAccess
         )
         if (hasAssessment) {
             HomeSupportingLink(
-                HomeUtilityGlyph.ASSESSMENT,
+                QuickMark.ASSESSMENT,
                 R.string.home_gallery_assessment,
                 R.string.home_summary_assessment_caption,
                 onAssessment
@@ -107,7 +99,7 @@ internal fun HomeSupportingLinks(
 
 @Composable
 private fun HomeSupportingLink(
-    icon: HomeUtilityGlyph,
+    icon: QuickMark,
     title: Int,
     supporting: Int,
     onClick: () -> Unit
@@ -122,7 +114,12 @@ private fun HomeSupportingLink(
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        HomeUtilityIcon(icon)
+        Box(
+            Modifier.size(38.dp).background(colors.homeIconTile, SecureXShapes.control),
+            contentAlignment = Alignment.Center
+        ) {
+            HomeQuickMark(icon, iconSize = 27.dp)
+        }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Text(
                 stringResource(title),
@@ -148,39 +145,5 @@ private fun HomeSupportingLink(
             Modifier.size(18.dp),
             tint = colors.ink
         )
-    }
-}
-
-private enum class HomeUtilityGlyph(val accent: String, val ink: String) {
-    GUIDE(
-        "M2 18 V4 Q7 2 12 6 Q17 2 22 4 V18",
-        "M2 18 Q7 16 12 21 Q17 16 22 18 M12 6 V21"
-    ),
-    APPS(
-        "M3 3 H9 V9 H3 Z M15 3 H21 V9 H15 Z M15 15 H21 V21 H15 Z",
-        "M3 15 H9 V21 H3 Z"
-    ),
-    ASSESSMENT(
-        "M4 21 V14 H7 V21 Z M10.5 21 V5 H13.5 V21 Z M17 21 V10 H20 V21 Z",
-        "M4 21 V17 M10.5 21 V12"
-    )
-}
-
-@Composable
-private fun HomeUtilityIcon(glyph: HomeUtilityGlyph) {
-    val colors = SecureXTheme.colors
-    val accent = remember(glyph) { PathParser().parsePathString(glyph.accent).toPath() }
-    val ink = remember(glyph) { PathParser().parsePathString(glyph.ink).toPath() }
-    Box(
-        Modifier.size(38.dp).background(colors.homeIconTile, SecureXShapes.control),
-        Alignment.Center
-    ) {
-        Canvas(Modifier.size(24.dp)) {
-            val stroke = Stroke(width = 1.65f, cap = StrokeCap.Round, join = StrokeJoin.Round)
-            scale(size.width / 24f, pivot = Offset.Zero) {
-                drawPath(accent, colors.homeGlyphAccent, style = stroke)
-                drawPath(ink, colors.ink, style = stroke)
-            }
-        }
     }
 }

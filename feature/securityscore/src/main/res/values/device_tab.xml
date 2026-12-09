@@ -1,4 +1,7 @@
 <resources>
+    <string name="device_start_scan">بدء فحص الجهاز</string>
+    <string name="device_usb_needs_review">تصحيح USB يحتاج إلى مراجعة</string>
+    <string name="device_reading_details">آخر رصد %1$s · حماية الجهاز</string>
     <string name="device_assessment_review">إعدادات تحتاج مراجعة</string>
     <string name="device_assessment_clear">لا إجراءات مطلوبة</string>
     <string name="device_assessment_partial">نتيجة الفحص محدودة</string>

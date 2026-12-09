@@ -9,7 +9,7 @@
     <string name="content_message_check_links_body">تحديد عناوين الويب داخل النص</string>
     <string name="content_message_subject">النص المحدّد</string>
     <string name="content_message_on_phone">يُفحص النص على هاتفك.</string>
-    <string name="content_message_review">رسالة تستحق المراجعة</string>
+    <string name="content_message_review">تحقّق قبل اتخاذ إجراء</string>
     <string name="content_message_sender">هوية المرسل غير مؤكدة.</string>
     <string name="content_message_link">رابط داخل الرسالة</string>
     <string name="content_message_link_subject">الوجهة المستخرجة من نص الرسالة</string>

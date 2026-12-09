@@ -1,4 +1,4 @@
 <resources>
     <string name="device_assessment_title">تقييم حماية الجهاز</string>
-    <string name="device_assessment_scope">يقرأ التحديث إعدادات الجهاز والتطبيقات الظاهرة وحالة الشبكة الافتراضية، ويحفظ ملخصًا محدودًا على الهاتف.</string>
+    <string name="device_assessment_scope">إعدادات الجهاز والتطبيقات الظاهرة والشبكة الافتراضية.</string>
 </resources>

@@ -14,23 +14,25 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.component.SecureXDisclosure
-import com.securex.core.designsystem.component.SecureXManualAccordion
+import com.securex.core.designsystem.component.SecureXGallerySwitch
+import com.securex.core.designsystem.component.SecureXListGroup
 import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXNote
 import com.securex.core.designsystem.component.SecureXScopeCaption
@@ -59,6 +61,7 @@ internal fun LockManagement(
     val colors = SecureXTheme.colors
     var filter by remember { mutableStateOf(0) }
     var optionsOpen by remember { mutableStateOf(false) }
+    var methodOpen by rememberSaveable { mutableStateOf(false) }
     val expanded = stringResource(R.string.lock_expanded)
     val collapsed = stringResource(R.string.lock_collapsed)
     Column {
@@ -122,29 +125,44 @@ internal fun LockManagement(
     }
     HorizontalDivider(color = colors.line)
     val pin = state.configuration.method == LockMethod.PIN
-    SecureXManualAccordion(
-        stringResource(
-            R.string.lock_gallery_method,
-            stringResource(if (pin) R.string.lock_pin else R.string.lock_pattern)
-        ),
-        expanded,
-        collapsed,
-        SecureXIcons.Lock,
-        flat = true
-    ) {
+    SecureXListGroup(framed = false) {
         SecureXNavRow(
-            if (pin) SecureXIcons.Apps else SecureXIcons.Lock,
-            stringResource(if (pin) R.string.lock_pattern else R.string.lock_pin),
-            supporting = stringResource(R.string.lock_method_change),
-            enabled = !state.busy,
-            onClick = { onAction(if (pin) LockAction.CHANGE_PATTERN else LockAction.CHANGE_PIN) }
+            SecureXIcons.Lock,
+            stringResource(R.string.lock_methods_heading),
+            modifier = Modifier.semantics {
+                stateDescription =
+                    if (methodOpen) expanded else collapsed
+            },
+            onClick = { methodOpen = !methodOpen },
+            compact = true,
+            plainIcon = true,
+            endIcon = if (methodOpen) SecureXIcons.ChevronDown else SecureXIcons.ChevronForward,
+            trailing = {
+                Text(
+                    stringResource(if (pin) R.string.lock_pin else R.string.lock_pattern),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = colors.ink
+                )
+            }
         )
-        if (biometricAvailable) {
-            LockToggle(
-                stringResource(R.string.lock_biometric),
-                state.configuration.biometrics,
-                !state.busy
-            ) { onAction(LockAction.TOGGLE_BIOMETRIC) }
+        if (methodOpen) {
+            HorizontalDivider(color = colors.line)
+            SecureXNavRow(
+                if (pin) SecureXIcons.Apps else SecureXIcons.Lock,
+                stringResource(if (pin) R.string.lock_pattern else R.string.lock_pin),
+                supporting = stringResource(R.string.lock_method_change),
+                enabled = !state.busy,
+                onClick = {
+                    onAction(if (pin) LockAction.CHANGE_PATTERN else LockAction.CHANGE_PIN)
+                }
+            )
+            if (biometricAvailable) {
+                LockToggle(
+                    stringResource(R.string.lock_biometric),
+                    state.configuration.biometrics,
+                    !state.busy
+                ) { onAction(LockAction.TOGGLE_BIOMETRIC) }
+            }
         }
     }
     HorizontalDivider(color = colors.line)
@@ -165,7 +183,6 @@ internal fun LockManagement(
         onSelect = { filter = it },
         galleryStyle = true
     )
-    SecureXScopeCaption(SecureXIcons.Apps, stringResource(R.string.lock_visibility_short))
     if (state.appsIncomplete || state.appsFailed) {
         SecureXNote(
             SecureXIcons.Info,
@@ -212,19 +229,12 @@ internal fun LockManagement(
                     color = colors.ink,
                     style = MaterialTheme.typography.titleSmall
                 )
-                Switch(
-                    checked = selected,
-                    onCheckedChange = null,
-                    enabled = !state.busy,
-                    colors = SwitchDefaults.colors(
-                        checkedTrackColor = colors.gold,
-                        checkedThumbColor = colors.onGold
-                    )
-                )
+                SecureXGallerySwitch(checked = selected, enabled = !state.busy)
             }
             HorizontalDivider(color = colors.line)
         }
     }
+    SecureXScopeCaption(SecureXIcons.Apps, stringResource(R.string.lock_visibility_short))
     if (shown.size > state.visibleApps) {
         TextButton(onClick = { onAction(LockAction.MORE_APPS) }, enabled = !state.busy) {
             Text(stringResource(R.string.lock_more_apps))

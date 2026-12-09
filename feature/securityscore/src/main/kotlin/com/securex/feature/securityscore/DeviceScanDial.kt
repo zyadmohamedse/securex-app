@@ -96,7 +96,7 @@ internal fun DeviceScanDial(stage: Int, completed: Set<Int>, icon: Int, moving: 
     }
 }
 
-private fun DrawScope.drawHandset(colors: SecureXColors, glyph: Painter, sweep: Float) {
+internal fun DrawScope.drawHandset(colors: SecureXColors, glyph: Painter, sweep: Float) {
     rotate(-9f, Offset(90f, 75f)) {
         drawRoundRect(colors.galleryHighlight, Offset(55f, 14f), Size(71f, 119f), CornerRadius(13f))
         drawRoundRect(

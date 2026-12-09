@@ -312,7 +312,7 @@ internal fun NetworkHubScreen(
                 )
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        stringResource(R.string.gallery_activity_title),
+                        stringResource(R.string.traffic_live_title),
                         style = MaterialTheme.typography.titleSmall,
                         color = c.ink
                     )

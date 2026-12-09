@@ -50,6 +50,8 @@ fun SecureXPage(
         val workspace = LocalSecureXWorkspaceHeader.current
         if (workspace != null) {
             workspace()
+        } else if (showWordmark && onBack == null) {
+            SecureXRootMasthead(title, canvas = containerColor)
         } else {
             SecureXMasthead(
                 title = title,

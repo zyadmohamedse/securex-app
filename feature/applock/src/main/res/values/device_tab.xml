@@ -11,7 +11,7 @@
     <string name="device_lock_title">قفل التطبيقات</string>
     <string name="device_lock_loading">جارٍ تحميل إعدادات القفل…</string>
     <string name="device_lock_read_failed">تعذّرت قراءة إعدادات القفل</string>
-    <string name="device_lock_setup">أعِدّ القفل لاختيار التطبيقات</string>
+    <string name="device_lock_setup">اختيار التطبيقات وطريقة الفتح</string>
     <string name="device_lock_disconnected">خدمة القفل غير متصلة</string>
     <string name="device_lock_access_off">خدمة القفل غير مفعّلة في Android</string>
     <string name="device_lock_choose">اختيار التطبيقات</string>

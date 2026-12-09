@@ -1,19 +1,16 @@
 <resources>
     <string name="home_summary_title">Security summary</string>
     <string name="home_summary_needs_review">Some findings need review.</string>
-    <string name="home_summary_saved">Last saved check</string>
-    <string name="home_summary_saved_value">%1$s · %2$s</string>
+    <string name="home_summary_urgent">High-priority finding</string>
+    <string name="home_summary_saved_at">Last saved check · %1$s</string>
+    <string name="home_summary_completed_clear">No findings in completed checks</string>
     <string name="home_summary_open_device">Open Device</string>
     <string name="home_summary_open_network">Open Network</string>
     <string name="home_summary_review_context">Review %1$s</string>
-    <string name="home_summary_review_setting">Review</string>
-    <string name="home_summary_details">View details</string>
     <string name="home_summary_open_wifi">Open Wi-Fi</string>
     <string name="home_summary_wep">Wi-Fi uses WEP</string>
     <string name="home_summary_toggle">%1$s · %2$s</string>
     <string name="home_summary_quick_caption">Quick tools for links, QR codes and messages.</string>
-    <string name="home_summary_device_details">Device details</string>
-    <string name="home_summary_network_details">Network details</string>
     <string name="home_summary_guide_caption">Tips to protect your phone and privacy</string>
     <string name="home_summary_apps_caption">Review permissions and special access</string>
     <string name="home_summary_assessment_caption">See results and check coverage</string>

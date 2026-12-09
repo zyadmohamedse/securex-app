@@ -1,6 +1,8 @@
 package com.securex.feature.applock
 
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -20,6 +22,24 @@ import org.robolectric.annotation.Config
 @Config(sdk = [28], qualifiers = "en", application = android.app.Application::class)
 class AppLockScreenTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test fun galleryToggleKeepsOneLabeledControlInBothStates() {
+        val checked = androidx.compose.runtime.mutableStateOf(false)
+        val enabled = androidx.compose.runtime.mutableStateOf(true)
+        compose.setContent {
+            SecureXTheme {
+                LockToggle("Biometrics", checked.value, enabled.value) {
+                    checked.value = !checked.value
+                }
+            }
+        }
+
+        val row = compose.onNodeWithText("Biometrics")
+        row.assertIsOff().performClick()
+        row.assertIsOn()
+        compose.runOnIdle { enabled.value = false }
+        row.assertIsOn().assertIsNotEnabled()
+    }
 
     @Test fun patternAuthenticationHasNoContinueOrLongHintAndBiometricRetryAcceptsPartialEntry() {
         var action: LockAction? = null

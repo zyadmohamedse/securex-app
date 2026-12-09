@@ -18,7 +18,7 @@ import com.securex.core.ui.health.HealthUiState
 /** Debug-only synthetic UI fixtures. No detector, storage or platform assessment runs. */
 @Composable
 fun RenderSecurityscoreAudit(name: String) {
-    val id = if (name == "issue-usb" || name == "actions-usb-finding") {
+    val id = if (name in setOf("issue-usb", "actions-usb-finding", "device-root-finding")) {
         HealthCheckId.USB_DEBUGGING
     } else {
         HealthCheckId.SECURE_LOCK
@@ -66,6 +66,13 @@ fun RenderSecurityscoreAudit(name: String) {
             readFailed = name.endsWith("error")
         )
     when {
+        name.startsWith("device-root") -> DeviceAssessmentCard(
+            state = health,
+            onRefresh = {},
+            onRetry = {},
+            onDetails = {}
+        )
+
         name.startsWith("actions") -> ActionCenterScreen(
             ActionCenterUiState(
                 health,

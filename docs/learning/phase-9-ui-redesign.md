@@ -1,5 +1,28 @@
 # SecureX UI/UX implementation guide
 
+## Shared tab headers, Home results and first use · 7 December 2026
+
+The five root tabs use one `SecureXRootMasthead`. The header lays out the wordmark and title on
+fixed physical sides, then restores the locale direction for the title itself. It uses the same
+geometry in both themes and gives the title a full-width line at large font sizes.
+
+Home uses the Quick checks illustration style for the summary and supporting links. The result
+banner distinguishes completed checks with no findings, items to review and checks that could
+not be assessed. The Device and Network rows each offer one action. Assessment details still
+shows coverage and the saved reading remains visible if a new attempt fails.
+
+Welcome opens Set up access through Next. The access page keeps Camera, Usage Access, internet
+blocking and App Lock independent. Continue to Home saves onboarding completion even when all
+choices are skipped. Returning users who already completed onboarding retain that preference.
+
+The local review at `output/final-polish/first-run.html` shows the first-run sequence and sample
+Home results. The Home and onboarding suites passed 33 tests, including RTL and LTR renders in
+both themes, large text and landscape Home layouts, and continuing without enabling optional
+access. Seven app-shell tests passed, including the physical-right title on all five tabs in both
+languages. The debug APK built and passed signature verification. The device-test suite compiled
+and Android lint reported zero errors and 15 warnings outside the changed files. Android system
+prompts and real-device accessibility are separate verification.
+
 **21 October consumer refinement:** the newer native port supersedes the old Actions-tab,
 Settings-utility and inventory/navigation presentation below. See the
 [consumer native port guide](phase-9-consumer-native-port.md) and amended design contract.

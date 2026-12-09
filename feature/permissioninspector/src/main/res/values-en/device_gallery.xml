@@ -1,6 +1,9 @@
 <resources>
     <string name="gallery_apps_visible">Visible apps</string>
-    <string name="gallery_apps_review">To review</string>
+    <string name="gallery_apps_special_enabled">Enabled special access</string>
+    <string name="gallery_apps_access_explanation">Permissions such as microphone and media can support normal app features. The special access list shows what Android reports as enabled.</string>
+    <string name="gallery_apps_special_empty">Android reported no enabled special access for the visible apps. Check Android settings for the full list.</string>
+    <string name="gallery_app_reported_access">Reported enabled: %1$s</string>
     <string name="gallery_apps_all">All</string>
     <string name="gallery_apps_no_match">No apps match this view.</string>
     <string name="gallery_apps_groups">Browse by permission</string>

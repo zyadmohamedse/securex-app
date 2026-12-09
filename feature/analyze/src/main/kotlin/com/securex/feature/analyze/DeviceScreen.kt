@@ -1,18 +1,17 @@
 package com.securex.feature.analyze
 
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
-import com.securex.core.designsystem.component.SecureXCard
+import com.securex.core.designsystem.component.SecureXListDivider
+import com.securex.core.designsystem.component.SecureXListGroup
 import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXPage
-import com.securex.core.designsystem.component.SecureXSecondaryButton
-import com.securex.core.designsystem.component.Tone
+import com.securex.core.designsystem.component.SecureXSectionTitle
 import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.theme.SecureXGalleryTheme
 import kotlinx.serialization.Serializable
 @Serializable data object DeviceDestination
 
@@ -22,7 +21,7 @@ fun NavGraphBuilder.deviceScreen(
     refreshContent: @Composable () -> Unit = {},
     lockContent: (@Composable () -> Unit)? = null,
     permissionIcons: @Composable () -> Unit = {},
-    permissionCaption: (@Composable () -> Unit)? = null,
+    permissionCaption: (@Composable () -> String)? = null,
     onAdditional: (() -> Unit)? = null,
     onFindings: (() -> Unit)? = null,
     onGuide: (() -> Unit)? = null
@@ -50,61 +49,73 @@ fun DeviceScreen(
     refreshContent: @Composable () -> Unit = {},
     lockContent: (@Composable () -> Unit)? = null,
     permissionIcons: @Composable () -> Unit = {},
-    permissionCaption: (@Composable () -> Unit)? = null,
+    permissionCaption: (@Composable () -> String)? = null,
     onAdditional: (() -> Unit)? = null,
     onFindings: (() -> Unit)? = null,
     onGuide: (() -> Unit)? = null
 ) {
-    SecureXPage(stringResource(R.string.device_title), itemSpacing = 10.dp, showWordmark = true) {
-        refreshContent()
-        onFindings?.let {
-            SecureXNavRow(SecureXIcons.List, stringResource(R.string.device_findings), onClick = it)
-        }
-        if (lockContent != null) {
-            lockContent()
-        } else {
-            SecureXNavRow(
-                SecureXIcons.Lock,
-                stringResource(R.string.device_app_lock),
-                onClick = onAppLock
-            )
-        }
-        SecureXCard(contentPadding = 12.dp) {
-            androidx.compose.foundation.layout.Row(
-                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(
-                    com.securex.core.designsystem.theme.SecureXSpacing.sm
+    SecureXGalleryTheme {
+        SecureXPage(
+            stringResource(R.string.device_title),
+            horizontalPadding = 18.dp,
+            itemSpacing = 11.dp,
+            showWordmark = true
+        ) {
+            refreshContent()
+            SecureXSectionTitle(stringResource(R.string.device_tools))
+            SecureXListGroup(framed = false) {
+                SecureXNavRow(
+                    SecureXIcons.Apps,
+                    stringResource(R.string.device_permissions_title),
+                    supporting = permissionCaption?.invoke()
+                        ?: stringResource(R.string.device_permissions_caption),
+                    onClick = onPermissions,
+                    compact = true,
+                    plainIcon = true,
+                    trailing = permissionIcons
                 )
-            ) {
-                androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.weight(1f)) {
-                    Text(
-                        stringResource(R.string.device_permissions_title),
-                        style = MaterialTheme.typography.titleMedium
+                SecureXListDivider()
+                if (lockContent != null) {
+                    lockContent()
+                } else {
+                    SecureXNavRow(
+                        SecureXIcons.Lock,
+                        stringResource(R.string.device_app_lock),
+                        onClick = onAppLock,
+                        compact = true,
+                        plainIcon = true
                     )
-                    if (permissionCaption != null) {
-                        permissionCaption()
-                    } else {
-                        Text(
-                            stringResource(R.string.device_permissions_caption),
-                            style = MaterialTheme.typography.bodySmall
-                        )
-                    }
                 }
-                permissionIcons()
+                SecureXListDivider()
+                SecureXNavRow(
+                    SecureXIcons.Shield,
+                    stringResource(R.string.device_additional_title),
+                    supporting = stringResource(R.string.device_additional_caption),
+                    onClick = onAdditional,
+                    compact = true,
+                    plainIcon = true
+                )
+                onFindings?.let {
+                    SecureXListDivider()
+                    SecureXNavRow(
+                        SecureXIcons.List,
+                        stringResource(R.string.device_findings),
+                        onClick = it,
+                        compact = true,
+                        plainIcon = true
+                    )
+                }
+                onGuide?.let {
+                    SecureXListDivider()
+                    SecureXNavRow(
+                        SecureXIcons.Book,
+                        stringResource(R.string.device_guide),
+                        onClick = it,
+                        compact = true,
+                        plainIcon = true
+                    )
+                }
             }
-            SecureXSecondaryButton(
-                stringResource(R.string.device_review_permissions),
-                onPermissions
-            )
-        }
-        SecureXNavRow(
-            SecureXIcons.Shield,
-            stringResource(R.string.device_additional_title),
-            supporting = stringResource(R.string.device_additional_caption),
-            tone = Tone.CAUTION,
-            onClick = onAdditional
-        )
-        onGuide?.let {
-            SecureXNavRow(SecureXIcons.Book, stringResource(R.string.device_guide), onClick = it)
         }
     }
 }

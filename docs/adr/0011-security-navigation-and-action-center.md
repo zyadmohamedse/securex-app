@@ -1,5 +1,17 @@
 # ADR-0011 — Security categories and a shared Action Center
 
+## Shared root header and first-use sequence — 7 December 2026
+
+Home, Device, Network, Content, and Settings share the same warm header contour. The standalone
+wordmark sits on the physical left and the title sits on the physical right in Arabic and English.
+Welcome has one Next action. It opens Set up access, where each setup action is optional and
+Continue to Home saves completion. Opening either page requires no Android permission prompt.
+
+Each saved Device or Network reading on Home opens its prioritized finding when one exists.
+Otherwise, it opens the category. Coverage remains available from Assessment details. The result
+banner names the assessment state, reports unassessed coverage, and uses existing finding
+severity to choose status colors.
+
 ## Restored first-use access choices — 6 December 2026
 
 The optional Set up access screen restores the QR camera illustration, the original explanations,

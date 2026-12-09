@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.component.SecureXGalleryPage
+import com.securex.core.designsystem.component.SecureXGallerySwitch
 import com.securex.core.designsystem.component.SecureXListDivider
 import com.securex.core.designsystem.component.SecureXListGroup
 import com.securex.core.designsystem.component.SecureXNavRow
@@ -497,11 +498,7 @@ internal fun LockToggle(label: String, value: Boolean, enabled: Boolean, change:
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(label, Modifier.weight(1f), color = SecureXTheme.colors.ink)
-        androidx.compose.material3.Switch(
-            checked = value,
-            onCheckedChange = null,
-            enabled = enabled
-        )
+        SecureXGallerySwitch(checked = value, enabled = enabled)
     }
 }
 

@@ -1,19 +1,16 @@
 <resources>
     <string name="home_summary_title">ملخص الأمان</string>
     <string name="home_summary_needs_review">توجد نتائج تحتاج إلى مراجعة.</string>
-    <string name="home_summary_saved">آخر فحص محفوظ</string>
-    <string name="home_summary_saved_value">%1$s · %2$s</string>
+    <string name="home_summary_urgent">ملاحظة عالية الأولوية</string>
+    <string name="home_summary_saved_at">آخر فحص محفوظ · %1$s</string>
+    <string name="home_summary_completed_clear">لا ملاحظات في الفحوص المكتملة</string>
     <string name="home_summary_open_device">عرض الجهاز</string>
     <string name="home_summary_open_network">عرض الشبكة</string>
     <string name="home_summary_review_context">مراجعة %1$s</string>
-    <string name="home_summary_review_setting">مراجعة الإعداد</string>
-    <string name="home_summary_details">عرض التفاصيل</string>
     <string name="home_summary_open_wifi">شبكة Wi-Fi مفتوحة</string>
     <string name="home_summary_wep">شبكة تستخدم WEP</string>
     <string name="home_summary_toggle">%1$s %2$s</string>
     <string name="home_summary_quick_caption">أدوات سريعة لفحص الروابط والرموز والرسائل.</string>
-    <string name="home_summary_device_details">تفاصيل الجهاز</string>
-    <string name="home_summary_network_details">تفاصيل الشبكة</string>
     <string name="home_summary_guide_caption">نصائح وإرشادات لحماية جهازك وخصوصيتك.</string>
     <string name="home_summary_apps_caption">مراجعة أذونات التطبيقات والوصول الخاص.</string>
     <string name="home_summary_assessment_caption">عرض نتائج الفحص وتوصيات التحسين.</string>

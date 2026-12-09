@@ -1,5 +1,24 @@
 # SecureX UI reference rules — v3
 
+## Device landing and App Lock controls — 9 December 2026
+
+The Device landing uses Board 01's illustrated scan entry, a compact recorded
+status below it, and a flat list of tools. App Lock uses Board 08's 39 × 23dp
+switch with gold on, outlined gray off, and the same thumb size in each state.
+The [supplemental Device references](app-journeys-2026-11-22/device-addendum/README.md)
+cover the remaining captured states. The shared root header and five destinations
+follow the navigation decisions below.
+
+## Shared root and first-use polish — 7 December 2026
+
+All five root tabs use the standalone wordmark on the physical left over Home's header contour,
+with the title aligned to the physical right in both languages. On Home, the summary and shortcut
+artwork uses the same ink outlines and gold details as Quick checks. A saved result leads with its
+status and coverage, followed by one actionable row per category.
+
+Welcome shows Next as its sole action. Set up access presents the optional choices and Continue
+to Home. See [ADR-0011](../docs/adr/0011-security-navigation-and-action-center.md).
+
 ## First-use choices — 6 December 2026
 
 Welcome preserves Board 02's phone-and-shield illustration. Continue to Home is the primary

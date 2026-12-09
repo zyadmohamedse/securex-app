@@ -98,3 +98,47 @@ still requires current-build handset checks for TalkBack, camera and permission 
 repeated shares, process recreation and the VPN/App Lock services, plus the owner’s
 signing and Play declarations. [Static privacy receipt](../../output/final-polish/release-privacy.log) ·
 [Release gate ledger](../release/phase-9-gates.md)
+
+## Device-only comparison
+
+The comparison starts with a USB debugging example on the Device tab and shows the
+tools after scrolling. The first-check state follows. The debug fixtures render
+the same assessment and App Lock cards as the app with sample state. The rest of
+the gallery pairs all 21 panels from boards 03–09 and includes captured variations
+such as permission review before a check and App Lock input errors.
+[Device comparison](../../output/device-phase-3/iteration/index.html)
+
+Two focused Android rendering tests passed and produced twelve Device tab
+captures across Arabic, English, light, and dark appearance. App Lock debug lint
+passed.
+
+### Device landing and switch fidelity
+
+The landing keeps the illustrated assessment card available after a saved check.
+The recorded outcome and time sit in a separate row that opens Device protection.
+The assessment still runs only on request. Unknown checks still contribute no
+passing results. The three main tool rows use the Board 01 arrangement, with the
+Findings and Safety guide shortcuts retained below them. The masthead and bottom
+bar use the approved current five-tab navigation.
+
+The App Lock app list and biometric settings share the Board 08 switch artwork.
+The gold checked track and outlined neutral unchecked track use the same geometry
+in both themes. The whole labeled row is the accessibility control, with separate
+checked and unavailable states.
+
+The original boards lacked nine of the states shown in the Android gallery. The
+[supplemental references](../../new%20designs/app-journeys-2026-11-22/device-addendum/README.md)
+render those states from the board's shared components in light and dark. The
+gallery labels these references and keeps the original boards intact. Exact pixel
+parity remains unverified. Sample values, navigation, and system bars account for
+some visible differences. Real-device TalkBack and App Lock service checks remain
+pending for this pass.
+
+The debug build and signature verification passed. All 27 focused Android host
+tests passed, covering the Device landing, assessment and App Lock. The current
+captures show the checked and unchecked switch in both themes. The switch track
+and thumb colors match the Board 08 reference values.
+[Switch comparison](../../output/device-phase-3/iteration/app-lock-switch-comparison.png)
+
+Debug lint for the design system, Device landing, assessment and App Lock passed
+with zero errors, three warnings and one hint.

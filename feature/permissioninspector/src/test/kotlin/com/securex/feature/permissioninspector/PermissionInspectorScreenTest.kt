@@ -164,6 +164,40 @@ class PermissionInspectorScreenTest {
         ).assertExists()
     }
 
+    @Test fun specialAccessShowsReportedAccessAndKeepsOrdinaryAppsInAll() {
+        val ordinary = InspectedApp(
+            packageName = "example.notes",
+            grantedClusters = setOf(PermissionCluster.MICROPHONE, PermissionCluster.MEDIA),
+            declaredSpecialAccess = setOf(SpecialAccess.OVERLAY),
+            installSource = InstallSourceStatus.UNKNOWN,
+            displayName = "Voice notes"
+        )
+        val enabled = ordinary.copy(
+            packageName = "example.helper",
+            displayName = "Notification helper",
+            reportedEnabledSpecialAccess = setOf(SpecialAccess.NOTIFICATION_LISTENER)
+        )
+        val state = mutableStateOf(InspectorUiState(report = AppInspection(listOf(ordinary, enabled), false)))
+        compose.setContent {
+            SecureXTheme {
+                PermissionInspectorScreen(
+                    state.value, false, {}, {}, {}, {},
+                    onFilter = { state.value = state.value.copy(enabledSpecialAccessOnly = it) }
+                )
+            }
+        }
+        val scroll = compose.onNode(hasScrollAction())
+        val enabledFilter = hasText("Enabled special access") and hasClickAction()
+        scroll.performScrollToNode(hasText("Voice notes"))
+        compose.onNodeWithText("Voice notes").assertIsDisplayed()
+        compose.onNodeWithText("To review").assertDoesNotExist()
+        scroll.performScrollToNode(enabledFilter)
+        compose.onNode(enabledFilter).performClick()
+        scroll.performScrollToNode(hasText("Notification helper"))
+        compose.onNodeWithText("Reported enabled: Notification access").assertExists()
+        compose.onNodeWithText("Voice notes").assertDoesNotExist()
+    }
+
     @Test fun busyRefreshCannotRepeatAndSpecialSettingsUsesFixedCategory() {
         var selected: SpecialAccess? = null
         compose.setContent {

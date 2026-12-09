@@ -100,7 +100,7 @@ fun NavGraphBuilder.wifiAnalyzerScreen(
                 trafficSettingsFailed = true
             }
         }
-        val sampleTraffic = panel == NetworkPanel.HUB
+        val sampleTraffic = panel == NetworkPanel.HUB || panel == NetworkPanel.ACTIVITY
         val activityFlow = panel in setOf(NetworkPanel.ACTIVITY, NetworkPanel.APP_ACTIVITY) ||
             (panel == NetworkPanel.APPS && appsParent == NetworkPanel.APP_ACTIVITY)
         LifecycleEventEffect(Lifecycle.Event.ON_START) {

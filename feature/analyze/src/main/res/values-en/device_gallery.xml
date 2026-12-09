@@ -1,4 +1,5 @@
 <resources>
+    <string name="device_tools">Device tools</string>
     <string name="device_findings">Findings and changes</string>
     <string name="device_guide">Safety guide</string>
 </resources>

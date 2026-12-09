@@ -2,12 +2,11 @@ package com.securex.feature.wifianalyzer
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
@@ -25,26 +24,37 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.securex.core.designsystem.component.SecureXCard
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.domain.network.TrafficBytes
 import com.securex.core.domain.network.TrafficRate
+import java.math.BigDecimal
+import java.math.RoundingMode
 import java.util.Locale
 
 internal fun trafficRateLabel(rate: Double): String =
     "\u2066" + String.format(Locale.ROOT, "%.2f Mbps", rate) + "\u2069"
 
-internal fun trafficBytesLabel(bytes: Long): String = when {
-    bytes >= 1_000_000_000 -> byteUnits(bytes, 1_000_000_000, "GB")
-    bytes >= 1_000_000 -> byteUnits(bytes, 1_000_000, "MB")
-    bytes >= 1_000 -> byteUnits(bytes, 1_000, "KB")
-    else -> "$bytes B"
+internal fun trafficBytesLabel(bytes: Long): String = byteLabel(BigDecimal.valueOf(bytes))
+
+internal fun liveTrafficRateLabel(megabitsPerSecond: Double): String {
+    // One decimal megabit is 125,000 bytes.
+    val bytes = BigDecimal.valueOf(megabitsPerSecond * 125_000)
+    if (bytes.signum() > 0 && bytes < BigDecimal("0.001")) return "<0.001 B/s"
+    return byteLabel(bytes, perSecond = true)
 }
 
-private fun byteUnits(bytes: Long, unit: Long, label: String): String = if (bytes % unit == 0L) {
-    "${bytes / unit} $label"
-} else {
-    String.format(Locale.ROOT, "%.1f %s", bytes.toDouble() / unit, label)
+private val byteUnits = listOf(9 to "GB", 6 to "MB", 3 to "KB", 0 to "B")
+
+private fun byteLabel(bytes: BigDecimal, perSecond: Boolean = false): String {
+    val (scale, unit) = byteUnits.first { (scale, _) ->
+        scale == 0 || bytes >= BigDecimal.ONE.scaleByPowerOfTen(scale)
+    }
+    val scaled = bytes.movePointLeft(scale)
+    val display = if (perSecond) scaled.setScale(3, RoundingMode.HALF_UP) else scaled
+    val suffix = if (perSecond) "$unit/s" else unit
+    return "${display.stripTrailingZeros().toPlainString()} $suffix"
 }
 
 @Composable
@@ -57,11 +67,18 @@ internal fun TrafficByteTiles(bytes: TrafficBytes?) {
 }
 
 @Composable
-internal fun TrafficTiles(download: String, upload: String) = NetworkMetricPair(
+internal fun TrafficTiles(
+    download: String,
+    upload: String,
+    downloadSupporting: String? = null,
+    uploadSupporting: String? = null
+) = NetworkMetricPair(
     R.string.traffic_download_short,
     download,
     R.string.gallery_upload,
-    upload
+    upload,
+    downloadSupporting,
+    uploadSupporting
 )
 
 @Composable
@@ -69,26 +86,28 @@ internal fun NetworkMetricPair(
     firstLabel: Int,
     firstValue: String,
     secondLabel: Int,
-    secondValue: String
+    secondValue: String,
+    firstSupporting: String? = null,
+    secondSupporting: String? = null
 ) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val stacked = maxWidth < 234.dp || LocalDensity.current.fontScale > 1.3f
         if (stacked) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                TrafficTile(firstLabel, firstValue, Modifier.fillMaxWidth())
-                TrafficTile(secondLabel, secondValue, Modifier.fillMaxWidth())
+                TrafficTile(firstLabel, firstValue, Modifier.fillMaxWidth(), firstSupporting)
+                TrafficTile(secondLabel, secondValue, Modifier.fillMaxWidth(), secondSupporting)
             }
         } else {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TrafficTile(firstLabel, firstValue, Modifier.weight(1f))
-                TrafficTile(secondLabel, secondValue, Modifier.weight(1f))
+                TrafficTile(firstLabel, firstValue, Modifier.weight(1f), firstSupporting)
+                TrafficTile(secondLabel, secondValue, Modifier.weight(1f), secondSupporting)
             }
         }
     }
 }
 
 @Composable
-private fun TrafficTile(label: Int, value: String, modifier: Modifier) {
+private fun TrafficTile(label: Int, value: String, modifier: Modifier, supporting: String?) {
     val c = SecureXTheme.colors
     Column(
         modifier.background(
@@ -116,18 +135,25 @@ private fun TrafficTile(label: Int, value: String, modifier: Modifier) {
             color = c.ink,
             textAlign = TextAlign.Center
         )
+        if (supporting != null) {
+            Text(
+                supporting,
+                style = MaterialTheme.typography.bodySmall,
+                color = c.muted,
+                textAlign = TextAlign.Center
+            )
+        }
     }
 }
 
 @Composable
 internal fun TrafficRateLine(rate: TrafficRate) {
     val c = SecureXTheme.colors
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(3.dp)
     ) {
         for ((isDownload, value) in listOf(true to rate.downloadMbps, false to rate.uploadMbps)) {
-            if (!isDownload) Box(Modifier.size(width = 1.dp, height = 12.dp).background(c.line))
             Row(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -141,14 +167,55 @@ internal fun TrafficRateLine(rate: TrafficRate) {
                     tint = if (isDownload) c.amberText else c.greenText
                 )
                 Text(
-                    trafficRateLabel(value),
+                    liveTrafficRateLabel(value),
                     color = c.ink,
                     style = MaterialTheme.typography.labelLarge.copy(
                         fontWeight = FontWeight.Bold,
-                        fontSize = 13.sp
+                        fontSize = 13.sp,
+                        textDirection = TextDirection.Ltr
                     )
                 )
             }
+        }
+    }
+}
+
+@Composable
+internal fun LiveTrafficCard(rate: TrafficRate?, unavailable: Boolean) {
+    val c = SecureXTheme.colors
+    SecureXCard(contentPadding = 11.dp, itemSpacing = 7.dp) {
+        Text(
+            stringResource(R.string.traffic_live_title),
+            style = MaterialTheme.typography.titleLarge,
+            color = c.ink
+        )
+        if (rate == null) {
+            Text(
+                stringResource(
+                    if (unavailable) R.string.traffic_empty_rates else R.string.traffic_live_wait
+                ),
+                color = c.muted
+            )
+        } else {
+            val scope = if (rate.defaultInterfaceOnly) R.string.traffic_live_connection_scope else R.string.traffic_live_scope
+            Text(stringResource(scope), style = MaterialTheme.typography.bodySmall, color = c.muted)
+            val sample = rate.sampledBytes
+            TrafficTiles(
+                download = liveTrafficRateLabel(rate.downloadMbps),
+                upload = liveTrafficRateLabel(rate.uploadMbps),
+                downloadSupporting = sample?.let {
+                    stringResource(
+                        R.string.traffic_sample_bytes,
+                        "\u2066${trafficBytesLabel(it.received)}\u2069"
+                    )
+                },
+                uploadSupporting = sample?.let {
+                    stringResource(
+                        R.string.traffic_sample_bytes,
+                        "\u2066${trafficBytesLabel(it.sent)}\u2069"
+                    )
+                }
+            )
         }
     }
 }

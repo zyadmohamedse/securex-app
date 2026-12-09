@@ -25,6 +25,7 @@ import com.securex.core.designsystem.component.SecureXListDivider
 import com.securex.core.designsystem.component.SecureXListGroup
 import com.securex.core.designsystem.component.SecureXMasthead
 import com.securex.core.designsystem.component.SecureXPage
+import com.securex.core.designsystem.component.SecureXRootMasthead
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
@@ -91,12 +92,12 @@ internal fun NetworkGalleryHeader(
 ) {
     val c = SecureXTheme.colors
     Column(Modifier.fillMaxWidth().background(c.canvas)) {
-        SecureXMasthead(
-            stringResource(R.string.network_scan_title),
-            onBack = onBack,
-            showWordmark =
-                onBack == null
-        )
+        val title = stringResource(R.string.network_scan_title)
+        if (onBack == null) {
+            SecureXRootMasthead(title)
+        } else {
+            SecureXMasthead(title, onBack = onBack)
+        }
         Row(
             Modifier.fillMaxWidth().selectableGroup().padding(horizontal = 18.dp, vertical = 5.dp),
             verticalAlignment = Alignment.CenterVertically

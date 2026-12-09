@@ -6,8 +6,8 @@ Date: 2026-10-08. Phase 7. This deliberately limits the original roadmap scope.
 
 Phase 9 UI refinement, 15 October: an optional bounded OS display label accompanies the transient
 package identity for readable cards/search. It is never stored in health/history/navigation/logs.
-Review-only filtering projects grants, reported enabled access and declarations; it is not a threat
-or unnecessary-permission classifier. Individual cluster guidance describes possible feature uses,
+The original review-only filter projected grants, reported enabled access and declarations. The
+December repair below replaces that filter. Individual cluster guidance describes possible feature uses,
 then links to the selected app Settings with fallback steps. No new visibility or privileges.
 
 ## Decision
@@ -111,3 +111,16 @@ Public API constraint:
 ## Session continuity repair — 23 October 2026
 
 The permission UI may share its explicitly refreshed, bounded report in process memory across Device and app-access routes. Process death discards it. The platform inspector and health provider still perform fresh reads on explicit refresh; this is presentation session reuse, not a durable inventory or background cache. Show partial scope and direct users to refresh after changing permissions. Do not serialize identities into navigation or disk storage.
+
+## Per-app list repair — 9 December 2026
+
+The former review-only count included each visible app with any allowlisted grant, special-access
+declaration or reported enabled access. The Permissions screen now uses **Enabled special access**
+for the count and filter. Membership requires a positive Android observation of enabled accessibility,
+notification access or device administration. Each listed app names the reported access. Ordinary
+grants remain browsable by app and permission group. Declarations remain available as app metadata,
+and Android Settings links cover access the inspector cannot observe. Deciding whether access is
+appropriate requires knowing the app and which features the person uses.
+
+The saved Device assessment continues to use the aggregate policy in this ADR. This repair concerns
+the transient per-app list. See the [Phase 9 learning guide](../learning/phase-9-permission-traffic-2026-12-09.md).

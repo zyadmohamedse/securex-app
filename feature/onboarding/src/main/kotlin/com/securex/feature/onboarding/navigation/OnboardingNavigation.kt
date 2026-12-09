@@ -39,7 +39,7 @@ data object OnboardingGraph
 @Serializable internal data object SetupDestination
 
 /**
- * Welcome and optional access setup can each complete the introduction and open Home.
+ * Welcome opens the access choices. Continuing from access saves completion.
  */
 fun NavGraphBuilder.onboardingSection(
     navController: NavController,
@@ -51,15 +51,7 @@ fun NavGraphBuilder.onboardingSection(
     navigation<OnboardingGraph>(startDestination = WelcomeDestination) {
         setupDestinations()
         composable<WelcomeDestination> {
-            val viewModel: OnboardingViewModel = hiltViewModel()
-            val state by viewModel.uiState.collectAsStateWithLifecycle()
-            WelcomeScreen(
-                onContinue = { viewModel.completeOnboarding(onSaved = onFinished) },
-                onExploreSetup = {
-                    navController.navigate(SetupDestination) { launchSingleTop = true }
-                },
-                state = state
-            )
+            WelcomeScreen { navController.navigate(SetupDestination) { launchSingleTop = true } }
         }
         composable<SetupDestination> {
             val viewModel: OnboardingViewModel = hiltViewModel()

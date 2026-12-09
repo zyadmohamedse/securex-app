@@ -1,4 +1,5 @@
 <resources>
+    <string name="device_tools">أدوات الجهاز</string>
     <string name="device_findings">الملاحظات والتغيّرات</string>
     <string name="device_guide">دليل الأمان</string>
 </resources>

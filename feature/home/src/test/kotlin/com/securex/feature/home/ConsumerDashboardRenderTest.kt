@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.theme.DarkSecureXColors
 import com.securex.core.designsystem.theme.LightSecureXColors
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.model.health.CheckOutcome
 import com.securex.core.ui.health.HealthUiState
 import java.io.File
 import org.junit.Assert.assertEquals
@@ -120,9 +121,6 @@ class ConsumerDashboardRenderTest {
         val usbLabel = RuntimeEnvironment.getApplication().getString(
             com.securex.core.ui.R.string.health_adb
         )
-        val reviewSetting = RuntimeEnvironment.getApplication().getString(
-            R.string.home_summary_review_setting
-        )
         compose.setContent {
             CompositionLocalProvider(LocalLayoutDirection provides direction) {
                 SecureXTheme(darkTheme = dark.value) {
@@ -132,7 +130,8 @@ class ConsumerDashboardRenderTest {
         }
         val scenarios = listOf(
             Triple("first", HealthUiState(loading = false), checkLabel),
-            Triple("usb", homeTestAssessment(usbWarning), reviewSetting),
+            Triple("usb", homeTestAssessment(usbWarning), reviewLabel),
+            Triple("urgent", homeTestAssessment(usbWarning.copy(outcome = CheckOutcome.FAIL)), reviewLabel),
             Triple("network", homeTestAssessment(usbDisabled, openWifi), reviewLabel),
             Triple(
                 "partial",
@@ -156,31 +155,48 @@ class ConsumerDashboardRenderTest {
                     bounds.bottom - bounds.top >= 48.dp
                 )
                 if (name == "usb") {
-                    val identity = compose.onNodeWithText(deviceLabel).getUnclippedBoundsInRoot()
-                    val networkIdentity = compose.onNodeWithText(networkLabel)
+                    val identity = compose.onNodeWithText(deviceLabel, useUnmergedTree = true)
+                        .getUnclippedBoundsInRoot()
+                    val networkIdentity = compose.onNodeWithText(networkLabel, useUnmergedTree = true)
                         .getUnclippedBoundsInRoot()
                     assertEquals(
                         "Both section labels stay on one line",
                         identity.bottom - identity.top,
                         networkIdentity.bottom - networkIdentity.top
                     )
-                    val result = compose.onNodeWithText(usbLabel, substring = true)
+                    val result = compose.onNodeWithText(usbLabel, substring = true, useUnmergedTree = true)
+                        .getUnclippedBoundsInRoot()
+                    val action = compose.onNodeWithText(label, useUnmergedTree = true)
                         .getUnclippedBoundsInRoot()
                     assertTrue(
-                        "Identity, reading and action stay in separate columns",
+                        "The reading stays below its title",
+                        identity.bottom <= result.top
+                    )
+                    assertTrue(
+                        "The review label stays outside the reading column",
                         if (direction == LayoutDirection.Rtl) {
-                            bounds.right <= result.left && result.right <= identity.left
+                            action.right <= result.left
                         } else {
-                            identity.right <= result.left && result.right <= bounds.left
+                            result.right <= action.left
                         }
                     )
-                    assertRenderedContrast(reviewHeadline, palette.muted, palette.homeSummary)
-                    assertRenderedContrast(label, palette.onGold, palette.homeAction)
+                    assertRenderedContrast(reviewHeadline, palette.amberText, palette.amberSoft)
+                    assertRenderedContrast(label, palette.amberText, palette.homeReading)
                     compose.onNodeWithText(guideLabel).performScrollTo()
                     assertRenderedContrast(guideLabel, palette.ink, palette.homeUtility)
                     compose.onNodeWithText(qrLabel).performScrollTo()
                     assertRenderedContrast(qrLabel, palette.ink, palette.paper)
                     compose.onNodeWithText(reviewHeadline).performScrollTo()
+                }
+                if (name == "urgent") {
+                    val urgentLabel = RuntimeEnvironment.getApplication()
+                        .getString(R.string.home_summary_urgent)
+                    assertRenderedContrast(urgentLabel, palette.coralText, palette.coralSoft)
+                }
+                if (name == "partial") {
+                    val clearLabel = RuntimeEnvironment.getApplication()
+                        .getString(R.string.home_summary_completed_clear)
+                    assertRenderedContrast(clearLabel, palette.greenText, palette.mint)
                 }
             }
         }

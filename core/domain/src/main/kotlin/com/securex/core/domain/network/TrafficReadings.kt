@@ -50,10 +50,11 @@ data class TrafficSample(
             return null
         }
         return TrafficRate(
-            received * .008 / duration,
-            sent * .008 / duration,
-            elapsedMillis,
-            interfaceToken != null
+            downloadMbps = received * .008 / duration,
+            uploadMbps = sent * .008 / duration,
+            elapsedMillis = elapsedMillis,
+            defaultInterfaceOnly = interfaceToken != null,
+            sampledBytes = TrafficBytes(received, sent)
         )
     }
 }
@@ -62,7 +63,8 @@ data class TrafficRate(
     val downloadMbps: Double,
     val uploadMbps: Double,
     val elapsedMillis: Long = 0,
-    val defaultInterfaceOnly: Boolean = false
+    val defaultInterfaceOnly: Boolean = false,
+    val sampledBytes: TrafficBytes? = null
 )
 
 data class AppTrafficTotal(

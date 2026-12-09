@@ -75,6 +75,7 @@ internal fun InternetActivityScreen(
     var history by rememberSaveable { mutableStateOf(false) }
     val c = SecureXTheme.colors
     HealthScaffold(title = stringResource(R.string.firewall_activity), onBack = onBack) {
+        LiveTrafficCard(traffic.rate, traffic.rateUnavailable)
         TrafficOverview(
             traffic,
             appsReady,
@@ -213,6 +214,11 @@ private fun TrafficOverview(
 
             else -> {
                 TrafficByteTiles(if (focused != null) focused.bytes else total)
+                Text(
+                    stringResource(R.string.traffic_usage_delay),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = c.muted
+                )
                 if (focused != null) {
                     Text(
                         trafficWindowLabel(focused.window),

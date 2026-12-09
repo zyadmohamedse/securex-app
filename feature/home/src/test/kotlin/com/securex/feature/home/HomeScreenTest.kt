@@ -4,7 +4,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -68,9 +67,10 @@ class HomeScreenTest {
                 )
             }
         }
+        for (label in listOf("Open Device", "Open Network")) {
+            compose.onNode(withActionLabel(label)).performScrollTo().performClick()
+        }
         val shortcuts = listOf(
-            "Open Device",
-            "Open Network",
             "Link",
             "QR code",
             "Message",
@@ -111,7 +111,7 @@ class HomeScreenTest {
         compose.onNodeWithText("Review").performScrollTo().performClick()
 
         compose.runOnIdle { state.value = homeTestAssessment(usbDisabled) }
-        compose.onNodeWithText("No findings in the check").assertExists()
+        compose.onNodeWithText("No findings in completed checks").assertExists()
         compose.onNodeWithText("Some checks couldn’t be assessed.").assertExists()
         compose.onNodeWithText("Review").assertDoesNotExist()
         compose.runOnIdle {
@@ -120,7 +120,7 @@ class HomeScreenTest {
         }
     }
 
-    @Test fun deviceAndNetworkFindingsKeepTheirOwnActionsAndSavedTime() {
+    @Test fun eachFindingRowHasOneReviewActionAndShowsTheSavedTime() {
         val opened = mutableListOf<String>()
         compose.setContent {
             SecureXTheme {
@@ -133,20 +133,13 @@ class HomeScreenTest {
             }
         }
         compose.onNodeWithText("Security summary").assertExists()
-        compose.onNodeWithText("Last saved check").assertExists()
+        compose.onNodeWithText("Last saved check", substring = true).assertExists()
         val findings = compose.onAllNodesWithText("Review")
         findings[0].performScrollTo().performClick()
         findings[1].performScrollTo().performClick()
-        val details = compose.onAllNodesWithText("View details")
-        listOf("Device details", "Network details").forEachIndexed { index, label ->
-            details[index].assert(
-                SemanticsMatcher(label) { node ->
-                    node.config.getOrNull(SemanticsActions.OnClick)?.label == label
-                }
-            ).performScrollTo().performClick()
-        }
+        compose.onNodeWithText("View details").assertDoesNotExist()
         compose.runOnIdle {
-            assertEquals(listOf("USB_DEBUGGING", "WIFI_SECURITY", "device", "network"), opened)
+            assertEquals(listOf("USB_DEBUGGING", "WIFI_SECURITY"), opened)
         }
     }
 
@@ -177,10 +170,14 @@ class HomeScreenTest {
                 )
             }
         }
-        compose.onAllNodesWithText("View details")[1].performScrollTo().performClick()
+        compose.onNodeWithText("Assessment details").performScrollTo().performClick()
         compose.runOnIdle {
             assertEquals(1, coverageOpens)
             assertEquals(0, refreshes)
         }
+    }
+
+    private fun withActionLabel(label: String) = SemanticsMatcher(label) { node ->
+        node.config.getOrNull(SemanticsActions.OnClick)?.label == label
     }
 }
