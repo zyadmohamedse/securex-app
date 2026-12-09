@@ -1,17 +1,20 @@
 package com.securex.navigation
 
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavDestination
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.securex.SharedAnalysisInput
 import com.securex.SharedAnalysisKind
+import com.securex.core.designsystem.component.secureXDetailOffset
+import com.securex.core.designsystem.component.secureXPageEnter
+import com.securex.core.designsystem.component.secureXPageExit
 import com.securex.core.model.health.HealthAction
 import com.securex.feature.analyze.ContentOtherTools
 import com.securex.feature.analyze.DeviceAdditionalDestination
@@ -48,9 +51,6 @@ import com.securex.feature.urlscanner.navigation.navigateToUrlScanner
 import com.securex.feature.urlscanner.navigation.urlScannerScreen
 import com.securex.feature.wifianalyzer.wifiAnalyzerScreen
 
-/** Brand-kit motion: about 240 ms, ease-out by default. */
-private const val TRANSITION_MS = 240
-
 /**
  * The app's navigation graph: every screen and how screens connect.
  *
@@ -69,6 +69,7 @@ fun SecureXNavHost(
 ) {
     val back: () -> Unit = { navController.popBackStack() }
     val context = LocalContext.current
+    val detailOffset = secureXDetailOffset()
     val openAppLock: () -> Unit = {
         context.startActivity(
             android.content.Intent(context, com.securex.applock.AppLockActivity::class.java)
@@ -90,9 +91,19 @@ fun SecureXNavHost(
     NavHost(
         navController = navController,
         startDestination = if (startWithOnboarding) OnboardingGraph else HomeDestination,
-        modifier = modifier,
-        enterTransition = { fadeIn(tween(TRANSITION_MS)) },
-        exitTransition = { fadeOut(tween(TRANSITION_MS)) }
+        modifier = modifier.clipToBounds(),
+        enterTransition = {
+            secureXPageEnter(if (targetState.destination.isWorkspace()) 0 else detailOffset)
+        },
+        exitTransition = {
+            secureXPageExit(if (targetState.destination.isWorkspace()) 0 else detailOffset)
+        },
+        popEnterTransition = {
+            secureXPageEnter(if (initialState.destination.isWorkspace()) 0 else -detailOffset)
+        },
+        popExitTransition = {
+            secureXPageExit(if (initialState.destination.isWorkspace()) 0 else -detailOffset)
+        }
     ) {
         onboardingSection(
             navController = navController,
@@ -244,3 +255,6 @@ fun SecureXNavHost(
         awarenessScreen(onBack = back)
     }
 }
+
+private fun NavDestination.isWorkspace(): Boolean =
+    TopLevelDestination.visible.any { hasRoute(it.route::class) }

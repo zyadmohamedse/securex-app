@@ -48,7 +48,10 @@ class TrafficSampleTest {
         assertEquals(TrafficBytes(401, 1), rate.sampledBytes)
         assertEquals(.001604, rate.downloadMbps, .000000001)
         assertEquals(.000004, rate.uploadMbps, .000000001)
-        assertEquals(TrafficBytes(0, 0), earlier.copy(elapsedMillis = 2040).rateSince(earlier)?.sampledBytes)
+        assertEquals(
+            TrafficBytes(0, 0),
+            earlier.copy(elapsedMillis = 2040).rateSince(earlier)?.sampledBytes
+        )
     }
 
     @Test fun neverSubtractsCountersAcrossInterfaces() {

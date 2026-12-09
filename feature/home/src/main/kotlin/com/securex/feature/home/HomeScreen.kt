@@ -83,7 +83,13 @@ internal fun HomeScreen(
         containerColor = colors.homeCanvas
     ) {
         HomeLead(
-            state, assessment, onRefresh, onRetry, onOpenFinding, onOpenDevice, onOpenNetwork
+            state,
+            assessment,
+            onRefresh,
+            onRetry,
+            onOpenFinding,
+            onOpenDevice,
+            onOpenNetwork
         )
         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
             HomeQuickChecksHeading()

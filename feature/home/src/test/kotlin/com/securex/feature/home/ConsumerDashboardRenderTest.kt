@@ -131,7 +131,11 @@ class ConsumerDashboardRenderTest {
         val scenarios = listOf(
             Triple("first", HealthUiState(loading = false), checkLabel),
             Triple("usb", homeTestAssessment(usbWarning), reviewLabel),
-            Triple("urgent", homeTestAssessment(usbWarning.copy(outcome = CheckOutcome.FAIL)), reviewLabel),
+            Triple(
+                "urgent",
+                homeTestAssessment(usbWarning.copy(outcome = CheckOutcome.FAIL)),
+                reviewLabel
+            ),
             Triple("network", homeTestAssessment(usbDisabled, openWifi), reviewLabel),
             Triple(
                 "partial",
@@ -157,14 +161,21 @@ class ConsumerDashboardRenderTest {
                 if (name == "usb") {
                     val identity = compose.onNodeWithText(deviceLabel, useUnmergedTree = true)
                         .getUnclippedBoundsInRoot()
-                    val networkIdentity = compose.onNodeWithText(networkLabel, useUnmergedTree = true)
+                    val networkIdentity = compose.onNodeWithText(
+                        networkLabel,
+                        useUnmergedTree = true
+                    )
                         .getUnclippedBoundsInRoot()
                     assertEquals(
                         "Both section labels stay on one line",
                         identity.bottom - identity.top,
                         networkIdentity.bottom - networkIdentity.top
                     )
-                    val result = compose.onNodeWithText(usbLabel, substring = true, useUnmergedTree = true)
+                    val result = compose.onNodeWithText(
+                        usbLabel,
+                        substring = true,
+                        useUnmergedTree = true
+                    )
                         .getUnclippedBoundsInRoot()
                     val action = compose.onNodeWithText(label, useUnmergedTree = true)
                         .getUnclippedBoundsInRoot()

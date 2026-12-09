@@ -22,6 +22,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -39,6 +40,7 @@ import com.securex.core.designsystem.component.SecureXBottomBarItem
 import com.securex.core.designsystem.component.SecureXDestinationRow
 import com.securex.core.designsystem.component.SecureXNavigationRail
 import com.securex.core.designsystem.component.SecureXNavigationRailItem
+import com.securex.core.designsystem.component.SecureXReveal
 import com.securex.core.designsystem.component.SecureXToolbarAction
 import com.securex.core.designsystem.component.SecureXUtilityRow
 import com.securex.core.designsystem.icon.SecureXIcons
@@ -149,7 +151,7 @@ internal fun SecureXNavigationShell(
             containerColor = SecureXTheme.colors.canvas,
             contentWindowInsets = WindowInsets(0),
             bottomBar = {
-                if (showNavigation) {
+                SecureXReveal(showNavigation, from = Alignment.Bottom) {
                     val navigation: @Composable () -> Unit = {
                         if (adaptive) {
                             SecureXUtilityRow(
@@ -190,11 +192,7 @@ internal fun SecureXNavigationShell(
             }
         ) { padding ->
             Row(Modifier.padding(padding).consumeWindowInsets(padding).imePadding()) {
-                content(
-                    Modifier.weight(
-                        1f
-                    ).then(if (showNavigation) Modifier else Modifier.navigationBarsPadding())
-                )
+                content(Modifier.weight(1f).navigationBarsPadding())
             }
         }
         if (menuOpen && showNavigation) {

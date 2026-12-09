@@ -1,5 +1,7 @@
 package com.securex.core.designsystem.component
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -16,6 +18,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -107,6 +110,7 @@ fun SecureXDisclosure(
     val colors = SecureXTheme.colors
     val shape = if (insetSurface) SecureXShapes.control else SecureXShapes.card
     val turn = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -90f else 90f
+    val chevron by animateFloatAsState(if (expanded) turn else 0f, tween(150), label = "disclosure")
     Column(
         Modifier.fillMaxWidth().clip(shape)
             .background(if (insetSurface) colors.line.copy(alpha = 0.48f) else colors.paper)
@@ -155,17 +159,21 @@ fun SecureXDisclosure(
             Icon(
                 painterResource(SecureXIcons.ChevronForward),
                 null,
-                Modifier.size(20.dp).rotate(if (expanded) turn else 0f),
+                Modifier.size(20.dp).rotate(chevron),
                 tint = colors.muted
             )
         }
-        if (expanded) {
-            androidx.compose.material3.HorizontalDivider(color = colors.line)
+        SecureXReveal(expanded) {
             Column(
-                Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(SecureXSpacing.sm),
-                content = content
-            )
+                Modifier.fillMaxWidth()
+            ) {
+                androidx.compose.material3.HorizontalDivider(color = colors.line)
+                Column(
+                    Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(SecureXSpacing.sm),
+                    content = content
+                )
+            }
         }
     }
 }

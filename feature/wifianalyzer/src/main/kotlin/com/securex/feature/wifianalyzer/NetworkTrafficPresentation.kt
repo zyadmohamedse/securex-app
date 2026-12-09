@@ -197,7 +197,11 @@ internal fun LiveTrafficCard(rate: TrafficRate?, unavailable: Boolean) {
                 color = c.muted
             )
         } else {
-            val scope = if (rate.defaultInterfaceOnly) R.string.traffic_live_connection_scope else R.string.traffic_live_scope
+            val scope = if (rate.defaultInterfaceOnly) {
+                R.string.traffic_live_connection_scope
+            } else {
+                R.string.traffic_live_scope
+            }
             Text(stringResource(scope), style = MaterialTheme.typography.bodySmall, color = c.muted)
             val sample = rate.sampledBytes
             TrafficTiles(

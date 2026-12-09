@@ -8,7 +8,6 @@ import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.Crossfade
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -32,6 +31,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.securex.core.designsystem.component.LocalSecureXCompactPage
 import com.securex.core.designsystem.component.LocalSecureXWorkspaceHeader
+import com.securex.core.designsystem.component.SecureXPageTransition
 import com.securex.core.designsystem.theme.SecureXNetworkTheme
 import com.securex.core.domain.network.FirewallApp
 import com.securex.core.domain.network.FirewallMode
@@ -201,7 +201,11 @@ fun NavGraphBuilder.wifiAnalyzerScreen(
             panel = NetworkPanel.SCANS
         }
         SecureXNetworkTheme {
-            Crossfade(targetState = panel, label = "network-workspace") { visiblePanel ->
+            SecureXPageTransition(
+                panel,
+                label = "network-workspace",
+                depth = NetworkPanel::depth
+            ) { visiblePanel ->
                 val header: (@Composable () -> Unit)? = if (visiblePanel.isRoot) {
                     { NetworkGalleryHeader(visiblePanel, selectRoot, onBack) }
                 } else {
@@ -378,3 +382,10 @@ fun NavGraphBuilder.wifiAnalyzerScreen(
         }
     }
 }
+
+private val NetworkPanel.depth: Int
+    get() = when {
+        isRoot -> 0
+        this == NetworkPanel.APP_ACTIVITY -> 2
+        else -> 1
+    }

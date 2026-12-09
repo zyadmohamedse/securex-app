@@ -177,11 +177,19 @@ class PermissionInspectorScreenTest {
             displayName = "Notification helper",
             reportedEnabledSpecialAccess = setOf(SpecialAccess.NOTIFICATION_LISTENER)
         )
-        val state = mutableStateOf(InspectorUiState(report = AppInspection(listOf(ordinary, enabled), false)))
+        val state =
+            mutableStateOf(
+                InspectorUiState(report = AppInspection(listOf(ordinary, enabled), false))
+            )
         compose.setContent {
             SecureXTheme {
                 PermissionInspectorScreen(
-                    state.value, false, {}, {}, {}, {},
+                    state.value,
+                    false,
+                    {},
+                    {},
+                    {},
+                    {},
                     onFilter = { state.value = state.value.copy(enabledSpecialAccessOnly = it) }
                 )
             }

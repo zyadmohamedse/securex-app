@@ -44,7 +44,11 @@ class PermissionInspectorViewModelTest {
         val camera = app(
             "example.camera"
         ).copy(
-            grantedClusters = setOf(PermissionCluster.CAMERA, PermissionCluster.MICROPHONE, PermissionCluster.MEDIA),
+            grantedClusters = setOf(
+                PermissionCluster.CAMERA,
+                PermissionCluster.MICROPHONE,
+                PermissionCluster.MEDIA
+            ),
             displayName = "Document reader"
         )
         val declared = app(

@@ -98,12 +98,7 @@ internal fun HomeSupportingLinks(
 }
 
 @Composable
-private fun HomeSupportingLink(
-    icon: QuickMark,
-    title: Int,
-    supporting: Int,
-    onClick: () -> Unit
-) {
+private fun HomeSupportingLink(icon: QuickMark, title: Int, supporting: Int, onClick: () -> Unit) {
     val colors = SecureXTheme.colors
     Row(
         Modifier.fillMaxWidth().heightIn(min = 65.dp).shadow(2.dp, SecureXShapes.control)

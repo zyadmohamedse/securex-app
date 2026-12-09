@@ -51,19 +51,28 @@ internal fun HomeSummaryRow(
     val result = when (overview.status) {
         OverviewStatus.REVIEW -> when (observation) {
             HealthObservation.WIFI_OPEN -> stringResource(R.string.home_summary_open_wifi)
+
             HealthObservation.WIFI_WEP -> stringResource(R.string.home_summary_wep)
+
             HealthObservation.ENABLED, HealthObservation.DISABLED -> stringResource(
                 R.string.home_summary_toggle,
                 stringResource(checkId?.titleRes ?: R.string.home_visual_attention),
                 stringResource(
-                    if (observation == HealthObservation.ENABLED) UiR.string.health_enabled
-                    else UiR.string.health_disabled
+                    if (observation == HealthObservation.ENABLED) {
+                        UiR.string.health_enabled
+                    } else {
+                        UiR.string.health_disabled
+                    }
                 )
             )
+
             else -> stringResource(checkId?.titleRes ?: R.string.home_visual_attention)
         }
+
         OverviewStatus.COMPLETE_PASS -> stringResource(noFindings)
+
         OverviewStatus.PARTIAL -> stringResource(R.string.home_gallery_partial)
+
         OverviewStatus.UNASSESSED -> stringResource(
             if (state.snapshot == null && !state.loading && !state.busy && !state.failed) {
                 R.string.home_not_checked
@@ -83,8 +92,11 @@ internal fun HomeSummaryRow(
         OverviewStatus.PARTIAL -> SecureXIcons.Info
         OverviewStatus.UNASSESSED -> null
     }
-    val actionLabel = if (finding == null) stringResource(openLabel)
-    else stringResource(R.string.home_summary_review_context, result)
+    val actionLabel = if (finding == null) {
+        stringResource(openLabel)
+    } else {
+        stringResource(R.string.home_summary_review_context, result)
+    }
 
     Row(
         Modifier.fillMaxWidth().heightIn(min = MinTouchTarget).clickable(
@@ -103,12 +115,20 @@ internal fun HomeSummaryRow(
             HomeQuickMark(artwork, iconSize = 28.dp)
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(stringResource(title), style = MaterialTheme.typography.titleSmall, color = colors.ink)
+            Text(
+                stringResource(title),
+                style = MaterialTheme.typography.titleSmall,
+                color = colors.ink
+            )
             Row(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                if (icon != null) Icon(painterResource(icon), null, Modifier.size(15.dp), tint = accent)
+                if (icon !=
+                    null
+                ) {
+                    Icon(painterResource(icon), null, Modifier.size(15.dp), tint = accent)
+                }
                 Text(result, style = MaterialTheme.typography.bodyMedium, color = accent)
             }
             if (finding?.reconfirmed == false) {
@@ -138,8 +158,7 @@ internal fun HomeSummaryRow(
     }
 }
 
-internal fun HealthActionItem?.isUrgent(): Boolean =
-    when (this?.issue?.severity) {
-        Severity.HIGH, Severity.CRITICAL -> true
-        else -> false
-    }
+internal fun HealthActionItem?.isUrgent(): Boolean = when (this?.issue?.severity) {
+    Severity.HIGH, Severity.CRITICAL -> true
+    else -> false
+}

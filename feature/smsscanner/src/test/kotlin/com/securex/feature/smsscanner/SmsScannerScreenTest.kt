@@ -82,8 +82,12 @@ class SmsScannerScreenTest {
     @Test fun `inconclusive message shows English verification guidance`() {
         showUncertainResult()
         compose.onNodeWithText("Verify before acting").assertIsDisplayed()
-        compose.onNodeWithText("There is not enough evidence for a reliable conclusion.").assertIsDisplayed()
-        compose.onNodeWithText("Open the official app to verify the request.").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(
+            "There is not enough evidence for a reliable conclusion."
+        ).assertIsDisplayed()
+        compose.onNodeWithText(
+            "Open the official app to verify the request."
+        ).performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -91,7 +95,9 @@ class SmsScannerScreenTest {
     fun `inconclusive message shows Arabic verification guidance`() {
         showUncertainResult()
         compose.onNodeWithText("تحقّق قبل اتخاذ إجراء").assertIsDisplayed()
-        compose.onNodeWithText("افتح تطبيق الجهة الرسمي للتحقق من الطلب.").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(
+            "افتح تطبيق الجهة الرسمي للتحقق من الطلب."
+        ).performScrollTo().assertIsDisplayed()
     }
 
     private fun showUncertainResult() {

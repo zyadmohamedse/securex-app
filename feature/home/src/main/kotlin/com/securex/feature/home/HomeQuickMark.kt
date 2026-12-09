@@ -17,7 +17,17 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.theme.SecureXTheme
 
-internal enum class QuickMark { LINK, QR, MESSAGE, SHIELD, DEVICE, NETWORK, GUIDE, APPS, ASSESSMENT }
+internal enum class QuickMark {
+    LINK,
+    QR,
+    MESSAGE,
+    SHIELD,
+    DEVICE,
+    NETWORK,
+    GUIDE,
+    APPS,
+    ASSESSMENT
+}
 
 private fun boardPath(data: String) = PathParser().parsePathString(data).toPath()
 
@@ -28,7 +38,8 @@ private val qrAccent = boardPath("M22 23h8v8h-8z")
 private val messageAccent = boardPath("M12 15h22q4 0 4 4v11l-6-3H12z")
 private val messageFace = boardPath("M6 8h22q3 0 3 4v10q0 3-4 3H15l-8 6v-6H6q-3 0-3-3V12q0-4 3-4z")
 private val messageLines = boardPath("M9 14h15m-15 5h10")
-private val shield = boardPath("M21 5c4 3 8 4 13 5v10c0 8-4 13-13 17C12 33 8 28 8 20V10c5-1 9-2 13-5z")
+private val shield =
+    boardPath("M21 5c4 3 8 4 13 5v10c0 8-4 13-13 17C12 33 8 28 8 20V10c5-1 9-2 13-5z")
 private val shieldPanel = boardPath("M21 11c3 2 5 3 8 3v6c0 5-2 8-8 11z")
 private val phoneFace = boardPath("M16 10h10m-8 23h6")
 private val wifiArcs = boardPath("M4 15c9-8 25-8 34 0m-29 6c7-6 17-6 24 0m-19 6c4-4 10-4 14 0")

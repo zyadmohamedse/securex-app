@@ -67,9 +67,12 @@ fun SecureXRootMasthead(title: String, canvas: Color = SecureXTheme.colors.canva
                         moveTo(0f, 0f)
                         lineTo(slope, 0f)
                         cubicTo(
-                            slope * 0.78f, washHeight * 0.46f,
-                            slope * 0.79f, washHeight,
-                            slope * 0.62f, washHeight
+                            slope * 0.78f,
+                            washHeight * 0.46f,
+                            slope * 0.79f,
+                            washHeight,
+                            slope * 0.62f,
+                            washHeight
                         )
                         lineTo(0f, washHeight)
                         close()

@@ -26,6 +26,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.component.SecureXCard
+import com.securex.core.designsystem.component.SecureXPageTransition
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.contentSubtle
@@ -57,48 +58,65 @@ internal fun UrlScannerScreen(
     inputHost: String? = null,
     animateScan: Boolean = true
 ) {
-    when (uiState) {
-        is UrlScannerUiState.Loading -> LinkProgressPage(
-            uiState,
-            onlineConfigured,
-            onBack,
-            animateScan
-        )
+    SecureXPageTransition(
+        uiState,
+        label = "link-check-pages",
+        depth = UrlScannerUiState::pageDepth,
+        contentKey = { if (it.pageDepth == 0) 0 else it::class }
+    ) { visibleState ->
+        when (visibleState) {
+            is UrlScannerUiState.Loading -> LinkProgressPage(
+                visibleState,
+                onlineConfigured,
+                onBack,
+                animateScan
+            )
 
-        is UrlScannerUiState.Success -> LinkResultPage(uiState, quota, onAnalyze, {
-            onInputChanged("")
-        }, onBack)
+            is UrlScannerUiState.Success -> LinkResultPage(visibleState, quota, onAnalyze, {
+                onInputChanged("")
+            }, onBack)
 
-        is UrlScannerUiState.Decoded -> DecodedQrPage(
-            uiState,
-            input,
-            onlineConfigured,
-            quota,
-            onAnalyze,
-            onScanQr,
-            onBack
-        )
+            is UrlScannerUiState.Decoded -> DecodedQrPage(
+                visibleState,
+                input,
+                onlineConfigured,
+                quota,
+                onAnalyze,
+                onScanQr,
+                onBack
+            )
 
-        UrlScannerUiState.Error(UrlScannerError.NON_URL_QR) -> UnsupportedQrPage(onScanQr, {
-            onInputChanged("")
-        }, onBack)
+            UrlScannerUiState.Error(UrlScannerError.NON_URL_QR) -> UnsupportedQrPage(onScanQr, {
+                onInputChanged("")
+            }, onBack)
 
-        else -> LinkInputPage(
-            input = input,
-            host = inputHost,
-            error = (uiState as? UrlScannerUiState.Error)?.reason,
-            clipboardEmpty = clipboardEmpty,
-            onAnalyze = onAnalyze,
-            onInputChanged = onInputChanged,
-            onPaste = onPaste,
-            onScanQr = onScanQr,
-            onBack = onBack,
-            onlineConfigured = onlineConfigured,
-            quota = quota,
-            otherChecks = otherChecks
-        )
+            else -> LinkInputPage(
+                input = input,
+                host = inputHost,
+                error = (visibleState as? UrlScannerUiState.Error)?.reason,
+                clipboardEmpty = clipboardEmpty,
+                onAnalyze = onAnalyze,
+                onInputChanged = onInputChanged,
+                onPaste = onPaste,
+                onScanQr = onScanQr,
+                onBack = onBack,
+                onlineConfigured = onlineConfigured,
+                quota = quota,
+                otherChecks = otherChecks
+            )
+        }
     }
 }
+
+private val UrlScannerUiState.pageDepth: Int
+    get() = when (this) {
+        is UrlScannerUiState.Success -> 2
+
+        is UrlScannerUiState.Loading, is UrlScannerUiState.Decoded,
+        UrlScannerUiState.Error(UrlScannerError.NON_URL_QR) -> 1
+
+        else -> 0
+    }
 
 @Composable
 private fun LinkInputPage(

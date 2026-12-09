@@ -407,9 +407,15 @@ class NativeConsumerGalleryRenderTest {
                     assertTrue(wordmark.getUnclippedBoundsInRoot().right < 195.dp)
                     val title = when (fixture) {
                         "home" -> com.securex.feature.home.R.string.home_tab
+
                         "device" -> com.securex.feature.analyze.R.string.device_title
-                        "network-overview" -> com.securex.feature.wifianalyzer.R.string.network_scan_title
+
+                        "network-overview" -> {
+                            com.securex.feature.wifianalyzer.R.string.network_scan_title
+                        }
+
                         "content" -> com.securex.feature.urlscanner.R.string.content_title
+
                         else -> com.securex.feature.settings.R.string.consumer_settings_title
                     }
                     val layouts = mutableListOf<TextLayoutResult>()

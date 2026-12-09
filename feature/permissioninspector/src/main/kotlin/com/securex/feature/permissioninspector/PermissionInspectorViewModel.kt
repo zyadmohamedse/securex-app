@@ -7,6 +7,7 @@ import com.securex.core.domain.health.CalculateSecurityHealth
 import com.securex.core.domain.health.HealthRepository
 import com.securex.core.domain.health.RunSecurityHealthRefresh
 import com.securex.core.model.AppInspection
+import com.securex.core.model.InspectedApp
 import com.securex.core.ui.health.HealthStateController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -31,11 +32,17 @@ internal fun InspectorUiState.appsWithReportedSpecialAccess() = report?.apps.orE
     it.reportedEnabledSpecialAccess.isNotEmpty()
 }
 
-internal fun InspectorUiState.visibleApps() =
-    (if (enabledSpecialAccessOnly) appsWithReportedSpecialAccess() else report?.apps.orEmpty()).filter {
+internal fun InspectorUiState.visibleApps(): List<InspectedApp> {
+    val apps = if (enabledSpecialAccessOnly) {
+        appsWithReportedSpecialAccess()
+    } else {
+        report?.apps.orEmpty()
+    }
+    return apps.filter {
         it.packageName.contains(query, ignoreCase = true) ||
             it.displayName.orEmpty().contains(query, ignoreCase = true)
     }
+}
 
 @HiltViewModel
 class PermissionInspectorViewModel @Inject constructor(

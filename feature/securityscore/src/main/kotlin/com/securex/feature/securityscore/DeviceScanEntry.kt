@@ -64,7 +64,14 @@ private fun ScanEntryScope(modifier: Modifier, connected: Boolean) {
                 horizontalArrangement = Arrangement.spacedBy(7.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                if (!connected) Icon(painterResource(icon), null, Modifier.size(17.dp), tint = colors.ink)
+                if (!connected) {
+                    Icon(
+                        painterResource(icon),
+                        null,
+                        Modifier.size(17.dp),
+                        tint = colors.ink
+                    )
+                }
                 Text(
                     stringResource(title),
                     Modifier.weight(1f),
@@ -72,7 +79,14 @@ private fun ScanEntryScope(modifier: Modifier, connected: Boolean) {
                     style = MaterialTheme.typography.labelMedium,
                     textAlign = if (connected) TextAlign.End else TextAlign.Start
                 )
-                if (connected) Icon(painterResource(icon), null, Modifier.size(17.dp), tint = colors.ink)
+                if (connected) {
+                    Icon(
+                        painterResource(icon),
+                        null,
+                        Modifier.size(17.dp),
+                        tint = colors.ink
+                    )
+                }
             }
         }
     }

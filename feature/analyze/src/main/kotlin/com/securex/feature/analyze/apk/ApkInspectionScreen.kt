@@ -29,6 +29,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.securex.core.designsystem.component.SecureXPageTransition
 import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
@@ -95,6 +96,32 @@ internal fun ApkInspectionScreen(
     onPick: () -> Unit,
     onOfficialSource: (ApkReference) -> Unit,
     animateScan: Boolean = true
+) {
+    SecureXPageTransition(
+        state,
+        label = "apk-check-pages",
+        depth = ApkUiState::pageDepth,
+        contentKey = ApkUiState::pageDepth
+    ) { visible ->
+        ApkInspectionPage(visible, onBack, onReference, onPick, onOfficialSource, animateScan)
+    }
+}
+
+private val ApkUiState.pageDepth: Int
+    get() = when {
+        working -> 1
+        result != null -> 2
+        else -> 0
+    }
+
+@Composable
+private fun ApkInspectionPage(
+    state: ApkUiState,
+    onBack: () -> Unit,
+    onReference: (ApkReference?) -> Unit,
+    onPick: () -> Unit,
+    onOfficialSource: (ApkReference) -> Unit,
+    animateScan: Boolean
 ) {
     val result = state.result
     val report = result as? ApkInspection.Report

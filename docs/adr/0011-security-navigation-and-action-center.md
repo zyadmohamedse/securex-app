@@ -1,5 +1,13 @@
 # ADR-0011 — Security categories and a shared Action Center
 
+## Navigation motion — 9 December 2026
+
+Switching workspaces uses a short fade-through. Opening a detail page moves it in from the
+reading end of the layout. Back reverses that movement, including in Arabic. Pages presented
+inside a route share the same motion. The bottom bar and expandable sections animate their
+height over a short interval. These transitions follow Android's animation duration setting.
+See the [Phase 9 motion guide](../learning/phase-9-navigation-motion-2026-12-09.md).
+
 ## Shared root header and first-use sequence — 7 December 2026
 
 Home, Device, Network, Content, and Settings share the same warm header contour. The standalone

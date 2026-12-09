@@ -62,8 +62,11 @@ class ConsumerOnboardingTest {
         var saves = 0
         compose.setContent {
             SecureXTheme {
-                if (setup.value) SetupScreen({ saves++ }, { setup.value = false })
-                else WelcomeScreen { setup.value = true }
+                if (setup.value) {
+                    SetupScreen({ saves++ }, { setup.value = false })
+                } else {
+                    WelcomeScreen { setup.value = true }
+                }
             }
         }
         compose.onNodeWithText("Continue to Home").assertDoesNotExist()

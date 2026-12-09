@@ -49,17 +49,27 @@ internal fun HomeLead(
 ) {
     val colors = SecureXTheme.colors
     val device = state.overview(
-        SecurityDomain.DEVICE_PROTECTION, SecurityDomain.PRIVACY, SecurityDomain.APPLICATION_TRUST
+        SecurityDomain.DEVICE_PROTECTION,
+        SecurityDomain.PRIVACY,
+        SecurityDomain.APPLICATION_TRUST
     )
     val network = state.overview(SecurityDomain.NETWORK)
     // Rows always describe saved readings, including during a new scan.
-    val networkStatus = when (state.copy(
-        busy = false, loading = false, readFailed = false, writeFailed = false
-    ).networkCheckup()) {
+    val networkStatus = when (
+        state.copy(
+            busy = false,
+            loading = false,
+            readFailed = false,
+            writeFailed = false
+        ).networkCheckup()
+    ) {
         NetworkCheckup.NOT_CHECKED -> OverviewStatus.UNASSESSED
+
         NetworkCheckup.INCOMPLETE ->
             if (network.assessed > 0) OverviewStatus.PARTIAL else OverviewStatus.UNASSESSED
+
         NetworkCheckup.REVIEW -> OverviewStatus.REVIEW
+
         NetworkCheckup.OK -> OverviewStatus.COMPLETE_PASS
     }
     Column(
@@ -134,12 +144,21 @@ private fun HomeResultBanner(state: HealthUiState, assessment: HomeAssessment) {
     val urgent = assessment.finding.isUrgent()
     val label = when (status) {
         HomeAssessmentStatus.LOADING -> UiR.string.health_visual_loading
+
         HomeAssessmentStatus.CHECKING -> R.string.home_consumer_working
+
         HomeAssessmentStatus.UNAVAILABLE -> R.string.home_gallery_unavailable
+
         HomeAssessmentStatus.UNASSESSED -> UiR.string.health_visual_no_assessment
+
         HomeAssessmentStatus.NO_FINDINGS -> R.string.home_summary_completed_clear
-        HomeAssessmentStatus.REVIEW -> if (urgent) R.string.home_summary_urgent
-        else R.string.home_summary_needs_review
+
+        HomeAssessmentStatus.REVIEW -> if (urgent) {
+            R.string.home_summary_urgent
+        } else {
+            R.string.home_summary_needs_review
+        }
+
         HomeAssessmentStatus.FIRST_CHECK -> R.string.home_gallery_scope
     }
     val (background, foreground, icon) = when (status) {
@@ -148,8 +167,15 @@ private fun HomeResultBanner(state: HealthUiState, assessment: HomeAssessment) {
         } else {
             Triple(colors.amberSoft, colors.amberText, SecureXIcons.Alert)
         }
-        HomeAssessmentStatus.NO_FINDINGS -> Triple(colors.mint, colors.greenText, SecureXIcons.Check)
+
+        HomeAssessmentStatus.NO_FINDINGS -> Triple(
+            colors.mint,
+            colors.greenText,
+            SecureXIcons.Check
+        )
+
         HomeAssessmentStatus.UNAVAILABLE -> Triple(colors.sky, colors.blueText, SecureXIcons.Info)
+
         else -> Triple(colors.homeReading, colors.ink, SecureXIcons.Info)
     }
 
@@ -162,7 +188,11 @@ private fun HomeResultBanner(state: HealthUiState, assessment: HomeAssessment) {
     ) {
         Icon(painterResource(icon), null, Modifier.size(19.dp), tint = foreground)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            Text(stringResource(label), style = MaterialTheme.typography.titleSmall, color = foreground)
+            Text(
+                stringResource(label),
+                style = MaterialTheme.typography.titleSmall,
+                color = foreground
+            )
             if (status in listOf(HomeAssessmentStatus.REVIEW, HomeAssessmentStatus.NO_FINDINGS) &&
                 (state.summary?.unassessed ?: 0) > 0
             ) {
@@ -189,17 +219,23 @@ private fun HomeSummaryFooter(state: HealthUiState, onRefresh: () -> Unit, onRet
     val saved = state.snapshot
     val enabled = !state.loading && !state.busy
     val retry = state.failed && enabled
-    val label = stringResource(when {
-        retry -> UiR.string.health_retry
-        state.busy -> R.string.home_check_in_progress
-        saved != null -> R.string.home_gallery_check_again
-        else -> R.string.home_gallery_start
-    })
+    val label = stringResource(
+        when {
+            retry -> UiR.string.health_retry
+            state.busy -> R.string.home_check_in_progress
+            saved != null -> R.string.home_gallery_check_again
+            else -> R.string.home_gallery_start
+        }
+    )
     val onClick = if (retry) onRetry else onRefresh
     if (saved == null) {
         SecureXPrimaryButton(
-            label, onClick, icon = SecureXIcons.Scan, enabled = enabled,
-            containerColor = colors.homeAction, contentColor = colors.onGold
+            label,
+            onClick,
+            icon = SecureXIcons.Scan,
+            enabled = enabled,
+            containerColor = colors.homeAction,
+            contentColor = colors.onGold
         )
     } else {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -209,7 +245,12 @@ private fun HomeSummaryFooter(state: HealthUiState, onRefresh: () -> Unit, onRet
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.muted
             )
-            SecureXSecondaryButton(label, onClick, icon = R.drawable.home_ic_refresh, enabled = enabled)
+            SecureXSecondaryButton(
+                label,
+                onClick,
+                icon = R.drawable.home_ic_refresh,
+                enabled = enabled
+            )
         }
     }
 }

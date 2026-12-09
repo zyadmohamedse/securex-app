@@ -28,6 +28,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
+import com.securex.core.designsystem.component.SecureXPageTransition
 import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
@@ -142,22 +143,41 @@ internal fun SmsScannerScreen(
     onSelectLink: (Int) -> Unit = {},
     animateScan: Boolean = true
 ) {
-    when (state) {
-        is SmsScannerUiState.Loading -> SmsProgressPage(state, onBack, animateScan)
+    SecureXPageTransition(
+        state,
+        label = "message-check-pages",
+        depth = SmsScannerUiState::pageDepth,
+        contentKey = SmsScannerUiState::pageDepth
+    ) { visibleState ->
+        when (visibleState) {
+            is SmsScannerUiState.Loading -> SmsProgressPage(visibleState, onBack, animateScan)
 
-        is SmsScannerUiState.Success -> SmsResultPage(state, onSelectLink, onClear, onBack)
+            is SmsScannerUiState.Success -> SmsResultPage(
+                visibleState,
+                onSelectLink,
+                onClear,
+                onBack
+            )
 
-        else -> SmsInputPage(
-            input,
-            state as? SmsScannerUiState.Error,
-            clipboardEmpty,
-            onInputChanged,
-            onAnalyze,
-            onPaste,
-            onBack
-        )
+            else -> SmsInputPage(
+                input,
+                visibleState as? SmsScannerUiState.Error,
+                clipboardEmpty,
+                onInputChanged,
+                onAnalyze,
+                onPaste,
+                onBack
+            )
+        }
     }
 }
+
+private val SmsScannerUiState.pageDepth: Int
+    get() = when (this) {
+        is SmsScannerUiState.Loading -> 1
+        is SmsScannerUiState.Success -> 2
+        else -> 0
+    }
 
 @Composable
 private fun SmsInputPage(

@@ -174,7 +174,11 @@ internal fun PermissionAppOverview(
                         stringResource(
                             when {
                                 report.apps.isEmpty() -> R.string.inspector_empty
-                                state.enabledSpecialAccessOnly && enabledCount == 0 -> R.string.gallery_apps_special_empty
+
+                                state.enabledSpecialAccessOnly && enabledCount == 0 -> {
+                                    R.string.gallery_apps_special_empty
+                                }
+
                                 else -> R.string.gallery_apps_no_match
                             }
                         )

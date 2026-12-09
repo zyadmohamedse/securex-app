@@ -257,7 +257,11 @@ internal fun DeviceAssessmentCard(
                     )
                     Text(
                         stringResource(
-                            if (state.busy) R.string.device_assessment_running else HealthR.string.health_visual_loading
+                            if (state.busy) {
+                                R.string.device_assessment_running
+                            } else {
+                                HealthR.string.health_visual_loading
+                            }
                         ),
                         style = MaterialTheme.typography.titleSmall
                     )
