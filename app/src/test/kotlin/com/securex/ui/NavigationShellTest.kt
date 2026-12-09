@@ -58,21 +58,8 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28], qualifiers = "en-w390dp-h844dp", application = android.app.Application::class)
 class NavigationShellTest {
-    // Register the host only in the test package manager; release/debug manifests stay unchanged.
     @get:Rule(order = 0)
-    val testActivity = object : ExternalResource() {
-        override fun before() {
-            val context = RuntimeEnvironment.getApplication()
-            shadowOf(context.packageManager).addOrUpdateActivity(
-                ActivityInfo().apply {
-                    name = ComponentActivity::class.java.name
-                    packageName = context.packageName
-                    applicationInfo = context.applicationInfo
-                    exported = false
-                }
-            )
-        }
-    }
+    val testActivity = ComposeTestActivityRule()
 
     @get:Rule(order = 1)
     val compose = createComposeRule()
@@ -357,5 +344,20 @@ class NavigationShellTest {
         compose.runOnIdle { controller.popBackStack() }
         compose.onNodeWithText("device body").assertExists()
         compose.onNodeWithText("Device").assertIsSelected()
+    }
+}
+
+/** Registers the Compose host only in Robolectric's package manager. */
+class ComposeTestActivityRule : ExternalResource() {
+    override fun before() {
+        val context = RuntimeEnvironment.getApplication()
+        shadowOf(context.packageManager).addOrUpdateActivity(
+            ActivityInfo().apply {
+                name = ComponentActivity::class.java.name
+                packageName = context.packageName
+                applicationInfo = context.applicationInfo
+                exported = false
+            }
+        )
     }
 }

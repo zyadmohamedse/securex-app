@@ -20,13 +20,14 @@ cancellation and Android permission prompts continue to drive the flows.
 
 ## Verification
 
-The Compose motion tests advance the clock through a detail transition and its reverse in both
-reading directions. The screen tests cover ordinary interactions and navigation after the
-transition settles.
+The Compose motion tests check the incoming edge in both reading directions, open a detail,
+and return to the overview. They check that each transition settles with the active page
+available to the user. The screen tests cover ordinary interactions and navigation.
 
 The debug APK built successfully. Ktlint passed for project source with ignored output folders
 excluded, and the design-system module completed Android lint with zero errors. The targeted
-domain, Permissions, Network traffic, Link, and Message suites passed 127 tests.
+domain, Permissions, Network traffic, Link, and Message suites passed 127 tests. All 13 app
+navigation tests passed, including the tests for the two reading directions.
 
 Phone acceptance covers tapping between the five workspaces, opening and backing out of a
 permission detail, opening Network Activity and a tool, and moving from a content input to its
