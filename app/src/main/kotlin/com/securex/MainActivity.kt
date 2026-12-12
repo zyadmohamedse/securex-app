@@ -30,9 +30,16 @@ class MainActivity : AppCompatActivity() {
     lateinit var appLockRepository: com.securex.core.domain.applock.AppLockRepository
 
     private val viewModel: MainActivityViewModel by viewModels()
+    private val previews by lazy { TaskPreviewProtection(this) }
+
+    override fun onPause() {
+        previews.pause()
+        super.onPause()
+    }
 
     override fun onResume() {
         super.onResume()
+        previews.resume()
         // The private lock activity must preserve its target; ordinary SecureX UI ends app grants.
         appLockRepository.foregroundChanged(packageName)
     }
@@ -42,7 +49,9 @@ class MainActivity : AppCompatActivity() {
         // so the user never sees a flash of the wrong theme or screen.
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
-        SharedAnalysisIntake.read(intent)?.let(viewModel::enqueueShare)
+        previews.install()
+        SharedAnalysisIntake.read(intent, restoringActivity = savedInstanceState != null)
+            ?.let(viewModel::enqueueShare)
         // Remove raw external extras before Activity saved-state processing.
         setIntent(Intent(this, MainActivity::class.java))
         splashScreen.setKeepOnScreenCondition { viewModel.uiState.value is MainUiState.Loading }

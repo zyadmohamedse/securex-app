@@ -10,8 +10,12 @@ data class SharedAnalysisInput(val id: Long, val kind: SharedAnalysisKind, val t
 
 /** One exported boundary for plain-text shares. Payloads remain in app memory only. */
 internal object SharedAnalysisIntake {
-    fun read(intent: Intent): SharedAnalysisInput? {
-        if (intent.action != Intent.ACTION_SEND) return null
+    fun read(intent: Intent, restoringActivity: Boolean = false): SharedAnalysisInput? {
+        // Android can redeliver the original task intent after restoring an activity.
+        val launchedFromHistory = (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0
+        if (restoringActivity || launchedFromHistory || intent.action != Intent.ACTION_SEND) {
+            return null
+        }
         val text = try {
             if (intent.type == "text/plain" &&
                 !intent.hasExtra(Intent.EXTRA_STREAM)

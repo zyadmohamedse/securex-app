@@ -10,7 +10,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [28], application = android.app.Application::class)
+@Config(sdk = [26, 28, 31, 37], application = android.app.Application::class)
 class SharedAnalysisIntakeTest {
     private fun share(text: String, mime: String = "text/plain") =
         Intent(Intent.ACTION_SEND).setType(mime).putExtra(Intent.EXTRA_TEXT, text)
@@ -41,5 +41,15 @@ class SharedAnalysisIntakeTest {
             assertNull(SharedAnalysisIntake.read(it)?.text)
         }
         assertNull(SharedAnalysisIntake.read(Intent(Intent.ACTION_VIEW)))
+    }
+
+    @Test fun `restoring an activity does not reaccept the original share`() {
+        for (text in listOf("https://example.com/preview", "Synthetic test message")) {
+            val intent = share(text)
+            assertEquals(text, SharedAnalysisIntake.read(intent)?.text)
+            assertNull(SharedAnalysisIntake.read(intent, restoringActivity = true))
+            intent.addFlags(Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY)
+            assertNull(SharedAnalysisIntake.read(intent))
+        }
     }
 }

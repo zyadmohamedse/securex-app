@@ -1,5 +1,14 @@
 # ADR-0012 — Phase 9 release hardening and external device tests
 
+### 12 December 2026 update
+
+On Android 13 and newer the main activity asks Android to omit its Recents screenshot.
+Earlier versions set FLAG_SECURE on pause and remove the flag on resume only if this
+policy added it. This is best effort because snapshot timing varies. The private App Lock
+window retains its own continuous protection. A newly shared message or link is accepted
+once. Recreation and task history must never requeue the original share. Validate actual
+previews on a device separately from the activity policy tests.
+
 Date: 2026-10-10. Status: implemented decisions; verification and release acceptance recorded separately.
 Authority: owner requested Phase 9 under the same rules as Phase 8, and connected a phone for testing.
 

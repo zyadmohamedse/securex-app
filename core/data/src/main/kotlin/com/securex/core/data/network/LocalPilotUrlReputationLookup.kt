@@ -39,23 +39,34 @@ class LocalPilotUrlReputationLookup @Inject constructor(@ApplicationContext cont
     override val configured: Boolean
         get() = debuggable && (hostedConfigured || (certificate.isFile && token.isFile))
 
-    override suspend fun quota(): UrlLookupQuota? = request().second?.readQuota()
+    override suspend fun quota(): UrlLookupQuota? {
+        val (code, body) = request()
+        return if (code == 200) body?.readQuota() else null
+    }
 
     override suspend fun lookup(url: String): UrlReputation {
         val (code, body) = request(url)
+        return parseResponse(code, body)
+    }
+
+    internal fun parseResponse(code: Int, body: JSONObject?): UrlReputation {
+        val threats = body?.optJSONArray("threat_types")
         val status = when {
             code == 200 && body?.optString("status") == "match" &&
-                body.optJSONArray("threat_types")?.optString(0) == "SOCIAL_ENGINEERING" ->
+                threats?.optString(0) == "SOCIAL_ENGINEERING" ->
                 UrlReputationStatus.MATCH
 
-            code == 200 && body?.optString("status") == "no_match" -> UrlReputationStatus.NO_MATCH
+            code == 200 && body?.optString("status") == "no_match" &&
+                (!body.has("threat_types") || threats?.length() == 0) ->
+                UrlReputationStatus.NO_MATCH
 
             code == 429 && body?.optString("status") == "limit_reached" ->
                 UrlReputationStatus.LIMIT_REACHED
 
             else -> UrlReputationStatus.UNAVAILABLE
         }
-        return UrlReputation(status = status, quota = body?.readQuota())
+        val quota = if (code == 200 || code == 429) body?.readQuota() else null
+        return UrlReputation(status = status, quota = quota)
     }
 
     private suspend fun request(url: String? = null): Pair<Int, JSONObject?> =
@@ -112,6 +123,7 @@ class LocalPilotUrlReputationLookup @Inject constructor(@ApplicationContext cont
                         while (length < buffer.size) {
                             val count = reader.read(buffer, length, buffer.size - length)
                             if (count < 0) break
+                            if (count == 0) throw IOException()
                             length += count
                         }
                         if (length <= 2048) JSONObject(String(buffer, 0, length)) else null

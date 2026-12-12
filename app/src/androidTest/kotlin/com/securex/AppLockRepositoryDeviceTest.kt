@@ -9,6 +9,7 @@ import com.securex.core.data.applock.AndroidAppLockRepository
 import com.securex.core.domain.applock.LockAuthentication
 import com.securex.core.domain.applock.LockMethod
 import java.io.File
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -19,6 +20,59 @@ import org.junit.runner.RunWith
 /** Production adapter, isolated file and synthetic inputs; owner's configuration is untouched. */
 @RunWith(AndroidJUnit4::class)
 class AppLockRepositoryDeviceTest {
+    @Test fun pinAndPatternUnlockOnlyAfterTheCooldownOnDevice() = runBlocking {
+        val base = InstrumentationRegistry.getInstrumentation().targetContext
+        val directory = File(base.cacheDir, "lock-cooldown-test-${SystemClock.elapsedRealtime()}")
+        check(directory.mkdirs())
+        val fixtures = LockMethod.entries.map { method -> File(directory, method.name) }
+        try {
+            val credentials = LockMethod.entries.zip(fixtures).map { (method, path) ->
+                check(path.mkdir())
+                val context = object : ContextWrapper(base) {
+                    override fun getNoBackupFilesDir(): File = path
+                }
+                val repository = AndroidAppLockRepository(context)
+                val correct = if (method == LockMethod.PIN) "135790" else "1258"
+                val wrong = if (method == LockMethod.PIN) "999999" else "1478"
+                repository.load()
+                repository.setup(method, correct.toCharArray())
+                repeat(4) {
+                    assertEquals(
+                        LockAuthentication.REJECTED,
+                        repository.authenticate(wrong.toCharArray())
+                    )
+                }
+                assertEquals(
+                    LockAuthentication.THROTTLED,
+                    repository.authenticate(wrong.toCharArray())
+                )
+                val reopened = AndroidAppLockRepository(context)
+                reopened.load()
+                assertEquals(
+                    LockAuthentication.THROTTLED,
+                    reopened.authenticate(correct.toCharArray())
+                )
+                reopened to correct
+            }
+            val retryAt = credentials.maxOf { (repository, _) ->
+                repository.configuration.value.retryAtMillis
+            }
+            delay((retryAt - System.currentTimeMillis()).coerceAtLeast(0L) + 20L)
+            for ((repository, correct) in credentials) {
+                assertEquals(
+                    LockAuthentication.ACCEPTED,
+                    repository.authenticate(correct.toCharArray())
+                )
+            }
+        } finally {
+            for (path in fixtures) {
+                File(path, "app-lock-v1.bin").delete()
+                path.delete()
+            }
+            directory.delete()
+        }
+    }
+
     @Test fun deviceBoundPinPatternAndRecovery() = runBlocking {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val base = instrumentation.targetContext

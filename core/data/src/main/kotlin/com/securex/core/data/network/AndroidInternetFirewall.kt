@@ -88,13 +88,23 @@ class AndroidInternetFirewall @Inject constructor(
     }
 
     internal suspend fun resumeSaved() {
+        val run = synchronized(this) {
+            if (savingRules || state.value.status != FirewallStatus.OFF) return
+            generation
+        }
         try {
             val saved = rules.read()
-            if (saved.enabled) start(saved.packages, saved.mode) else stopped(generation)
+            synchronized(this) {
+                // A new user action takes precedence over a delayed boot or service restart.
+                if (savingRules || run != generation || state.value.status != FirewallStatus.OFF) {
+                    return
+                }
+                if (saved.enabled) start(saved.packages, saved.mode)
+            }
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
         } catch (_: Exception) {
-            failed()
+            failed(run)
         }
     }
 

@@ -63,8 +63,9 @@ Individual review and first-seen dates require separate evidence.
   match. Catalog records require an independently sourced reference and review
   on key changes. A mismatch describes the selected channel, not malware.
 - Delete the temporary file after the read, including failures and cancellation.
-  A process kill can leave a private cache file. The next inspection removes it
-  before proceeding. No persisted URI grant, scan history, inventory, upload,
+  A process kill can leave a private cache file. Startup attempts to remove the
+  known temporary file under the inspection mutex. The next inspection must
+  remove any leftover copy before proceeding. No persisted URI grant, scan history, inventory, upload,
   APK execution, install request, or additional permission. Copying checks
   cancellation between reads. Android's parser and provider can block within a
   call, so cancellation cannot force them to return immediately.

@@ -17,7 +17,7 @@
     <string name="lock_forgot">Forgot PIN or pattern?</string>
     <string name="lock_service_on">App Lock connected</string>
     <string name="lock_service_off">App Lock is inactive</string>
-    <string name="lock_enable_service">Set up App Lock in Android</string>
+    <string name="lock_enable_service">Enable App Lock in Android</string>
     <string name="lock_choose">Choose apps to lock</string>
     <string name="lock_visibility">Visible apps only. Essential system apps and SecureX are excluded so Android controls remain accessible.</string>
     <string name="lock_unnamed_app">App name unavailable</string>
@@ -43,13 +43,17 @@
     <string name="lock_short">Use six PIN digits or a pattern with at least four distinct nodes.</string>
     <string name="lock_wrong">Incorrect PIN or pattern.</string>
     <string name="lock_wait">Too many attempts. Wait 30 seconds before trying again.</string>
+    <plurals name="lock_retry_countdown">
+        <item quantity="one">Too many attempts. Try again in %1$s second.</item>
+        <item quantity="other">Too many attempts. Try again in %1$s seconds.</item>
+    </plurals>
     <string name="lock_storage_error">The operation was not saved. Authenticate again and retry; success was not assumed.</string>
     <string name="lock_auth_failed">A secure phone lock and successful authentication are required. Use your SecureX credential or try again.</string>
     <string name="lock_reset_done">Lock settings were cleared. Complete setup to enable protection again.</string>
     <string name="lock_search">Search apps</string>
     <string name="lock_more_apps">Show 20 more apps</string>
     <string name="lock_theme_error">Appearance could not be loaded. Using the device theme temporarily; retry without changing data.</string>
-    <string name="lock_service_steps">In Android: Installed apps → SecureX → On. Menu names may vary; approve access yourself.</string>
+    <string name="lock_service_steps">App Lock starts protecting your selections once you enable SecureX in Android Accessibility and the service connects.</string>
     <string name="lock_verifying">Verifying your code…</string>
     <string name="lock_expanded">Expanded</string>
     <string name="lock_collapsed">Collapsed</string>

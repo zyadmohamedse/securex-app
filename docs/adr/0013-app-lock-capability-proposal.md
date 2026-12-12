@@ -1,5 +1,11 @@
 # ADR-0013 — App Lock capability proposal
 
+**12 December 2026 clarification.** The fifth failed PIN or pattern submission
+immediately returns the throttled state. Persist a 30-second deadline and begin a
+fresh five-attempt window when it expires. A reopened screen derives its remaining
+seconds from the stored deadline. Disable credential input during the countdown.
+Biometric callbacks and recovery codes keep their own policies.
+
 21 October 2026. **Status: authorized for native implementation; device/release acceptance pending.** The owner explicitly selected “Implement the Android feature too” and delegated design and reset decisions. This section supersedes the proposed-only decision history below.
 
 **23 October current amendment:** the [latency and recovery decision below](#23-october--owner-requested-credential-latency-and-recovery-amendment)

@@ -69,20 +69,45 @@ class AppLockRepositoryTest {
         assertTrue(repository.requestLock("org.example.app"))
     }
 
-    @Test fun wrongAttemptsThrottleSurviveReloadAndDoNotUnlock() = runBlocking {
-        val storage = Storage()
-        val repository = repository(storage, { 10L }, { 100_000L })
-        repository.load()
-        repository.setup(LockMethod.PIN, "123456".toCharArray())
-        repeat(5) {
-            assertEquals(
-                LockAuthentication.REJECTED,
-                repository.authenticate("999999".toCharArray())
-            )
+    @Test fun fifthWrongPinOrPatternStartsAFullCooldownThatSurvivesReload() = runBlocking {
+        for (method in LockMethod.entries) {
+            val secret = if (method == LockMethod.PIN) "123456" else "1258"
+            val wrong = if (method == LockMethod.PIN) "999999" else "1478"
+            var now = 100_000L
+            val storage = Storage()
+            val repository = repository(storage, { 10L }, { now })
+            repository.load()
+            repository.setup(method, secret.toCharArray())
+            repeat(4) {
+                assertEquals(
+                    LockAuthentication.REJECTED,
+                    repository.authenticate(wrong.toCharArray())
+                )
+                assertEquals(0L, repository.configuration.value.retryAtMillis)
+            }
+            assertEquals(LockAuthentication.THROTTLED, repository.authenticate(wrong.toCharArray()))
+            assertEquals(130_000L, repository.configuration.value.retryAtMillis)
+
+            now = 129_999L
+            val reopened = repository(storage, { 10L }, { now })
+            reopened.load()
+            assertEquals(LockAuthentication.THROTTLED, reopened.authenticate(secret.toCharArray()))
+            assertEquals(130_000L, reopened.configuration.value.retryAtMillis)
+
+            now = 130_000L
+            repeat(4) {
+                assertEquals(
+                    LockAuthentication.REJECTED,
+                    reopened.authenticate(wrong.toCharArray())
+                )
+                assertEquals(0L, reopened.configuration.value.retryAtMillis)
+            }
+            assertEquals(LockAuthentication.THROTTLED, reopened.authenticate(wrong.toCharArray()))
+            now = 160_000L
+            assertEquals(LockAuthentication.REJECTED, reopened.authenticate(wrong.toCharArray()))
+            assertEquals(0L, reopened.configuration.value.retryAtMillis)
+            assertEquals(LockAuthentication.ACCEPTED, reopened.authenticate(secret.toCharArray()))
         }
-        val reopened = repository(storage, { 10L }, { 100_001L })
-        reopened.load()
-        assertEquals(LockAuthentication.THROTTLED, reopened.authenticate("123456".toCharArray()))
     }
 
     @Test fun methodReplacementIsAuthorizedAtomicAndPreservesLockChoices() = runBlocking {

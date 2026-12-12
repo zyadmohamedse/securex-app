@@ -14,8 +14,10 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -61,14 +63,22 @@ data class AppLockUiState(
     val leave: Boolean = false,
     val recoveryCode: String = "",
     val recoveryInput: String = "",
-    val rejectionEvent: Long = 0L
-)
+    val rejectionEvent: Long = 0L,
+    val retrySeconds: Int = 0
+) {
+    val credentialCoolingDown: Boolean get() = stage == LockStage.AUTHENTICATE && retrySeconds > 0
+    val credentialInputEnabled: Boolean get() = !busy && !credentialCoolingDown
+}
 
 @HiltViewModel
-class AppLockViewModel @Inject constructor(
+class AppLockViewModel internal constructor(
     private val repository: AppLockRepository,
-    private val inspector: AppInspector
+    private val inspector: AppInspector,
+    private val nowMillis: () -> Long
 ) : ViewModel() {
+    @Inject constructor(repository: AppLockRepository, inspector: AppInspector) :
+        this(repository, inspector, System::currentTimeMillis)
+
     private val mutable = MutableStateFlow(AppLockUiState())
     val state = mutable.asStateFlow()
     private var entry = CharArray(0)
@@ -80,7 +90,7 @@ class AppLockViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            repository.configuration.collect { config ->
+            repository.configuration.collectLatest { config ->
                 mutable.update { old ->
                     val needsAuthentication = !initialized ||
                         old.stage == LockStage.DISCLOSURE ||
@@ -105,9 +115,36 @@ class AppLockViewModel @Inject constructor(
                     )
                 }
                 if (!config.loading) initialized = true
+                updateCredentialCountdown(config.retryAtMillis)
             }
         }
         retry()
+    }
+
+    private suspend fun updateCredentialCountdown(retryAtMillis: Long) {
+        while (true) {
+            val remainingMillis = (retryAtMillis - nowMillis()).coerceAtLeast(0L)
+            val seconds = if (remainingMillis == 0L) {
+                0
+            } else {
+                ((remainingMillis - 1) / 1_000 + 1).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+            }
+            if (seconds > 0 && mutable.value.stage == LockStage.AUTHENTICATE &&
+                entry.isNotEmpty()
+            ) {
+                clearEntry()
+            }
+            mutable.update { state ->
+                val cooldownEnded = seconds == 0 && state.stage == LockStage.AUTHENTICATE &&
+                    state.message == LockMessage.WAIT
+                state.copy(
+                    retrySeconds = seconds,
+                    message = if (cooldownEnded) LockMessage.NONE else state.message
+                )
+            }
+            if (remainingMillis == 0L) return
+            delay((remainingMillis - 1) % 1_000 + 1)
+        }
     }
 
     fun configureForEnforcement(value: Boolean) {
@@ -137,7 +174,7 @@ class AppLockViewModel @Inject constructor(
         }
     }
     fun digit(digit: Int) {
-        if (digit !in 0..9 || mutable.value.busy || entry.size >= 6) return
+        if (digit !in 0..9 || !mutable.value.credentialInputEnabled || entry.size >= 6) return
         val next = entry + ('0' + digit)
         entry.fill('\u0000')
         entry = next
@@ -149,14 +186,14 @@ class AppLockViewModel @Inject constructor(
         }
     }
     fun erase() {
-        if (mutable.value.busy) return
+        if (!mutable.value.credentialInputEnabled) return
         val next = entry.dropLast(1).toCharArray()
         entry.fill('\u0000')
         entry = next
         mutable.update { it.copy(digits = entry.size) }
     }
     fun node(node: Int) {
-        if (mutable.value.busy) return
+        if (!mutable.value.credentialInputEnabled) return
         val nodes = LockSecrets.appendNode(mutable.value.nodes, node)
         if (nodes == mutable.value.nodes) return
         entry.fill('\u0000')
@@ -196,8 +233,8 @@ class AppLockViewModel @Inject constructor(
         }
     }
     fun submit() {
-        if (mutable.value.busy) return
         val current = mutable.value
+        if (!current.credentialInputEnabled) return
         if (!LockSecrets.valid(current.method, entry)) {
             val message = if (entry.isEmpty()) LockMessage.EMPTY else LockMessage.TOO_SHORT
             clearEntry()

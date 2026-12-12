@@ -4,6 +4,12 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+// Robolectric's API 37 file descriptor interceptor uses SharedSecrets on recent JDKs.
+// Limit the export to host test processes. Android builds do not receive this flag.
+tasks.withType<Test>().configureEach {
+    jvmArgs("--add-exports=java.base/jdk.internal.access=ALL-UNNAMED")
+}
+
 android {
     namespace = "com.securex"
 

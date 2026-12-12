@@ -1,5 +1,6 @@
 """Negative probes for release gate failures, using synthetic inputs."""
 import copy
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -22,6 +23,55 @@ class ReleasePrivacyGateTest(unittest.TestCase):
         receiver = ET.SubElement(app, "receiver", {ANDROID + "name": "com.securex.core.data.network.FirewallBootReceiver", ANDROID + "exported": "false"})
         ET.SubElement(ET.SubElement(receiver, "intent-filter"), "action", {ANDROID + "name": "android.intent.action.BOOT_COMPLETED"})
         return root
+
+    def test_vpn_requires_system_binding_and_explicit_lifecycle(self):
+        original = self.manifest()
+        self.assertEqual([], manifest_errors(original))
+        for key in ("permission", "foregroundServiceType", "alwaysOn"):
+            with self.subTest(key=key):
+                root = copy.deepcopy(original)
+                vpn = root.find("application/service[meta-data]")
+                if key == "alwaysOn":
+                    vpn.find("meta-data").set(ANDROID + "value", "true")
+                else:
+                    del vpn.attrib[ANDROID + key]
+                self.assertTrue(manifest_errors(root))
+
+    def test_external_share_is_plain_text_only(self):
+        root = self.manifest()
+        share = ET.SubElement(root.find("application/activity"), "intent-filter")
+        ET.SubElement(share, "action", {ANDROID + "name": "android.intent.action.SEND"})
+        data = ET.SubElement(share, "data", {ANDROID + "mimeType": "text/plain"})
+        self.assertEqual([], manifest_errors(root))
+        for mime in ("*/*", "text/*", "application/octet-stream"):
+            with self.subTest(mime=mime):
+                data.set(ANDROID + "mimeType", mime)
+                self.assertTrue(manifest_errors(root))
+
+    def test_every_backup_exclusion_is_required_independently(self):
+        xml = Path(__file__).resolve().parents[1] / "app/src/main/res/xml"
+        for name in ("backup_rules.xml", "data_extraction_rules.xml"):
+            root = ET.parse(xml / name).getroot()
+            self.assertEqual([], backup_errors(root))
+            groups = [root] if name == "backup_rules.xml" else list(root)
+            for group in groups:
+                for exclusion in group.findall("exclude"):
+                    with self.subTest(group=group.tag, domain=exclusion.get("domain")):
+                        exclusion.set("path", "partial")
+                        self.assertTrue(backup_errors(root))
+                        exclusion.set("path", ".")
+
+    def test_all_current_room_tables_reject_extra_content_fields(self):
+        schemas = Path(__file__).resolve().parents[1] / "core/data/schemas"
+        for path in ("com.securex.core.data.health.HealthDatabase/2.json",
+                     "com.securex.core.data.history.UrlHistoryDatabase/1.json"):
+            schema = json.loads((schemas / path).read_text(encoding="utf-8"))
+            self.assertEqual([], schema_errors(schema))
+            for entity in schema["database"]["entities"]:
+                with self.subTest(table=entity["tableName"]):
+                    entity["fields"].append({"columnName": "rawContent"})
+                    self.assertTrue(schema_errors(schema))
+                    entity["fields"].pop()
 
     def test_boot_restore_cannot_be_exported_or_receive_other_commands(self):
         root = self.manifest()

@@ -48,6 +48,24 @@ class FirewallRulesTest {
         assertEquals(setOf("synthetic.allowed"), stopped.state.value.selectedPackages)
     }
 
+    @Test fun restartCannotReplaceAnActiveOrStoppingSession() = runBlocking {
+        val controller = AndroidInternetFirewall(context)
+        controller.rules.write(SavedFirewallRules(true, setOf("test.saved")))
+        controller.start(setOf("test.current"))
+        val run = controller.generation
+        controller.active(run)
+        controller.resumeSaved()
+        assertEquals(run, controller.generation)
+        assertEquals(setOf("test.current"), controller.state.value.selectedPackages)
+        controller.stop()
+        controller.resumeSaved()
+        controller.active(run)
+        controller.failed(run)
+        assertEquals(FirewallStatus.STOPPING, controller.state.value.status)
+        controller.stopped(controller.generation)
+        assertEquals(FirewallStatus.OFF, controller.state.value.status)
+    }
+
     @Test fun corruptPolicyIsNotResetOrEnabled() = runBlocking {
         val corrupt = byteArrayOf(9, 8, 7)
         file.writeBytes(corrupt)

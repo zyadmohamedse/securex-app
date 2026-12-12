@@ -79,6 +79,10 @@ jobs:
 
   emulator-smoke:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 35]
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -92,17 +96,17 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: API 30 activity, navigation, share and isolated storage smoke
+      - name: API ${{ matrix.api }} activity, shares, storage and App Lock
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2, peeled annotated tag
         with:
-          api-level: 30
+          api-level: ${{ matrix.api }}
           arch: x86_64
           disable-animations: true
-          script: ./gradlew "-Dorg.gradle.jvmargs=$SECUREX_CI_GRADLE_JVM_ARGS" --dependency-verification strict :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.securex.DeviceStartupTest,com.securex.ReleaseNavigationDeviceTest,com.securex.StorageBoundaryDeviceTest --no-parallel --max-workers=2
+          script: ./gradlew "-Dorg.gradle.jvmargs=$SECUREX_CI_GRADLE_JVM_ARGS" --dependency-verification strict :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.securex.DeviceStartupTest,com.securex.ReleaseNavigationDeviceTest,com.securex.StorageBoundaryDeviceTest,com.securex.AppLockRepositoryDeviceTest --no-parallel --max-workers=2
       - name: Upload smoke reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: emulator-smoke-reports
+          name: emulator-smoke-reports-${{ matrix.api }}
           path: app/build/reports/androidTests/
           retention-days: 14

@@ -36,6 +36,17 @@ import kotlinx.coroutines.withContext
 class AndroidApkInspector @Inject constructor(@ApplicationContext private val context: Context) :
     ApkInspector {
     private val cacheLock = Mutex()
+
+    /** Serialized with inspection so delayed startup work cannot remove a live selection. */
+    suspend fun clearInterruptedInspection() = withContext(Dispatchers.IO) {
+        cacheLock.withLock {
+            val directory = File(context.cacheDir, "selected-apk")
+            File(directory, TEMP_APK).delete()
+            directory.delete()
+            Unit
+        }
+    }
+
     private val malwareCatalog by lazy {
         try {
             context.assets.open("apk_malware/catalog.bin").use(ApkMalwareCatalog::read)

@@ -26,6 +26,11 @@ structured finding and coverage status to the app.
 
 ## Validation
 
+The December debug pilot rejects contradictory no-match responses that include
+threats or malformed threat lists. A quota request requires HTTP 200. An explicit
+rate-limit response may carry remaining quota information during lookup. Tests
+against a local fixture do not establish a deployed provider's behavior.
+
 Prototype the worker on controlled fixtures before live scans. Use frozen E8
 as the offline comparison, and Web Risk only as a separate baseline or
 optional add-on experiment. Compare HTML and brand evidence with visual

@@ -1,5 +1,12 @@
 # ADR-0015 — Explicit local app internet firewall
 
+## 12 December 2026 — Restart ordering
+
+Restore an enabled selection only from the off state, with no pending rule edit.
+Check the operation generation again after reading storage. A newer start or stop
+owns the state even if boot restoration finishes later. A restored selection
+does not count as an active tunnel until establishment succeeds.
+
 ## Overview switch and saved rule edits — 12 November 2026
 
 The overview switch is the in-app firewall activation control. Manage Apps edits a draft

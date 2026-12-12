@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.error
@@ -22,6 +23,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.securex.core.designsystem.component.secureXNumber
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.domain.applock.LockMethod
@@ -46,15 +48,20 @@ internal fun LockInputStatus(
 
         else -> if (pattern) R.string.lock_pattern_empty else R.string.lock_pin_empty
     }
-    val message = stringResource(
-        if (state.busy) {
-            R.string.lock_verifying
-        } else {
-            errorResource
-                ?: instruction
-        }
-    )
-    val invalid = errorResource != null && rejected && !state.busy
+    val coolingDown = state.credentialCoolingDown
+    val verifying = state.busy && !coolingDown
+    val message = when {
+        coolingDown -> pluralStringResource(
+            R.plurals.lock_retry_countdown,
+            state.retrySeconds,
+            secureXNumber(state.retrySeconds)
+        )
+
+        verifying -> stringResource(R.string.lock_verifying)
+
+        else -> stringResource(errorResource ?: instruction)
+    }
+    val invalid = coolingDown || (errorResource != null && rejected && !verifying)
     val ink = if (invalid) SecureXTheme.colors.coralText else SecureXTheme.colors.muted
     val title = when (state.stage) {
         LockStage.CREATE -> if (pattern) {
@@ -79,13 +86,14 @@ internal fun LockInputStatus(
         )
         Row(
             Modifier.fillMaxWidth().heightIn(min = 20.dp).semantics(mergeDescendants = true) {
-                liveRegion = LiveRegionMode.Polite
+                // Keep the remaining time readable without a spoken interruption every second.
+                if (!coolingDown) liveRegion = LiveRegionMode.Polite
                 if (invalid) error(message)
             },
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (state.busy) {
+            if (verifying) {
                 CircularProgressIndicator(Modifier.size(20.dp), color = ink)
             } else if (invalid) {
                 Icon(painterResource(SecureXIcons.Alert), null, Modifier.size(20.dp), ink)

@@ -7,11 +7,13 @@ import com.securex.core.testing.FakeAppInspector
 import com.securex.core.testing.FakeAppLockRepository
 import com.securex.core.testing.MainDispatcherRule
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -86,6 +88,41 @@ class AppLockViewModelTest {
             assertEquals(message, model.state.value.message)
             assertEquals(0, model.state.value.digits)
         }
+    }
+
+    @Test fun savedCooldownCountsDownAndReenablesCredentialEntryAtExpiry() = runTest {
+        val epoch = 100_000L
+        repository.mutable.value = AppLockConfiguration(
+            loading = false,
+            configured = true,
+            retryAtMillis = epoch + 30_000L
+        )
+        val model = AppLockViewModel(repository, inspector) { epoch + testScheduler.currentTime }
+        model.configureForEnforcement(true)
+        runCurrent()
+        assertEquals(30, model.state.value.retrySeconds)
+        assertFalse(model.state.value.credentialInputEnabled)
+        enter(model, "123456")
+        model.submit()
+        assertEquals(0, model.state.value.digits)
+        assertEquals(LockStage.AUTHENTICATE, model.state.value.stage)
+
+        advanceTimeBy(1_000)
+        runCurrent()
+        assertEquals(29, model.state.value.retrySeconds)
+
+        advanceTimeBy(28_999)
+        runCurrent()
+        assertEquals(1, model.state.value.retrySeconds)
+        assertFalse(model.state.value.credentialInputEnabled)
+
+        advanceTimeBy(1)
+        runCurrent()
+        assertEquals(0, model.state.value.retrySeconds)
+        assertTrue(model.state.value.credentialInputEnabled)
+        enter(model, "123456")
+        runCurrent()
+        assertEquals(LockStage.UNLOCKED, model.state.value.stage)
     }
 
     @Test fun saveFailureRemainsRecoverableAndBackgroundClearsConfirmation() = runTest {

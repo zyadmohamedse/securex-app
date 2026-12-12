@@ -1,5 +1,6 @@
 package com.securex.feature.applock
 
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
@@ -136,6 +137,40 @@ class AppLockScreenTest {
         }
         compose.onNodeWithText("Continue").assertDoesNotExist()
         compose.onNodeWithText("1").performScrollTo().assertIsNotEnabled()
+    }
+
+    @Test fun cooldownShowsRemainingSecondsAndDisablesPinAndPatternInput() {
+        val state = androidx.compose.runtime.mutableStateOf(
+            AppLockUiState(
+                configuration = AppLockConfiguration(loading = false, configured = true),
+                stage = LockStage.AUTHENTICATE,
+                retrySeconds = 30
+            )
+        )
+        compose.setContent {
+            SecureXTheme {
+                AppLockScreen(
+                    state = state.value,
+                    serviceEnabled = true, biometricAvailable = false, targetLabel = null,
+                    excludedPackages = emptySet(), onAction = {}, onDigit = {},
+                    onNode = {}, onSelect = { _, _ -> }
+                )
+            }
+        }
+        compose.onNodeWithText("Too many attempts. Try again in 30 seconds.").assertExists()
+        compose.onNodeWithText("1").performScrollTo().assertIsNotEnabled()
+
+        compose.runOnIdle {
+            state.value = state.value.copy(
+                method = com.securex.core.domain.applock.LockMethod.PATTERN,
+                retrySeconds = 1
+            )
+        }
+        compose.onNodeWithText("Too many attempts. Try again in 1 second.").assertExists()
+        compose.onNodeWithContentDescription("Node 1").performScrollTo().assertIsNotEnabled()
+        compose.runOnIdle { state.value = state.value.copy(retrySeconds = 0) }
+        compose.onNodeWithText("Too many attempts. Try again in 1 second.").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Node 1").assertIsEnabled()
     }
 
     @Test fun unreadableStorageAllowsBiometricRecoveryWithoutPhoneCredential() {

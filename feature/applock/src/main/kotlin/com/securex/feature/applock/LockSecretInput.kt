@@ -119,7 +119,7 @@ private fun LockSecretInputContent(
                     row.forEach { digit ->
                         TextButton(
                             onClick = { onDigit(digit) },
-                            enabled = !state.busy,
+                            enabled = state.credentialInputEnabled,
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                                 .background(keyTile, SecureXShapes.control)
                         ) {
@@ -140,7 +140,7 @@ private fun LockSecretInputContent(
             ) {
                 TextButton(
                     onClick = onClear,
-                    enabled = !state.busy,
+                    enabled = state.credentialInputEnabled,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                         .background(keyTile, SecureXShapes.control)
                 ) {
@@ -150,7 +150,7 @@ private fun LockSecretInputContent(
                     onClick = {
                         onDigit(0)
                     },
-                    enabled = !state.busy,
+                    enabled = state.credentialInputEnabled,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                         .background(keyTile, SecureXShapes.control)
                 ) {
@@ -161,7 +161,7 @@ private fun LockSecretInputContent(
                 }
                 IconButton(
                     onClick = onErase,
-                    enabled = !state.busy,
+                    enabled = state.credentialInputEnabled,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                         .background(keyTile, SecureXShapes.control)
                 ) {
@@ -173,8 +173,8 @@ private fun LockSecretInputContent(
             }
         }
     } else {
-        PatternInput(state.nodes, !state.busy, onNode, onComplete)
-        TextButton(onClick = onClear, enabled = !state.busy) {
+        PatternInput(state.nodes, state.credentialInputEnabled, onNode, onComplete)
+        TextButton(onClick = onClear, enabled = state.credentialInputEnabled) {
             Text(stringResource(R.string.lock_clear))
         }
     }

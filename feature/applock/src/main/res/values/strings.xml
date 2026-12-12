@@ -17,7 +17,7 @@
     <string name="lock_forgot">نسيت الرمز أو النمط؟</string>
     <string name="lock_service_on">قفل التطبيقات متصل</string>
     <string name="lock_service_off">قفل التطبيقات غير نشط</string>
-    <string name="lock_enable_service">إعداد قفل التطبيقات في Android</string>
+    <string name="lock_enable_service">فعّل قفل التطبيقات في Android</string>
     <string name="lock_choose">اختر التطبيقات التي تريد قفلها</string>
     <string name="lock_visibility">التطبيقات الظاهرة فقط. لا نعرض تطبيقات النظام الأساسية أو SecureX للحفاظ على إمكانية التحكم.</string>
     <string name="lock_unnamed_app">تطبيق بلا اسم متاح</string>
@@ -43,13 +43,20 @@
     <string name="lock_short">يلزم رمز من 6 أرقام أو نمط من 4 نقاط مختلفة على الأقل.</string>
     <string name="lock_wrong">الرمز أو النمط غير صحيح.</string>
     <string name="lock_wait">محاولات كثيرة. انتظر 30 ثانية قبل المحاولة مجددًا.</string>
+    <plurals name="lock_retry_countdown">
+        <item quantity="one">محاولات كثيرة. حاول مجددًا بعد ثانية واحدة.</item>
+        <item quantity="two">محاولات كثيرة. حاول مجددًا بعد ثانيتين.</item>
+        <item quantity="few">محاولات كثيرة. حاول مجددًا بعد %1$s ثوانٍ.</item>
+        <item quantity="many">محاولات كثيرة. حاول مجددًا بعد %1$s ثانية.</item>
+        <item quantity="other">محاولات كثيرة. حاول مجددًا بعد %1$s ثانية.</item>
+    </plurals>
     <string name="lock_storage_error">لم تُحفظ العملية. أكّد هويتك مجددًا وحاول مرة أخرى؛ لم نفترض نجاحها.</string>
     <string name="lock_auth_failed">يلزم قفل هاتف آمن ومصادقة ناجحة. يمكنك استخدام رمز SecureX أو المحاولة مجددًا.</string>
     <string name="lock_reset_done">حُذفت إعدادات القفل. أكمل الإعداد لتفعيل الحماية مجددًا.</string>
     <string name="lock_search">ابحث عن تطبيق</string>
     <string name="lock_more_apps">عرض 20 تطبيقًا إضافيًا</string>
     <string name="lock_theme_error">تعذّر تحميل المظهر. نستخدم مظهر الجهاز مؤقتًا؛ يمكنك إعادة المحاولة دون تغيير البيانات.</string>
-    <string name="lock_service_steps">في Android: التطبيقات المثبتة ← SecureX ← تشغيل. قد تختلف أسماء القوائم؛ وافق على الوصول بنفسك.</string>
+    <string name="lock_service_steps">يبدأ قفل التطبيقات المختارة بعد تفعيل SecureX في إعدادات إمكانية الوصول في Android واتصال الخدمة.</string>
     <string name="lock_verifying">جارٍ التحقق من الرمز…</string>
     <string name="lock_expanded">موسّع</string>
     <string name="lock_collapsed">مطوي</string>
@@ -72,12 +79,12 @@
     <string name="lock_recovery_saved">حفظت الرمز في مكان آمن</string>
     <string name="lock_recovery_wrong">رمز الاستعادة غير صحيح.</string>
     <plurals name="lock_selected_count">
-        <item quantity="zero">لا تطبيقات مقفولة</item>
-        <item quantity="one">تطبيق واحد مقفول</item>
-        <item quantity="two">تطبيقان مقفولان</item>
-        <item quantity="few">%1$s تطبيقات مقفولة</item>
-        <item quantity="many">%1$s تطبيقًا مقفولًا</item>
-        <item quantity="other">%1$s تطبيق مقفول</item>
+        <item quantity="zero">لا تطبيقات مختارة</item>
+        <item quantity="one">تطبيق واحد مختار</item>
+        <item quantity="two">تطبيقان مختاران</item>
+        <item quantity="few">%1$s تطبيقات مختارة</item>
+        <item quantity="many">%1$s تطبيقًا مختارًا</item>
+        <item quantity="other">%1$s تطبيق مختار</item>
     </plurals>
     <string name="lock_pattern_empty">ارسم النمط للمتابعة.</string>
     <string name="lock_pin_empty">أدخل رمز PIN للمتابعة.</string>

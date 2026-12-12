@@ -67,7 +67,7 @@ The debug APK is generated in `app/build/outputs/apk/debug/`. On Windows PowerSh
 The default release build produces an unsigned APK and runs R8 shrinking. The Windows
 [verification script](tools/verify.ps1) also provides `Host`, `Release`, and `DeviceBuild` gates.
 The [Android CI workflow](.github/workflows/android.yml) verifies builds, tests, architecture,
-lint, style, dependency integrity, privacy checks, and API 30 emulator smoke tests. It also
+lint, style, dependency integrity, privacy checks, and API 30 and 35 emulator smoke tests. It also
 builds the instrumented test and benchmark APKs. See the
 [verification and release index](docs/README.md#verification-and-release) for physical-device
 and release evidence.

@@ -134,8 +134,8 @@ class AndroidAppLockRepository internal constructor(
                     check(!mutable.value.readFailed)
                     val old = checkNotNull(record)
                     val request = runtimeStamp()
-                    val now = wall()
-                    if (old.optLong("retry") > now) return@withLock LockAuthentication.THROTTLED
+                    val retryAt = old.optLong("retry")
+                    if (retryAt > wall()) return@withLock LockAuthentication.THROTTLED
                     val valid =
                         LockSecrets.valid(LockMethod.valueOf(old.getString("method")), secret) &&
                             LockCredential.matches(
@@ -164,11 +164,18 @@ class AndroidAppLockRepository internal constructor(
                         grant(request)
                         LockAuthentication.ACCEPTED
                     } else {
-                        val attempts = (old.optInt("attempts") + 1).coerceAtMost(100)
-                        next.put("attempts", attempts)
-                        if (attempts >= 5) next.put("retry", now + 30_000L)
-                        commit(next)
-                        LockAuthentication.REJECTED
+                        // An expired deadline starts a fresh group, including for older records.
+                        val attempts = if (retryAt == 0L) old.optInt("attempts") else 0
+                        if (attempts >= MAX_CREDENTIAL_ATTEMPTS - 1) {
+                            next.put("attempts", 0)
+                            next.put("retry", wall() + CREDENTIAL_COOLDOWN_MILLIS)
+                            commit(next)
+                            LockAuthentication.THROTTLED
+                        } else {
+                            next.put("attempts", attempts + 1).put("retry", 0L)
+                            commit(next)
+                            LockAuthentication.REJECTED
+                        }
                     }
                 }
             } finally {
@@ -395,6 +402,8 @@ class AndroidAppLockRepository internal constructor(
     private fun decode(value: String) = Base64.getDecoder().decode(value)
     private companion object {
         const val AUTH_WINDOW = 120_000L
+        const val MAX_CREDENTIAL_ATTEMPTS = 5
+        const val CREDENTIAL_COOLDOWN_MILLIS = 30_000L
         val PACKAGE = Regex("[A-Za-z0-9_]+(?:\\.[A-Za-z0-9_]+)+")
     }
 }
