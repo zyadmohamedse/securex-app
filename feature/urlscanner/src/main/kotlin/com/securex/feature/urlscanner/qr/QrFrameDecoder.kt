@@ -1,4 +1,4 @@
-package com.securex.feature.urlscanner
+package com.securex.feature.urlscanner.qr
 
 import com.google.zxing.BinaryBitmap
 import com.google.zxing.DecodeHintType

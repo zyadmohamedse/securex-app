@@ -1,4 +1,4 @@
-package com.securex
+package com.securex.share
 
 import android.content.Intent
 import com.securex.core.domain.sms.SmsTextNormalizer
@@ -30,11 +30,11 @@ internal object SharedAnalysisIntake {
         val bounded = text?.takeIf {
             it.length <= SmsTextNormalizer.MAX_LENGTH
         }?.toString()?.takeIf { it.isNotBlank() }
-        val isUrl = bounded?.let { UrlParser().parse(it) } is UrlParseOutcome.Valid
+        val url = (bounded?.let(UrlParser()::parse) as? UrlParseOutcome.Valid)?.url
         return SharedAnalysisInput(
             System.nanoTime(),
-            if (isUrl) SharedAnalysisKind.URL else SharedAnalysisKind.SMS,
-            if (isUrl) SharedUrlIntake.read(intent)?.text else bounded
+            if (url != null) SharedAnalysisKind.URL else SharedAnalysisKind.SMS,
+            url?.original ?: bounded
         )
     }
 }

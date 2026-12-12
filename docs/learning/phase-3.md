@@ -261,7 +261,7 @@ ViewModel state normally survives rotation. No link-opening action is implemente
 
 ## 8. QR camera flow
 
-Path: [feature/urlscanner/src/main/kotlin/com/securex/feature/urlscanner/QrScannerScreen.kt](../../feature/urlscanner/src/main/kotlin/com/securex/feature/urlscanner/QrScannerScreen.kt)
+Path: [feature/urlscanner/src/main/kotlin/com/securex/feature/urlscanner/qr/QrScannerScreen.kt](../../feature/urlscanner/src/main/kotlin/com/securex/feature/urlscanner/qr/QrScannerScreen.kt)
 
 - **QrScannerRoute** owns Android permission interaction. It checks current camera access,
   launches RequestPermission when asked, observes ON_RESUME after returning from settings,
@@ -276,7 +276,7 @@ Path: [feature/urlscanner/src/main/kotlin/com/securex/feature/urlscanner/QrScann
 - **onDispose** clears the analyzer, unbinds the owned use cases and shuts down the worker.
   **finally** closes every ImageProxy, including frames that fail or are skipped.
 
-Path: [feature/urlscanner/src/main/kotlin/com/securex/feature/urlscanner/QrFrameDecoder.kt](../../feature/urlscanner/src/main/kotlin/com/securex/feature/urlscanner/QrFrameDecoder.kt)
+Path: [feature/urlscanner/src/main/kotlin/com/securex/feature/urlscanner/qr/QrFrameDecoder.kt](../../feature/urlscanner/src/main/kotlin/com/securex/feature/urlscanner/qr/QrFrameDecoder.kt)
 
 - **decode(luminance, width, height)** uses ZXing's QRCodeReader, a luminance source and
   HybridBinarizer. It returns the decoded text or null when no readable QR is found.

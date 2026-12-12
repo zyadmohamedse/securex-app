@@ -74,6 +74,12 @@ and release evidence.
 
 ## Repository map
 
+Use the [codebase guide](docs/CODEBASE.md) to trace a feature from screen to policy and storage.
+The [Kotlin file index](docs/KOTLIN-INDEX.md) lists the production and test files by module.
+
+Use the [codebase guide](docs/CODEBASE.md) to trace a feature from screen to policy and storage.
+The [Kotlin file index](docs/KOTLIN-INDEX.md) lists the production and test files by module.
+
 | Path | Responsibility |
 | --- | --- |
 | [`app/`](app/) | Application entry points, navigation, and dependency wiring |

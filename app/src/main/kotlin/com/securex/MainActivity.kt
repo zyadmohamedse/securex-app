@@ -15,6 +15,8 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.model.preferences.ThemeMode
+import com.securex.privacy.TaskPreviewProtection
+import com.securex.share.SharedAnalysisIntake
 import com.securex.ui.SecureXApp
 import com.securex.ui.StartupErrorScreen
 import dagger.hilt.android.AndroidEntryPoint

@@ -1,4 +1,4 @@
-package com.securex
+package com.securex.privacy
 
 import android.app.Activity
 import android.os.Build

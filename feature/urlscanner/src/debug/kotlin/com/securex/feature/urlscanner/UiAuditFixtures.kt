@@ -15,6 +15,7 @@ import com.securex.core.model.UrlAnalysisResult
 import com.securex.core.model.UrlReputation
 import com.securex.core.model.UrlReputationStatus
 import com.securex.core.model.Verdict
+import com.securex.feature.urlscanner.qr.QrScannerScreen
 /** Debug-only synthetic UI fixtures. No detector, storage or platform assessment runs. */
 @Composable
 fun RenderUrlscannerAudit(

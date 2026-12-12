@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.securex.core.domain.preferences.UserPreferencesRepository
 import com.securex.core.model.preferences.UserPreferences
+import com.securex.share.SharedAnalysisInput
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException

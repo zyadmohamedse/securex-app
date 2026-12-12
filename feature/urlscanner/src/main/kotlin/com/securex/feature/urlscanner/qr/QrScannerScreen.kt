@@ -1,4 +1,4 @@
-package com.securex.feature.urlscanner
+package com.securex.feature.urlscanner.qr
 
 import android.Manifest
 import android.content.ActivityNotFoundException
@@ -58,6 +58,7 @@ import com.securex.core.ui.content.ContentIllustration
 import com.securex.core.ui.content.ContentNote
 import com.securex.core.ui.content.ContentResultHero
 import com.securex.core.ui.content.ContentToolPage
+import com.securex.feature.urlscanner.R
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 @Composable

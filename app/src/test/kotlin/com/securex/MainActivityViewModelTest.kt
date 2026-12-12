@@ -3,6 +3,8 @@ package com.securex
 import com.securex.core.model.preferences.UserPreferences
 import com.securex.core.testing.FakeUserPreferencesRepository
 import com.securex.core.testing.MainDispatcherRule
+import com.securex.share.SharedAnalysisInput
+import com.securex.share.SharedAnalysisKind
 import java.io.IOException
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi

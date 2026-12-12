@@ -339,16 +339,17 @@ copy because those assessments really are URL checks.
 
 ## 14. App share boundary: where routing and validation live
 
-File: [SharedAnalysisIntake.kt](../../app/src/main/kotlin/com/securex/SharedAnalysisIntake.kt).
+File: [SharedAnalysisIntake.kt](../../app/src/main/kotlin/com/securex/share/SharedAnalysisIntake.kt).
 
 **SharedAnalysisKind** distinguishes URL and SMS. **SharedAnalysisInput** holds the memory-only
 id, kind and text. **read(intent)** accepts ACTION_SEND only, text/plain only, no EXTRA_STREAM,
 and at most 6000 code units. It safely catches malformed-extra RuntimeException, rejects blank
 or unsupported payloads using a null-text event, and never reads arbitrary streams or HTML.
 
-It asks UrlParser whether the whole bounded text is a valid standalone URL. If yes, the
-existing [SharedUrlIntake](../../app/src/main/kotlin/com/securex/SharedUrlIntake.kt) validates and
-returns its URL text. Otherwise it routes the text to SMS analysis. A message with multiple
+UrlParser determines whether the whole bounded text is a standalone web link. A valid link
+keeps its original URL text after trimming surrounding whitespace. Other text routes to SMS
+analysis. The activity creation path and task-history check reject restored shares before reading
+text. A message with multiple
 links is now intentionally SMS input. Unsupported schemes inside text are not opened.
 
 File: [MainActivity.kt](../../app/src/main/kotlin/com/securex/MainActivity.kt).

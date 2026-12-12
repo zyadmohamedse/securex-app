@@ -40,6 +40,8 @@ import com.securex.core.ui.content.ContentIllustration
 import com.securex.core.ui.content.ContentNote
 import com.securex.core.ui.content.ContentSubject
 import com.securex.core.ui.content.ContentToolPage
+import com.securex.feature.urlscanner.qr.DecodedQrPage
+import com.securex.feature.urlscanner.qr.UnsupportedQrPage
 
 /** Complete URLs live only in transient draft state. */
 @Composable

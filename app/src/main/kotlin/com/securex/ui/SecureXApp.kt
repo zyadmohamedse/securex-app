@@ -33,8 +33,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.securex.R
-import com.securex.SharedAnalysisInput
-import com.securex.SharedAnalysisKind
+import com.securex.share.SharedAnalysisInput
+import com.securex.share.SharedAnalysisKind
 import com.securex.core.designsystem.component.SecureXBottomBar
 import com.securex.core.designsystem.component.SecureXBottomBarItem
 import com.securex.core.designsystem.component.SecureXDestinationRow

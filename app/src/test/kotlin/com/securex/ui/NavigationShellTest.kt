@@ -27,8 +27,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navigation
-import com.securex.SharedAnalysisInput
-import com.securex.SharedAnalysisKind
+import com.securex.share.SharedAnalysisInput
+import com.securex.share.SharedAnalysisKind
 import com.securex.core.designsystem.component.SecureXMasthead
 import com.securex.core.designsystem.component.SecureXNavigationIndicator
 import com.securex.core.designsystem.icon.SecureXIcons

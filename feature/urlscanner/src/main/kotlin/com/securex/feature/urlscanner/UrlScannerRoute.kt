@@ -16,6 +16,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.securex.core.domain.url.UrlParser
+import com.securex.feature.urlscanner.qr.QrScannerRoute
 import kotlinx.coroutines.delay
 
 @Composable

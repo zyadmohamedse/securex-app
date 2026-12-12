@@ -10,8 +10,8 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.securex.SharedAnalysisInput
-import com.securex.SharedAnalysisKind
+import com.securex.share.SharedAnalysisInput
+import com.securex.share.SharedAnalysisKind
 import com.securex.core.designsystem.component.secureXDetailOffset
 import com.securex.core.designsystem.component.secureXPageEnter
 import com.securex.core.designsystem.component.secureXPageExit

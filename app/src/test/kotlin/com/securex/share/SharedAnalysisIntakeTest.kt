@@ -1,4 +1,4 @@
-package com.securex
+package com.securex.share
 
 import android.content.Intent
 import android.net.Uri
@@ -16,10 +16,10 @@ class SharedAnalysisIntakeTest {
         Intent(Intent.ACTION_SEND).setType(mime).putExtra(Intent.EXTRA_TEXT, text)
 
     @Test fun `standalone URL and message shares route separately`() {
-        assertEquals(
-            SharedAnalysisKind.URL,
-            SharedAnalysisIntake.read(share("example.com/path"))?.kind
-        )
+        val rawUrl = "https://example.com/item?ref=%23test#details"
+        val link = SharedAnalysisIntake.read(share("  $rawUrl  "))!!
+        assertEquals(SharedAnalysisKind.URL, link.kind)
+        assertEquals(rawUrl, link.text)
         val message = "Urgent visit https://example.com"
         val event = SharedAnalysisIntake.read(share(message))!!
         assertEquals(SharedAnalysisKind.SMS, event.kind)
@@ -28,6 +28,14 @@ class SharedAnalysisIntakeTest {
             SharedAnalysisKind.SMS,
             SharedAnalysisIntake.read(share("https://example.com\nhttps://other.example"))?.kind
         )
+    }
+
+    @Test fun `unsupported and overlong URLs are kept as message text only`() {
+        for (text in listOf("javascript:alert(1)", "https://example.com/" + "a".repeat(2048))) {
+            val input = SharedAnalysisIntake.read(share(text))!!
+            assertEquals(SharedAnalysisKind.SMS, input.kind)
+            assertEquals(text, input.text)
+        }
     }
 
     @Test fun `unsupported oversized empty and stream shares reject without retaining text`() {

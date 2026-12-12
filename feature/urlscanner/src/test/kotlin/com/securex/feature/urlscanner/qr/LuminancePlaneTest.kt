@@ -1,4 +1,4 @@
-package com.securex.feature.urlscanner
+package com.securex.feature.urlscanner.qr
 
 import java.nio.ByteBuffer
 import org.junit.Assert.assertArrayEquals

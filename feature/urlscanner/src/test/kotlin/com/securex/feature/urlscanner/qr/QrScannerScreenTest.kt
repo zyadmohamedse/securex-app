@@ -1,4 +1,4 @@
-package com.securex.feature.urlscanner
+package com.securex.feature.urlscanner.qr
 
 import androidx.compose.material3.Text
 import androidx.compose.ui.test.junit4.v2.createComposeRule

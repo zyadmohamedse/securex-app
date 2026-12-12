@@ -8,6 +8,8 @@ app. Release status is tracked in the [Phase 9 release gate ledger](release/phas
 | Resource | What it covers |
 | --- | --- |
 | [Roadmap](ROADMAP.md) | Delivery phases, dependencies, and remaining work |
+| [Codebase guide](CODEBASE.md) and [Kotlin file index](KOTLIN-INDEX.md) | Actual repository hierarchy, feature entry points, and file-level lookup for review and project defense |
+| [Codebase guide](CODEBASE.md) and [Kotlin file index](KOTLIN-INDEX.md) | Actual repository hierarchy, feature entry points, and file-level lookup for review and project defense |
 | [Phase 0 master plan](../Documentation/SecureX_Phase0_Master_Planning_Document.pdf) and [Phase 0.5 detection specification](../Documentation/SecureX_Phase0.5_Detection_Threat_Specification.pdf) | Original project planning and detection requirements |
 | [Architecture decisions](adr/) | Recorded decisions and their rationale, starting with [module boundaries](adr/0001-architecture-and-modules.md) |
 | [Development rules](../AGENTS.md) | Coding, privacy, localization, and verification requirements |

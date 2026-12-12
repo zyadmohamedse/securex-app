@@ -1,4 +1,4 @@
-package com.securex.feature.urlscanner
+package com.securex.feature.urlscanner.qr
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -36,6 +36,10 @@ import com.securex.core.ui.content.ContentNote
 import com.securex.core.ui.content.ContentResultHero
 import com.securex.core.ui.content.ContentSubject
 import com.securex.core.ui.content.ContentToolPage
+import com.securex.feature.urlscanner.LinkPrivacyNote
+import com.securex.feature.urlscanner.OnlineQuotaCaption
+import com.securex.feature.urlscanner.R
+import com.securex.feature.urlscanner.UrlScannerUiState
 
 @Composable
 internal fun DecodedQrPage(
