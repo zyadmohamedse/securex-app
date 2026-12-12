@@ -33,8 +33,6 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.securex.R
-import com.securex.share.SharedAnalysisInput
-import com.securex.share.SharedAnalysisKind
 import com.securex.core.designsystem.component.SecureXBottomBar
 import com.securex.core.designsystem.component.SecureXBottomBarItem
 import com.securex.core.designsystem.component.SecureXDestinationRow
@@ -52,6 +50,8 @@ import com.securex.feature.urlscanner.navigation.UrlScannerDestination
 import com.securex.navigation.SecureXNavHost
 import com.securex.navigation.TopLevelDestination
 import com.securex.navigation.navigateToTopLevel
+import com.securex.share.SharedAnalysisInput
+import com.securex.share.SharedAnalysisKind
 /** Five labeled categories; only coded navigation state is saveable. Tool text stays transient. */
 @Composable
 fun SecureXApp(

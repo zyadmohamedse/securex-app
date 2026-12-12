@@ -27,8 +27,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navigation
-import com.securex.share.SharedAnalysisInput
-import com.securex.share.SharedAnalysisKind
 import com.securex.core.designsystem.component.SecureXMasthead
 import com.securex.core.designsystem.component.SecureXNavigationIndicator
 import com.securex.core.designsystem.icon.SecureXIcons
@@ -45,6 +43,8 @@ import com.securex.feature.smsscanner.SmsScannerDestination
 import com.securex.feature.urlscanner.navigation.UrlScannerDestination
 import com.securex.feature.wifianalyzer.WifiAnalyzerDestination
 import com.securex.navigation.TopLevelDestination
+import com.securex.share.SharedAnalysisInput
+import com.securex.share.SharedAnalysisKind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule

@@ -10,8 +10,6 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.securex.share.SharedAnalysisInput
-import com.securex.share.SharedAnalysisKind
 import com.securex.core.designsystem.component.secureXDetailOffset
 import com.securex.core.designsystem.component.secureXPageEnter
 import com.securex.core.designsystem.component.secureXPageExit
@@ -50,6 +48,8 @@ import com.securex.feature.urlscanner.navigation.navigateToQrScanner
 import com.securex.feature.urlscanner.navigation.navigateToUrlScanner
 import com.securex.feature.urlscanner.navigation.urlScannerScreen
 import com.securex.feature.wifianalyzer.wifiAnalyzerScreen
+import com.securex.share.SharedAnalysisInput
+import com.securex.share.SharedAnalysisKind
 
 /**
  * The app's navigation graph: every screen and how screens connect.
