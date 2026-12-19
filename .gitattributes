@@ -5,3 +5,6 @@ gradlew text eol=lf
 *.ttf binary
 *.png binary
 *.jpg binary
+
+# The detector manifest hashes the exact packaged bytes, including line endings.
+core/ml/src/main/assets/e8/* -text whitespace=cr-at-eol
