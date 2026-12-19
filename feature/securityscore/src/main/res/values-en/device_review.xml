@@ -1,0 +1,8 @@
+<resources>
+    <string name="device_lock_at_check">Screen lock</string>
+    <string name="device_lock_observation">Off at the last check.</string>
+    <string name="device_usb_at_check">USB debugging</string>
+    <string name="device_usb_observation">On at the last check.</string>
+    <string name="device_review_lock">Review screen lock</string>
+    <string name="device_review_issue">Review setting</string>
+</resources>

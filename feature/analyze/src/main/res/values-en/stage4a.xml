@@ -1,0 +1,4 @@
+<resources>
+    <string name="content_host_tip">Safety guide • Check the site name before opening a link</string>
+    <string name="content_example_host">shop.example.org</string>
+</resources>

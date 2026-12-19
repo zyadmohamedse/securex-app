@@ -5,7 +5,7 @@
     <string name="actions_all">All</string>
     <string name="actions_device">Device</string>
     <string name="actions_network">Network</string>
-    <string name="actions_verify">Opening settings does not fix a finding. Verify manually, then run an explicit health assessment.</string>
+    <string name="actions_verify">Opening settings does not fix a finding. When you return, tap “Check again to confirm”.</string>
     <string name="actions_empty">No recorded open findings in this view. Incomplete coverage is not a guarantee of device safety.</string>
     <string name="actions_reconfirmed">Observed again in the latest recorded assessment.</string>
     <string name="actions_previous">Previously observed; not reconfirmed in the latest assessment.</string>

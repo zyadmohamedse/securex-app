@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="apk_review_file">اختر ملف تثبيت تطبيق أندرويد (APK)</string>
+    <string name="apk_review_scope">نبحث عن برمجيات ضارة معروفة على هاتفك دون رفع الملف أو تثبيته.</string>
+    <string name="apk_review_signal_scope">نقارن معرّف الحزمة والتوقيع بنسخة موقع signal.org فقط.</string>
+    <string name="apk_review_smaller">اختر ملف APK أصغر لإعادة المحاولة.</string>
+    <string name="apk_review_caution">احصل على التطبيق من المصدر الرسمي للناشر قبل التثبيت.</string>
+    <string name="apk_review_fingerprints">مقارنة البصمات</string>
+    <string name="apk_review_version">إصدار القائمة المحلية %1$s</string>
+    <string name="apk_review_exact_only">لا تتطابق البصمة إلا إذا كان الملف مطابقًا تمامًا لملف في القائمة.</string>
+</resources>

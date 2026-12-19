@@ -2,6 +2,7 @@ package com.securex.core.data.health
 
 import android.content.Context
 import android.net.ConnectivityManager
+import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.wifi.WifiInfo
 import android.os.Build
@@ -19,6 +20,7 @@ import com.securex.core.model.health.WifiSecurityType
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 /** One passive snapshot of the app's default network; no scans, probes or identifying getters. */
@@ -38,12 +40,32 @@ class AndroidNetworkPostureProvider @Inject constructor(
         }
     }
 
-    private fun readSnapshot(): List<HealthCheck> {
+    // Android can publish a new default network before its capabilities or link are ready.
+    // Retry only missing objects and never carry an observation across a default-route change.
+    private suspend fun <T> ConnectivityManager.readOnceMoreIfMissing(
+        network: Network,
+        read: (Network) -> T?
+    ): T? = try {
+        read(network) ?: run {
+            delay(120)
+            if (activeNetwork == network) read(network) else null
+        }
+    } catch (_: UnsupportedOperationException) {
+        null
+    } catch (_: SecurityException) {
+        null
+    }
+
+    private suspend fun readSnapshot(): List<HealthCheck> {
         val manager =
             context.getSystemService(ConnectivityManager::class.java) ?: return unavailable()
         val network = manager.activeNetwork
-        val caps = network?.let(manager::getNetworkCapabilities)
-        if (network != null && caps == null) return unavailable()
+        val caps = network?.let {
+            manager.readOnceMoreIfMissing(it, manager::getNetworkCapabilities)
+        }
+        val link = network?.let {
+            manager.readOnceMoreIfMissing(it, manager::getLinkProperties)
+        }
         val vpn = caps?.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
         val wifi = caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true && vpn != true
         val security = if (wifi &&
@@ -64,12 +86,10 @@ class AndroidNetworkPostureProvider @Inject constructor(
 
             else -> CapabilityAvailability.AVAILABLE
         }
-        val privateDns = if (Build.VERSION.SDK_INT >= 28 && network != null) {
+        val privateDns = if (Build.VERSION.SDK_INT >= 28) {
             try {
-                manager.getLinkProperties(network)?.isPrivateDnsActive
-            } catch (
-                _: SecurityException
-            ) {
+                link?.isPrivateDnsActive
+            } catch (_: SecurityException) {
                 null
             } catch (_: UnsupportedOperationException) {
                 null
@@ -82,16 +102,12 @@ class AndroidNetworkPostureProvider @Inject constructor(
             privateDns == null -> CapabilityAvailability.UNAVAILABLE
             else -> CapabilityAvailability.LIMITED
         }
-        val proxyConfigured = if (network != null) {
-            try {
-                // Presence only. Never access proxy host, port, PAC URL or exclusion identifiers.
-                manager.getLinkProperties(network)?.let { it.httpProxy != null }
-            } catch (_: SecurityException) {
-                null
-            } catch (_: UnsupportedOperationException) {
-                null
-            }
-        } else {
+        // DNS and proxy must describe the same link. Never read proxy identifiers.
+        val proxyConfigured = try {
+            link?.let { it.httpProxy != null }
+        } catch (_: SecurityException) {
+            null
+        } catch (_: UnsupportedOperationException) {
             null
         }
         // Network identity is compared transiently, never read as text, persisted or logged.

@@ -22,9 +22,23 @@ val Almarai = FontFamily(
     Font(R.font.almarai_extrabold, FontWeight.ExtraBold)
 )
 
+private val Cairo = FontFamily(
+    Font(R.font.cairo_500, FontWeight.Medium),
+    Font(R.font.cairo_600, FontWeight.SemiBold),
+    Font(R.font.cairo_700, FontWeight.Bold),
+    Font(R.font.cairo_800, FontWeight.ExtraBold)
+)
+
+private val Manrope = FontFamily(
+    Font(R.font.manrope_500, FontWeight.Medium),
+    Font(R.font.manrope_600, FontWeight.SemiBold),
+    Font(R.font.manrope_700, FontWeight.Bold),
+    Font(R.font.manrope_800, FontWeight.ExtraBold)
+)
+
 fun consumerTypography(arabic: Boolean): Typography {
     if (!arabic) return SecureXTypography
-    fun TextStyle.arabic() = copy(fontFamily = Almarai)
+    fun TextStyle.arabic() = copy(fontFamily = Cairo)
     return SecureXTypography.run {
         copy(
             headlineLarge = headlineLarge.arabic(),
@@ -43,13 +57,13 @@ fun consumerTypography(arabic: Boolean): Typography {
 }
 
 private fun style(size: TextUnit, weight: FontWeight, lineHeight: Float) = TextStyle(
-    fontFamily = PlexSansArabic,
+    fontFamily = Manrope,
     fontWeight = weight,
     fontSize = size,
     lineHeight = lineHeight.em
 )
 
-private const val HEADING_LINE = 1.25f
+private const val HEADING_LINE = 1.4f
 private const val BODY_LINE = 1.55f
 
 /**
@@ -57,15 +71,15 @@ private const val BODY_LINE = 1.55f
  * Sizes are in sp and follow the user font scale. Hosts use the larger headline role.
  */
 val SecureXTypography = Typography(
-    headlineLarge = style(20.sp, FontWeight.SemiBold, HEADING_LINE), // page heading
+    headlineLarge = style(20.sp, FontWeight.ExtraBold, HEADING_LINE), // page heading
     headlineSmall = style(24.sp, FontWeight.SemiBold, HEADING_LINE), // canonical destination
-    titleLarge = style(20.sp, FontWeight.SemiBold, HEADING_LINE),
-    titleMedium = style(17.sp, FontWeight.SemiBold, HEADING_LINE), // section
-    titleSmall = style(15.sp, FontWeight.SemiBold, BODY_LINE), // row title
-    bodyLarge = style(15.sp, FontWeight.Normal, BODY_LINE), // text fields
-    bodyMedium = style(15.sp, FontWeight.Normal, BODY_LINE), // body
-    bodySmall = style(13.sp, FontWeight.Normal, BODY_LINE), // supporting
-    labelLarge = style(15.sp, FontWeight.SemiBold, HEADING_LINE), // buttons
-    labelMedium = style(12.sp, FontWeight.SemiBold, HEADING_LINE),
+    titleLarge = style(20.sp, FontWeight.ExtraBold, HEADING_LINE),
+    titleMedium = style(17.sp, FontWeight.ExtraBold, HEADING_LINE), // section
+    titleSmall = style(15.sp, FontWeight.Bold, BODY_LINE), // row title
+    bodyLarge = style(15.sp, FontWeight.Medium, BODY_LINE), // text fields
+    bodyMedium = style(15.sp, FontWeight.Medium, BODY_LINE), // body
+    bodySmall = style(13.sp, FontWeight.Medium, BODY_LINE), // supporting
+    labelLarge = style(15.sp, FontWeight.Bold, HEADING_LINE), // buttons
+    labelMedium = style(12.sp, FontWeight.Bold, HEADING_LINE),
     labelSmall = style(10.sp, FontWeight.SemiBold, HEADING_LINE) // eyebrow labels
 )

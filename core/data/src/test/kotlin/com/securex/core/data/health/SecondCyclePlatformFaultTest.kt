@@ -32,6 +32,23 @@ class SecondCyclePlatformFaultTest {
         assertTrue(reader.read().getValue(SpecialAccess.NOTIFICATION_LISTENER).isEmpty())
     }
 
+    @Test fun temporaryLockServiceFailureKeepsOtherDeviceValues() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val transient = object : ContextWrapper(context) {
+            override fun getSystemService(name: String): Any? {
+                if (name == Context.KEYGUARD_SERVICE) throw IllegalStateException()
+                return super.getSystemService(name)
+            }
+        }
+        val checks = AndroidDeviceProtectionProvider(
+            transient,
+            DeviceProtectionPolicy(),
+            AndroidHealthClock()
+        ).assess().associateBy { it.id }
+        assertEquals(28L, checks.getValue(HealthCheckId.ANDROID_VERSION).number)
+        assertEquals(CheckOutcome.NOT_ASSESSED, checks.getValue(HealthCheckId.SECURE_LOCK).outcome)
+    }
+
     @Test fun anUnsupportedLockReaderCannotEraseReadableDebuggingFacts() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<Context>()
         Settings.Global.putInt(context.contentResolver, Settings.Global.ADB_ENABLED, 1)

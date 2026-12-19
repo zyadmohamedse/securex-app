@@ -41,6 +41,9 @@ class NetworkPostureProviderTest {
         ControlledConnectivityShadow.changed = false
         ControlledConnectivityShadow.denied = false
         ControlledConnectivityShadow.calls = 0
+        ControlledConnectivityShadow.linkCalls = 0
+        ControlledConnectivityShadow.capsCalls = 0
+        ControlledConnectivityShadow.notReady = 0
     }
     private fun provider() = AndroidNetworkPostureProvider(context, NetworkPosturePolicy())
 
@@ -63,6 +66,49 @@ class NetworkPostureProviderTest {
         )
         assertEquals(CheckOutcome.PASS, checks[HealthCheckId.VALIDATED_CONNECTIVITY]!!.outcome)
         assertEquals(CheckOutcome.NOT_ASSESSED, checks[HealthCheckId.PRIVATE_DNS]!!.outcome)
+    }
+
+    @Test fun lateCapabilitiesAndLinkRecoverOnceOnTheSameConnection() = runBlocking {
+        val network = requireNotNull(ControlledConnectivityShadow.network)
+        val caps = ShadowNetworkCapabilities.newInstance()
+        shadowOf(caps).addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+        shadowOf(manager).setNetworkCapabilities(network, caps)
+        shadowOf(manager).setLinkProperties(network, LinkProperties())
+        ControlledConnectivityShadow.notReady = 1
+        val checks = provider().assess().associateBy { it.id }
+        assertEquals(2, ControlledConnectivityShadow.capsCalls)
+        assertEquals(2, ControlledConnectivityShadow.linkCalls)
+        assertEquals(
+            CheckOutcome.PASS,
+            checks.getValue(HealthCheckId.VALIDATED_CONNECTIVITY).outcome
+        )
+        assertEquals(
+            HealthObservation.DISABLED,
+            checks.getValue(HealthCheckId.NETWORK_PROXY).observation
+        )
+    }
+
+    @Test fun missingCapabilitiesStillAllowIndependentLinkEvidence() = runBlocking {
+        val network = requireNotNull(ControlledConnectivityShadow.network)
+        shadowOf(manager).setLinkProperties(network, LinkProperties())
+        val checks = provider().assess().associateBy { it.id }
+        assertEquals(2, ControlledConnectivityShadow.capsCalls)
+        assertEquals(1, ControlledConnectivityShadow.linkCalls)
+        assertEquals(
+            HealthObservation.DISABLED,
+            checks.getValue(HealthCheckId.NETWORK_PROXY).observation
+        )
+        assertEquals(
+            CheckOutcome.NOT_ASSESSED,
+            checks.getValue(HealthCheckId.VALIDATED_CONNECTIVITY).outcome
+        )
+    }
+
+    @Test fun connectionChangeDuringRetryDiscardsEvenTheReadableLink() = runBlocking {
+        ControlledConnectivityShadow.changed = true
+        ControlledConnectivityShadow.notReady = 1
+        assertTrue(provider().assess().all { it.observation == HealthObservation.READ_ERROR })
+        assertEquals(1, ControlledConnectivityShadow.capsCalls)
     }
 
     @Test fun noDefaultNetworkDoesNotPass() = runBlocking {
@@ -152,7 +198,14 @@ class NetworkPostureProviderTest {
 @Implements(ConnectivityManager::class)
 class ControlledConnectivityShadow : ShadowConnectivityManager() {
     @Implementation
+    override fun getNetworkCapabilities(network: Network): NetworkCapabilities? {
+        if (++capsCalls <= notReady) return null
+        return super.getNetworkCapabilities(network)
+    }
+
+    @Implementation
     override fun getLinkProperties(network: Network): LinkProperties? {
+        if (++linkCalls <= notReady) return null
         if (unsupportedDns) throw UnsupportedOperationException()
         return super.getLinkProperties(network)
     }
@@ -169,5 +222,8 @@ class ControlledConnectivityShadow : ShadowConnectivityManager() {
         var denied = false
         var calls = 0
         var unsupportedDns = false
+        var linkCalls = 0
+        var capsCalls = 0
+        var notReady = 0
     }
 }

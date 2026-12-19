@@ -6,6 +6,29 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PermissionClassificationTest {
+    @Test fun missingFlagsAreUnknownUnlessAGroupMemberWasGranted() {
+        val names = arrayOf(
+            "android.permission.ACCESS_COARSE_LOCATION",
+            "android.permission.CAMERA",
+            "android.permission.RECORD_AUDIO",
+            "android.permission.ACCESS_FINE_LOCATION",
+            "android.permission.CAMERA_EXTRA"
+        )
+        val flags = intArrayOf(2, 0)
+        assertEquals(
+            setOf(
+                PermissionCluster.CAMERA,
+                PermissionCluster.LOCATION,
+                PermissionCluster.MICROPHONE
+            ),
+            requestedClusters(names)
+        )
+        assertEquals(setOf(PermissionCluster.MICROPHONE), unknownGrantClusters(names, flags))
+        assertEquals(setOf(PermissionCluster.LOCATION), grantedClusters(names, flags))
+        assertEquals(requestedClusters(names), unknownGrantClusters(names, null))
+        assertTrue(requestedClusters(null).isEmpty())
+    }
+
     @Test fun requestedIsNotGrantedAndUnknownNamesDoNotMatchPrefixes() {
         assertEquals(
             setOf(PermissionCluster.CAMERA),

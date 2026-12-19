@@ -88,7 +88,7 @@ fun HealthCheckList(
     onIssue: (String) -> Unit,
     domain: SecurityDomain? = null
 ) {
-    val snapshot = state.snapshot ?: return
+    if (state.snapshot == null) return
     var expanded by rememberSaveable { mutableStateOf(false) }
     SecureXDisclosure(
         stringResource(R.string.redesign_observations),
@@ -98,10 +98,12 @@ fun HealthCheckList(
         },
         stringResource(if (expanded) R.string.redesign_expanded else R.string.redesign_collapsed)
     ) {
-        snapshot.checks.filter {
+        state.assessment?.readings.orEmpty().filter {
             domain == null || it.id.domain == domain
         }.sortedBy { it.id.ordinal }.forEach { check ->
-            val issue = snapshot.issues.firstOrNull { it.checkId == check.id }
+            val issue = state.assessment?.visible?.firstOrNull {
+                it.issue.checkId == check.id
+            }?.issue
             HealthObservationRow(
                 check,
                 busy = state.busy,

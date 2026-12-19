@@ -1,79 +1,65 @@
 package com.securex.feature.urlscanner
 
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import com.securex.core.designsystem.R as Art
+import com.securex.core.designsystem.component.SecureXDevicePanel
+import com.securex.core.designsystem.component.SecureXPage
+import com.securex.core.designsystem.component.SecureXPrimaryButton
+import com.securex.core.designsystem.component.SecureXSecondaryButton
 import com.securex.core.designsystem.component.Tone
-import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.designsystem.theme.illustrationColors
 import com.securex.core.domain.url.UrlAnalysisStage
+import com.securex.core.model.Evidence
+import com.securex.core.model.EvidenceType
+import com.securex.core.model.RecommendedAction
 import com.securex.core.model.UrlLookupQuota
 import com.securex.core.model.UrlReputationStatus
 import com.securex.core.model.Verdict
 import com.securex.core.ui.R as UiR
-import com.securex.core.ui.content.ContentArt
-import com.securex.core.ui.content.ContentButton
-import com.securex.core.ui.content.ContentButtonStyle
-import com.securex.core.ui.content.ContentCheckProgress
-import com.securex.core.ui.content.ContentCheckStep
-import com.securex.core.ui.content.ContentDivider
 import com.securex.core.ui.content.ContentNote
-import com.securex.core.ui.content.ContentRow
-import com.securex.core.ui.content.ContentSectionTitle
-import com.securex.core.ui.content.ContentSubject
-import com.securex.core.ui.content.ContentToolPage
+import com.securex.core.ui.verdict.ContentDecision
+import com.securex.core.ui.verdict.ContentDestination
 import com.securex.core.ui.verdict.ContentEvidenceRow
 import com.securex.core.ui.verdict.ContentVerdictAdvice
 import com.securex.core.ui.verdict.ContentVerdictDetails
-import com.securex.core.ui.verdict.ContentVerdictHero
 
 @Composable
 internal fun LinkProgressPage(
     state: UrlScannerUiState.Loading,
-    onlineConfigured: Boolean,
     onBack: () -> Unit,
     animate: Boolean
 ) {
-    ContentToolPage(
+    val stage = when {
+        state.saving -> UiR.string.content_saving
+        state.progress.stage == UrlAnalysisStage.DESTINATION -> R.string.content_read_destination
+        state.progress.stage == UrlAnalysisStage.LOCAL_ANALYSIS -> R.string.content_local_link
+        else -> R.string.content_reputation
+    }
+    SecureXPage(
         title = stringResource(R.string.urlscanner_title),
         onBack = onBack
     ) {
-        val steps = buildList {
-            add(
-                ContentCheckStep(
-                    SecureXIcons.Link,
-                    stringResource(R.string.content_read_destination),
-                    stringResource(R.string.content_read_destination_body)
-                )
-            )
-            add(
-                ContentCheckStep(
-                    SecureXIcons.DevicePhone,
-                    stringResource(R.string.content_local_link),
-                    stringResource(R.string.content_local_link_body)
-                )
-            )
-            if (state.progress.stage == UrlAnalysisStage.REPUTATION ||
-                (onlineConfigured && !state.saving)
-            ) {
-                add(
-                    ContentCheckStep(
-                        SecureXIcons.Globe,
-                        stringResource(R.string.content_reputation),
-                        stringResource(R.string.content_reputation_body)
-                    )
+        SecureXDevicePanel(
+            title = stringResource(stage),
+            description = stringResource(R.string.content_link_stays_closed),
+            artwork = Art.drawable.sx_art_link
+        ) {
+            state.progress.host?.let { ContentDestination(it) }
+            if (animate) {
+                LinearProgressIndicator(
+                    modifier = Modifier.fillMaxWidth(),
+                    color = illustrationColors.highlight,
+                    trackColor = illustrationColors.outline
                 )
             }
         }
-        ContentCheckProgress(
-            art = ContentArt.LINK,
-            subject = state.progress.host,
-            subjectIcon = SecureXIcons.Link,
-            steps = steps,
-            activeIndex = state.progress.stage.ordinal,
-            saving = state.saving,
-            animate = animate
-        )
-        ContentNote(SecureXIcons.Info, stringResource(R.string.content_link_stays_closed))
     }
 }
 
@@ -81,6 +67,7 @@ internal fun LinkProgressPage(
 internal fun LinkResultPage(
     state: UrlScannerUiState.Success,
     quota: UrlLookupQuota?,
+    onlineConfigured: Boolean,
     onRetry: () -> Unit,
     onAnother: () -> Unit,
     onBack: () -> Unit
@@ -88,107 +75,120 @@ internal fun LinkResultPage(
     val result = state.result
     val verdict = result.verdict
     val status = result.reputation?.status
-    val coverageNotice = when (status) {
-        UrlReputationStatus.LIMIT_REACHED -> R.string.urlscanner_online_limit
-        UrlReputationStatus.UNAVAILABLE -> R.string.urlscanner_online_unavailable
+    val coverageNotice = result.lookupNotice(onlineConfigured, quota)
+    val onlineComplete =
+        status == UrlReputationStatus.MATCH || status == UrlReputationStatus.NO_MATCH
+    val reason = when (status) {
+        UrlReputationStatus.MATCH -> R.string.content_link_reputation_match
+        UrlReputationStatus.NO_MATCH -> R.string.content_link_no_match
         else -> null
     }
-    val retry = coverageNotice != null
-    val quiet =
-        verdict.verdict == Verdict.NO_SIGNIFICANT_RISK && status == UrlReputationStatus.NO_MATCH
-    val detail = when {
-        status == UrlReputationStatus.MATCH -> R.string.content_link_reputation_match
-        quiet -> R.string.content_link_check_scope
-        retry && verdict.verdict == Verdict.UNCERTAIN -> R.string.content_link_device_scope
-        else -> null
-    }
-    val leadEvidence = if (quiet) null else verdict.evidence.firstOrNull()
-    ContentToolPage(
+    val lead = state.leadEvidence
+    SecureXPage(
         title = stringResource(R.string.content_link_result),
-        onBack = onBack,
-        actions = {
-            if (retry) {
-                ContentButton(
-                    stringResource(R.string.content_retry_link),
-                    SecureXIcons.Retry,
-                    onRetry
-                )
-            } else {
-                ContentButton(
-                    stringResource(R.string.urlscanner_edit),
-                    SecureXIcons.Link,
-                    onAnother,
-                    ContentButtonStyle.SOLID
-                )
-            }
-        }
+        onBack = onBack
     ) {
-        val localCoverage = if (status == UrlReputationStatus.MATCH ||
-            status == UrlReputationStatus.NO_MATCH
+        ContentDecision(
+            verdict = verdict.verdict,
+            description = when {
+                RecommendedAction.DO_NOT_OPEN in verdict.recommendedActions -> null
+
+                verdict.verdict == Verdict.NO_SIGNIFICANT_RISK ->
+                    stringResource(UiR.string.ui_verdict_no_significant_risk_body)
+
+                verdict.verdict == Verdict.UNCERTAIN ->
+                    stringResource(UiR.string.ui_verdict_uncertain_body)
+
+                else -> stringResource(UiR.string.ui_verdict_suspicious_body)
+            }
         ) {
-            stringResource(R.string.content_link_local_scope)
-        } else {
-            null
+            ContentDestination(result.host, announce = true)
+            if (reason != null) {
+                Text(
+                    stringResource(reason),
+                    color = illustrationColors.supporting,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
         }
-        ContentVerdictHero(verdict.verdict, description = detail?.let { stringResource(it) })
-        ContentSubject(
-            result.host,
-            label = if (retry || quiet) null else stringResource(UiR.string.ui_destination_host)
-        )
-        coverageNotice?.let { ContentNote(SecureXIcons.Globe, stringResource(it), Tone.CAUTION) }
-        if (quiet) {
-            Column {
-                ContentVerdictDetails(
-                    verdict,
-                    title = stringResource(R.string.content_link_local_completed),
-                    supporting = stringResource(R.string.content_link_local_completed_body),
-                    icon = SecureXIcons.DevicePhone,
-                    link = result,
-                    coverage = localCoverage
-                )
-                ContentDivider()
-                ContentRow(
-                    SecureXIcons.Globe,
-                    stringResource(R.string.content_link_reputation_title),
-                    stringResource(R.string.content_link_no_match)
-                )
-            }
-            ContentNote(SecureXIcons.Info, stringResource(R.string.content_link_changeable))
-        } else {
-            ContentVerdictAdvice(verdict, message = retry && verdict.verdict == Verdict.UNCERTAIN)
-            if (leadEvidence != null) {
-                if (verdict.verdict == Verdict.PHISHING || verdict.verdict == Verdict.SUSPICIOUS) {
-                    ContentSectionTitle(stringResource(UiR.string.content_warning_reason))
-                }
-                Column {
-                    ContentEvidenceRow(
-                        leadEvidence,
-                        if (verdict.verdict ==
-                            Verdict.PHISHING
-                        ) {
-                            Tone.REVIEW
-                        } else {
-                            Tone.CAUTION
-                        }
-                    )
-                    ContentDivider()
-                }
-            }
-            ContentVerdictDetails(
-                verdict,
-                link = result,
-                coverage = localCoverage,
-                topEvidenceShown =
-                    leadEvidence != null
+        if (coverageNotice != null) {
+            ContentNote(
+                Art.drawable.sx_solar_globe,
+                stringResource(coverageNotice.text),
+                Tone.CAUTION
             )
         }
-        if (quota != null) OnlineQuotaCaption(quota)
+        ContentVerdictAdvice(verdict)
+        if (lead != null) {
+            ContentEvidenceRow(
+                lead,
+                if (verdict.verdict == Verdict.PHISHING) Tone.REVIEW else Tone.CAUTION
+            )
+        }
+        if (verdict.verdict == Verdict.NO_SIGNIFICANT_RISK) {
+            ContentNote(
+                Art.drawable.sx_solar_info,
+                stringResource(R.string.content_link_changeable)
+            )
+        }
         if (state.historyFailed) {
             ContentNote(
-                SecureXIcons.Info,
+                Art.drawable.sx_solar_history,
                 stringResource(R.string.urlscanner_history_failed),
                 Tone.CAUTION
             )
         }
+        if (coverageNotice?.retry == true) {
+            LinkSubmission(onlineConfigured, quota, onRetry, retry = true)
+            SecureXSecondaryButton(
+                text = stringResource(R.string.urlscanner_edit),
+                onClick = onAnother,
+                icon = Art.drawable.sx_solar_content
+            )
+        } else {
+            SecureXPrimaryButton(
+                text = stringResource(R.string.urlscanner_edit),
+                onClick = onAnother,
+                icon = Art.drawable.sx_solar_content
+            )
+            if (quota != null && coverageNotice != LookupNotice.EXHAUSTED) {
+                Text(
+                    stringResource(
+                        R.string.urlscanner_online_remaining,
+                        quota.remaining,
+                        quota.limit
+                    ),
+                    color = SecureXTheme.colors.muted,
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+        }
+        ContentVerdictDetails(
+            verdict,
+            link = result,
+            coverage = if (onlineComplete) {
+                stringResource(
+                    R.string.content_link_local_scope
+                )
+            } else {
+                null
+            },
+            topEvidenceShown = lead != null && lead == verdict.evidence.firstOrNull()
+        )
     }
 }
+
+// Highlight the specific warning before generic address characteristics. A reputation
+// match already has its own line. Leave policy output and expanded evidence intact.
+private val UrlScannerUiState.Success.leadEvidence: Evidence?
+    get() {
+        if (result.reputation?.status == UrlReputationStatus.MATCH) return null
+        val evidence = result.verdict.evidence
+        return evidence.firstOrNull { it.type == EvidenceType.URL_MODEL_WARNING }
+            ?: evidence.firstOrNull {
+                it.type == EvidenceType.USER_INFO_TRICK ||
+                    it.type == EvidenceType.BRAND_OUTSIDE_OFFICIAL_DOMAIN ||
+                    it.type == EvidenceType.MIXED_SCRIPT_HOST
+            }
+            ?: evidence.firstOrNull()
+    }

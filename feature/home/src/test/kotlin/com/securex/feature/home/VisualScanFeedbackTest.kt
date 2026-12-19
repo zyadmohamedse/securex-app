@@ -35,12 +35,13 @@ class VisualScanFeedbackTest {
                 )
             }
         }
-        compose.onNodeWithText("No findings in the check").assertExists()
+        compose.onNodeWithText("Some checks could not be completed").assertExists()
         compose.onNodeWithText("Partial assessment · available checks only").assertExists()
-        val counts = "3 assessed · 11 unassessed. Coverage counts, not successful checks."
-        compose.onNodeWithText(counts).assertDoesNotExist()
+        compose.onNodeWithText("Assessed 3 · Informational 2 · Unanswered 9").assertExists()
+        val counts = "Passed 3 · Flagged 0 · Unassessed 11"
+        compose.onNodeWithText(counts, substring = true).assertDoesNotExist()
         compose.onNodeWithText("What was assessed?").performClick()
-        compose.onNodeWithText(counts).assertExists()
+        compose.onNodeWithText(counts, substring = true).assertExists()
     }
 
     @Test fun actualReadStagesKeepLimitedReadingsDistinctFromSuccessfulSecurityChecks() {

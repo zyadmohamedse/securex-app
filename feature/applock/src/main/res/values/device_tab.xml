@@ -11,16 +11,16 @@
     <string name="device_lock_title">قفل التطبيقات</string>
     <string name="device_lock_loading">جارٍ تحميل إعدادات القفل…</string>
     <string name="device_lock_read_failed">تعذّرت قراءة إعدادات القفل</string>
-    <string name="device_lock_setup">اختيار التطبيقات وطريقة الفتح</string>
+    <string name="device_lock_setup">اختر التطبيقات التي تريد قفلها</string>
     <string name="device_lock_disconnected">خدمة القفل غير متصلة</string>
     <string name="device_lock_access_off">خدمة القفل غير مفعّلة في Android</string>
     <string name="device_lock_choose">اختيار التطبيقات</string>
     <plurals name="device_locked_count">
-        <item quantity="zero">لا توجد تطبيقات مقفلة</item>
-        <item quantity="one">تطبيق واحد مقفل</item>
-        <item quantity="two">تطبيقان مقفلان</item>
-        <item quantity="few">%d تطبيقات مقفلة</item>
-        <item quantity="many">%d تطبيقًا مقفلًا</item>
-        <item quantity="other">%d تطبيق مقفل</item>
+        <item quantity="zero">الخدمة متصلة · لم يتم اختيار تطبيقات</item>
+        <item quantity="one">الخدمة متصلة · تطبيق واحد محدد</item>
+        <item quantity="two">الخدمة متصلة · تطبيقان محددان</item>
+        <item quantity="few">الخدمة متصلة · %d تطبيقات محددة</item>
+        <item quantity="many">الخدمة متصلة · %d تطبيقًا محددًا</item>
+        <item quantity="other">الخدمة متصلة · %d تطبيق محدد</item>
     </plurals>
 </resources>

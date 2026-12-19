@@ -2,23 +2,26 @@ package com.securex.feature.wifianalyzer
 
 import com.securex.core.designsystem.component.Tone
 import com.securex.core.domain.health.normalizedForAssessment
-import com.securex.core.model.health.CheckOutcome
 import com.securex.core.model.health.HealthCheck
 import com.securex.core.model.health.HealthCheckId
 import com.securex.core.model.health.HealthObservation
 import com.securex.core.model.health.SecurityDomain
 import com.securex.core.ui.health.HealthUiState
-import com.securex.core.ui.health.reviewCount
+import com.securex.core.ui.health.NetworkCheckup
+import com.securex.core.ui.health.assessmentFor
+import com.securex.core.ui.health.networkCheckup
 
 /** Presentation of existing codes only; this does not classify or score a network. */
 internal fun HealthUiState.networkChecks(): List<HealthCheck> =
-    snapshot?.checks.orEmpty().filter { it.id.domain == SecurityDomain.NETWORK }
-        .map { it.normalizedForAssessment() }
+    assessmentFor(SecurityDomain.NETWORK)?.readings
+        ?: snapshot?.checks.orEmpty().filter { it.id.domain == SecurityDomain.NETWORK }
+            .map { it.normalizedForAssessment() }
 
 internal data class NetworkMessage(val title: Int, val body: Int, val tone: Tone)
 
 internal fun HealthUiState.networkMessage(): NetworkMessage {
     val checks = networkChecks()
+    val status = networkCheckup()
     val wifi = checks.firstOrNull { it.id == HealthCheckId.WIFI_SECURITY }
     return when {
         snapshot == null -> NetworkMessage(
@@ -27,9 +30,7 @@ internal fun HealthUiState.networkMessage(): NetworkMessage {
             Tone.NEUTRAL
         )
 
-        reviewCount(SecurityDomain.NETWORK) > 0 || checks.any {
-            it.outcome == CheckOutcome.WARNING || it.outcome == CheckOutcome.FAIL
-        } -> NetworkMessage(
+        status == NetworkCheckup.REVIEW -> NetworkMessage(
             R.string.network_scan_review,
             R.string.network_scan_review_body,
             Tone.CAUTION
@@ -41,22 +42,42 @@ internal fun HealthUiState.networkMessage(): NetworkMessage {
             Tone.NEUTRAL
         )
 
-        wifi?.outcome == CheckOutcome.PASS -> NetworkMessage(
-            R.string.network_scan_clear,
-            R.string.network_scan_clear_body,
+        assessmentFor(SecurityDomain.NETWORK)?.connectionHelp?.any {
+            it.reconfirmed
+        } == true -> NetworkMessage(
+            R.string.network_help_title,
+            if (checks.any {
+                    it.id == HealthCheckId.CAPTIVE_PORTAL &&
+                        it.observation == HealthObservation.ENABLED
+                }
+            ) {
+                R.string.network_scan_portal
+            } else {
+                R.string.network_scan_validation
+            },
+            Tone.INFO
+        )
+
+        status == NetworkCheckup.OK -> NetworkMessage(
+            R.string.network_checks_complete,
+            R.string.network_basic_complete,
             Tone.POSITIVE
         )
 
         wifi?.observation == HealthObservation.WIFI_PERSONAL ||
             wifi?.observation == HealthObservation.WIFI_ENTERPRISE -> NetworkMessage(
-            R.string.network_scan_encrypted,
-            R.string.network_scan_limited_body,
+            if (wifi.observation == HealthObservation.WIFI_PERSONAL) {
+                R.string.network_personal_title
+            } else {
+                R.string.network_enterprise_title
+            },
+            R.string.network_strength_advice,
             Tone.INFO
         )
 
         else -> NetworkMessage(
             R.string.network_scan_limited,
-            R.string.network_scan_limited_body,
+            incompleteReason(this),
             Tone.INFO
         )
     }
@@ -74,4 +95,18 @@ internal val HealthCheck.networkAdvice: Int get() = when (id) {
     HealthCheckId.VALIDATED_CONNECTIVITY -> R.string.network_scan_validation
 
     else -> R.string.network_scan_review_body
+}
+
+internal fun incompleteReason(state: HealthUiState): Int {
+    val section = state.assessmentFor(SecurityDomain.NETWORK)
+    val checks = section?.readings.orEmpty()
+    return when {
+        section?.previous?.isNotEmpty() == true -> R.string.network_scan_historical
+
+        checks.any {
+            it.id == HealthCheckId.VPN_STATE && it.observation == HealthObservation.ENABLED
+        } -> R.string.network_checkup_vpn_scope
+
+        else -> R.string.network_checkup_missing_readings
+    }
 }

@@ -1,7 +1,5 @@
 package com.securex.feature.applock
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,13 +7,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -26,30 +19,28 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.securex.core.designsystem.component.SecureXGalleryPage
+import com.securex.core.designsystem.R as Art
+import com.securex.core.designsystem.component.SecureXDevicePanel
 import com.securex.core.designsystem.component.SecureXGallerySwitch
 import com.securex.core.designsystem.component.SecureXListDivider
 import com.securex.core.designsystem.component.SecureXListGroup
 import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXNote
+import com.securex.core.designsystem.component.SecureXPage
 import com.securex.core.designsystem.component.SecureXPrimaryButton
 import com.securex.core.designsystem.component.SecureXSecondaryButton
-import com.securex.core.designsystem.component.SecureXSectionTitle
+import com.securex.core.designsystem.component.SecureXStepPair
 import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
-import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
-import com.securex.core.designsystem.theme.galleryHighlight
-import com.securex.core.designsystem.theme.gallerySubtle
+import com.securex.core.designsystem.theme.ToolTint
 import com.securex.core.domain.applock.LockMethod
 
 /** Stateless full-screen surface. Platform authentication and persistence live outside it. */
@@ -127,101 +118,44 @@ fun AppLockScreen(
         )
         return
     }
-    val footer: (@Composable () -> Unit)? = if (ready) {
-        when (state.stage) {
-            LockStage.DISCLOSURE, LockStage.CREATE, LockStage.CONFIRM, LockStage.AUTHENTICATE,
-            LockStage.RECOVERY_CODE, LockStage.MANAGE, LockStage.DISABLE -> {
-                { LockGalleryFooter(state, biometricAvailable, onAction) }
-            }
-
-            else -> null
-        }
-    } else {
-        null
-    }
-    SecureXGalleryPage(
+    SecureXPage(
         stringResource(title),
         onBack = { onAction(LockAction.LEAVE) },
-        footer = footer,
-        separateBackRow = true
+        itemSpacing = 12.dp
     ) {
         val colors = SecureXTheme.colors
         val authenticating = state.stage == LockStage.AUTHENTICATE
-        if (state.stage == LockStage.CREATE) LockMethodChoices(state.method, !state.busy, onAction)
-        if (authenticating && targetLabel != null) {
-            Row(
-                Modifier.fillMaxWidth().padding(top = 20.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(9.dp, Alignment.CenterHorizontally)
-            ) {
-                if (targetPackage != null) appIcon(targetPackage)
-                Text(targetLabel, color = colors.ink, style = MaterialTheme.typography.bodySmall)
+        if (ready && credentialStage) {
+            if (!authenticating) {
+                val confirming = state.stage == LockStage.CONFIRM
+                SecureXStepPair(
+                    stringResource(
+                        if (confirming) R.string.lock_step_last else R.string.lock_step_first
+                    ),
+                    second = confirming
+                )
             }
-        }
-        if (state.stage in setOf(
-                LockStage.DISCLOSURE,
-                LockStage.CREATE,
-                LockStage.CONFIRM,
-                LockStage.AUTHENTICATE
-            )
-        ) {
-            Box(
-                Modifier.fillMaxWidth().then(
-                    if (state.stage == LockStage.DISCLOSURE) {
-                        Modifier.padding(top = 10.dp).heightIn(min = 198.dp)
-                            .background(colors.galleryHighlight, SecureXShapes.card)
+            if (state.stage == LockStage.CREATE) {
+                LockMethodChoices(state.method, !state.busy, onAction)
+            }
+            if (authenticating && targetLabel != null) {
+                SecureXNavRow(
+                    Art.drawable.sx_solar_lock,
+                    targetLabel,
+                    supporting = stringResource(R.string.lock_challenge),
+                    leading = if (targetPackage != null) {
+                        { appIcon(targetPackage) }
                     } else {
-                        Modifier.padding(top = 4.dp)
+                        null
                     }
-                ),
-                contentAlignment = Alignment.Center
-            ) {
-                if (state.stage == LockStage.DISCLOSURE) {
-                    Box(Modifier.size(142.dp), contentAlignment = Alignment.Center) {
-                        Box(
-                            Modifier.size(
-                                130.dp
-                            ).background(colors.gold.copy(alpha = .28f), CircleShape)
-                        )
-                        Box(
-                            Modifier.size(
-                                68.dp,
-                                120.dp
-                            ).background(colors.paper, SecureXShapes.card)
-                                .border(2.dp, colors.ink, SecureXShapes.card),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                painterResource(SecureXIcons.Lock),
-                                null,
-                                Modifier.size(32.dp),
-                                tint = colors.ink
-                            )
-                        }
-                        Box(
-                            Modifier.align(
-                                Alignment.BottomCenter
-                            ).padding(end = 76.dp, bottom = 8.dp)
-                                .size(49.dp).background(colors.gold, SecureXShapes.control)
-                                .border(2.dp, colors.ink, SecureXShapes.control),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                painterResource(SecureXIcons.Lock),
-                                null,
-                                Modifier.size(26.dp),
-                                tint = colors.onGold
-                            )
-                        }
-                    }
-                } else {
-                    ConsumerLockHalo(
-                        animationsEnabled,
-                        authenticating,
-                        pattern =
-                            state.stage == LockStage.CREATE && state.method == LockMethod.PATTERN
-                    )
-                }
+                )
+            }
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                ConsumerLockHalo(
+                    animationsEnabled,
+                    authenticating,
+                    pattern = state.method == LockMethod.PATTERN
+                )
             }
         }
         if (themeLoading || (state.busy && state.stage != LockStage.MANAGE && !credentialStage) ||
@@ -266,45 +200,7 @@ fun AppLockScreen(
 
             state.configuration.loading -> Unit
 
-            state.stage == LockStage.DISCLOSURE -> {
-                SecureXSectionTitle(
-                    stringResource(R.string.lock_gallery_before_enabling),
-                    Modifier.padding(top = 8.dp)
-                )
-                SecureXListGroup {
-                    SecureXNavRow(
-                        SecureXIcons.Eye,
-                        stringResource(R.string.lock_gallery_access),
-                        supporting = stringResource(R.string.lock_gallery_access_scope)
-                    )
-                    SecureXListDivider()
-                    SecureXNavRow(
-                        SecureXIcons.Database,
-                        stringResource(R.string.lock_gallery_local),
-                        supporting = stringResource(R.string.lock_gallery_local_scope)
-                    )
-                }
-                Row(
-                    Modifier.fillMaxWidth().background(
-                        colors.gallerySubtle,
-                        SecureXShapes.card
-                    ).padding(13.dp),
-                    horizontalArrangement = Arrangement.spacedBy(9.dp),
-                    verticalAlignment = Alignment.Top
-                ) {
-                    Icon(
-                        painterResource(SecureXIcons.Info),
-                        null,
-                        Modifier.size(19.dp),
-                        tint = colors.muted
-                    )
-                    Text(
-                        stringResource(R.string.lock_gallery_limits),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.muted
-                    )
-                }
-            }
+            state.stage == LockStage.DISCLOSURE -> LockConsent(state.busy, onAction)
 
             state.stage in setOf(LockStage.CREATE, LockStage.CONFIRM, LockStage.AUTHENTICATE) -> {
                 Column(
@@ -346,50 +242,23 @@ fun AppLockScreen(
             state.stage == LockStage.RECOVERY_CODE -> LockRecoveryCode(state)
 
             state.stage == LockStage.DISABLE -> {
-                Column(
-                    Modifier.fillMaxWidth().padding(top = 28.dp, bottom = 22.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(11.dp)
-                ) {
-                    Box(
-                        Modifier.size(76.dp).graphicsLayer { rotationZ = -8f }
-                            .background(colors.amberSoft, RoundedCornerShape(23.dp)),
-                        Alignment.Center
-                    ) {
-                        Icon(
-                            painterResource(SecureXIcons.Lock),
-                            null,
-                            Modifier.size(32.dp).graphicsLayer {
-                                rotationZ = 8f
-                            },
-                            tint = colors.amberText
-                        )
-                    }
-                    Text(
-                        stringResource(R.string.lock_gallery_disable),
-                        style = MaterialTheme.typography.headlineMedium,
-                        textAlign = TextAlign.Center
-                    )
-                    Text(
-                        stringResource(R.string.lock_gallery_auth_required),
-                        style = MaterialTheme.typography.bodyMedium,
-                        textAlign = TextAlign.Center,
-                        color = colors.muted
-                    )
-                }
-                SecureXListGroup(framed = false) {
+                SecureXDevicePanel(
+                    stringResource(R.string.lock_gallery_disable),
+                    stringResource(R.string.lock_gallery_auth_required),
+                    symbol = Art.drawable.sx_solar_unlock,
+                    tint = ToolTint.PACKAGE
+                )
+                SecureXListGroup {
                     SecureXNavRow(
-                        SecureXIcons.Apps,
+                        Art.drawable.sx_solar_apps,
                         stringResource(R.string.lock_gallery_disable_apps),
-                        compact = true,
-                        plainIcon = true
+                        tone = Tone.CAUTION
                     )
                     SecureXListDivider()
                     SecureXNavRow(
-                        SecureXIcons.Trash,
+                        Art.drawable.sx_solar_key,
                         stringResource(R.string.lock_gallery_disable_data),
-                        compact = true,
-                        plainIcon = true
+                        tone = Tone.REVIEW
                     )
                 }
             }
@@ -399,18 +268,19 @@ fun AppLockScreen(
                 color = colors.ink
             )
         }
+        if (ready) LockActions(state, biometricAvailable, onAction)
     }
 }
 
 @Composable
-private fun LockGalleryFooter(
+private fun LockActions(
     state: AppLockUiState,
     biometricAvailable: Boolean,
     onAction: (LockAction) -> Unit
 ) {
     val colors = SecureXTheme.colors
     Column(
-        Modifier.padding(horizontal = 18.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         when (state.stage) {
@@ -426,7 +296,8 @@ private fun LockGalleryFooter(
                 }
                 SecureXSecondaryButton(
                     stringResource(R.string.lock_forgot),
-                    { onAction(LockAction.RESET_SCREEN) }
+                    { onAction(LockAction.RESET_SCREEN) },
+                    enabled = !state.busy
                 )
             }
 
@@ -445,7 +316,7 @@ private fun LockGalleryFooter(
                     stringResource(R.string.lock_gallery_keep),
                     { onAction(LockAction.AUTH_AGAIN) },
                     enabled = !state.busy,
-                    icon = SecureXIcons.Lock
+                    icon = Art.drawable.sx_solar_lock
                 )
                 SecureXPrimaryButton(
                     stringResource(R.string.lock_gallery_disable_confirm),
@@ -459,29 +330,14 @@ private fun LockGalleryFooter(
                 )
             }
 
-            else -> {
-                val (title, action) = when (state.stage) {
-                    LockStage.DISCLOSURE -> R.string.lock_accept to LockAction.ACCEPT
+            LockStage.RECOVERY_CODE -> SecureXPrimaryButton(
+                stringResource(R.string.lock_recovery_saved),
+                { onAction(LockAction.RECOVERY_SAVED) },
+                enabled = !state.busy,
+                icon = Art.drawable.sx_solar_done
+            )
 
-                    LockStage.RECOVERY_CODE ->
-                        R.string.lock_recovery_saved to
-                            LockAction.RECOVERY_SAVED
-
-                    else -> R.string.lock_continue to LockAction.SUBMIT
-                }
-                SecureXPrimaryButton(
-                    stringResource(title),
-                    { onAction(action) },
-                    enabled = !state.busy,
-                    containerColor = colors.gold,
-                    contentColor = colors.onGold,
-                    icon = when (state.stage) {
-                        LockStage.DISCLOSURE -> SecureXIcons.Lock
-                        LockStage.RECOVERY_CODE, LockStage.CONFIRM -> SecureXIcons.Check
-                        else -> SecureXIcons.ChevronForward
-                    }
-                )
-            }
+            else -> Unit
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.securex.core.ui.verdict
 
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -7,9 +8,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
+import com.securex.core.designsystem.R as Art
+import com.securex.core.designsystem.component.SecureXDevicePanel
 import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.designsystem.theme.ToolTint
 import com.securex.core.model.EngineKind
 import com.securex.core.model.Evidence
 import com.securex.core.model.EvidenceType
@@ -25,6 +29,32 @@ import com.securex.core.ui.content.ContentRow
 
 @Composable
 fun contentVerdictLabel(verdict: Verdict): String = stringResource(verdict.titleRes)
+
+/** The illustration follows the policy verdict, never an individual signal or lookup. */
+@Composable
+fun ContentDecision(
+    verdict: Verdict,
+    description: String?,
+    title: String = contentVerdictLabel(verdict),
+    senderNotice: String? = null,
+    content: @Composable ColumnScope.() -> Unit = {}
+) {
+    val (art, tint) = when (verdict) {
+        Verdict.PHISHING -> Art.drawable.sx_art_error to ToolTint.CONCERN
+        Verdict.SUSPICIOUS -> Art.drawable.sx_art_neutral to ToolTint.PACKAGE
+        Verdict.UNCERTAIN -> Art.drawable.sx_art_unknown to ToolTint.INCONCLUSIVE
+        Verdict.NO_SIGNIFICANT_RISK -> Art.drawable.sx_art_completed to ToolTint.CONFIRMED
+    }
+    SecureXDevicePanel(
+        title = title,
+        description = description,
+        artwork = art,
+        tint = tint,
+        badge = senderNotice,
+        badgeIcon = Art.drawable.sx_solar_profile,
+        content = content
+    )
+}
 
 @Composable
 fun ContentVerdictHero(verdict: Verdict, title: String? = null, description: String? = null) {

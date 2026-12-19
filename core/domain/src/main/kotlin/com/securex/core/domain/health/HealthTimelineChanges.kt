@@ -14,14 +14,14 @@ fun healthTimelineChanges(
     current: HealthSnapshot
 ): List<HealthTimelineEvent> {
     if (previous == null) return emptyList()
-    val oldChecks = previous.checks.map { it.normalizedForAssessment() }.associateBy { it.id }
+    val oldChecks = previous.uniqueReadings()
     val oldOpen = previous.issues.filter {
         it.status == IssueStatus.OPEN
     }.mapNotNull { it.checkId }.toSet()
     val newOpen = current.issues.filter {
         it.status == IssueStatus.OPEN
     }.mapNotNull { it.checkId }.toSet()
-    return current.checks.map { it.normalizedForAssessment() }
+    return current.uniqueReadings().values
         .filter { it.hasAssessment() }.mapNotNull { check ->
             val old = oldChecks[check.id]
             val change = when {

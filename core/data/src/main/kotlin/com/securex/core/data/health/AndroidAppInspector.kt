@@ -11,6 +11,7 @@ import com.securex.core.model.InstallSourceStatus
 import com.securex.core.model.SpecialAccess
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.asStateFlow
@@ -36,14 +37,26 @@ class AndroidAppInspector @Inject constructor(
                 0
             ).mapNotNull { it.activityInfo?.packageName }.distinct().sorted()
             var incomplete = candidates.size > MAX_APPS
+
+            // A missing app resource or optional installer must not erase valid permission facts.
+            fun <T> metadata(read: () -> T): T? = try {
+                read()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: RuntimeException) {
+                incomplete = true
+                null
+            }
             val apps = candidates.take(MAX_APPS).mapNotNull { name ->
                 ensureActive()
                 try {
-                    val info = manager.getPackageInfo(
-                        name,
-                        PackageManager.GET_PERMISSIONS or PackageManager.GET_SERVICES or
-                            PackageManager.GET_RECEIVERS
-                    )
+                    val info = metadata {
+                        manager.getPackageInfo(
+                            name,
+                            PackageManager.GET_PERMISSIONS or PackageManager.GET_SERVICES or
+                                PackageManager.GET_RECEIVERS
+                        )
+                    } ?: return@mapNotNull null
                     val permissions = info.requestedPermissions.orEmpty().toSet()
                     val special = buildSet {
                         if ("android.permission.SYSTEM_ALERT_WINDOW" in
@@ -81,10 +94,10 @@ class AndroidAppInspector @Inject constructor(
                     if (Build.VERSION.SDK_INT >= 30) {
                         sourceStatus = InstallSourceStatus.UNKNOWN
                         try {
-                            installer = manager.getInstallSourceInfo(name).installingPackageName
+                            installer = metadata {
+                                manager.getInstallSourceInfo(name).installingPackageName
+                            }
                             if (installer != null) sourceStatus = InstallSourceStatus.REPORTED
-                        } catch (_: SecurityException) {
-                            // Source visibility can be narrower than package visibility.
                         } catch (_: PackageManager.NameNotFoundException) {
                             // Uninstalled during this read; never infer an untrusted origin.
                             incomplete = true
@@ -96,6 +109,11 @@ class AndroidAppInspector @Inject constructor(
                             info.requestedPermissions,
                             info.requestedPermissionsFlags
                         ),
+                        requestedClusters = requestedClusters(info.requestedPermissions),
+                        unknownGrantClusters = unknownGrantClusters(
+                            info.requestedPermissions,
+                            info.requestedPermissionsFlags
+                        ),
                         declaredSpecialAccess = special,
                         installSource = sourceStatus,
                         installerPackageName = installer,
@@ -103,12 +121,8 @@ class AndroidAppInspector @Inject constructor(
                         reportedEnabledSpecialAccess = reportedAccess.filterValues {
                             name in it
                         }.keys,
-                        displayName = try {
-                            inspectionLabel(
-                                info.applicationInfo?.loadLabel(manager)
-                            )
-                        } catch (_: SecurityException) {
-                            null
+                        displayName = metadata {
+                            inspectionLabel(info.applicationInfo?.loadLabel(manager))
                         }
                     )
                 } catch (_: PackageManager.NameNotFoundException) {
@@ -120,6 +134,8 @@ class AndroidAppInspector @Inject constructor(
                 }
             }
             ensureActive()
+            // Failed reads must not replace the last report with three apparent zero counts.
+            check(candidates.isEmpty() || apps.isNotEmpty()) { "No listed app could be read" }
             AppInspection(apps = apps, incomplete = incomplete).also { session.value = it }
         }
     }

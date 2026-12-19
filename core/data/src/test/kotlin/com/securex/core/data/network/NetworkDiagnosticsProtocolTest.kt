@@ -46,6 +46,34 @@ class NetworkDiagnosticsProtocolTest {
         assertNull(NetworkDiagnosticsProtocol.readPublicIp(wrongType.byteInputStream()))
     }
 
+    @Test
+    fun traceRejectsAmbiguousMissingOrOversizedInput() {
+        listOf(
+            "ip=host.example",
+            "ip=192.168.1.1",
+            "ip=1.01.1.1",
+            "ip=1.1.1.256",
+            "ip=1.1.1",
+            "ip=127.0.0.1",
+            "ip=100.64.0.1",
+            "loc=EG",
+            "loc=EG\nloc=US",
+            "x".repeat(NetworkDiagnosticsProtocol.RESPONSE_LIMIT + 1)
+        ).forEach {
+            assertNull(NetworkDiagnosticsProtocol.readTrace(it.byteInputStream()))
+        }
+    }
+
+    @Test
+    fun traceKeepsOnlyThePublicLiteralAndCountry() {
+        val sample = "ip=1.1.1.1\nloc=EG\ncolo=unused\n"
+        val value = NetworkDiagnosticsProtocol.readTrace(sample.byteInputStream())
+        assertEquals("1.1.1.1", value?.address?.address)
+        assertEquals("EG", value?.countryCode)
+        assertNull(value?.organization)
+        assertNull(NetworkDiagnosticsProtocol.readTrace((sample + sample).byteInputStream()))
+    }
+
     private fun acknowledgment(json: String): Long? =
         NetworkDiagnosticsProtocol.readUploadAcknowledgment(json.byteInputStream(), 4096)
 }

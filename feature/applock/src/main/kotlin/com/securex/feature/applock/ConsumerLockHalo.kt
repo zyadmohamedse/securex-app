@@ -8,21 +8,19 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.R as Art
 import com.securex.core.designsystem.theme.SecureXTheme
-import com.securex.core.designsystem.theme.galleryHighlight
 
 /** Decorative reference halo only; it never indicates authentication success. */
 @Composable
@@ -44,29 +42,20 @@ internal fun ConsumerLockHalo(
         1f
     }
     val colors = SecureXTheme.colors
-    val size = 74.dp
-    val shape = if (pattern) RoundedCornerShape(23.dp, 16.dp, 23.dp, 16.dp) else CircleShape
-    Box(Modifier.padding(vertical = 5.dp).size(size + 4.dp), Alignment.Center) {
+    val symbol = when {
+        pattern -> R.drawable.lock_ic_pattern
+        authenticating -> Art.drawable.sx_solar_lock
+        else -> Art.drawable.sx_solar_key
+    }
+    Box(Modifier.size(94.dp), Alignment.Center) {
         Box(
             Modifier.matchParentSize().graphicsLayer {
                 scaleX = scale
                 scaleY = scale
-            }
-                .border(1.dp, colors.galleryHighlight, shape)
+            }.border(1.dp, colors.line, CircleShape)
         )
-        Box(
-            Modifier.size(size).background(
-                if (authenticating || pattern) colors.galleryHighlight else colors.amberSoft,
-                shape
-            ),
-            Alignment.Center
-        ) {
-            Icon(
-                painterResource(if (pattern) R.drawable.lock_ic_pattern else SecureXIcons.Lock),
-                null,
-                Modifier.size(32.dp),
-                tint = colors.ink
-            )
+        Box(Modifier.size(78.dp).background(colors.sky, CircleShape), Alignment.Center) {
+            Icon(painterResource(symbol), null, Modifier.size(39.dp), tint = colors.blueText)
         }
     }
 }

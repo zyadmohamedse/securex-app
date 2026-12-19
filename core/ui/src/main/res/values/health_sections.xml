@@ -1,0 +1,13 @@
+<resources>
+    <string name="health_context">معلومات فقط</string>
+    <string name="health_optional">مراجعة اختيارية</string>
+    <string name="health_help">مساعدة في الاتصال</string>
+    <string name="health_previous">ملاحظات سابقة تعذّر تأكيدها</string>
+    <string name="health_incomplete">تعذّر إكمال بعض الفحوصات</string>
+    <string name="health_section_counts">تم تقييم %1$d · للمعلومات %2$d · غير محسوم %3$d</string>
+    <string name="health_raw_counts">الفحص الكامل (%1$s) · التفسير الحالي (%2$s)\nاجتاز %3$d · للمراجعة %4$d · لم يُقيّم %5$d</string>
+    <string name="health_legacy">كان الوصول إلى التطبيقات يُحسب سابقًا ضمن الملاحظات. يُعرض الآن للمعلومات فقط.</string>
+    <string name="health_network_change">تغيّرت قراءة الاتصال الافتراضي عند الفحص التالي. قد تكون الشبكة مختلفة.</string>
+    <string name="health_gap_list">تعذّر تقييم %1$s</string>
+    <string name="health_earlier_at">لوحظ سابقًا في %1$s · تعذّر التأكيد</string>
+</resources>

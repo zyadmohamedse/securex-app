@@ -5,7 +5,7 @@
     <string name="actions_all">الكل</string>
     <string name="actions_device">الجهاز</string>
     <string name="actions_network">الشبكة</string>
-    <string name="actions_verify">فتح الإعدادات لا يعالج المؤشر تلقائياً. تحقّق يدوياً، ثم حدّث التقييم بنفسك.</string>
+    <string name="actions_verify">فتح الإعدادات لا يعالج الملاحظة تلقائيًا. بعد العودة، اضغط على «أعد الفحص للتأكد».</string>
     <string name="actions_empty">لا توجد مؤشرات مفتوحة مسجّلة في هذا العرض. التغطية غير المكتملة ليست ضماناً لأمان الجهاز.</string>
     <string name="actions_reconfirmed">لوحظ مجدداً في آخر تقييم مسجّل.</string>
     <string name="actions_previous">لوحظ سابقاً؛ لم يُؤكّد مجدداً في آخر تقييم.</string>

@@ -23,7 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.R as Art
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.ui.health.HealthUiState
@@ -38,7 +38,14 @@ internal fun NetworkActionProgress(state: HealthUiState, session: NetworkTestSes
         NetworkWorkRow(
             R.string.network_action_local_stage,
             active = !localDone,
-            completed = localDone
+            completed = localDone,
+            detail = if (state.progress?.saving ==
+                true
+            ) {
+                R.string.network_action_local_scope
+            } else {
+                null
+            }
         )
         if (router) {
             HorizontalDivider(color = SecureXTheme.colors.line)
@@ -46,9 +53,7 @@ internal fun NetworkActionProgress(state: HealthUiState, session: NetworkTestSes
                 R.string.network_ref_router_services,
                 active = session.work == NetworkWork.ROUTER,
                 completed = session.work == NetworkWork.HTTPS,
-                detail = if (session.work ==
-                    NetworkWork.ROUTER
-                ) {
+                detail = if (session.work == NetworkWork.ROUTER) {
                     session.routerActive?.title
                 } else {
                     null
@@ -58,17 +63,9 @@ internal fun NetworkActionProgress(state: HealthUiState, session: NetworkTestSes
         if (online) {
             HorizontalDivider(color = SecureXTheme.colors.line)
             NetworkWorkRow(
-                R.string.network_action_https,
-                active =
-                    session.work == NetworkWork.HTTPS,
+                R.string.network_https_stage,
+                active = session.work == NetworkWork.HTTPS,
                 completed = false
-            )
-        }
-        if (state.progress?.saving == true) {
-            Text(
-                stringResource(R.string.network_scan_saving),
-                color = SecureXTheme.colors.muted,
-                style = MaterialTheme.typography.bodySmall
             )
         }
     }
@@ -92,9 +89,9 @@ internal fun NetworkWorkRow(
     ) {
         val c = SecureXTheme.colors
         val symbol = icon ?: when (title) {
-            R.string.network_action_https -> SecureXIcons.Lock
-            R.string.network_ref_router_services -> SecureXIcons.Settings
-            else -> SecureXIcons.Wifi
+            R.string.network_https_stage -> Art.drawable.sx_solar_lock
+            R.string.network_ref_router_services -> Art.drawable.sx_solar_server
+            else -> Art.drawable.sx_solar_network
         }
         Icon(
             painterResource(symbol),
@@ -111,8 +108,8 @@ internal fun NetworkWorkRow(
             Text(
                 stringResource(
                     detail ?: when (title) {
-                        R.string.network_action_https -> R.string.network_scan_short_https
-                        R.string.network_ref_router_services -> R.string.network_scan_short_router
+                        R.string.network_https_stage -> R.string.network_scan_short_https
+                        R.string.network_ref_router_services -> R.string.network_router_stage
                         else -> R.string.network_scan_short_local
                     }
                 ),

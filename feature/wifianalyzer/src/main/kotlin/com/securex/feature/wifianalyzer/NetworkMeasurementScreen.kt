@@ -13,9 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -30,7 +28,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalConfiguration
@@ -38,8 +38,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -47,18 +50,19 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.securex.core.designsystem.R as Art
 import com.securex.core.designsystem.component.SecureXCard
 import com.securex.core.designsystem.component.SecureXDisclosure
 import com.securex.core.designsystem.component.SecureXListDivider
-import com.securex.core.designsystem.component.SecureXListGroup
 import com.securex.core.designsystem.component.SecureXNote
 import com.securex.core.designsystem.component.SecureXPage
 import com.securex.core.designsystem.component.SecureXPrimaryButton
-import com.securex.core.designsystem.component.SecureXSecondaryButton
 import com.securex.core.designsystem.component.SecureXWorkIndicator
-import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.component.secureXNumber
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.designsystem.theme.ToolTint
+import com.securex.core.designsystem.theme.illustrationColors
 import com.securex.core.domain.network.DownloadSample
 import com.securex.core.ui.R as UiR
 import java.util.Locale
@@ -68,7 +72,10 @@ import kotlinx.coroutines.launch
 internal fun NetworkMeasurementScreen(speed: Boolean, back: () -> Unit) {
     val model: DiagnosticsViewModel = hiltViewModel()
     val ui by model.state.collectAsStateWithLifecycle()
-    val link = rememberNetworkLinkDetails(includeAddresses = !speed).value
+    val link = rememberNetworkLinkDetails(
+        includeAddresses = !speed,
+        onConnectionChanged = model::clear
+    ).value
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { model.clear() }
     DisposableEffect(model) { onDispose { model.clear() } }
     NetworkMeasurementContent(speed, ui, link, model.host, back, { model.run(speed) }, model::clear)
@@ -85,7 +92,14 @@ internal fun NetworkMeasurementContent(
     onCancel: () -> Unit
 ) {
     val c = SecureXTheme.colors
-    val title = stringResource(if (speed) R.string.gallery_speed else R.string.gallery_ip)
+    val title = stringResource(
+        when {
+            host == null && speed -> R.string.measure_wifi_link
+            host == null -> R.string.measure_local_addresses
+            speed -> R.string.gallery_speed
+            else -> R.string.gallery_ip
+        }
+    )
     val action = stringResource(
         when {
             speed && ui.speed != null -> R.string.measure_repeat
@@ -95,7 +109,8 @@ internal fun NetworkMeasurementContent(
     )
     var consent by remember { mutableStateOf(false) }
     var details by rememberSaveable(speed) { mutableStateOf(false) }
-    val hasResult = ui.speed != null || ui.egress != null
+    val cloudflare = host == "speed.cloudflare.com"
+    val hasResult = host != null && (ui.speed != null || ui.egress != null)
     val hasLinkRate = link.wifiReceiveMbps != null || link.wifiTransmitMbps != null
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { consent = false }
 
@@ -112,20 +127,26 @@ internal fun NetworkMeasurementContent(
             }
         }
     }) {
-        if (host != null && !ui.busy) MeasurementResult(speed, ui, link)
         when {
-            ui.busy -> SecureXWorkIndicator(stringResource(R.string.measure_running))
+            host == null -> MeasurementPanel(speed) {
+                if (speed && hasLinkRate) {
+                    WifiLinkRates(link)
+                } else if (speed) {
+                    Text(stringResource(R.string.network_no_live_details))
+                } else {
+                    LocalAddresses(link.localAddresses)
+                }
+            }
 
-            ui.failed -> SecureXNote(SecureXIcons.Info, stringResource(R.string.measure_failed))
+            ui.busy -> SecureXWorkIndicator(
+                stringResource(R.string.measure_running),
+                Art.drawable.sx_solar_globe
+            )
 
-            host == null -> SecureXNote(
-                SecureXIcons.Info,
+            ui.failed -> SecureXNote(
+                Art.drawable.sx_solar_info,
                 stringResource(
-                    if (speed) {
-                        R.string.measure_speed_no_server
-                    } else {
-                        R.string.measure_egress_no_server
-                    }
+                    if (cloudflare) R.string.measure_wifi_retry else R.string.measure_failed
                 )
             )
 
@@ -133,6 +154,7 @@ internal fun NetworkMeasurementContent(
                 val complete =
                     ui.speed.downloadMbps != null && ui.speed.uploadMbps != null &&
                         ui.speed.latencyMillis != null
+                MeasurementResult(speed, ui, host)
                 DiagnosticBanner(
                     stringResource(
                         if (complete) R.string.measure_speed_finished else R.string.measure_partial
@@ -141,9 +163,18 @@ internal fun NetworkMeasurementContent(
                 )
             }
 
-            ui.egress != null -> DiagnosticBanner(stringResource(R.string.measure_egress_scope))
+            ui.egress != null -> {
+                MeasurementResult(speed, ui, host)
+                if (!cloudflare) DiagnosticBanner(stringResource(R.string.measure_egress_scope))
+            }
+
+            else -> MeasurementIntro(speed)
         }
-        if (hasResult) {
+        if (host == null) {
+            DiagnosticBanner(
+                stringResource(if (speed) R.string.tools_speed_off else R.string.tools_ip_off)
+            )
+        } else if (hasResult) {
             SecureXDisclosure(
                 title = stringResource(R.string.traffic_connection_details),
                 expanded = details,
@@ -151,7 +182,7 @@ internal fun NetworkMeasurementContent(
                     details = !details
                 },
                 compact = true,
-                insetSurface = true,
+                icon = Art.drawable.sx_solar_network,
                 stateLabel = stringResource(
                     if (details) {
                         UiR.string.redesign_expanded
@@ -174,63 +205,100 @@ internal fun NetworkMeasurementContent(
         }
     }
     if (consent && host != null) {
-        AlertDialog(
-            onDismissRequest = { consent = false },
-            title = { Text(title) },
-            text = {
-                Text(
-                    stringResource(
-                        if (speed) R.string.measure_speed_consent else R.string.measure_ip_consent,
-                        "\u2066$host\u2069"
-                    )
-                )
+        NetworkPermissionPrompt(
+            title = title,
+            body = stringResource(
+                when {
+                    cloudflare && speed -> R.string.measure_public_speed_consent
+                    cloudflare -> R.string.measure_public_ip_consent
+                    speed -> R.string.measure_speed_consent
+                    else -> R.string.measure_ip_consent
+                },
+                "\u2066$host\u2069"
+            ),
+            icon = if (speed) Art.drawable.sx_solar_clock else Art.drawable.sx_solar_globe,
+            confirm = action,
+            cancel = stringResource(R.string.resolver_cancel),
+            onConfirm = {
+                consent = false
+                onRun()
             },
-            confirmButton = {
-                TextButton(onClick = {
-                    consent = false
-                    onRun()
-                }) { Text(action) }
-            },
-            dismissButton = {
-                TextButton(onClick = {
-                    consent = false
-                }) { Text(stringResource(R.string.resolver_cancel)) }
-            }
+            onCancel = { consent = false }
         )
     }
 }
 
 @Composable
-internal fun MeasurementResult(speed: Boolean, ui: DiagnosticsUi, link: NetworkLinkDetails) {
-    val c = SecureXTheme.colors
+private fun MeasurementIntro(speed: Boolean) {
+    val title = if (speed) R.string.tools_speed_ready else R.string.tools_ip_ready
+    val detail = if (speed) R.string.measure_speed_scope else R.string.tools_ip_scope
+    MeasurementPanel(speed) {
+        Text(
+            stringResource(title),
+            style = MaterialTheme.typography.titleLarge,
+            color = illustrationColors.title,
+            textAlign = TextAlign.Center
+        )
+        Text(
+            stringResource(detail),
+            style = MaterialTheme.typography.bodyMedium,
+            color = illustrationColors.supporting,
+            textAlign = TextAlign.Center
+        )
+    }
+}
+
+@Composable
+private fun MeasurementPanel(speed: Boolean, content: @Composable () -> Unit) {
+    val start = if (speed) ToolTint.MESSAGE.start else ToolTint.LINK.start
+    Column(
+        Modifier.fillMaxWidth().clip(SecureXShapes.card)
+            .background(Brush.verticalGradient(listOf(start, illustrationColors.background)))
+            .padding(14.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        DiagnosticArt(speed)
+        content()
+    }
+}
+
+@Composable
+internal fun MeasurementResult(speed: Boolean, ui: DiagnosticsUi, host: String) {
     val unavailable = stringResource(R.string.gallery_unavailable)
-    SecureXCard(contentPadding = 14.dp, itemSpacing = 8.dp) {
-        if (speed) {
+    if (speed) {
+        val reading = ui.speed
+        MeasurementPanel(speed = true) {
+            Text(
+                stringResource(R.string.gallery_download),
+                style = MaterialTheme.typography.titleMedium,
+                color = illustrationColors.supporting
+            )
+            Text(
+                reading?.downloadMbps?.let(::trafficRateLabel) ?: unavailable,
+                style = MaterialTheme.typography.headlineMedium.copy(
+                    fontSize = 34.sp,
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
+                ),
+                textAlign = TextAlign.Center,
+                color = illustrationColors.highlight
+            )
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Icon(painterResource(SecureXIcons.Wifi), null, tint = c.ink)
-                Text(link.name ?: stringResource(R.string.network_link_unavailable), color = c.ink)
-            }
-            val reading = ui.speed
-            Column(
-                Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(3.dp)
-            ) {
-                Text(
-                    stringResource(R.string.gallery_download),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = c.ink
+                Icon(
+                    painterResource(Art.drawable.sx_solar_server),
+                    null,
+                    tint = illustrationColors.glyph
                 )
                 Text(
-                    reading?.downloadMbps?.let(::trafficRateLabel) ?: unavailable,
-                    style = MaterialTheme.typography.headlineMedium.copy(fontSize = 34.sp),
-                    textAlign = TextAlign.Center,
-                    color = c.ink
+                    "\u2066$host\u2069",
+                    color = illustrationColors.supporting
                 )
             }
+        }
+        SecureXCard(contentPadding = 14.dp, itemSpacing = 8.dp) {
             if (reading != null) DownloadTrace(reading.downloadSamples)
             NetworkMetricPair(
                 R.string.gallery_upload,
@@ -241,30 +309,28 @@ internal fun MeasurementResult(speed: Boolean, ui: DiagnosticsUi, link: NetworkL
                 }
                     ?: unavailable
             )
-        } else {
-            val result = ui.egress
-            Column(
-                Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(7.dp)
-            ) {
-                Icon(painterResource(SecureXIcons.Globe), null, Modifier.size(56.dp), tint = c.ink)
-                Text(
-                    stringResource(R.string.gallery_ip_value),
-                    style = MaterialTheme.typography.titleMedium
-                )
-                AddressMetric(result?.address, copyLabel = R.string.measure_copy, headline = true)
-            }
+        }
+    } else {
+        val result = ui.egress
+        MeasurementPanel(speed = false) {
+            Text(
+                stringResource(R.string.gallery_ip_value),
+                style = MaterialTheme.typography.titleMedium,
+                color = illustrationColors.title
+            )
+            AddressMetric(result?.address, copyLabel = R.string.measure_copy, headline = true)
+        }
+        SecureXCard(contentPadding = 14.dp, itemSpacing = 8.dp) {
             val locale = LocalConfiguration.current.locales[0]
             val countryCode = result?.countryCode
             val region = countryCode?.let {
                 Locale.Builder().setRegion(it).build().getDisplayCountry(locale)
             }
             val organization = result?.organization ?: result?.asn?.let { "AS$it" }
-            SecureXListGroup {
-                MeasurementFact(R.string.gallery_location, region ?: unavailable)
+            MeasurementFact(R.string.gallery_location, region ?: unavailable)
+            if (organization != null) {
                 SecureXListDivider()
-                MeasurementFact(R.string.gallery_provider, organization ?: unavailable)
+                MeasurementFact(R.string.gallery_provider, organization)
             }
             if (region != null) CountryOutline(countryCode, region)
         }
@@ -275,14 +341,29 @@ internal fun MeasurementResult(speed: Boolean, ui: DiagnosticsUi, link: NetworkL
 private fun LocalAddresses(addresses: List<String>) {
     val c = SecureXTheme.colors
     Text(
-        stringResource(R.string.measure_local_addresses),
+        stringResource(R.string.local_ip_heading),
         style = MaterialTheme.typography.titleMedium,
         color = c.ink
     )
-    if (addresses.isEmpty()) Text(stringResource(R.string.gallery_unavailable), color = c.muted)
-    addresses.forEach { address -> AddressMetric(address, copyLabel = R.string.measure_copy_local) }
+    if (addresses.isEmpty()) {
+        Text(stringResource(R.string.gallery_unavailable), color = c.muted)
+        return
+    }
+    val families = addresses.groupBy { ':' in it }
+    for (ipv6 in listOf(false, true)) {
+        val group = families[ipv6] ?: continue
+        val family = stringResource(if (ipv6) R.string.local_ipv6 else R.string.local_ipv4)
+        group.forEachIndexed { index, address ->
+            val name = if (group.size == 1) {
+                family
+            } else {
+                stringResource(R.string.address_number, family, secureXNumber(index + 1))
+            }
+            AddressMetric(address, copyLabel = R.string.measure_copy_local, name = name)
+        }
+    }
     Text(
-        stringResource(R.string.measure_local_scope),
+        stringResource(R.string.tools_local_scope),
         style = MaterialTheme.typography.bodySmall,
         color = c.muted
     )
@@ -291,7 +372,7 @@ private fun LocalAddresses(addresses: List<String>) {
 @Composable
 private fun WifiLinkRates(link: NetworkLinkDetails) {
     val unavailable = stringResource(R.string.gallery_unavailable)
-    Text(stringResource(R.string.measure_wifi_link), style = MaterialTheme.typography.titleMedium)
+    Text(stringResource(R.string.link_heading), style = MaterialTheme.typography.titleMedium)
     NetworkMetricPair(
         R.string.traffic_download_short,
         link.wifiReceiveMbps?.let { trafficRateLabel(it.toDouble()) } ?: unavailable,
@@ -299,7 +380,7 @@ private fun WifiLinkRates(link: NetworkLinkDetails) {
         link.wifiTransmitMbps?.let { trafficRateLabel(it.toDouble()) } ?: unavailable
     )
     Text(
-        stringResource(R.string.measure_wifi_link_scope),
+        stringResource(R.string.tools_link_scope),
         style = MaterialTheme.typography.bodySmall,
         color = SecureXTheme.colors.muted
     )
@@ -308,82 +389,88 @@ private fun WifiLinkRates(link: NetworkLinkDetails) {
 @Composable
 private fun MeasurementFact(label: Int, value: String) {
     val c = SecureXTheme.colors
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 9.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    val icon = if (label == R.string.gallery_location) {
+        Art.drawable.sx_solar_location
+    } else {
+        Art.drawable.sx_solar_server
+    }
+    Column(
+        Modifier.fillMaxWidth().padding(vertical = 5.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Icon(
-            painterResource(
-                if (label ==
-                    R.string.gallery_location
-                ) {
-                    SecureXIcons.Location
-                } else {
-                    R.drawable.network_ic_activity
-                }
-            ),
-            null,
-            Modifier.size(20.dp),
-            tint = c.ink
-        )
-        Text(
-            stringResource(label),
-            Modifier.weight(1f),
-            style = MaterialTheme.typography.bodyMedium,
-            color = c.muted
-        )
-        Text(
-            value,
-            Modifier.weight(1f),
-            textAlign = TextAlign.End,
-            style = MaterialTheme.typography.titleSmall,
-            color = c.ink
-        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Icon(painterResource(icon), null, Modifier.size(20.dp), tint = c.blueText)
+            Text(
+                stringResource(label),
+                style = MaterialTheme.typography.bodyMedium,
+                color = c.muted
+            )
+        }
+        Text(value, style = MaterialTheme.typography.titleMedium, color = c.ink)
     }
 }
 
 @Composable
-private fun AddressMetric(address: String?, copyLabel: Int, headline: Boolean = false) {
+private fun AddressMetric(
+    address: String?,
+    copyLabel: Int,
+    headline: Boolean = false,
+    name: String? = null
+) {
     val c = SecureXTheme.colors
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
     val label = stringResource(copyLabel)
+    val actionLabel = name?.let { stringResource(R.string.copy_named_address, it) } ?: label
     val addressStyle = if (headline) {
         MaterialTheme.typography.headlineSmall
     } else {
-        MaterialTheme.typography.titleSmall
+        MaterialTheme.typography.titleMedium
     }
-    Row(
-        Modifier.fillMaxWidth().heightIn(
-            min = 48.dp
-        ).background(c.canvas, SecureXShapes.control).padding(horizontal = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+    Column(
+        Modifier.fillMaxWidth().background(c.canvas, SecureXShapes.control).padding(8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        if (name != null) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    painterResource(Art.drawable.sx_solar_device),
+                    null,
+                    Modifier.size(19.dp),
+                    tint = c.blueText
+                )
+                Text(name, color = c.blueText, style = MaterialTheme.typography.titleSmall)
+            }
+        }
         Text(
-            address?.let { "\u2066$it\u2069" } ?: stringResource(R.string.gallery_unavailable),
-            modifier = Modifier.weight(1f),
+            address ?: stringResource(R.string.gallery_unavailable),
+            modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
             textAlign = TextAlign.Center,
             color = c.ink,
             style = addressStyle.copy(
-                fontFamily = FontFamily.Monospace
+                fontFamily = FontFamily.Monospace,
+                textDirection = if (address != null) TextDirection.Ltr else TextDirection.Content
             )
         )
         if (address != null) {
-            IconButton(onClick = {
-                scope.launch {
-                    clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(label, address)))
+            TextButton(
+                onClick = {
+                    scope.launch {
+                        clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(label, address)))
+                    }
+                },
+                modifier = Modifier.heightIn(min = 48.dp).semantics {
+                    contentDescription = actionLabel
                 }
-            }) {
-                Box(Modifier.background(c.paper, SecureXShapes.control).padding(8.dp)) {
-                    Icon(
-                        painterResource(R.drawable.network_ic_copy),
-                        label,
-                        Modifier.size(20.dp),
-                        tint = c.ink
-                    )
-                }
+            ) {
+                Text(label, color = c.blueText)
             }
         }
     }

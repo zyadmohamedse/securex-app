@@ -15,6 +15,15 @@ internal fun grantedClusters(names: Array<String>?, flags: IntArray?): Set<Permi
         }
     }.toSet()
 
+internal fun requestedClusters(names: Array<String>?): Set<PermissionCluster> =
+    names.orEmpty().mapNotNull { clusters[it] }.toSet()
+
+/** An observed grant wins when a different member of the same group lacks flags. */
+internal fun unknownGrantClusters(names: Array<String>?, flags: IntArray?): Set<PermissionCluster> =
+    names.orEmpty().mapIndexedNotNull { index, name ->
+        if (flags?.getOrNull(index) == null) clusters[name] else null
+    }.toSet() - grantedClusters(names, flags)
+
 private val clusters = mapOf(
     "android.permission.CAMERA" to PermissionCluster.CAMERA,
     "android.permission.RECORD_AUDIO" to PermissionCluster.MICROPHONE,

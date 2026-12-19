@@ -5,13 +5,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
+import com.securex.core.designsystem.R as Art
+import com.securex.core.designsystem.component.SecureXDevicePanel
 import com.securex.core.designsystem.component.SecureXListDivider
 import com.securex.core.designsystem.component.SecureXListGroup
 import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXPage
 import com.securex.core.designsystem.component.SecureXSectionTitle
-import com.securex.core.designsystem.icon.SecureXIcons
-import com.securex.core.designsystem.theme.SecureXGalleryTheme
+import com.securex.core.designsystem.component.Tone
 import kotlinx.serialization.Serializable
 @Serializable data object DeviceDestination
 
@@ -24,6 +25,7 @@ fun NavGraphBuilder.deviceScreen(
     permissionCaption: (@Composable () -> String)? = null,
     onAdditional: (() -> Unit)? = null,
     onFindings: (() -> Unit)? = null,
+    onSpecial: (() -> Unit)? = null,
     onGuide: (() -> Unit)? = null
 ) {
     composable<DeviceDestination> {
@@ -36,6 +38,7 @@ fun NavGraphBuilder.deviceScreen(
             permissionCaption = permissionCaption,
             onAdditional = onAdditional,
             onFindings = onFindings,
+            onSpecial = onSpecial,
             onGuide = onGuide
         )
     }
@@ -52,69 +55,79 @@ fun DeviceScreen(
     permissionCaption: (@Composable () -> String)? = null,
     onAdditional: (() -> Unit)? = null,
     onFindings: (() -> Unit)? = null,
+    onSpecial: (() -> Unit)? = null,
     onGuide: (() -> Unit)? = null
 ) {
-    SecureXGalleryTheme {
-        SecureXPage(
-            stringResource(R.string.device_title),
-            horizontalPadding = 18.dp,
-            itemSpacing = 11.dp,
-            showWordmark = true
-        ) {
-            refreshContent()
-            SecureXSectionTitle(stringResource(R.string.device_tools))
-            SecureXListGroup(framed = false) {
-                SecureXNavRow(
-                    SecureXIcons.Apps,
-                    stringResource(R.string.device_permissions_title),
-                    supporting = permissionCaption?.invoke()
-                        ?: stringResource(R.string.device_permissions_caption),
-                    onClick = onPermissions,
-                    compact = true,
-                    plainIcon = true,
-                    trailing = permissionIcons
-                )
-                SecureXListDivider()
-                if (lockContent != null) {
-                    lockContent()
-                } else {
-                    SecureXNavRow(
-                        SecureXIcons.Lock,
-                        stringResource(R.string.device_app_lock),
-                        onClick = onAppLock,
-                        compact = true,
-                        plainIcon = true
-                    )
-                }
+    SecureXPage(
+        stringResource(R.string.device_title),
+        horizontalPadding = 18.dp,
+        itemSpacing = 9.dp,
+        showWordmark = true
+    ) {
+        refreshContent()
+        SecureXSectionTitle(stringResource(R.string.device_fidelity_access))
+        SecureXListGroup {
+            SecureXNavRow(
+                Art.drawable.sx_solar_apps,
+                stringResource(R.string.device_permissions_title),
+                supporting = permissionCaption?.invoke()
+                    ?: stringResource(R.string.device_permissions_caption),
+                onClick = onPermissions,
+                tone = Tone.INFO,
+                compact = true,
+                trailing = permissionIcons
+            )
+            onSpecial?.let {
                 SecureXListDivider()
                 SecureXNavRow(
-                    SecureXIcons.Shield,
-                    stringResource(R.string.device_additional_title),
-                    supporting = stringResource(R.string.device_additional_caption),
-                    onClick = onAdditional,
-                    compact = true,
-                    plainIcon = true
+                    Art.drawable.sx_solar_profile,
+                    stringResource(R.string.device_special),
+                    supporting = stringResource(R.string.device_special_caption),
+                    tone = Tone.BRAND,
+                    onClick = it,
+                    compact = true
                 )
-                onFindings?.let {
-                    SecureXListDivider()
-                    SecureXNavRow(
-                        SecureXIcons.List,
-                        stringResource(R.string.device_findings),
-                        onClick = it,
-                        compact = true,
-                        plainIcon = true
-                    )
-                }
-                onGuide?.let {
-                    SecureXListDivider()
-                    SecureXNavRow(
-                        SecureXIcons.Book,
-                        stringResource(R.string.device_guide),
-                        onClick = it,
-                        compact = true,
-                        plainIcon = true
-                    )
-                }
+            }
+        }
+        if (lockContent != null) {
+            lockContent()
+        } else {
+            SecureXDevicePanel(
+                stringResource(R.string.device_app_lock),
+                stringResource(R.string.device_app_lock_body),
+                symbol = Art.drawable.sx_solar_fingerprint,
+                onClick = onAppLock
+            )
+        }
+        SecureXSectionTitle(stringResource(R.string.device_management))
+        SecureXListGroup {
+            onFindings?.let {
+                SecureXNavRow(
+                    Art.drawable.sx_solar_checklist,
+                    stringResource(R.string.device_findings),
+                    tone = Tone.CAUTION,
+                    onClick = it,
+                    compact = true
+                )
+                SecureXListDivider()
+            }
+            SecureXNavRow(
+                Art.drawable.sx_solar_tuning,
+                stringResource(R.string.device_additional_title),
+                supporting = stringResource(R.string.device_manual_tasks),
+                onClick = onAdditional,
+                tone = Tone.POSITIVE,
+                compact = true
+            )
+            onGuide?.let {
+                SecureXListDivider()
+                SecureXNavRow(
+                    Art.drawable.sx_solar_guide,
+                    stringResource(R.string.device_guide),
+                    tone = Tone.INFO,
+                    onClick = it,
+                    compact = true
+                )
             }
         }
     }

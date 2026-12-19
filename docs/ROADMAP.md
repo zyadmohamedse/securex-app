@@ -1,5 +1,15 @@
 # SecureX — Build & Learning Roadmap
 
+**18 December · Phase 9 graduation Stage 4B** · [Home follow-ups and app access](learning/phase-9-graduation-stage-4b.md). Existing decision rules and consent boundaries remain in effect. Stage 5 remains separate.
+
+**16 December · Phase 9 graduation Stage 4A design review** — [Phone design and usability checklist](graduation/stage-4a.md). [4A.1 and 4A.2 evidence](../new%20designs/stage-4a/README.md) is ready. The owner approved [revised B2](../new%20designs/stage-4a/art-direction/README.md) with the same standard for nested pages. [4A.4](learning/phase-9-graduation-stage-4a.md) covers Home and the shared controls. [4A.5](learning/phase-9-graduation-stage-4a.md#results) covers results, scoped findings, Android handoff, explicit recheck and dated changes. [4A.6](learning/phase-9-graduation-stage-4a.md#device) covers Device, app permissions, manual guidance and App Lock through recovery and disable. [4A.7–10](learning/phase-9-graduation-stage-4a.md#final-review) cover Network, Content, first use, Settings and integrated host review. Offline Android gallery (`output/graduation-stage-4a/final/SecureX-4A.html`). Hardware and participant evidence remain open. Stage 5 remains paused.
+
+**15 December · Phase 9 graduation Stage 4** — [Five workspaces and host checks](learning/phase-9-graduation-stage-4.md). Physical verification and the candidate freeze remain open.
+
+**15 December · Phase 9 graduation Stage 3** — [Explicit recheck and saved evidence](learning/phase-9-graduation-stage-3.md). [Checklist](graduation/README.md). The physical walkthrough remains open.
+
+**14 December · Phase 9 graduation Stage 2** — [Checklist and decision rules](graduation/README.md) · [Shared assessment and verification](learning/phase-9-graduation-stage-2.md). New checks use health-coverage-5. The Android Settings and recheck journey remains in Stage 3.
+
 **9 December Phase 9 navigation polish** · [Navigation motion](learning/phase-9-navigation-motion-2026-12-09.md) adds short transitions for workspace switches, focused pages, and nested content flows.
 
 **9 December Phase 9 maintenance:** The [Device Permissions and Network traffic repair](learning/phase-9-permission-traffic-2026-12-09.md) replaces the app review count with reported enabled special access and shows small measured traffic values on Overview and Activity.
@@ -26,7 +36,7 @@ one Android installer. It compares a supported publisher signature and explains
 declared accessibility and SMS access. See [ADR-0018](adr/0018-pre-install-apk-inspection.md)
 and the [implementation and validation guide](learning/phase-9-apk-inspection.md).
 
-**14 November Network suite (Phase 9):** the [implementation guide](learning/phase-9-network-suite.md) describes the device finder, Wi-Fi encryption explanations, DNS diagnostics, and the remaining work for traffic monitoring, speed and public IP.
+**19 December Network follow-up (Phase 9)** — [Stage 4B](learning/phase-9-graduation-stage-4b.md) covers the revised result summaries, advertised devices, and consented graduation-build speed and public IP checks. The [earlier suite guide](learning/phase-9-network-suite.md) records the November scope.
 
 **9 November Network experience follow-up (Phase 9):** the [implementation and usage guide](learning/phase-9-network-simplified-2026-11-09.md) describes the basic result, optional diagnostics, selected-app blocking and scope of firewall activity. Suspicious-activity detection remains a separately reviewed capability.
 

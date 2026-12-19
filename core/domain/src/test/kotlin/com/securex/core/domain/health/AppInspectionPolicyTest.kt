@@ -21,7 +21,7 @@ class AppInspectionPolicyTest {
         }
     }
 
-    @Test fun observedGrantsAndDeclarationsProduceReviewNotMalwareOrTrust() {
+    @Test fun observedGrantsAndDeclarationsRemainInformational() {
         val app = InspectedApp(
             "example.app",
             setOf(PermissionCluster.CAMERA),
@@ -33,11 +33,11 @@ class AppInspectionPolicyTest {
             it.id
         }
         assertEquals(
-            CheckOutcome.WARNING,
+            CheckOutcome.NOT_ASSESSED,
             checks.getValue(HealthCheckId.APP_PERMISSION_GRANTS).outcome
         )
         assertEquals(
-            CheckOutcome.WARNING,
+            CheckOutcome.NOT_ASSESSED,
             checks.getValue(HealthCheckId.APP_SPECIAL_CAPABILITIES).outcome
         )
         assertEquals(
@@ -55,7 +55,7 @@ class AppInspectionPolicyTest {
         )
     }
 
-    @Test fun reportedEnabledAccessSupportsReviewEvenWhenDeclarationMetadataIsMissing() {
+    @Test fun reportedEnabledAccessCountsEvenWhenDeclarationMetadataIsMissing() {
         val app = InspectedApp(
             packageName = "example.app",
             grantedClusters = emptySet(),
@@ -65,7 +65,7 @@ class AppInspectionPolicyTest {
         )
         val check = AppInspectionPolicy().evaluate(AppInspection(listOf(app), true))
             .first { it.id == HealthCheckId.APP_SPECIAL_CAPABILITIES }
-        assertEquals(CheckOutcome.WARNING, check.outcome)
+        assertEquals(CheckOutcome.NOT_ASSESSED, check.outcome)
         assertEquals(1L, check.number)
     }
 }

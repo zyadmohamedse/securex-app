@@ -5,7 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -13,17 +12,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -35,11 +31,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
@@ -50,13 +44,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import com.securex.core.designsystem.R as DesignR
-import com.securex.core.designsystem.component.LocalSecureXCompactPage
-import com.securex.core.designsystem.component.LocalSecureXWorkspaceHeader
 import com.securex.core.designsystem.component.SecureXPage
-import com.securex.core.designsystem.component.SecureXRootMasthead
-import com.securex.core.designsystem.icon.SecureXIcons
-import com.securex.core.designsystem.theme.SecureXContentTheme
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.contentSubtle
@@ -72,75 +60,24 @@ fun ContentToolPage(
     showWordmark: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    SecureXContentTheme {
-        CompositionLocalProvider(
-            LocalSecureXWorkspaceHeader provides {
-                if (showWordmark && onBack == null) {
-                    SecureXRootMasthead(title)
-                } else {
-                    ContentHeader(title, onBack)
-                }
-            },
-            LocalSecureXCompactPage provides false
-        ) {
-            SecureXPage(
-                title = title,
-                horizontalPadding = ContentGutter,
-                itemSpacing = 11.dp,
-                footer = actions?.let { footer ->
-                    {
-                        Column(
-                            Modifier.padding(
-                                horizontal = ContentGutter
-                            ).padding(top = 5.dp, bottom = 11.dp),
-                            verticalArrangement = Arrangement.spacedBy(7.dp)
-                        ) { footer() }
-                    }
-                },
-                content = content
-            )
-        }
-    }
-}
-
-@Composable
-private fun ContentHeader(title: String, onBack: (() -> Unit)?) {
-    val colors = SecureXTheme.colors
-    val heading: @Composable (Modifier) -> Unit = { modifier ->
-        Text(
-            title,
-            modifier.semantics { heading() },
-            style = MaterialTheme.typography.headlineLarge,
-            color = colors.ink
-        )
-    }
-    BoxWithConstraints(
-        Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = ContentGutter)
-    ) {
-        val wide = maxWidth >= 560.dp
-        Column {
-            Box(Modifier.fillMaxWidth().heightIn(min = 55.dp)) {
-                if (onBack != null) {
-                    IconButton(onClick = onBack, modifier = Modifier.align(Alignment.CenterStart)) {
-                        Icon(
-                            painterResource(SecureXIcons.ArrowBack),
-                            stringResource(DesignR.string.designsystem_back),
-                            Modifier.size(24.dp),
-                            tint = colors.ink
-                        )
-                    }
-                }
-                if (wide) {
-                    heading(
-                        Modifier.align(
-                            Alignment.Center
-                        ).fillMaxWidth().padding(horizontal = 126.dp, vertical = 6.dp)
-                    )
-                }
+    SecureXPage(
+        title = title,
+        onBack = onBack,
+        showWordmark = showWordmark,
+        horizontalPadding = ContentGutter,
+        itemSpacing = 11.dp,
+        footer = actions?.let { footer ->
+            {
+                Column(
+                    Modifier.padding(
+                        horizontal = ContentGutter
+                    ).padding(top = 5.dp, bottom = 11.dp),
+                    verticalArrangement = Arrangement.spacedBy(7.dp)
+                ) { footer() }
             }
-            if (!wide) heading(Modifier.padding(top = 10.dp, bottom = 14.dp))
-        }
-    }
+        },
+        content = content
+    )
 }
 
 enum class ContentButtonStyle { GOLD, SOLID, OUTLINE, TEXT }

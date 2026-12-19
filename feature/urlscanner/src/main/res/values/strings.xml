@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ar">
     <string name="urlscanner_eyebrow">رابط أو عنوان</string>
-    <string name="urlscanner_title">فحص رابط</string>
+    <string name="urlscanner_title">وجهة الرابط</string>
     <string name="urlscanner_subtitle">الصقه هنا. لن نزوره أثناء التحليل.</string>
     <string name="urlscanner_input_label">الرابط</string>
     <string name="urlscanner_privacy_title">لن نفتح الرابط نيابة عنك.</string>
-    <string name="urlscanner_privacy_body">يفحص خيار الفحص المحلي الرابط على جهازك.</string>
-    <string name="urlscanner_analyze">افحص الرابط</string>
+    <string name="urlscanner_privacy_body">يُفحص الرابط على هاتفك دون فتحه.</string>
+    <string name="urlscanner_analyze">فحص الرابط</string>
 
     <string name="urlscanner_error_empty">الصق رابطاً أولاً.</string>
     <string name="urlscanner_error_not_a_url">هذا لا يبدو رابطاً صالحاً.</string>
@@ -27,7 +27,7 @@
     <string name="qr_permission">نحتاج إذن الكاميرا للمسح. يمكنك أيضاً لصق رابط.</string>
     <string name="qr_allow">السماح بالكاميرا</string>
     <string name="qr_settings">فتح إعدادات الكاميرا</string>
-    <string name="qr_error">الكاميرا غير متاحة. أعد المحاولة أو الصق رابطاً.</string>
+    <string name="qr_error">حاول مجددًا أو أدخل الرابط يدويًا.</string>
     <string name="qr_retry">مسح مرة أخرى</string>
     <string name="qr_not_url">لا يحتوي رمز QR على رابط ويب مدعوم. لم يُفتح أو يُحلل.</string>
     <string name="qr_return">العودة إلى إدخال الرابط</string>
@@ -36,5 +36,5 @@
     <string name="urlscanner_online_remaining">بقي %1$d من %2$d فحصاً عبر الإنترنت اليوم</string>
     <string name="urlscanner_online_limit">بلغت الحد اليومي. تستند هذه النتيجة إلى الفحوص المتاحة على جهازك.</string>
     <string name="urlscanner_online_unavailable">تعذّر فحص السمعة عبر الإنترنت.</string>
-    <string name="urlscanner_combined_disclosure">تشارك الفحوص عبر الإنترنت الرابط ومعلمات الاستعلام مع SecureX وGoogle.</string>
+    <string name="urlscanner_combined_disclosure">يرسل الفحص عبر الإنترنت الرابط كاملًا مع معلمات الاستعلام إلى SecureX وGoogle. يبقى الجزء بعد علامة # على هاتفك.</string>
 </resources>

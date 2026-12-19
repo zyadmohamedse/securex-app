@@ -20,6 +20,12 @@ internal val usbWarning = HealthCheck(
     observation = HealthObservation.ENABLED
 )
 
+internal val lockOff = usbWarning.copy(
+    id = HealthCheckId.SECURE_LOCK,
+    outcome = CheckOutcome.FAIL,
+    observation = HealthObservation.DISABLED
+)
+
 internal val usbDisabled = usbWarning.copy(
     outcome = CheckOutcome.PASS,
     observation = HealthObservation.DISABLED

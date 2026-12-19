@@ -53,15 +53,15 @@
 
     <!-- Capabilities -->
     <string name="capabilities_eyebrow">بشفافية</string>
-    <string name="capabilities_title">الأذونات والإمكانات</string>
+    <string name="capabilities_title">إعداد الوصول</string>
     <string name="capabilities_subtitle">تختلف الرؤية حسب إصدار أندرويد وأذوناته.</string>
     <string name="capabilities_when_needed">الأذونات عند الحاجة فقط</string>
-    <string name="capabilities_camera">الكاميرا</string>
-    <string name="capabilities_camera_body">يُطلب فقط عند فتح مسح QR. لا تُحفظ صور الكاميرا.</string>
+    <string name="capabilities_camera">مسح رمز QR</string>
+    <string name="capabilities_camera_body">تُستخدم الكاميرا لمسح الرمز فقط. لا تُحفظ الصور.</string>
     <string name="capabilities_network">الشبكة</string>
     <string name="capabilities_network_body">تستخدم ملاحظات الشبكة الافتراضية إذن حالة الشبكة العادي. لا طلب للموقع أو أجهزة Wi-Fi القريبة، وتبقى المعلومات غير المتاحة غير مُقيّمة.</string>
-    <string name="capabilities_apps">التطبيقات الظاهرة</string>
-    <string name="capabilities_apps_body">يفحص الطلب الصريح التطبيقات الظاهرة القابلة للتشغيل فقط، حتى 200 تطبيق. لا إذن شامل للتطبيقات. تبقى التفاصيل في الذاكرة وتُراجع صلاحيات الوصول الخاصة في إعدادات النظام.</string>
+    <string name="capabilities_apps">أذونات التطبيقات</string>
+    <string name="capabilities_apps_body">راجع أذونات ما يصل إلى 200 تطبيق ظاهر عند طلب الفحص. تبقى التفاصيل في الذاكرة وتُدار الأذونات في إعدادات أندرويد.</string>
     <string name="capabilities_never">ما لا نطلبه</string>
     <string name="capabilities_never_sms">قراءة رسائلك تلقائياً</string>
     <string name="capabilities_never_sms_body">نحلل فقط النص الذي تلصقه أو تشاركه معنا.</string>
@@ -70,7 +70,7 @@
 
     <!-- About -->
     <string name="about_eyebrow">شرح مبسّط</string>
-    <string name="about_title">كيف تعمل النتائج؟</string>
+    <string name="about_title">عن SecureX</string>
     <string name="about_subtitle">نعرض الأدلة والحدود والخطوة التالية.</string>
     <string name="about_rule_label">القاعدة الأساسية</string>
     <string name="about_rule">لا يوجد فحص يضمن الأمان المطلق.</string>
@@ -78,9 +78,9 @@
     <string name="about_source_link">إشارات الرابط</string>
     <string name="about_source_link_body">بنية الرابط ومؤشرات منفصلة</string>
     <string name="about_source_message">إشارات الرسالة</string>
-    <string name="about_source_message_body">أساليب ضغط وروابط مضمّنة</string>
+    <string name="about_source_message_body">يبحث الفحص المحلي عن أساليب الضغط والروابط المضمّنة. لا يتحقق من هوية المرسل.</string>
     <string name="about_source_device">حالة الجهاز</string>
-    <string name="about_source_device_body">حقائق يكشفها أندرويد</string>
+    <string name="about_source_device_body">يستند الفحص إلى ما يتيحه أندرويد. ما يتعذّر فحصه يبقى دون تقييم.</string>
     <string name="about_uncertain_title">متى نتوقف عن الجزم؟</string>
     <string name="about_uncertain_body">عند نقص الأدلة نعرض نتيجة غير حاسمة بدلاً من التخمين.</string>
 
@@ -88,7 +88,7 @@
     <string name="history_eyebrow">محفوظ على جهازك</string>
     <string name="history_title">سجل الروابط</string>
     <string name="history_subtitle">ملخصات فقط، دون محتوى الرسائل.</string>
-    <string name="history_empty_title">لا يوجد سجل بعد</string>
+    <string name="history_empty_title">لا توجد روابط محفوظة بعد</string>
     <string name="history_empty_body">يُحفظ هنا تحليل الروابط القادم فقط بعد تفعيل سجل الروابط في ضوابط البيانات. فحوص الجهاز والشبكة وصلاحيات التطبيقات والرسائل لا تُضاف إلى هذا السجل. التفعيل لا يحفظ النتائج السابقة.</string>
     <string name="history_minimal_title">نحفظ أقل قدر ممكن</string>
     <string name="history_minimal_body">تُحفظ النطاقات وبيانات النتائج فقط، بحد أقصى 100 سجل. قد تحدد النطاقات الخدمات المستخدمة.</string>
@@ -114,9 +114,9 @@
     <string name="history_enable_body">متوقف افتراضياً. إيقافه يمنع الحفظ الجديد؛ امسح السجل لحذف النتائج السابقة.</string>
     <string name="history_clear">مسح سجل الروابط</string>
     <string name="history_clear_title">مسح سجل الروابط بالكامل؟</string>
-    <string name="history_clear_body">يحذف ملخصات الروابط المحفوظة. تبقى اللغة والمظهر وتفضيل حفظ السجل.</string>
+    <string name="history_clear_body">تبقى بيانات فحوص الهاتف وتغيّراته وخيار حفظ الروابط واللغة والمظهر.</string>
     <string name="history_cancel">إلغاء</string>
-    <string name="history_error">تعذر الوصول إلى السجل أو تحديثه.</string>
+    <string name="history_error">تعذّر تحديث السجل. أعد تحميله ثم حاول مجددًا.</string>
     <string name="history_retry">إعادة المحاولة</string>
     <string name="history_uncertain">غير حاسم</string>
     <string name="history_suspicious">يستحق المراجعة</string>

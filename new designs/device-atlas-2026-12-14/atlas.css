@@ -1,0 +1,124 @@
+body{background:#e9e9e6;color:#202224}
+#bar{background:#191b1d;color:#fafafa;display:flex;gap:20px;flex-wrap:wrap;align-items:center;padding:15px 3vw;position:sticky;top:0;z-index:20}
+#bar img{margin-inline-end:16px}#bar button{color:#ffce47;font-weight:600;padding:6px}
+#bar label{font-size:13px;color:#d2d2d0;display:flex;align-items:center;gap:8px}
+#bar select{background:#303234;border-color:#444;color:white}
+body:not(.single) .detailOnly,.single .wallOnly,[hidden]{display:none!important}
+#atlasHead{padding:30px 3vw 0}
+#atlasHead h1{font:600 44px/1.1 'Segoe UI';letter-spacing:-1.5px}
+#atlasHead p{margin-top:4px;color:#54585b}
+#wall{padding:0 12px 60px}
+#wall section{margin:32px auto 58px}
+.chapter{display:flex;align-items:baseline;gap:20px;margin:0 2vw 24px;padding-bottom:10px;border-bottom:1px solid #c4c6c4}
+.chapter h2{font:600 24px 'Segoe UI';letter-spacing:-.6px}
+.chapter span{color:#575c5e}
+.spread{display:grid;grid-template-columns:repeat(auto-fit,var(--unit));justify-content:center;gap:34px 26px}
+.sheet{position:relative;padding-top:37px}
+.sheet>div{zoom:var(--zoom)}
+.sheet figure{margin:0}
+.sheet figcaption{display:none}
+.sheet>button{position:absolute;inset:0;display:flex;align-items:baseline;gap:10px;width:100%;font-weight:600;line-height:24px}
+.sheet>button b{font-weight:400;color:#626868;font-variant-numeric:tabular-nums}
+.sheet>button span{margin-inline-start:auto}
+.sheet:hover>button{color:#885412}
+.sheet:hover .phone{box-shadow:0 8px 24px #161a1924}
+#boards{zoom:var(--fit)}
+#workspace{max-width:1800px;margin:auto}
+.phone{--bg:#fcfbf8;--ink:#191d22;--mute:#596068;--line:#e6e4de;--sub:#f0efe9;--sun:#ffcc3950;--wash:#ffefb5;--thread:#e9aa233e;border:none;font-size:15px;line-height:1.52;isolation:isolate}
+.dark .phone{--bg:#141618;--ink:#faf9f5;--mute:#b7bcc1;--line:#333638;--sub:#25282a;--sun:#ffba1428;--thread:#ffbd3226;--wash:#413520}
+.phone .status{padding-inline:22px}
+.phone header{padding-inline:22px}
+.phone header:before{display:none}
+.phone .word{width:102px}
+.phone main{padding:4px 22px 20px;scrollbar-width:none;position:relative}
+.phone main::-webkit-scrollbar{display:none}
+.phone h2{font-size:1.76em;line-height:1.31;font-weight:700}
+.phone[lang=en] h2{letter-spacing:-.65px}
+.phone h3{font-size:1.1em}
+.phone .sheetRows,.phone .panel{background:transparent;border:none;border-radius:0;padding:0;overflow:visible}
+.phone .entry{padding:12px 0;min-height:58px;gap:14px}
+.phone .entry .leading{height:auto;width:26px;background:none;border-radius:0}
+.phone .entry .leading .icon{width:23px;height:23px}
+.phone .entry .words{line-height:1.5}
+.phone .sub{font-size:.91em;line-height:1.55;margin-top:3px}
+.phone .context{background:transparent;color:var(--blue);font-size:.94em;line-height:1.5;padding:8px 0;align-items:center}
+.phone .context .icon{height:19px;width:19px}
+.phone .tabs{border-radius:0;background:none;gap:10px;padding:0;border-bottom:1px solid var(--line)}
+.phone .tabs button{border-radius:0;box-shadow:none;color:var(--mute);font-size:.96em;background:none;border-bottom:3px solid transparent}
+.phone .tabs [aria-pressed=true]{border-color:var(--gold);color:var(--ink)}
+.phone .action{min-height:50px;border-radius:11px;font-size:1.02em}
+.phone .action.secondary,.phone .action.textAction{border:0;background:none}
+.phone .action.secondary:has(.icon){background:var(--sub)}
+.phone button:hover{filter:brightness(.96);background-color:var(--sub)}
+.phone .action:not(.secondary):not(.textAction):hover{background:var(--gold)}
+.phone .metal{display:block;width:100%;height:auto;overflow:visible;flex:none}
+.phone .metal .icon{width:24px;height:24px}
+.phone .mast,.portrait,.crest,.tinyArt,.resultTop,.artLine{position:relative;isolation:isolate}
+.phone .mast:before,.portrait:before,.crest:before,.tinyArt:before,.resultTop:before,.artLine:before{content:'';position:absolute;inset:-18px -22px -12px;z-index:-1;background:radial-gradient(ellipse 49% 70% at 50% 52%,var(--sun),transparent)}
+.phone .mast{display:flex;align-items:center;min-height:173px;margin:0 -5px 0 0}
+.phone .mast:before,.resultTop:before,.artLine:before{background:radial-gradient(ellipse 45% 70% at 79% 54%,var(--sun),transparent)}
+.phone[lang=ar] :is(.mast,.resultTop,.artLine):before{transform:scaleX(-1)}
+.phone .mast>.metal{order:2;width:49%;margin-inline:-5% -3%}
+.phone .mast>div{flex:1;position:relative}
+.phone .mast p{margin-top:8px;font-size:1.04em}
+.phone .priority{display:flex;align-items:center;gap:6px;margin-top:8px;font-weight:700;font-size:.91em}
+.phone .priority svg{width:17px;height:17px}
+.phone .mast+.sub{margin-top:0}
+.phone .mast~button.context{margin:0}
+.phone .mast.welcomeArt{flex-direction:column;text-align:center;margin:0}
+.phone .mast.welcomeArt:before{background:radial-gradient(ellipse 55% 50% at 50% 35%,var(--sun),transparent)}
+.phone .mast.welcomeArt .metal{order:0;width:214px;max-width:90%}
+.phone .welcomeArt p{color:var(--mute)}
+.phone .intent{display:flex;gap:12px;align-items:center;margin:14px 0 6px}
+.phone .intent .action{margin:0}
+.phone .intent .textAction{width:auto;white-space:nowrap;font-size:.94em;gap:6px;padding-inline:6px}
+.phone .intent .textAction svg{width:18px;height:18px}
+.phone .overview{margin-top:14px;padding-block:2px}
+.phone .overview .entry{min-height:56px}
+.phone .toolShelf{display:flex;position:relative;justify-content:space-around;align-items:flex-start;margin:12px 0 0;padding-top:4px;border-top:1px solid var(--line)}
+.phone .tool{display:flex;align-items:center;flex-direction:column;text-align:center;flex:1;gap:2px;min-height:100px;padding:3px 0 12px}
+.phone .tool .metal{width:92px}
+.phone .tool .orbit,.tinyArt .orbit{display:none}
+.phone .portrait,.phone .crest,.phone .tinyArt{max-width:100%;width:218px;margin:16px auto}
+.phone .crest{width:158px;margin:8px auto 19px}
+.phone .tinyArt{width:92px;margin:6px auto}
+.phone .explain{color:var(--mute);text-align:center;font-size:1em;line-height:1.6;text-wrap:pretty}
+.phone .reason{font-size:1.05em;text-align:center;padding:0 6px;margin-top:18px}
+.phone .portrait~.action{margin-top:22px}
+.phone .portrait~.action+.action{margin-top:6px}
+.phone .portrait~.sub{margin-top:16px;text-align:center}
+.phone .portrait~.context{justify-content:center}
+.phone .resultTop,.phone .artLine{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px}
+.phone .resultTop .metal,.phone .artLine .crest{order:2;width:115px;margin:0}
+.phone .artLine h3{font-size:1.44em}
+.phone .artLine .entry .leading{display:none}
+.phone .artLine .sheetRows{flex:1}
+.phone .dial{width:234px;height:234px;margin:12px auto}
+.phone .dial .metal{position:absolute;inset:17% 15%;width:70%}
+.phone .dial .orbit{display:none}
+.phone .dial+.center+p{color:var(--mute)}
+.phone .keypad span:not(.space){border-radius:0;background:none;font:500 27px/56px 'Segoe UI'}
+.phone .keypad{gap:3px}
+.phone .digits .filled{background:var(--gold);border-color:#b68c19}
+.phone .pattern{display:block;width:78%;margin:30px auto}
+.phone .navItem{font-size:.79em}
+.phone[data-page=result] main>*+*{margin-top:6px}
+.phone[data-page=result] .entry{padding-block:8px}
+.phone[data-page=result] .context{margin-block:0}
+.phone[data-page=result] h3{margin-top:16px}
+.phone.large .mast,.phone.large .intent,.phone.large .resultTop,.phone.large .artLine{flex-direction:column;align-items:stretch}
+.phone.large .mast .metal,.phone.large .artLine .crest,.phone.large .resultTop .metal{order:-1;width:95px;margin:auto}
+.phone.large .mast:not(.welcomeArt) .metal{display:none}
+.phone.large .mast{margin-block:14px;min-height:0}
+.phone.large .intent{gap:2px}
+.phone.large .toolShelf{flex-direction:column;align-items:stretch}
+.phone.large .tool{flex-direction:row;gap:10px}
+.phone.large .tool .metal{width:62px}
+.phone.large .tabs{gap:0}
+.phone.wide .portrait,.phone.wide .crest,.phone.wide .tinyArt{width:110px}
+.phone.wide .mast .metal{width:160px;margin:0}
+.phone.wide .mast{min-height:110px}
+.phone.wide .dial{width:140px;height:140px}
+@media(max-width:780px){#bar{gap:6px 10px;position:relative}#bar label{font-size:12px}#bar select{font-size:13px}#atlasHead h1{font-size:32px}#bar img{margin-right:0}.chapter h2{font-size:19px}#workspace{padding:12px}}.phone .tabs button[aria-pressed=true]{box-shadow:none;background:transparent}.phone .intent .action{justify-content:center}.phone .intent .action:first-child{padding-inline:8px}.phone .artLine .crest:before{display:none}.phone .mast:before,.resultTop:before,.artLine:before,.portrait:before,.crest:before,.tinyArt:before{mask-image:linear-gradient(transparent,black 26%,black 74%,transparent)}.phone .artLine .crest{flex:none}.phone .artLine .entry .leading{display:grid}.phone .artLine .entry{gap:7px}.phone .intent .action:not(.textAction){text-align:center;display:grid;grid-auto-flow:column;justify-content:center}
+.phone .mast{margin-inline:0}.phone.large :is(.mast,.artLine,.resultTop):before{inset-inline:0}.phone.large .mast:before{display:none}.phone .action.textAction{flex:none}
+details{border-top:1px solid var(--line);padding-block:6px}summary{cursor:pointer;font-weight:700;padding:12px 0}summary::marker{color:var(--mute)}.filter{display:flex;align-items:center;gap:8px;min-height:48px;cursor:pointer;font-weight:700}.filter input{width:20px;height:20px;accent-color:var(--gold)}.filter:has(input:checked)+.sheetRows .entry:not(:first-child){display:none}.phone[data-page=history] main>h3{font-size:.97em;color:var(--mute);padding-block:6px;border-bottom:1px solid var(--line)}.phone[data-page=history] .entry .leading{position:relative}.phone[data-page=history] .entry .leading:before{content:"";position:absolute;width:1px;height:18px;bottom:calc(100% + 5px);background:var(--line)}.phone[data-page=history] .entry{padding-block:18px}.phone[data-page=apps] .filter+.sheetRows{margin-top:0}

@@ -1,0 +1,19 @@
+<resources>
+    <string name="verify_scope">Checks the device, access counts for visible apps, and the default connection.</string>
+    <string name="verify_again">Check again to confirm</string>
+    <string name="verify_before">Before · %1$s · %2$s</string>
+    <string name="verify_after">Latest check · %1$s · %2$s</string>
+    <string name="verify_confirmed">Screen lock is now enabled</string>
+    <string name="verify_unchanged">Screen lock is still off</string>
+    <string name="verify_unknown">Could not verify this finding</string>
+    <string name="verify_observed">What the new check found</string>
+    <string name="verify_earlier">Earlier finding · %1$s</string>
+    <string name="verify_next">Next · %1$s</string>
+    <string name="verify_results">Back to results</string>
+    <string name="verify_all">View all findings</string>
+    <string name="verify_lock_path">In Android Settings, open Security, then Screen lock.</string>
+    <string name="verify_dev_path">In Android Settings, open System, then Developer options.</string>
+    <string name="verify_net_path">In Android Settings, open Network and internet.</string>
+    <string name="verify_latest">Latest check · %1$s</string>
+    <string name="verify_missing">Still unanswered · %1$s</string>
+</resources>

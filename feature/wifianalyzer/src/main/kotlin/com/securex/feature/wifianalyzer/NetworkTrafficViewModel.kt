@@ -35,10 +35,10 @@ internal class NetworkTrafficViewModel @Inject constructor(private val readings:
     fun sampleWhileVisible() {
         if (sampler?.isActive == true) return
         sampler = viewModelScope.launch {
-            var previous = readings.sample()
+            var previous = diagnosticRead(null) { readings.sample() }
             while (isActive) {
                 delay(2_000)
-                val sample = readings.sample()
+                val sample = diagnosticRead(null) { readings.sample() }
                 val rate = previous?.let { sample?.rateSince(it) }
                 val current = mutable.value
                 mutable.value = current.copy(
@@ -55,7 +55,9 @@ internal class NetworkTrafficViewModel @Inject constructor(private val readings:
         query?.cancel()
         mutable.value = mutable.value.copy(usage = null, loading = true, period = period)
         query = viewModelScope.launch {
-            val usage = readings.usage(apps.map { it.packageName }.toSet(), period)
+            val usage = diagnosticRead(TrafficUsage.Unavailable) {
+                readings.usage(apps.map { it.packageName }.toSet(), period)
+            }
             mutable.value = mutable.value.copy(usage = usage, loading = false)
         }
     }

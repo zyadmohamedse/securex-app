@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.component.SecureXWorkIndicator
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.secureXDateTime
+import com.securex.core.model.health.HealthActions
 import com.securex.core.model.health.SecurityDomain
 import com.securex.core.ui.R
 
@@ -29,7 +30,7 @@ import com.securex.core.ui.R
 @Composable
 fun HealthCoverageStrip(state: HealthUiState, domain: SecurityDomain? = null) {
     val summary = state.summary
-    val coverage = summary?.domains?.firstOrNull { it.domain == domain }
+    val section = state.assessmentFor(domain)
     Column(
         Modifier.fillMaxWidth().animateContentSize().semantics {
             liveRegion = LiveRegionMode.Polite
@@ -41,7 +42,8 @@ fun HealthCoverageStrip(state: HealthUiState, domain: SecurityDomain? = null) {
             state.loading -> SecureXWorkIndicator(stringResource(R.string.health_visual_loading))
             else -> HealthResultStatus(state, domain)
         }
-        if (summary != null && !state.busy && !state.loading) {
+        if (summary != null && section != null && !state.busy && !state.loading) {
+            AssessmentCounts(section)
             var details by rememberSaveable { mutableStateOf(false) }
             val description = stringResource(
                 if (details) R.string.redesign_expanded else R.string.redesign_collapsed
@@ -56,11 +58,23 @@ fun HealthCoverageStrip(state: HealthUiState, domain: SecurityDomain? = null) {
                 )
             }
             if (details) {
+                if (section.legacy.isNotEmpty()) {
+                    Text(stringResource(R.string.health_legacy))
+                    section.legacy.forEach {
+                        val id = requireNotNull(it.issue.checkId)
+                        val date = secureXDateTime(it.issue.observedAtMillis)
+                        Text(stringResource(id.titleRes))
+                        Text(stringResource(R.string.health_checked_at, date))
+                    }
+                }
                 Text(
                     stringResource(
-                        R.string.health_visual_counts,
-                        coverage?.assessed ?: summary.assessed,
-                        coverage?.let { it.total - it.assessed } ?: summary.unassessed
+                        R.string.health_raw_counts,
+                        state.snapshot?.policyVersion.orEmpty(),
+                        summary.policyVersion,
+                        summary.passed,
+                        summary.review,
+                        summary.unassessed
                     ),
                     style = MaterialTheme.typography.bodySmall,
                     color = SecureXTheme.colors.muted
@@ -104,5 +118,27 @@ fun HealthCoverageStrip(state: HealthUiState, domain: SecurityDomain? = null) {
                 color = SecureXTheme.colors.muted
             )
         }
+    }
+}
+
+@Composable
+fun AssessmentCounts(section: HealthActions) {
+    Text(
+        stringResource(
+            R.string.health_section_counts,
+            section.assessed.size,
+            section.informational.size,
+            section.unanswered.size
+        ),
+        style = MaterialTheme.typography.bodySmall,
+        color = SecureXTheme.colors.muted
+    )
+    if (section.decisionGaps.isNotEmpty()) {
+        val labels = section.decisionGaps.map { stringResource(it.titleRes) }
+        Text(
+            stringResource(R.string.health_gap_list, labels.joinToString(" · ")),
+            style = MaterialTheme.typography.bodySmall,
+            color = SecureXTheme.colors.muted
+        )
     }
 }

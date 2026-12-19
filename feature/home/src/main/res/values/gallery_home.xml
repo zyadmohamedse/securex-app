@@ -14,7 +14,7 @@
     <string name="home_summary_guide_caption">نصائح وإرشادات لحماية جهازك وخصوصيتك.</string>
     <string name="home_summary_apps_caption">مراجعة أذونات التطبيقات والوصول الخاص.</string>
     <string name="home_summary_assessment_caption">عرض نتائج الفحص وتوصيات التحسين.</string>
-    <string name="home_gallery_scope">إعدادات الجهاز والاتصال والتطبيقات الظاهرة</string>
+    <string name="home_gallery_scope">إعدادات الجهاز وأعداد صلاحيات التطبيقات الظاهرة والاتصال الافتراضي</string>
     <string name="home_gallery_start">بدء فحص الهاتف</string>
     <string name="home_gallery_earlier">رُصدت هذه الملاحظة سابقًا في %1$s ولم يؤكدها الفحص الأخير.</string>
     <string name="home_gallery_review">مراجعة</string>

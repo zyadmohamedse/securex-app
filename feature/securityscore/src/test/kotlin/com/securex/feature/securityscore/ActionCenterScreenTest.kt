@@ -148,6 +148,10 @@ class ActionCenterScreenTest {
             "Could not open settings.",
             substring = true
         ).performScrollTo().assertExists()
+        compose.onNodeWithText(
+            "In Android Settings, open Security, then Screen lock."
+        ).assertExists()
+        compose.onNodeWithText("Check again to confirm").assertExists()
         compose.runOnIdle { assertEquals(IssueStatus.OPEN, finding.status) }
     }
 }

@@ -231,7 +231,7 @@ class UiAuditActivity : ComponentActivity() {
         )
 
         name == "content" -> com.securex.feature.urlscanner.RenderUrlscannerAudit(name) {
-            com.securex.feature.analyze.ContentOtherTools({}, {})
+            com.securex.feature.analyze.ContentOtherTools({}, {}, {}, {})
         }
 
         name.startsWith("apk") -> com.securex.feature.analyze.apk.RenderApkGalleryFixture(name)

@@ -20,8 +20,10 @@ data class HealthUiState(
     val busy: Boolean = false,
     val readFailed: Boolean = false,
     val writeFailed: Boolean = false,
-    val progress: com.securex.core.model.health.HealthRefreshProgress? = null
+    val progress: com.securex.core.model.health.HealthRefreshProgress? = null,
+    val verification: HealthVerification? = null
 ) {
+    val assessment get() = summary?.actions?.takeIf { it.source == snapshot }
     val failed: Boolean get() = readFailed || writeFailed
 }
 
@@ -109,15 +111,7 @@ fun checkStatus(check: HealthCheck): String {
         return stringResource(
             R.string.health_app_count,
             number,
-            stringResource(
-                if (check.outcome ==
-                    CheckOutcome.WARNING
-                ) {
-                    R.string.health_review
-                } else {
-                    R.string.health_not_assessed
-                }
-            )
+            stringResource(R.string.health_context)
         )
     }
     if (check.observation == HealthObservation.INFORMATION && number != null) {

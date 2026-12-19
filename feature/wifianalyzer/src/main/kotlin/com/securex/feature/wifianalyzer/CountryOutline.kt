@@ -49,8 +49,8 @@ internal fun CountryOutline(code: String, countryName: String) {
             translate((size.width - 240 * factor) / 2, (size.height - 160 * factor) / 2)
             scale(factor, factor, Offset.Zero)
         }) {
-            drawPath(path, colors.line.copy(alpha = .45f))
-            drawPath(path, colors.muted, style = Stroke(width = 1.dp.toPx() / factor))
+            drawPath(path, colors.blueText.copy(alpha = .18f))
+            drawPath(path, colors.blueText, style = Stroke(width = 1.5.dp.toPx() / factor))
         }
     }
 }

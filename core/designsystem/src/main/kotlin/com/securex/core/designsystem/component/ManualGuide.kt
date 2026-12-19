@@ -164,27 +164,4 @@ fun SecureXManualSteps(steps: List<String>) {
 }
 
 @Composable
-fun SecureXGuideSteps(steps: List<String>) {
-    val colors = SecureXTheme.colors
-    Column {
-        steps.forEachIndexed { index, step ->
-            if (index > 0) HorizontalDivider(color = colors.line)
-            Row(
-                Modifier.fillMaxWidth().padding(vertical = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                Text(
-                    (index + 1).toString().padStart(2, '0'),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = colors.goldText
-                )
-                Text(
-                    step,
-                    Modifier.weight(1f),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = colors.ink
-                )
-            }
-        }
-    }
-}
+fun SecureXGuideSteps(steps: List<String>) = SecureXManualSteps(steps)

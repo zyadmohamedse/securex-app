@@ -1,24 +1,19 @@
 package com.securex.feature.wifianalyzer
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -27,13 +22,18 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
-import com.securex.core.designsystem.component.SecureXCard
+import com.securex.core.designsystem.R as Art
+import com.securex.core.designsystem.component.SecureXDevicePanel
+import com.securex.core.designsystem.component.SecureXListDivider
+import com.securex.core.designsystem.component.SecureXListGroup
+import com.securex.core.designsystem.component.SecureXNote
 import com.securex.core.designsystem.component.SecureXPage
 import com.securex.core.designsystem.component.SecureXPrimaryButton
-import com.securex.core.designsystem.component.SecureXWorkIndicator
-import com.securex.core.designsystem.icon.SecureXIcons
-import com.securex.core.designsystem.theme.SecureXShapes
+import com.securex.core.designsystem.component.SecureXSymbol
+import com.securex.core.designsystem.component.Tone
+import com.securex.core.designsystem.component.secureXNumber
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.designsystem.theme.illustrationColors
 import com.securex.core.domain.network.DeviceDiscoveryResult
 import com.securex.core.domain.network.DiscoveryScope
 import com.securex.core.domain.network.LocalDeviceDiscovery
@@ -74,7 +74,10 @@ internal class NetworkDevicesViewModel @Inject constructor(
         request = null
         mutableState.value = DevicesUi(running = true)
         job = viewModelScope.launch {
-            mutableState.value = DevicesUi(result = discovery.discover(scope))
+            val result = diagnosticRead(DeviceDiscoveryResult.Unavailable) {
+                discovery.discover(scope)
+            }
+            mutableState.value = DevicesUi(result = result)
         }
     }
 
@@ -93,7 +96,7 @@ internal fun NetworkDevicesRoute(onBack: () -> Unit) {
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { model.clear() }
     DisposableEffect(model) { onDispose { model.clear() } }
 
-    val link = rememberNetworkLinkDetails().value
+    val link = rememberNetworkLinkDetails(onConnectionChanged = model::clear).value
     NetworkDevicesScreen(ui, link, onBack, model::ask, model::start, model::clear)
 }
 
@@ -110,7 +113,7 @@ internal fun NetworkDevicesScreen(
     SecureXPage(title = stringResource(R.string.discovery_title), onBack = onBack, footer = {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
             if (ui.running) {
-                TextButton(onClick = onClear) { Text(stringResource(R.string.discovery_cancel)) }
+                NetworkCancelButton(stringResource(R.string.discovery_cancel), onClear)
             } else {
                 SecureXPrimaryButton(
                     stringResource(
@@ -123,153 +126,120 @@ internal fun NetworkDevicesScreen(
                     onSearch,
                     containerColor = c.gold,
                     contentColor = c.onGold,
-                    icon = R.drawable.network_ic_refresh
+                    icon = Art.drawable.sx_solar_refresh
                 )
             }
         }
     }) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Icon(painterResource(SecureXIcons.Wifi), null, tint = c.ink)
-            Text(link.name ?: stringResource(R.string.network_link_unavailable), color = c.ink)
-        }
-        if (ui.result !is DeviceDiscoveryResult.Complete) {
-            Text(
-                stringResource(R.string.discovery_scope),
-                style = MaterialTheme.typography.bodyMedium,
-                color = c.muted
-            )
-        }
-        if (ui.running) {
-            SecureXWorkIndicator(stringResource(R.string.discovery_running))
-        }
         when (val result = ui.result) {
-            DeviceDiscoveryResult.Unavailable -> Text(
-                stringResource(R.string.discovery_unavailable)
+            DeviceDiscoveryResult.Unavailable -> SecureXDevicePanel(
+                title = stringResource(R.string.tools_devices_error),
+                description = stringResource(R.string.discovery_unavailable),
+                symbol = Art.drawable.sx_solar_info
             )
 
-            DeviceDiscoveryResult.NetworkChanged -> Text(stringResource(R.string.discovery_changed))
+            DeviceDiscoveryResult.NetworkChanged -> SecureXDevicePanel(
+                title = stringResource(R.string.tools_devices_changed),
+                description = stringResource(R.string.tools_devices_retry),
+                symbol = Art.drawable.sx_solar_refresh
+            )
 
-            is DeviceDiscoveryResult.Complete -> {
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
+            is DeviceDiscoveryResult.Complete -> VisibleDevices(result)
+
+            null -> if (ui.running) {
+                DiscoveryProgress()
+            } else {
+                SecureXDevicePanel(
+                    title = stringResource(R.string.tools_devices_intro),
+                    badge = link.name,
+                    badgeIcon = Art.drawable.sx_solar_network,
+                    artwork = Art.drawable.sx_art_router
                 ) {
                     Text(
-                        stringResource(
-                            R.string.gallery_device_count,
-                            (
-                                result.devices.size +
-                                    (
-                                        if (result.localAddress ==
-                                            null
-                                        ) {
-                                            0
-                                        } else {
-                                            1
-                                        }
-                                        )
-                                ).toString()
-                        ),
-                        Modifier.weight(1f),
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = c.ink
-                    )
-                    Text(
-                        stringResource(R.string.discovery_local),
-                        Modifier.background(
-                            c.mint,
-                            com.securex.core.designsystem.theme.SecureXShapes.control
-                        ).padding(6.dp),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = c.greenText
-                    )
-                }
-                Text(
-                    stringResource(R.string.discovery_scope),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = c.muted
-                )
-                if (result.partial) Text(stringResource(R.string.discovery_partial))
-                if (result.devices.isEmpty() &&
-                    result.localAddress == null
-                ) {
-                    Text(stringResource(R.string.discovery_empty))
-                }
-                result.localAddress?.let {
-                    DiscoveredDeviceRow(
-                        stringResource(R.string.discovery_this_phone),
-                        it,
-                        SecureXIcons.DevicePhone,
-                        local = true
-                    )
-                }
-                for (device in result.devices) {
-                    DiscoveredDeviceRow(
-                        device.advertisedName ?: stringResource(R.string.gallery_unnamed),
-                        device.address,
-                        if (device.advertisedName ==
-                            null
-                        ) {
-                            SecureXIcons.Help
-                        } else {
-                            R.drawable.network_ic_laptop
-                        }
+                        stringResource(R.string.tools_devices_scope),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = illustrationColors.supporting
                     )
                 }
             }
-
-            null -> Unit
         }
     }
     if (ui.consent) {
-        AlertDialog(
-            onDismissRequest = onClear,
-            title = { Text(stringResource(R.string.discovery_title)) },
-            text = { Text(stringResource(R.string.discovery_consent)) },
-            confirmButton = {
-                TextButton(onClick = onStart) { Text(stringResource(R.string.discovery_start)) }
-            },
-            dismissButton = {
-                TextButton(onClick = onClear) { Text(stringResource(R.string.discovery_cancel)) }
-            }
+        NetworkPermissionPrompt(
+            title = stringResource(R.string.discovery_title),
+            body = stringResource(R.string.discovery_consent),
+            icon = Art.drawable.sx_solar_network,
+            confirm = stringResource(R.string.discovery_start),
+            cancel = stringResource(R.string.discovery_cancel),
+            onConfirm = onStart,
+            onCancel = onClear
         )
     }
 }
 
 @Composable
-private fun DiscoveredDeviceRow(label: String, address: String, icon: Int, local: Boolean = false) {
+private fun VisibleDevices(result: DeviceDiscoveryResult.Complete) {
+    val others = result.devices.filterNot { it.address == result.localAddress }
+    SecureXDevicePanel(
+        title = if (others.isEmpty()) {
+            stringResource(R.string.discovery_empty)
+        } else {
+            stringResource(R.string.gallery_device_count, secureXNumber(others.size))
+        },
+        description = stringResource(R.string.tools_devices_scope),
+        artwork = Art.drawable.sx_art_router
+    )
+    if (result.partial) {
+        SecureXNote(
+            Art.drawable.sx_solar_info,
+            stringResource(R.string.tools_devices_partial),
+            tone = Tone.CAUTION
+        )
+    }
+    if (others.isNotEmpty()) {
+        SecureXListGroup {
+            others.forEachIndexed { index, device ->
+                if (index > 0) SecureXListDivider()
+                DiscoveredDeviceRow(
+                    device.advertisedName ?: stringResource(R.string.gallery_unnamed),
+                    device.address,
+                    Art.drawable.sx_solar_network
+                )
+            }
+        }
+    }
+    SecureXNote(
+        Art.drawable.sx_solar_network,
+        stringResource(R.string.discovery_router_list),
+        tone = Tone.INFO
+    )
+    result.localAddress?.let {
+        SecureXListGroup {
+            DiscoveredDeviceRow(
+                stringResource(R.string.discovery_this_phone),
+                it,
+                Art.drawable.sx_solar_device
+            )
+        }
+    }
+}
+
+@Composable
+private fun DiscoveredDeviceRow(label: String, address: String, icon: Int) {
     val c = SecureXTheme.colors
-    SecureXCard(contentPadding = 13.dp) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            Icon(painterResource(icon), null, Modifier.size(30.dp), tint = c.ink)
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(label, style = MaterialTheme.typography.titleMedium, color = c.ink)
-                Text(
-                    address,
-                    style = MaterialTheme.typography.bodySmall.copy(
-                        textDirection = TextDirection.Ltr
-                    ),
-                    color = c.muted
-                )
-            }
-            if (local) {
-                Text(
-                    stringResource(R.string.discovery_your_device),
-                    Modifier.background(
-                        c.mint,
-                        SecureXShapes.control
-                    ).padding(horizontal = 8.dp, vertical = 6.dp),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = c.greenText
-                )
-            }
+    Row(
+        Modifier.fillMaxWidth().padding(14.dp).semantics(mergeDescendants = true) {},
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        SecureXSymbol(icon)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(label, style = MaterialTheme.typography.titleMedium, color = c.ink)
+            Text(
+                address,
+                style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
+                color = c.muted
+            )
         }
     }
 }

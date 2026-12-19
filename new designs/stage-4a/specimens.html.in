@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SecureX · 4A.2</title>
+<style>
+/*FONTS*/
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,CanvasText);font:14px var(--font-sans,system-ui)}main{max-width:850px;margin:auto}
+header,nav,.row,.between{display:flex;align-items:center;gap:10px}header,.between{justify-content:space-between}header,nav{flex-wrap:wrap}header{margin:0 0 14px}nav{gap:4px}button{font:inherit;color:inherit;border:1px solid var(--border,GrayText);border-radius:22px;padding:8px 13px;background:transparent;cursor:pointer}button[aria-pressed=true]{background:var(--foreground,CanvasText);color:var(--background,Canvas)}
+button:focus-visible{outline:3px solid var(--ring,Highlight);outline-offset:2px}
+h2{font:600 13px var(--font-sans,system-ui);letter-spacing:.02em;margin:18px 0 9px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.spec{background:var(--paper);color:var(--ink);border-radius:17px;padding:18px;font:400 calc(15px * var(--scale))/1.5 Plex,sans-serif;overflow-wrap:anywhere;min-width:0;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line)}
+.spec:lang(ar){font-family:Almarai,sans-serif;line-height:1.62}
+small,.meta{font-size:.867em;color:var(--mutedX)}b,strong{font-weight:600}.spec:lang(ar) b,.spec:lang(ar) strong{font-weight:700}
+strong{font-size:1.53em;line-height:1.32;display:block}.spec:lang(ar) strong{line-height:1.52}
+.subject{display:grid;gap:4px}.badge{background:var(--coralSoft);color:var(--coralText);width:44px;height:44px;display:grid;place-items:center;border-radius:14px;flex:none}
+svg{flex:none;vertical-align:middle}.cta{font-weight:600;background:var(--gold);color:var(--onGold);border-radius:11px;padding:10px 12px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+hr{border:0;border-top:1px solid var(--line);margin:0}.grow{flex:1}.foot{min-height:48px}.warning{background:var(--coralSoft);color:var(--coralText);padding:12px;border-radius:11px}.ok{color:var(--greenText);background:var(--mint);padding:8px 12px;border-radius:11px}.quiet{color:var(--mutedX)}.seg{display:flex;flex-wrap:wrap;gap:4px}.seg>*{flex:1 1 auto;min-height:48px;display:grid;place-items:center;border-radius:11px;padding:6px 10px;background:var(--canvas);text-align:center}.seg b{color:var(--onGold);background:var(--gold)}.disabled{background:var(--canvas);color:var(--mutedX)}.focused{outline:2px solid var(--ink);outline-offset:3px}.pressed{box-shadow:inset 0 0 0 100px color-mix(in srgb,var(--ink) 10%,transparent)}
+.track{background:var(--line);height:5px;border-radius:6px}.track:before{display:block;content:'';height:100%;width:26%;background:var(--blueText);border-radius:6px;margin-inline-start:30%}.section{display:grid;gap:8px}.note{color:var(--muted-foreground,GrayText);font-size:12px;line-height:1.6;margin:14px 0}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.spec{padding:16px}}.spec .between{flex-wrap:wrap}.spec .row>*{min-width:0}.spec .row{align-items:center}.spec .subject .row{align-items:flex-start}
+</style>
+<main>
+<header><nav aria-label="Sample palette"><button id="light">Light</button><button id="dark">Dark</button></nav><nav aria-label="Text size"><button id="regular">100%</button><button id="large">160%</button><button id="xl">200%</button></nav></header>
+<div id="components"></div>
+<p class="note">4A.2 · Static control states with sample data. The top controls change theme and text size. Type and spacing are design candidates. Android measurements are pending.</p>
+</main>
+<script>
+const tokens=/*TOKENS*/,icons=/*ICONS*/;
+const pairs=[
+['01   /   Result and action',[
+['Last check · 15 Dec, 10:40','Screen lock was off','Anyone holding your phone could open it.','Review screen lock','Couldn’t verify','Wi-Fi encryption','All results'],
+['آخر فحص · 15 ديسمبر، 10:40','كان قفل الشاشة غير مفعّل','يمكن لمن يحمل الهاتف فتحه.','مراجعة قفل الشاشة','تعذّر التحقق من','تشفير Wi-Fi','كل النتائج']],a=>`<div class="between"><span class="badge">${icons.lock}</span><small>${a[0]}</small></div><div class="subject grow"><strong>${a[1]}</strong><div>${a[2]}</div></div><div class="cta" style="margin-top:8px">${a[3]}</div><div class="subject"><small>${a[4]}</small><b>${a[5]}</b></div><hr><div class="between foot"><b>${a[6]}</b>${icons.forward}</div>`],
+['02   /   Failure and recovery',[
+['Couldn’t save this check','Retry','Previous check · 14 Dec, 17:20','No issues found in completed checks'],
+['تعذّر حفظ الفحص','إعادة المحاولة','الفحص السابق · 14 ديسمبر، 17:20','لم تظهر مشكلات في الفحوصات المكتملة']],a=>`<div class="warning row">${icons.alert}<b>${a[0]}</b></div><div class="cta">${a[1]}</div><hr><div class="subject quiet"><small>${a[2]}</small><div>${a[3]}</div></div>`],
+['03   /   Confirmed change',[
+['Screen lock is now on','Before · 10:40','Off','Rechecked · 10:42','On','Still unknown · Wi-Fi encryption'],
+['أصبح قفل الشاشة مفعّلًا','قبل التغيير · 10:40','غير مفعّل','بعد الفحص · 10:42','مفعّل','لم يُحسم بعد · تشفير Wi-Fi']],a=>`<div class="ok row">${icons.check}<b>${a[0]}</b></div><div class="between"><span>${a[1]}</span><b>${a[2]}</b></div><hr><div class="between"><span>${a[3]}</span><b>${a[4]}</b></div><small>${a[5]}</small>`],
+['04   /   Busy, disabled and expanded',[
+['Checking connection…','Check again','What’s included?','Phone settings, visible app access and current connection.'],
+['نفحص الاتصال…','إعادة الفحص','ما الذي يشمله الفحص؟','إعدادات الهاتف ووصول التطبيقات الظاهرة والاتصال الحالي.']],a=>`<b>${a[0]}</b><div class="track"></div><div class="cta disabled">${a[1]}</div><hr><div class="between"><b>${a[2]}</b>${icons.down}</div><div>${a[3]}</div>`],
+['05   /   Selected, pressed and focused',[
+['Block selected','Allow selected only','Unsaved changes','Save rules','Undo edits'],
+['حظر المحدد','السماح للمحدد فقط','تغييرات لم تُحفظ','حفظ القواعد','التراجع عن التعديلات']],a=>`<div class="seg"><b>✓ ${a[0]}</b><span>${a[1]}</span></div><small>${a[2]}</small><div class="cta pressed">${a[3]}</div><div class="cta focused" style="color:var(--ink);background:var(--canvas)">${a[4]}</div>`],
+['06   /   Long disclosure before submission',[
+['Link destination','Checking sends the full link, including query parameters, to SecureX and Google.','Check link'],
+['وجهة الرابط','عند الفحص، يُرسل الرابط كاملًا بما فيه معلمات الاستعلام إلى SecureX وGoogle.','فحص الرابط']],a=>`<small>${a[0]}</small><bdi dir="ltr"><b>accounts.example.org</b></bdi><div class="grow">${a[1]}</div><div class="cta">${a[2]}</div>`],
+['07   /   Reading size · current and proposed',[
+['Current · 20 / 13','Security summary','Screen lock was off','Proposed · 23 / 15','Screen lock was off','Review your screen lock.'],
+['الحالي · 20 / 13','ملخّص الأمان','كان قفل الشاشة غير مفعّل','المقترح · 23 / 15','كان قفل الشاشة غير مفعّل','راجع إعداد قفل الشاشة.']],a=>`<div class="subject"><small>${a[0]}</small><b style="font-size:1.333em">${a[1]}</b><small>${a[2]}</small></div><hr><div class="subject"><small>${a[3]}</small><strong>${a[4]}</strong><div>${a[5]}</div></div>`],
+['08   /   Data use · last hour',[
+['Downloads','Uploads','Last hour · 48 MB total','Activity alone does not indicate risk.'],
+['التنزيل','الرفع','آخر ساعة · 48 MB إجمالًا','حجم الاستهلاك وحده لا يدل على خطر.']],a=>`<b>${a[2]}</b>${[36,12].map((x,i)=>'<div class="section"><div class="between"><span>'+a[i]+'</span><bdi dir="ltr">'+x+' MB</bdi></div><div style="background:var(--line);border-radius:8px"><div style="height:8px;border-radius:8px;background:var(--blueText);width:'+x/48*100+'%"></div></div></div>').join('')}<small>${a[3]}</small>`],
+['09   /   Destructive confirmation',[
+['Delete phone check data?','This removes the last check and recorded changes.','Link history and its preference stay.','Delete check data','Cancel'],
+['حذف بيانات فحص الهاتف؟','سيُحذف آخر فحص والتغييرات المسجّلة.','سيبقى سجل الروابط وخيار حفظه.','حذف بيانات الفحص','إلغاء']],a=>`<strong>${a[0]}</strong><div>${a[1]}</div><div class="grow">${a[2]}</div><div class="cta warning" style="background:var(--coralSoft);color:var(--coralText)">${a[3]}</div><b class="cta" style="background:var(--canvas);color:var(--ink)">${a[4]}</b>`]
+];
+document.getElementById('components').innerHTML=pairs.map(([label,data,template])=>'<h2>'+label+'</h2><div class="grid">'+data.map((a,i)=>'<section class="spec" '+(i?'dir="rtl" lang="ar"':'lang="en"')+'>'+template(a)+'</section>').join('')+'</div>').join('');
+document.querySelectorAll('[dir=rtl] .forward').forEach(x=>x.style.transform='scaleX(-1)');
+function choose(keys,id){for(const key of keys)document.getElementById(key).setAttribute('aria-pressed',key===id)}
+for(const [i,id] of ['light','dark'].entries())document.getElementById(id).onclick=()=>{choose(['light','dark'],id);for(const [k,v] of Object.entries(tokens[i]))document.documentElement.style.setProperty('--'+(k==='muted'?'mutedX':k),v)};
+for(const [i,id] of ['regular','large','xl'].entries())document.getElementById(id).onclick=()=>{choose(['regular','large','xl'],id);document.documentElement.style.setProperty('--scale',[1,1.6,2][i])};
+document.getElementById('light').click();document.getElementById('regular').click();/*TEST*/
+</script></html>

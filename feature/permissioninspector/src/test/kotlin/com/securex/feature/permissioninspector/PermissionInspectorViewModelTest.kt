@@ -40,6 +40,38 @@ class PermissionInspectorViewModelTest {
     private fun app(name: String) =
         InspectedApp(name, emptySet(), emptySet(), InstallSourceStatus.UNKNOWN)
 
+    @Test fun groupAndAppOpenTheSameGrantAndRefreshCanRemoveIt() = runTest {
+        val camera = PermissionCluster.CAMERA
+        val app = app("example.reader").copy(grantedClusters = setOf(camera))
+        val inspector = FakeAppInspector().apply {
+            report = AppInspection(listOf(app), false)
+        }
+        val vm = createViewModel(inspector)
+        vm.refresh()
+        advanceUntilIdle()
+        vm.select(app.packageName)
+        vm.focus(camera)
+        val fromApp = vm.state.value
+        vm.select(null)
+        vm.openGrant(app.packageName, camera)
+        assertEquals(fromApp.copy(fromGroup = true), vm.state.value)
+        vm.select(null)
+        assertFalse(vm.state.value.fromGroup)
+        assertNull(vm.state.value.selectedPackage)
+        vm.openGrant(app.packageName, camera)
+        val requested = app.copy(grantedClusters = emptySet(), requestedClusters = setOf(camera))
+        inspector.report = AppInspection(listOf(requested), false)
+        vm.refresh()
+        advanceUntilIdle()
+        assertEquals(camera, vm.state.value.focusedCluster)
+        assertEquals(R.string.access_requested, requested.status(camera))
+        assertEquals(
+            R.string.access_unknown,
+            requested.copy(unknownGrantClusters = setOf(camera)).status(camera)
+        )
+        assertEquals(R.string.gallery_permission_granted, app.status(camera))
+    }
+
     @Test fun enabledAccessFilterUsesReportedGrantsAndSearchesLabels() = runTest {
         val camera = app(
             "example.camera"

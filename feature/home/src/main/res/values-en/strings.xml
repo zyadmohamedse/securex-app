@@ -21,7 +21,7 @@
     <string name="home_link_body">Check it here first.</string>
     <string name="home_link_action">Check the link</string>
 
-    <string name="home_guide_title">Security guide</string>
+    <string name="home_guide_title">Safety guide</string>
     <string name="home_guide_body">Short tips that work offline.</string>
     <string name="home_checked_no_findings">No findings in %1$d assessed checks</string>
     <string name="home_tile_coverage">%1$d of %2$d assessed · partial coverage</string>

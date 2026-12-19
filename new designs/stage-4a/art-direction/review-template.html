@@ -1,0 +1,66 @@
+﻿<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>SecureX · 4A review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1222;color:#f6f8ff;font:15px/1.5 system-ui,sans-serif}main{max-width:1440px;margin:auto;padding:24px}
+header,nav,.filters,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.bar{justify-content:space-between}strong{font-size:26px;letter-spacing:-1px}b{color:#ffc629}small{margin-left:14px;letter-spacing:1px;font-weight:650;color:#acbbd6}
+p,footer{color:#b7c5e1;max-width:80ch}button,select,input{padding:10px 14px;border:1px solid #344360;border-radius:10px;background:#18233c;color:inherit;font:600 14px system-ui;cursor:pointer}
+button:hover,select:hover{border-color:#ffc629}button[aria-pressed=true]{background:#ffc629;color:#121b30;border-color:#ffc629}
+nav{padding:16px 0;border-block:1px solid #26334e;gap:7px}nav button{background:none;border-color:transparent}h1{font-size:23px}
+article{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(268px,100%),1fr));gap:24px}
+article.wide{grid-template-columns:repeat(auto-fit,minmax(min(478px,100%),1fr))}
+figure{margin:0;min-width:0}figure button{display:block;padding:0;overflow:hidden;width:100%;border-radius:17px;background:transparent}
+img{display:block;width:100%;height:auto}figcaption{font-weight:650;margin:0 0 10px}
+dialog{padding:0;border:1px solid #36415f;border-radius:17px;background:#111b32;color:white}
+dialog::backdrop{background:#050916dc}dialog img{width:auto;max-width:92vw;max-height:78vh;object-fit:contain;margin:auto}dialog .bar{padding:8px}
+footer{margin-top:24px;font-size:13px}input{width:175px;cursor:text}input::placeholder{color:#bbc6de}
+@media(max-width:520px){main{padding:14px}nav{flex-wrap:nowrap;overflow-x:auto}nav button{white-space:nowrap}.filters{gap:5px}select{padding:9px;font-size:13px}}
+</style>
+<main>
+<header><div><strong>Secure<b>X</b></strong><small>STAGE 4A</small></div>
+<div class="filters"><select id="language" aria-label="Screen language"><option value="ar">العربية</option><option value="en">English</option></select>
+<select id="theme" aria-label="Theme"><option value="dark">Dark</option><option value="light">Light</option></select>
+<select id="size" aria-label="Layout"><option value="phone">Phone</option><option value="large">Large text</option><option value="wide">Landscape</option><option value="360">Home · 360 dp</option></select></div></header>
+<p>Android Compose captures with synthetic examples. Select a screen to enlarge it. Use the arrow keys to move between screens.</p>
+<nav aria-label="Journeys"></nav>
+<div class="bar"><h1></h1><input type="search" aria-label="Search all screens" placeholder="Find a screen"></div>
+<article></article>
+<footer>These are host captures from several phone sizes. Large text ranges from 1.6× to 2×. Only recorded combinations appear. Diagnostic values, apps and results are examples. Android permission dialogs, enforcement, live camera and user comprehension still need device or participant review.</footer>
+</main>
+<dialog><img alt=""><div class="bar"><button id="prev" aria-label="Previous">←</button><span></span><button id="next" aria-label="Next">→</button><button id="close">Close</button></div></dialog>
+<script>
+const groups=__GROUPS__,images=__IMAGES__,find=q=>document.querySelector(q);
+const nav=find("nav"),panel=find("article"),dialog=find("dialog"),search=find("input");
+let group="Network",items=[],at=0;
+for(const g in groups){
+ const button=document.createElement("button");button.textContent=g;
+ button.onclick=()=>{group=g;search.value="";draw();button.scrollIntoView({block:"nearest",inline:"nearest"})};
+ nav.append(button)
+}
+function openItem(i){
+ at=(i+items.length)%items.length;
+ const [name,hash]=items[at];find("dialog img").src=images[hash];find("dialog img").alt=name;
+ find("dialog span").textContent=name;if(!dialog.open)dialog.showModal()
+}
+function draw(){
+ const view=find("#size").value, query=search.value.trim().toLowerCase();
+ const variant=[find("#language").value,find("#theme").value,view].join("-");
+ for(const b of nav.children)b.setAttribute("aria-pressed",String(!query&&b.textContent===group));
+ panel.className=view==="wide"?"wide":"";panel.replaceChildren();items=[];
+ for(const [section,list] of Object.entries(groups)){
+  if(!query&&group!==section)continue;
+  for(const [id,name,variants] of list){
+   if(!variants[variant]||!(section+" "+name+" "+id).toLowerCase().includes(query))continue;
+   const title=query?section+" · "+name:name;
+   const idx=items.push([title,variants[variant]])-1;
+   const card=document.createElement("figure"),cap=document.createElement("figcaption"),button=document.createElement("button"),img=new Image();
+   cap.textContent=title;img.alt=title;img.loading="lazy";img.src=images[variants[variant]];
+   button.onclick=()=>openItem(idx);button.append(img);card.append(cap,button);panel.append(card)
+  }
+ }
+ find("h1").textContent=(query?"Search":group)+" · "+items.length;
+ if(!items.length)panel.textContent="No captures match this selection. Try Phone or clear the search."
+}
+find("#prev").onclick=()=>openItem(at-1);find("#next").onclick=()=>openItem(at+1);find("#close").onclick=()=>dialog.close();
+dialog.onkeydown=e=>{if(e.key==="ArrowLeft")openItem(at-1);if(e.key==="ArrowRight")openItem(at+1)};
+for(const control of document.querySelectorAll("select,input"))control.oninput=draw;draw();
+</script></html>

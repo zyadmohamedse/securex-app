@@ -27,10 +27,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navigation
+import androidx.navigation.toRoute
 import com.securex.core.designsystem.component.SecureXMasthead
 import com.securex.core.designsystem.component.SecureXNavigationIndicator
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.domain.health.HealthPresentationCategory
 import com.securex.feature.analyze.AnalyzeDestination
 import com.securex.feature.analyze.DeviceDestination
 import com.securex.feature.awareness.AwarenessDestination
@@ -38,11 +40,16 @@ import com.securex.feature.home.HomeDestination
 import com.securex.feature.onboarding.navigation.OnboardingGraph
 import com.securex.feature.permissioninspector.PermissionInspectorDestination
 import com.securex.feature.securityscore.ActionsDestination
+import com.securex.feature.securityscore.IssueDetailDestination
+import com.securex.feature.securityscore.SecurityScoreDestination
+import com.securex.feature.securityscore.navigateToIssueDetail
 import com.securex.feature.settings.navigation.SettingsDestination
 import com.securex.feature.smsscanner.SmsScannerDestination
 import com.securex.feature.urlscanner.navigation.UrlScannerDestination
 import com.securex.feature.wifianalyzer.WifiAnalyzerDestination
 import com.securex.navigation.TopLevelDestination
+import com.securex.navigation.showNextFinding
+import com.securex.navigation.showScanResults
 import com.securex.share.SharedAnalysisInput
 import com.securex.share.SharedAnalysisKind
 import org.junit.Assert.assertEquals
@@ -160,6 +167,8 @@ class NavigationShellTest {
                     composable<WifiAnalyzerDestination> { Text("network body") }
                     composable<AnalyzeDestination> { Text("content body") }
                     composable<ActionsDestination> { Text("actions body") }
+                    composable<IssueDetailDestination> { Text("detail body") }
+                    composable<SecurityScoreDestination> { Text("results body") }
                     composable<SettingsDestination> { Text("settings body") }
                     composable<UrlScannerDestination> { Text("url body") }
                     composable<SmsScannerDestination> { Text("sms body") }
@@ -328,6 +337,45 @@ class NavigationShellTest {
         compose.runOnIdle { com.securex.navigation.finishIntroduction(controller) }
         compose.onNodeWithText("home body").assertExists()
         compose.runOnIdle { assertEquals(false, controller.popBackStack()) }
+    }
+
+    @Test fun resultsFromHomeReplaceDetailAndReuseAnExistingReport() {
+        showShell()
+        compose.runOnIdle { controller.navigateToIssueDetail("USB_DEBUGGING") }
+        compose.onNodeWithText("detail body").assertExists()
+        compose.runOnIdle { controller.showScanResults() }
+        compose.onNodeWithText("results body").assertExists()
+        val report = compose.runOnIdle { controller.currentBackStackEntry }
+        compose.runOnIdle { controller.navigateToIssueDetail("SECURE_LOCK") }
+        compose.onNodeWithText("detail body").assertExists()
+        compose.runOnIdle { controller.showScanResults() }
+        compose.runOnIdle {
+            assertEquals(report, controller.currentBackStackEntry)
+            controller.popBackStack()
+        }
+        compose.onNodeWithText("home body").assertExists()
+    }
+
+    @Test fun nextReplacesDetailAndBackRestoresTheOriginalFindingsEntry() {
+        showShell()
+        compose.runOnIdle { controller.navigate(ActionsDestination) }
+        compose.onNodeWithText("actions body").assertExists()
+        val opener = compose.runOnIdle { controller.currentBackStackEntry }
+        compose.runOnIdle {
+            controller.navigateToIssueDetail("CAPTIVE_PORTAL", HealthPresentationCategory.NETWORK)
+        }
+        compose.onNodeWithText("detail body").assertExists()
+        compose.runOnIdle {
+            controller.showNextFinding("WIFI_SECURITY", HealthPresentationCategory.NETWORK)
+        }
+        compose.runOnIdle {
+            val route = controller.currentBackStackEntry!!.toRoute<IssueDetailDestination>()
+            assertEquals("NETWORK", route.category)
+            assertEquals("WIFI_SECURITY", route.id)
+            assertTrue(controller.popBackStack())
+            assertEquals(opener, controller.currentBackStackEntry)
+        }
+        compose.onNodeWithText("actions body").assertExists()
     }
 
     @Test fun appAccessRetainsDeviceNavigationAndBackParent() {

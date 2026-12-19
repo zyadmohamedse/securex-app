@@ -1,0 +1,20 @@
+<resources>
+    <string name="review_wep">WEP encryption is weak. Switch to mobile data or a trusted network with modern encryption.</string>
+    <string name="review_open">This Wi-Fi had no encryption. Switch to mobile data or trusted encrypted Wi-Fi before signing in.</string>
+    <string name="review_portal">If a sign-in page appears, confirm the network with the venue before entering details.</string>
+    <string name="review_connection">If you cannot get online, check for a sign-in prompt or try another connection.</string>
+    <string name="review_wifi_step">Choose a trusted encrypted network or switch to mobile data.</string>
+    <string name="review_reconnect">Check for a sign-in request, then reconnect or try mobile data.</string>
+    <string name="review_on">Enabled at the latest check</string>
+    <string name="review_off">Disabled at the latest check</string>
+    <string name="review_updates">In Settings, search for “Software update” to check for available fixes.</string>
+    <string name="review_proxy">If you did not expect a proxy, check the network settings with its owner before changing it.</string>
+    <string name="review_installer">Open Review by app to see reported installers. Check unfamiliar sources with the app publisher.</string>
+    <string name="manual_title">More phone settings</string>
+    <string name="manual_scope">Manual review · Outside this scan</string>
+    <string name="manual_updates">Software updates</string>
+    <string name="manual_display">Screen timeout</string>
+    <string name="manual_display_hint">In Display, choose how soon the screen turns off. Check the lock delay separately.</string>
+    <string name="manual_clock">Automatic time</string>
+    <string name="manual_clock_hint">In Date and time, use network time if the clock is wrong.</string>
+</resources>

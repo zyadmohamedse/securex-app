@@ -1,0 +1,62 @@
+package com.securex.feature.urlscanner
+
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.model.Confidence
+import com.securex.core.model.EngineInfo
+import com.securex.core.model.EngineKind
+import com.securex.core.model.Evidence
+import com.securex.core.model.EvidenceSource
+import com.securex.core.model.EvidenceType
+import com.securex.core.model.RecommendedAction
+import com.securex.core.model.RiskVerdict
+import com.securex.core.model.Severity
+import com.securex.core.model.SmsAnalysisResult
+import com.securex.core.model.SmsLinkCheck
+import com.securex.core.model.SmsLinkStatus
+import com.securex.core.model.UrlAnalysisResult
+import com.securex.core.model.Verdict
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.graphics.asAndroidBitmap
+import com.securex.core.model.UrlHistoryEntry
+import org.robolectric.annotation.GraphicsMode
+
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [28], qualifiers = "en-w390dp-h844dp-mdpi", application = android.app.Application::class)
+class Stage4aCaptureTest {
+    @get:Rule val compose = createComposeRule()
+
+    private fun capture(name: String) {
+        compose.waitForIdle()
+        val b = compose.onRoot().captureToImage().asAndroidBitmap()
+        java.io.File("E:/Projects/SecureX/output/graduation-stage-4a/native/$name.png").outputStream().use {
+            check(b.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it))
+        }
+    }
+
+    @Test fun drafts() {
+        val input = mutableStateOf("https://example.com/?private=1")
+        compose.setContent {
+            SecureXTheme(darkTheme = false) {
+                UrlScannerScreen(UrlScannerUiState.Idle, input.value, false, {}, {}, {}, {}, {}, inputHost = "example.com", onlineConfigured = true)
+            }
+        }
+        capture("share-first")
+        compose.runOnIdle { input.value = "https://example.com/?private=2" }
+        capture("share-second")
+    }
+}

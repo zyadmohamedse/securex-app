@@ -1,5 +1,28 @@
 # SecureX UI reference rules — v3
 
+## Stage 4A · 15 December 2026 · approved B2
+
+The owner approved the [six revised B2 stills](stage-4a/art-direction/README.md) subject to matching
+craft on every nested screen and section. They replace the warm contour, previous font choices,
+flat shortcut marks and repeated Home containers as each journey is migrated. Use Cairo for
+Arabic, Manrope for English, Solar symbols, the supplied three-dimensional objects and a midnight
+palette. The upper illustration can keep its dark surface in both themes. Keep the approved brand
+asset, identity gold X, shared geometry and large-text reflow. The orbital backdrop and illustrated
+tool tiles are artwork, separate from the 17/11dp card and control system. Follow the Stage 4A
+checklist for every detail, state and disclosure. Do not copy sample content or system chrome.
+
+## Graduation Stage 1 · 14 December 2026
+
+For the next Device implementation, the December 9 illustrated scan entry leads only before
+the first assessment. With a saved result, lead with dated Device evidence, the most relevant
+action or limitation, then recheck, settings, app access, App Lock and changes. Leave manual
+tools available before scanning. Keep Network's pinned top scan and compact protection row.
+Keep Home's scope, header contour, physical-left wordmark, navigation geometry, motion, both
+themes and localized Back. Prioritize a real concern over decorative artwork. Show unknowns
+beside successes. The [graduation walkthrough](../docs/graduation/preview.html) illustrates
+behavior only. It does not replace measured references, fonts or Android accessibility checks.
+Stage 1 changes no shipped screens.
+
 ## Device landing and App Lock controls — 9 December 2026
 
 The Device landing uses Board 01's illustrated scan entry, a compact recorded

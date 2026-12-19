@@ -10,6 +10,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.LayoutDirection
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.domain.health.RunSecurityHealthRefresh
@@ -69,7 +70,8 @@ class DeviceGalleryRenderTest {
         compose.onNodeWithText("Saving the assessment").assertExists()
         compose.onNodeWithText("Phone scan result").assertDoesNotExist()
         compose.runOnIdle { state.value = HealthUiState(snapshot = finding, loading = false) }
-        compose.onNodeWithText("Review finding").performClick()
+        compose.onNodeWithText("Review finding").assertDoesNotExist()
+        compose.onNodeWithText("Optional review").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(HealthCheckId.USB_DEBUGGING.name, opened) }
     }
 

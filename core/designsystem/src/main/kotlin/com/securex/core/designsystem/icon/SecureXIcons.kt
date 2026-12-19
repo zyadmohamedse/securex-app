@@ -7,9 +7,12 @@ import com.securex.core.designsystem.R
  * tools/svg_to_vector.py. Use with `Icon(painterResource(SecureXIcons.Link), ...)`.
  */
 object SecureXIcons {
+    val History = R.drawable.sx_solar_history
+    val Unlock = R.drawable.sx_solar_unlock
+    val Question = R.drawable.sx_solar_question
     val Home = R.drawable.sx_ic_home
     val DevicePhone = R.drawable.sx_ic_device_phone
-    val Scan = R.drawable.sx_ic_scan
+    val Scan = R.drawable.sx_solar_content_selected
     val Settings = R.drawable.sx_ic_settings
     val SettingsGear = R.drawable.sx_ic_settings_gear
     val Layers = R.drawable.sx_ic_layers
@@ -18,15 +21,15 @@ object SecureXIcons {
     val Wifi = R.drawable.sx_ic_wifi
     val Shield = R.drawable.sx_ic_shield
     val Lock = R.drawable.sx_ic_lock
-    val Apps = R.drawable.sx_ic_apps
-    val Book = R.drawable.sx_ic_book
-    val Alert = R.drawable.sx_ic_alert
+    val Apps = R.drawable.sx_solar_apps
+    val Book = R.drawable.sx_solar_guide
+    val Alert = R.drawable.sx_solar_warning
     val Info = R.drawable.sx_ic_info
     val Qr = R.drawable.sx_ic_qr
     val Check = R.drawable.sx_ic_check
     val Database = R.drawable.sx_ic_database
     val Fingerprint = R.drawable.sx_ic_fingerprint
-    val Clock = R.drawable.sx_ic_clock
+    val Clock = R.drawable.sx_solar_clock
     val External = R.drawable.sx_ic_external
     val Eye = R.drawable.sx_ic_eye
     val Globe = R.drawable.sx_ic_globe
@@ -44,7 +47,7 @@ object SecureXIcons {
     val File = R.drawable.sx_ic_file
     val Box = R.drawable.sx_ic_box
     val Clipboard = R.drawable.sx_ic_clipboard
-    val Retry = R.drawable.sx_ic_retry
+    val Retry = R.drawable.sx_solar_refresh
     val Stop = R.drawable.sx_ic_stop
     val ChevronDown = R.drawable.sx_ic_chevron_down
     val Sun = R.drawable.sx_ic_sun
@@ -57,4 +60,39 @@ object SecureXIcons {
     val ChevronForward = R.drawable.sx_ic_chevron_forward
     val ArrowBack = R.drawable.sx_ic_arrow_back
     val ArrowForward = R.drawable.sx_ic_arrow_forward
+}
+
+/** Bold selected silhouettes and lighter outlines from the approved Solar set. */
+internal fun navigationSymbol(icon: Int, selected: Boolean): Int = when (icon) {
+    SecureXIcons.Home -> if (selected) {
+        R.drawable.sx_solar_home_selected
+    } else {
+        R.drawable.sx_solar_home
+    }
+
+    SecureXIcons.DevicePhone -> if (selected) {
+        R.drawable.sx_solar_device_selected
+    } else {
+        R.drawable.sx_solar_device
+    }
+
+    SecureXIcons.Wifi -> if (selected) {
+        R.drawable.sx_solar_network_selected
+    } else {
+        R.drawable.sx_solar_network
+    }
+
+    SecureXIcons.Layers -> if (selected) {
+        R.drawable.sx_solar_content_selected
+    } else {
+        R.drawable.sx_solar_content
+    }
+
+    SecureXIcons.SettingsGear -> if (selected) {
+        R.drawable.sx_solar_settings_selected
+    } else {
+        R.drawable.sx_solar_settings
+    }
+
+    else -> icon
 }

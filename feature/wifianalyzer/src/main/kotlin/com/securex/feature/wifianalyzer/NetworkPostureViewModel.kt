@@ -95,6 +95,7 @@ class NetworkPostureViewModel @Inject constructor(
             try {
                 // Same serialized health refresh and save as other pages. No second finding store.
                 if (!controller.refreshAndAwait() || state.value.failed) return@launch
+                if (!routerAuthorized && !runOnline) return@launch
                 if (routerAuthorized) {
                     mutableSession.value =
                         mutableSession.value.copy(work = NetworkWork.ROUTER)

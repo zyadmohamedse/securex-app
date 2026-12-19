@@ -1,6 +1,6 @@
 <resources>
     <string name="device_permissions_title">أذونات التطبيقات</string>
-    <string name="device_permissions_caption">الكاميرا والميكروفون والموقع</string>
+    <string name="device_permissions_caption">الكاميرا والميكروفون</string>
     <string name="device_review_permissions">مراجعة الأذونات</string>
     <string name="device_additional_title">حماية إضافية</string>
     <string name="device_additional_manual">بنفسك</string>
@@ -17,6 +17,6 @@
     <string name="device_developer_title">إيقاف أدوات التطوير بعد الاستخدام</string>
     <string name="device_developer_open">افتح خيارات المطوّر في الإعدادات.</string>
     <string name="device_developer_disable">أوقِف «تصحيح أخطاء USB» بعد الانتهاء من استخدامه.</string>
-    <string name="device_recheck">ارجع إلى SecureX وأعد الفحص لتأكيد الحالة.</string>
+    <string name="device_recheck_instruction">ارجع إلى SecureX وأعد الفحص لتأكيد الحالة.</string>
     <string name="device_manual_scope">هذه الخطوات يدوية ولا تدخل في نتيجة الفحص.</string>
 </resources>

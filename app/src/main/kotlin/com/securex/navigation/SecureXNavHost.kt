@@ -1,18 +1,21 @@
 package com.securex.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.toRoute
 import com.securex.core.designsystem.component.secureXDetailOffset
 import com.securex.core.designsystem.component.secureXPageEnter
 import com.securex.core.designsystem.component.secureXPageExit
+import com.securex.core.domain.health.HealthPresentationCategory
 import com.securex.core.model.health.HealthAction
 import com.securex.feature.analyze.ContentOtherTools
 import com.securex.feature.analyze.DeviceAdditionalDestination
@@ -26,10 +29,13 @@ import com.securex.feature.home.HomeDestination
 import com.securex.feature.home.homeScreen
 import com.securex.feature.onboarding.navigation.OnboardingGraph
 import com.securex.feature.onboarding.navigation.onboardingSection
+import com.securex.feature.permissioninspector.ScanAccessReview
 import com.securex.feature.permissioninspector.navigateToPermissionInspector
 import com.securex.feature.permissioninspector.permissionInspectorScreen
 import com.securex.feature.securityscore.DeviceAssessmentDestination
 import com.securex.feature.securityscore.HealthTimelineDestination
+import com.securex.feature.securityscore.IssueDetailDestination
+import com.securex.feature.securityscore.SecurityScoreDestination
 import com.securex.feature.securityscore.actionCenterScreen
 import com.securex.feature.securityscore.deviceAssessmentScreen
 import com.securex.feature.securityscore.healthTimelineScreen
@@ -38,7 +44,6 @@ import com.securex.feature.securityscore.navigateToDeviceProtection
 import com.securex.feature.securityscore.navigateToIssueDetail
 import com.securex.feature.securityscore.navigateToSecurityScore
 import com.securex.feature.securityscore.securityScoreScreen
-import com.securex.feature.settings.navigation.SettingsDestination
 import com.securex.feature.settings.navigation.settingsSection
 import com.securex.feature.smsscanner.SharedSmsInput
 import com.securex.feature.smsscanner.navigateToSmsScanner
@@ -69,6 +74,15 @@ fun SecureXNavHost(
 ) {
     val back: () -> Unit = { navController.popBackStack() }
     val context = LocalContext.current
+    val reviewTools: @Composable () -> Unit = {
+        ScanAccessReview(
+            onApps = navController::navigateToPermissionInspector,
+            onReview = { review -> navController.navigate(review) { launchSingleTop = true } }
+        )
+    }
+    // Single-use handoff. Never put a link in route arguments or saved instance state.
+    val draft = remember { mutableStateOf<SharedUrlInput?>(null) }
+    val messageLink = draft.value
     val detailOffset = secureXDetailOffset()
     val openAppLock: () -> Unit = {
         context.startActivity(
@@ -119,7 +133,9 @@ fun SecureXNavHost(
         ) {
             wifiAnalyzerScreen(
                 onBack = back,
-                onIssue = navController::navigateToIssueDetail,
+                onIssue = {
+                    navController.navigateToIssueDetail(it, HealthPresentationCategory.NETWORK)
+                },
                 onSettings = { openWifiSettings(context) },
                 onNetworkSettings = { openPrivateDnsSetup(context) },
                 route = FirstRunNetworkDestination::class
@@ -127,7 +143,7 @@ fun SecureXNavHost(
         }
         homeScreen(
             onOpenSecurityScore = navController::navigateToSecurityScore,
-            onOpenFinding = navController::navigateToIssueDetail,
+            onOpenFinding = { navController.navigateToIssueDetail(it) },
             onOpenPermissions = {
                 navController.navigateToTopLevel(TopLevelDestination.DEVICE)
                 navController.navigateToPermissionInspector()
@@ -137,12 +153,24 @@ fun SecureXNavHost(
             onOpenAwareness = navController::navigateToAwareness,
             onOpenQrScanner = openQr,
             onOpenSmsScanner = openSms,
-            onOpenDevice = { navController.navigateToTopLevel(TopLevelDestination.DEVICE) }
+            onOpenDevice = { navController.navigateToTopLevel(TopLevelDestination.DEVICE) },
+            onOpenContent = { navController.navigateToTopLevel(TopLevelDestination.CONTENT) },
+            onOpenApk = {
+                navController.navigateToTopLevel(TopLevelDestination.CONTENT)
+                navController.navigate(ApkCheckDestination) { launchSingleTop = true }
+            },
+            onOpenTimeline = { navController.navigate(HealthTimelineDestination) }
         )
         deviceScreen(
             refreshContent = {
                 com.securex.feature.securityscore.DeviceRefreshControl(
                     onDetails = navController::navigateToDeviceProtection,
+                    onIssue = {
+                        navController.navigateToIssueDetail(
+                            it,
+                            HealthPresentationCategory.DEVICE
+                        )
+                    },
                     onAssessment = {
                         navController.navigate(DeviceAssessmentDestination) {
                             launchSingleTop = true
@@ -151,6 +179,11 @@ fun SecureXNavHost(
                 )
             },
             onPermissions = navController::navigateToPermissionInspector,
+            onSpecial = {
+                navController.navigate(
+                    com.securex.feature.permissioninspector.SpecialAccessDestination
+                )
+            },
             permissionIcons = { com.securex.feature.permissioninspector.DevicePermissionIcons() },
             permissionCaption = { com.securex.feature.securityscore.DevicePermissionCaption() },
             onAdditional = { navController.navigate(DeviceAdditionalDestination) },
@@ -165,7 +198,7 @@ fun SecureXNavHost(
         deviceAssessmentScreen(
             assessmentOwner = { navController.getBackStackEntry(DeviceDestination) },
             onBack = back,
-            onIssue = navController::navigateToIssueDetail,
+            onIssue = { navController.navigateToIssueDetail(it) },
             onProtection = navController::navigateToDeviceProtection
         )
         deviceAdditionalScreen(onBack = back)
@@ -176,6 +209,8 @@ fun SecureXNavHost(
                 otherChecks = {
                     ContentOtherTools(
                         onOpenSms = navController::navigateToSmsScanner,
+                        onOpenQr = navController::navigateToQrScanner,
+                        onGuide = navController::navigateToAwareness,
                         onOpenApk = {
                             navController.navigate(ApkCheckDestination) {
                                 launchSingleTop =
@@ -189,6 +224,7 @@ fun SecureXNavHost(
         }
         composable<ApkCheckDestination> { ApkInspectionRoute(onBack = back) }
         actionCenterScreen(
+            reviewTools = reviewTools,
             onBack = back,
             onIssue = navController::navigateToIssueDetail,
             onAssessment = navController::navigateToSecurityScore,
@@ -199,6 +235,10 @@ fun SecureXNavHost(
         settingsSection(
             navController = navController,
             onOpenTimeline = { navController.navigate(HealthTimelineDestination) },
+            onCamera = navController::navigateToQrScanner,
+            onApps = navController::navigateToPermissionInspector,
+            onNetwork = { navController.navigateToTopLevel(TopLevelDestination.NETWORK) },
+            onAppLock = openAppLock,
             onReplayIntroduction = {
                 navController.navigate(OnboardingGraph) {
                     launchSingleTop =
@@ -213,11 +253,20 @@ fun SecureXNavHost(
                 it.kind ==
                     SharedAnalysisKind.URL
             }
-                ?.let { SharedUrlInput(it.id, it.text) },
-            onShareConsumed = onShareConsumed
+                ?.let { SharedUrlInput(it.id, it.text) } ?: messageLink,
+            onShareConsumed = {
+                draft.value = null
+                if (sharedInput?.kind == SharedAnalysisKind.URL) onShareConsumed()
+            }
         )
         smsScannerScreen(
             onBack = back,
+            onReviewLink = { url ->
+                if (draft.value == null && sharedInput == null) {
+                    draft.value = SharedUrlInput(-1L, url)
+                    navController.navigateToUrlScanner()
+                }
+            },
             sharedInput = sharedInput?.takeIf {
                 it.kind ==
                     SharedAnalysisKind.SMS
@@ -227,7 +276,9 @@ fun SecureXNavHost(
         )
         wifiAnalyzerScreen(
             onBack = null,
-            onIssue = navController::navigateToIssueDetail,
+            onIssue = {
+                navController.navigateToIssueDetail(it, HealthPresentationCategory.NETWORK)
+            },
             onSettings = { openWifiSettings(context) },
             onFocusChanged = onNetworkFocusChanged,
             onNetworkSettings = { openPrivateDnsSetup(context) }
@@ -238,6 +289,8 @@ fun SecureXNavHost(
             onSpecialSettings = { openSpecialAccessSettings(context, it) }
         )
         securityScoreScreen(
+            onManualCheck = { openManualCheck(context, it) },
+            reviewTools = reviewTools,
             onBack = back,
             onIssue = navController::navigateToIssueDetail
         )
@@ -250,9 +303,33 @@ fun SecureXNavHost(
                     openHealthSettings(context, it)
                 }
             },
-            onApplications = navController::navigateToPermissionInspector
+            onNext = navController::showNextFinding,
+            onResults = navController::showScanResults,
+            onAll = {
+                navController.navigate(com.securex.feature.securityscore.ActionsDestination) {
+                    popUpTo<IssueDetailDestination> { inclusive = true }
+                }
+            }
         )
         awarenessScreen(onBack = back)
+    }
+}
+
+internal fun NavHostController.showScanResults() {
+    if (previousBackStackEntry?.destination?.hasRoute<SecurityScoreDestination>() == true &&
+        previousBackStackEntry?.toRoute<SecurityScoreDestination>()?.deviceProtectionOnly == false
+    ) {
+        popBackStack()
+    } else {
+        navigate(SecurityScoreDestination()) {
+            popUpTo<IssueDetailDestination> { inclusive = true }
+        }
+    }
+}
+
+internal fun NavHostController.showNextFinding(id: String, category: HealthPresentationCategory?) {
+    navigate(IssueDetailDestination(id, category?.name)) {
+        popUpTo<IssueDetailDestination> { inclusive = true }
     }
 }
 

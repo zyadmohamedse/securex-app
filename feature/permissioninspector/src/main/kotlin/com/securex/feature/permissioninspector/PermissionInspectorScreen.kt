@@ -1,32 +1,32 @@
 package com.securex.feature.permissioninspector
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
-import com.securex.core.designsystem.component.SecureXGalleryPage
+import androidx.navigation.toRoute
+import com.securex.core.designsystem.R as Art
 import com.securex.core.designsystem.component.SecureXListDivider
 import com.securex.core.designsystem.component.SecureXListGroup
 import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXNote
+import com.securex.core.designsystem.component.SecureXPage
 import com.securex.core.designsystem.component.SecureXPageTransition
 import com.securex.core.designsystem.component.SecureXPrimaryButton
+import com.securex.core.designsystem.component.SecureXScopeCaption
 import com.securex.core.designsystem.component.SecureXSecondaryButton
 import com.securex.core.designsystem.component.SecureXSectionTitle
+import com.securex.core.designsystem.component.SecureXWorkIndicator
+import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.model.InspectedApp
 import com.securex.core.model.PermissionCluster
@@ -37,6 +37,13 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object PermissionInspectorDestination
 
+@Serializable
+data object SpecialAccessDestination
+
+/** Only a permission category crosses navigation. Null opens reported enabled access. */
+@Serializable
+data class AccessReviewDestination(val cluster: String? = null)
+
 fun NavController.navigateToPermissionInspector() = navigate(PermissionInspectorDestination)
 
 fun NavGraphBuilder.permissionInspectorScreen(
@@ -44,30 +51,65 @@ fun NavGraphBuilder.permissionInspectorScreen(
     onAppSettings: (String) -> Boolean,
     onSpecialSettings: (SpecialAccess) -> Boolean
 ) {
-    composable<PermissionInspectorDestination> {
-        val viewModel: PermissionInspectorViewModel = hiltViewModel()
-        val state by viewModel.state.collectAsStateWithLifecycle()
-        var settingsFailed by rememberSaveable { mutableStateOf(false) }
-        val back: () -> Unit = {
-            if (state.focusedCluster != null) {
-                viewModel.focus(null)
-            } else if (state.selectedPackage != null) {
-                viewModel.select(null)
-            } else {
-                onBack()
-            }
-        }
-        BackHandler(enabled = state.selectedPackage != null, onBack = back)
-        PermissionInspectorScreen(
-            state, settingsFailed,
-            back, viewModel::refresh,
-            { settingsFailed = !onAppSettings(it) }, { settingsFailed = !onSpecialSettings(it) },
-            onSearch = viewModel::search,
-            onFilter = viewModel::filter,
-            onSelect = viewModel::select,
-            onCluster = viewModel::focus
-        )
+    composable<SpecialAccessDestination> {
+        var failed by rememberSaveable { mutableStateOf(false) }
+        SpecialAccessGallery(failed, onBack) { failed = !onSpecialSettings(it) }
     }
+    composable<PermissionInspectorDestination> {
+        InspectorRoute(onBack, onAppSettings, onSpecialSettings)
+    }
+    composable<AccessReviewDestination> { entry ->
+        val review = entry.toRoute<AccessReviewDestination>()
+        InspectorRoute(onBack, onAppSettings, onSpecialSettings, review)
+    }
+}
+
+@Composable
+private fun InspectorRoute(
+    onBack: () -> Unit,
+    onAppSettings: (String) -> Boolean,
+    onSpecialSettings: (SpecialAccess) -> Boolean,
+    review: AccessReviewDestination? = null
+) {
+    val initial = PermissionCluster.entries.firstOrNull { it.name == review?.cluster }
+    var specialOnly by rememberSaveable {
+        mutableStateOf(review != null && review.cluster == null)
+    }
+    val viewModel: PermissionInspectorViewModel = hiltViewModel()
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    var settingsFailed by rememberSaveable { mutableStateOf(false) }
+    val back: () -> Unit = {
+        settingsFailed = false
+        if (state.fromGroup) {
+            viewModel.select(null)
+        } else if (state.focusedCluster != null) {
+            viewModel.focus(null)
+        } else if (state.selectedPackage != null) {
+            viewModel.select(null)
+        } else {
+            onBack()
+        }
+    }
+    BackHandler(enabled = state.selectedPackage != null, onBack = back)
+    PermissionInspectorScreen(
+        state.copy(enabledSpecialAccessOnly = specialOnly || state.enabledSpecialAccessOnly),
+        settingsFailed,
+        back, viewModel::refresh,
+        { settingsFailed = !onAppSettings(it) }, { settingsFailed = !onSpecialSettings(it) },
+        onSearch = viewModel::search,
+        onFilter = {
+            specialOnly = false
+            viewModel.filter(it)
+        },
+        initialCluster = initial,
+        onSelect = viewModel::select,
+        onCluster = {
+            settingsFailed = false
+            viewModel.focus(it)
+        },
+        onOpenGrant = viewModel::openGrant,
+        clearFailure = { settingsFailed = false }
+    )
 }
 
 @Composable
@@ -84,15 +126,24 @@ internal fun PermissionInspectorScreen(
     onCluster: (PermissionCluster) -> Unit = {},
     assessment: com.securex.core.ui.health.HealthUiState? = null,
     onUpdateOverview: () -> Unit = {},
-    onRetryOverview: () -> Unit = onUpdateOverview
+    onRetryOverview: () -> Unit = onUpdateOverview,
+    onOpenGrant: (String, PermissionCluster) -> Unit = { name, cluster ->
+        onSelect(name)
+        onCluster(cluster)
+    },
+    initialCluster: PermissionCluster? = null,
+    clearFailure: () -> Unit = {}
 ) {
-    var groups by rememberSaveable { mutableStateOf(false) }
+    var groups by rememberSaveable { mutableStateOf(initialCluster != null) }
     var special by rememberSaveable { mutableStateOf(false) }
+    val list = rememberLazyListState()
+    val groupsList = rememberLazyListState()
+    var group by rememberSaveable { mutableStateOf(initialCluster ?: PermissionCluster.CAMERA) }
     val selected = state.report?.apps?.firstOrNull { it.packageName == state.selectedPackage }
     val page = when {
         selected != null -> InspectorPage.App(
             selected,
-            state.focusedCluster?.takeIf { it in selected.grantedClusters }
+            state.focusedCluster?.takeIf { it in selected.observedClusters }
         )
 
         groups -> InspectorPage.Groups
@@ -101,9 +152,12 @@ internal fun PermissionInspectorScreen(
 
         else -> InspectorPage.Overview
     }
+    val closeGroups: () -> Unit = {
+        if (initialCluster != null) onBack() else groups = false
+    }
     BackHandler(enabled = selected == null && (groups || special)) {
-        groups = false
-        special = false
+        clearFailure()
+        if (groups) closeGroups() else special = false
     }
     SecureXPageTransition(
         page,
@@ -134,19 +188,22 @@ internal fun PermissionInspectorScreen(
             }
 
             InspectorPage.Groups -> PermissionGroups(
-                state, settingsFailed, { groups = false }, onRefresh, onSearch, onAppSettings,
-                onSpecialSettings, assessment, onUpdateOverview, onRetryOverview
+                state, closeGroups, onRefresh, onSearch, onOpenGrant,
+                group, { group = it }, groupsList, assessment, onUpdateOverview, onRetryOverview
             )
 
             InspectorPage.SpecialAccess -> SpecialAccessGallery(
                 settingsFailed,
-                { special = false },
+                {
+                    clearFailure()
+                    special = false
+                },
                 onSpecialSettings
             )
 
             InspectorPage.Overview -> PermissionAppOverview(
                 state, settingsFailed, onBack, onRefresh, onSearch, onFilter, onSelect,
-                onGroups = { groups = true }, onSpecial = { special = true },
+                list = list, onGroups = { groups = true }, onSpecial = { special = true },
                 assessment = assessment,
                 onUpdateOverview = onUpdateOverview,
                 onRetryOverview = onRetryOverview
@@ -179,104 +236,66 @@ private fun InspectorAppPage(
     onAppSettings: (String) -> Unit,
     onCluster: (PermissionCluster) -> Unit
 ) {
-    SecureXGalleryPage(
-        title = stringResource(
-            R.string.gallery_app_permissions,
-            selected.displayName ?: selected.packageName
-        ),
-        onBack = onBack,
-        separateBackRow = true,
-        footer = {
-            Column(Modifier.padding(horizontal = 18.dp, vertical = 11.dp)) {
-                SecureXPrimaryButton(
-                    stringResource(
-                        R.string.gallery_open_app_settings,
-                        selected.displayName ?: stringResource(R.string.consumer_app)
-                    ),
-                    { onAppSettings(selected.packageName) },
-                    enabled = !state.busy,
-                    icon = SecureXIcons.External
-                )
-            }
-        }
-    ) {
-        PermissionAppHeader(selected)
-        if (state.busy) SecureXNote(SecureXIcons.Apps, stringResource(R.string.inspector_busy))
-        if (state.failed) {
-            SecureXNote(
-                SecureXIcons.Alert,
-                stringResource(R.string.inspector_failed)
-            )
-        }
-        if (selected.grantedClusters.isNotEmpty()) {
-            SecureXSectionTitle(
-                stringResource(R.string.gallery_review_permission),
-                Modifier.padding(top = 8.dp)
-            )
-            SecureXListGroup(framed = false) {
-                selected.grantedClusters.sortedBy {
-                    it.ordinal
-                }.forEachIndexed { index, permission ->
+    SecureXPage(stringResource(R.string.device_permissions_page), onBack) {
+        PermissionAppIdentity(selected)
+        if (state.busy) SecureXWorkIndicator(stringResource(R.string.inspector_busy))
+        if (state.failed) SecureXNote(SecureXIcons.Alert, stringResource(R.string.inspector_failed))
+        val permissions = selected.observedClusters.sortedBy { it.ordinal }
+        SecureXSectionTitle(stringResource(R.string.gallery_review_permission))
+        if (permissions.isEmpty()) {
+            SecureXScopeCaption(Art.drawable.sx_solar_info, stringResource(R.string.access_no_rows))
+        } else {
+            SecureXListGroup {
+                permissions.forEachIndexed { index, permission ->
                     if (index > 0) SecureXListDivider()
                     SecureXNavRow(
                         permission.galleryIcon,
-                        stringResource(
-                            R.string.gallery_permission_use,
-                            stringResource(permission.titleRes)
-                        ),
-                        supporting = permission.shortPurposeRes?.let { stringResource(it) },
+                        stringResource(permission.titleRes),
+                        supporting = stringResource(selected.status(permission)),
                         onClick = { onCluster(permission) },
-                        compact = true,
-                        plainIcon = true
+                        tone = when (selected.status(permission)) {
+                            R.string.gallery_permission_granted -> Tone.INFO
+                            R.string.access_requested -> Tone.NEUTRAL
+                            else -> Tone.CAUTION
+                        },
+                        compact = true
                     )
                 }
             }
         }
+        SecureXPrimaryButton(
+            stringResource(
+                R.string.gallery_open_app_settings,
+                selected.displayName ?: stringResource(R.string.consumer_app)
+            ),
+            { onAppSettings(selected.packageName) },
+            enabled = !state.busy,
+            icon = SecureXIcons.External
+        )
         if (settingsFailed) {
             SecureXNote(
                 SecureXIcons.Alert,
                 stringResource(UiR.string.health_settings_failed)
             )
         }
-        var expanded by rememberSaveable { mutableStateOf(false) }
-        val detailsState = stringResource(
-            if (expanded) UiR.string.redesign_expanded else UiR.string.redesign_collapsed
-        )
-        SecureXSectionTitle(
-            stringResource(R.string.gallery_app_information),
-            Modifier.padding(top = 8.dp)
-        )
-        SecureXListGroup(framed = false) {
-            SecureXNavRow(
-                SecureXIcons.Eye,
-                stringResource(R.string.gallery_special_title),
-                supporting = selected.reportedEnabledSpecialAccess.sortedBy { it.ordinal }
-                    .map {
-                        stringResource(it.titleRes)
-                    }.joinToString(" · ").takeIf(String::isNotEmpty),
-                compact = true,
-                plainIcon = true
-            )
-            SecureXListDivider()
-            SecureXNavRow(
-                SecureXIcons.Info,
-                stringResource(R.string.gallery_install_source),
-                modifier = Modifier.semantics { stateDescription = detailsState },
-                supporting = stringResource(R.string.gallery_android_source),
-                onClick = { expanded = !expanded },
-                compact = true,
-                plainIcon = true,
-                endIcon = SecureXIcons.ChevronDown
-            )
-        }
+        SecureXSectionTitle(stringResource(R.string.gallery_app_information))
+        AppAccessDetails(selected, selected.packageName in state.newlyVisible)
         if (state.report?.incomplete == true) CompactPermissionScope()
-        if (expanded) {
-            InspectorAppDetails(selected, selected.packageName in state.newlyVisible)
-            SecureXSecondaryButton(
-                stringResource(R.string.inspector_refresh),
-                onRefresh,
-                enabled = !state.busy
-            )
-        }
+        SecureXSecondaryButton(
+            stringResource(R.string.inspector_refresh),
+            onRefresh,
+            enabled = !state.busy,
+            icon = Art.drawable.sx_solar_refresh
+        )
     }
+}
+
+internal val InspectedApp.observedClusters: Set<PermissionCluster>
+    get() = grantedClusters + requestedClusters + unknownGrantClusters
+
+internal fun InspectedApp.status(cluster: PermissionCluster): Int = when {
+    cluster in grantedClusters -> R.string.gallery_permission_granted
+    cluster in unknownGrantClusters -> R.string.access_unknown
+    cluster in requestedClusters -> R.string.access_requested
+    else -> R.string.access_unknown
 }

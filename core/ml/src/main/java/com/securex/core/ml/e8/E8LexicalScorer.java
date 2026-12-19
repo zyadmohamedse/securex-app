@@ -85,7 +85,7 @@ final class E8LexicalScorer {
                 + host + hostPort.substring(hostEnd) + url.substring(matcher.end());
     }
 
-    private static int murmur3(byte[] bytes) {
+    static int murmur3(byte[] bytes) {
         int hash = 0;
         int end = bytes.length & ~3;
         for (int i = 0; i < end; i += 4) {

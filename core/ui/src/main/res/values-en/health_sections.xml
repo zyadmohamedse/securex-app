@@ -1,0 +1,13 @@
+<resources>
+    <string name="health_context">Information only</string>
+    <string name="health_optional">Optional review</string>
+    <string name="health_help">Connection help</string>
+    <string name="health_previous">Earlier findings could not be confirmed</string>
+    <string name="health_incomplete">Some checks could not be completed</string>
+    <string name="health_section_counts">Assessed %1$d · Informational %2$d · Unanswered %3$d</string>
+    <string name="health_raw_counts">Full check (%1$s) · Current interpretation (%2$s)\nPassed %3$d · Flagged %4$d · Unassessed %5$d</string>
+    <string name="health_legacy">App access was previously flagged. It is now informational.</string>
+    <string name="health_network_change">The default connection reading changed at the next check. It may be a different network.</string>
+    <string name="health_gap_list">Could not assess %1$s</string>
+    <string name="health_earlier_at">Previously observed at %1$s · Could not verify</string>
+</resources>

@@ -11,7 +11,6 @@
     <string name="gallery_upload">Upload</string>
     <string name="gallery_latency">Latency</string>
     <string name="gallery_unavailable">Unavailable</string>
-    <string name="gallery_service_off">The measurement service is unavailable in this build.</string>
     <string name="gallery_activity_off">Per-app traffic measurement is unavailable in this build.</string>
     <string name="gallery_activity_title">App activity</string>
     <string name="gallery_provider">Internet provider</string>
@@ -24,7 +23,7 @@
     <string name="gallery_google">Google</string>
     <string name="gallery_cloudflare">Cloudflare</string>
     <string name="gallery_step">Stage %1$s of %2$s</string>
-    <string name="gallery_device_count">Visible devices: %1$s</string>
+    <string name="gallery_device_count">Other addresses found · %1$s</string>
     <string name="gallery_unnamed">Unknown device</string>
     <string name="gallery_portal">Network sign-in</string>
     <string name="gallery_copy">Copy the provider hostname</string>

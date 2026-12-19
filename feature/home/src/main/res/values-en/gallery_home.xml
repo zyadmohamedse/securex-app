@@ -14,7 +14,7 @@
     <string name="home_summary_guide_caption">Tips to protect your phone and privacy</string>
     <string name="home_summary_apps_caption">Review permissions and special access</string>
     <string name="home_summary_assessment_caption">See results and check coverage</string>
-    <string name="home_gallery_scope">Device settings, connection and visible apps</string>
+    <string name="home_gallery_scope">Device settings, access counts for visible apps, and the default connection</string>
     <string name="home_gallery_start">Start phone check</string>
     <string name="home_gallery_earlier">Observed earlier on %1$s. The latest check did not confirm this finding.</string>
     <string name="home_gallery_review">Review</string>

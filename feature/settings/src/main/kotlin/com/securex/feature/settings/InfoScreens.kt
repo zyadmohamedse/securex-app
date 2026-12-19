@@ -1,78 +1,98 @@
-﻿package com.securex.feature.settings
+package com.securex.feature.settings
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.R as Art
+import com.securex.core.designsystem.component.SecureXDevicePanel
+import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.designsystem.theme.ToolTint
 
 @Composable
-internal fun CapabilitiesScreen(onBack: () -> Unit) {
+internal fun CapabilitiesScreen(
+    onBack: () -> Unit,
+    onCamera: (() -> Unit)? = null,
+    onApps: (() -> Unit)? = null,
+    onNetwork: (() -> Unit)? = null,
+    onAppLock: (() -> Unit)? = null
+) {
     SettingsScaffold(stringResource(R.string.capabilities_title), onBack) {
-        SettingsFeature(
+        SecureXDevicePanel(
             stringResource(R.string.gallery_capabilities_lead),
             stringResource(R.string.gallery_capabilities_caption),
-            SecureXIcons.Eye
+            artwork = Art.drawable.sx_art_phone,
+            tint = ToolTint.MESSAGE
         )
         Column {
             SettingsRow(
-                SecureXIcons.Camera,
+                Art.drawable.sx_solar_camera,
                 stringResource(R.string.capabilities_camera),
-                stringResource(R.string.capabilities_camera_body)
+                stringResource(R.string.capabilities_camera_body),
+                onClick = onCamera
             )
             SettingsDivider()
             SettingsRow(
-                SecureXIcons.Apps,
+                Art.drawable.sx_solar_apps,
                 stringResource(R.string.capabilities_apps),
-                stringResource(R.string.capabilities_apps_body)
+                stringResource(R.string.capabilities_apps_body),
+                tone = Tone.BRAND,
+                onClick = onApps
             )
             SettingsDivider()
             SettingsRow(
-                SecureXIcons.Wifi,
+                Art.drawable.sx_solar_shield_network,
                 stringResource(R.string.gallery_capabilities_vpn),
-                stringResource(R.string.gallery_capabilities_vpn_body)
+                stringResource(R.string.gallery_capabilities_vpn_body),
+                onClick = onNetwork
             )
             SettingsDivider()
             SettingsRow(
-                SecureXIcons.Lock,
+                Art.drawable.sx_solar_fingerprint,
                 stringResource(R.string.gallery_capabilities_accessibility),
-                stringResource(R.string.gallery_capabilities_accessibility_body)
+                stringResource(R.string.gallery_capabilities_accessibility_body),
+                tone = Tone.CAUTION,
+                onClick = onAppLock
             )
         }
-        SettingsNote(SecureXIcons.Message, stringResource(R.string.capabilities_never_sms_body))
+        SettingsNote(
+            Art.drawable.sx_solar_chat,
+            stringResource(R.string.capabilities_never_sms_body)
+        )
     }
 }
 
 @Composable
 internal fun AboutScreen(onBack: () -> Unit) {
     SettingsScaffold(stringResource(R.string.about_title), onBack) {
-        SettingsFeature(
+        SecureXDevicePanel(
             stringResource(R.string.gallery_about_lead),
             stringResource(R.string.gallery_about_caption),
-            SecureXIcons.Book,
-            SettingsScene.BOOK
+            artwork = Art.drawable.sx_art_neutral
         )
         Column {
             SettingsRow(
-                SecureXIcons.Link,
+                Art.drawable.sx_solar_globe,
                 stringResource(R.string.gallery_about_link),
                 stringResource(R.string.gallery_about_link_body)
             )
             SettingsDivider()
             SettingsRow(
-                SecureXIcons.Message,
+                Art.drawable.sx_solar_chat,
                 stringResource(R.string.gallery_about_message),
-                stringResource(R.string.about_source_message_body)
+                stringResource(R.string.about_source_message_body),
+                tone = Tone.BRAND
             )
             SettingsDivider()
             SettingsRow(
-                SecureXIcons.DevicePhone,
+                Art.drawable.sx_solar_device,
                 stringResource(R.string.gallery_about_device),
-                stringResource(R.string.about_source_device_body)
+                stringResource(R.string.about_source_device_body),
+                tone = Tone.CAUTION
             )
         }
         SettingsNote(
-            SecureXIcons.Help,
+            Art.drawable.sx_solar_question,
             stringResource(R.string.about_uncertain_body),
             SecureXTheme.colors.sky,
             SecureXTheme.colors.blueText

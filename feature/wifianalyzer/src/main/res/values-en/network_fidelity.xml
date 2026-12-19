@@ -7,7 +7,7 @@
     <string name="activity_history">View history</string>
     <string name="activity_history_scope">Android may report approximate or delayed usage.</string>
     <string name="activity_seconds_ago">%1$s s ago</string>
-    <string name="measure_local_addresses">Device addresses on this connection</string>
+    <string name="measure_local_addresses">Device IP addresses</string>
     <string name="measure_local_scope">Android supplies these interface addresses. Use the public IP lookup for internet egress information.</string>
     <string name="measure_speed_no_server">Internet speed and latency require a configured test server.</string>
     <string name="measure_egress_no_server">Public IP, provider and approximate location require a configured measurement server.</string>
@@ -58,8 +58,14 @@
     <string name="resolver_wait_note">Awaiting the reply</string>
     <string name="discovery_this_phone">This phone</string>
     <string name="discovery_your_device">Your device</string>
-    <string name="tools_visible_devices">See devices on your Wi-Fi</string>
+    <string name="tools_visible_devices">Find printers, TVs and other visible devices</string>
     <string name="tools_manual">Manual</string>
     <string name="tools_router_settings">Router settings</string>
     <string name="traffic_enable_block_history">Block this app to watch attempts.</string>
+    <string name="local_ipv4">Device IPv4</string>
+    <string name="local_ipv6">Device IPv6</string>
+    <string name="address_number">%1$s · %2$s</string>
+    <string name="copy_named_address">Copy %1$s</string>
+    <string name="link_heading">Phone to router</string>
+    <string name="local_ip_heading">This phone</string>
 </resources>

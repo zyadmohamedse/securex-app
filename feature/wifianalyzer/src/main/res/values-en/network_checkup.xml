@@ -1,0 +1,29 @@
+<resources>
+    <string name="network_connected_now">Connected now</string>
+    <string name="network_no_live_details">Wi-Fi details unavailable</string>
+    <string name="network_missing_band">Band unavailable</string>
+    <string name="network_missing_encryption">Encryption unavailable</string>
+    <string name="network_selected_both">Basic + router + HTTPS</string>
+    <string name="network_selected_https">Basic + HTTPS</string>
+    <string name="network_selected_router">Basic + router</string>
+    <string name="network_https_timing">Each scan contacts Google, which receives your public IP and connection metadata.</string>
+    <string name="network_router_timing">Each scan contacts the authorized Wi-Fi gateway. It may log the requests.</string>
+    <string name="network_included">Included in every scan</string>
+    <string name="network_basic_scope">Android reports Wi-Fi protection and whether the connection needs sign-in.</string>
+    <string name="network_options_timing">Save applies these choices for this session. Tests start only when you run a scan.</string>
+    <string name="network_consent_timing">No request is sent until you start a scan.</string>
+    <string name="network_keep_disabled">Leave off</string>
+    <string name="network_help_title">Connection help</string>
+    <string name="network_strength_advice">Version unconfirmed. Check the router for WPA2 (AES) or WPA3.</string>
+    <string name="network_checking_router">Checking router services…</string>
+    <string name="network_checking_https">Checking the HTTPS connection…</string>
+    <string name="network_basic_complete">No issue found in the basic checks for the connection used at that time.</string>
+    <string name="network_session_result">This session</string>
+    <string name="network_optional_unknown">An optional test was inconclusive. Check the details before trying again.</string>
+    <string name="network_proxy_advice">If you did not expect a proxy, check with the network owner. A proxy alone does not indicate an attack.</string>
+    <string name="network_https_stage">HTTPS test</string>
+    <string name="network_router_stage">Wi-Fi gateway</string>
+    <string name="network_previous_advice">Review the earlier alert below. Scan again on the original network to check for a change.</string>
+    <string name="network_personal_title">Personal Wi-Fi (PSK)</string>
+    <string name="network_enterprise_title">Enterprise Wi-Fi (EAP)</string>
+</resources>

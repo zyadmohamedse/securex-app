@@ -1,0 +1,19 @@
+<resources>
+    <string name="access_by_app">حسب التطبيق</string>
+    <string name="access_requested">مطلوب فقط</string>
+    <string name="access_unknown">حالة المنح غير متاحة</string>
+    <string name="access_no_grants">لم يظهر منح لهذا الإذن في التطبيقات المرئية.</string>
+    <string name="access_no_rows">لم تظهر أذونات من الفئات التي نراجعها.</string>
+    <string name="access_no_report">افحص التطبيقات الظاهرة لمعرفة الأذونات الممنوحة.</string>
+    <string name="access_granted_count">تطبيقات مُنحت الإذن · %1$s</string>
+    <string name="access_camera_impact">قد يتوقف التقاط الصور ومكالمات الفيديو إذا ألغيت الإذن.</string>
+    <string name="access_mic_impact">قد يتوقف تسجيل الصوت أو لا يسمعك الآخرون في المكالمات.</string>
+    <string name="access_declaration">قدرات معلنة</string>
+    <string name="access_reported">تفعيل أبلغ عنه Android</string>
+    <string name="access_absent">ما لا يظهر هنا يظل غير مؤكد.</string>
+    <string name="access_overlay">عرض محتوى فوق التطبيقات الأخرى</string>
+    <string name="access_admin">فرض سياسات الجهاز مثل قفل الشاشة</string>
+    <string name="access_unknown_apps">طلب تثبيت تطبيقات من خارج المتجر</string>
+    <string name="access_installer_limit">مصدر التثبيت لا يضمن موثوقية التطبيق.</string>
+    <string name="access_history">آخر فحص للتطبيقات</string>
+</resources>

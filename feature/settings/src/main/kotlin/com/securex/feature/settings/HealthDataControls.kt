@@ -33,17 +33,24 @@ internal class HealthDataViewModel @Inject constructor(
         retry()
     }
     fun retry() {
+        if (mutable.value.busy) return
         observer?.cancel()
         mutable.update { it.copy(loading = true, failed = false, confirm = false) }
         observer = viewModelScope.launch {
             try {
                 repository.snapshot.collect { snapshot ->
-                    mutable.update { it.copy(loading = false, hasData = snapshot != null) }
+                    mutable.update {
+                        it.copy(
+                            loading = false,
+                            hasData = snapshot != null,
+                            confirm = it.confirm && snapshot != null
+                        )
+                    }
                 }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
-                mutable.update { it.copy(loading = false, failed = true) }
+                mutable.update { it.copy(loading = false, failed = true, confirm = false) }
             }
         }
     }

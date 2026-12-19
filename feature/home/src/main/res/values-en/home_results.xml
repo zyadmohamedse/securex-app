@@ -1,0 +1,30 @@
+<resources>
+    <string name="home_start_title">Phone check</string>
+    <string name="home_lock_off">Screen lock was off</string>
+    <string name="home_lock_reason">Anyone could unlock your phone.</string>
+    <string name="home_review_lock">Review screen lock</string>
+    <string name="home_open_wifi">Wi-Fi was open</string>
+    <string name="home_open_reason">The Wi-Fi connection was unencrypted.</string>
+    <string name="home_wep">Wi-Fi used WEP</string>
+    <string name="home_wep_reason">This type of encryption is outdated.</string>
+    <string name="home_review_wifi">Review Wi-Fi</string>
+    <string name="home_no_decision">No checks could be assessed</string>
+    <string name="home_save_error">Couldn’t save this check</string>
+    <string name="home_read_error">Couldn’t load the last check</string>
+    <string name="home_previous_check">Previous check · %1$s</string>
+    <string name="home_unknown">Couldn’t verify %1$s</string>
+    <string name="home_all_tools">All tools</string>
+    <string name="home_tool_apk">App file</string>
+    <string name="home_changes">Changes between checks</string>
+    <string name="home_changes_caption">See what changed on your phone</string>
+    <string name="home_check_device">Checking device settings…</string>
+    <string name="home_check_network">Checking the connection…</string>
+    <string name="home_check_apps">Checking app access…</string>
+    <string name="home_context_gap">Some additional information was unavailable</string>
+    <string name="home_previous_result">View previous check</string>
+    <string name="home_last_check">Last check · %1$s</string>
+    <string name="home_scope">Phone settings, visible apps and the default connection</string>
+    <string name="home_wifi_guidance">Version unconfirmed. Check the router for WPA2 (AES) or WPA3.</string>
+    <string name="home_wifi_personal">Personal Wi-Fi (PSK)</string>
+    <string name="home_wifi_enterprise">Enterprise Wi-Fi (EAP)</string>
+</resources>

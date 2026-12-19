@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SecureX · Graduation concept</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Segoe UI",Tahoma,Arial,sans-serif;color:var(--foreground,#393937)}
+main{display:flex;align-items:center;justify-content:center;gap:26px;direction:ltr;margin:auto;max-width:720px}
+button,select{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;min-height:48px}
+button:focus-visible,select:focus-visible{outline:3px solid #bd8500;outline-offset:-3px}
+aside{width:205px;font-size:14px}aside strong{display:block;font-size:19px;line-height:1.35}aside p{margin:8px 0 18px}aside button,select{border:1px solid var(--border,#bab8ae);border-radius:11px;padding:6px 10px;font-weight:600}select{width:100%;background:var(--background,#fff);margin:6px 0 12px}aside div{display:flex;gap:6px;flex-wrap:wrap}aside div button{flex:1}aside label{display:block;font-weight:600}
+article{--ink:#24272c;--sub:#5f6266;--paper:#fffefa;--line:#e7e4dc;--wash:#fff3ce;--ok:#13644b;--warn:#913c26;--gold:#ffc629;flex:0 1 406px;min-width:0;width:100%;color:var(--ink);background:var(--paper);border-radius:32px;border:5px solid #292b2f;overflow:hidden}
+article.dark{--ink:#f6f5ed;--sub:#c3c3c4;--paper:#1b1d21;--line:#393c41;--wash:#393328;--ok:#83e5ba;--warn:#ffac95}
+header{direction:ltr;position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px;padding:12px 20px;background:var(--wash);border-radius:0 0 56% 12%/0 0 18% 8%;font-weight:700;font-size:20px}
+header svg{width:112px;height:32px}section{padding:14px 20px 18px;min-height:524px}h1,h2,p{margin:0}h1{font-size:26px;line-height:1.3;letter-spacing:-.4px;margin:5px 0 8px}h2{font-size:17px;margin:18px 0 5px}p,small{color:var(--sub);font-size:14px}aside p{color:inherit}small{display:block;font-variant-numeric:tabular-nums}bdi{font-family:Arial,sans-serif}
+.hero{display:flex;align-items:center;gap:6px;margin:10px 0 16px}.hero>div{flex:1}.art{width:31%;max-width:116px;flex:none}.action{background:var(--gold);color:#212326;border-radius:11px;width:100%;min-height:52px;font-weight:700;padding:10px;margin:5px 0}.quiet{background:var(--wash);color:var(--ink)}.ok{color:var(--ok)}.warn{color:var(--warn)}
+.row{width:100%;text-align:start;display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600;line-height:1.4}.row span{flex:1}.row small{font-weight:400;margin-top:3px}.row i{font:24px Arial;color:var(--sub)}.row svg,.short svg,nav svg,header button svg{width:24px;height:24px;flex:none}
+.note{border-inline-start:3px solid var(--gold);padding-inline-start:12px;margin:16px 0}.short,nav{display:flex;justify-content:space-around;gap:3px}.short button,nav button{display:grid;justify-items:center;align-content:center;gap:4px;font-size:14px;min-width:0;flex:1;font-weight:600}.short button{background:var(--wash);border-radius:11px;padding:10px 1px}nav{border-top:1px solid var(--line);padding:9px 4px;min-height:80px}nav button{font-size:12px;overflow-wrap:anywhere}nav span{height:32px;width:min(64px,100%);border-radius:16px;display:grid;place-items:center}nav [aria-current] span{background:var(--gold);color:#24272c}header button{display:flex;gap:6px;align-items:center;font-size:15px;min-width:48px}button:hover{filter:brightness(.93)}.row:hover{background:var(--wash)}
+@media(max-width:630px){main{flex-direction:column;gap:10px}aside{width:min(100%,406px);display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}aside strong{font-size:15px}aside p{display:none}aside div{grid-row:1;grid-column:2}aside label{grid-column:1/-1;display:flex;align-items:center;gap:8px}select{margin:0;flex:1;width:auto;min-width:0}article{max-width:406px;flex:auto}aside button{padding:4px 8px}section{min-height:0}}
+@media(max-width:355px){.art{width:25%}section,header{padding-inline:14px}h1{font-size:22px}aside{display:block}aside div{margin-top:6px}}
+</style>
+<main><aside id="panel"></aside><article id="phone"></article></main>
+<script>
+const phone=document.getElementById('phone'), panel=document.getElementById('panel')
+let ar=true,dark=false,page='home',state='before',stack=[],outcome='done',blocked=false,saveFailed=false
+const t=(a,b)=>ar?a:b
+const paths={
+home:'M3 10 12 3l9 7v11h-6v-7H9v7H3Z',
+device:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M10 18h4',
+network:'M2 8Q12-1 22 8M5 12Q12 5 19 12M8 16q4-4 8 0M12 20h.1',
+content:'M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5m4-4h10M9 8h6m-6 8h6',
+settings:'M3 6h6m4 0h8M3 18h11m4 0h3M3 12h2m4 0h12M9 4h4v4H9zM5 10h4v4H5zM14 16h4v4h-4z',
+lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+link:'M10 14l4-4m-6 1-3 3a4 4 0 0 0 6 6l3-3M10 7l3-3a4 4 0 0 1 6 6l-3 3',
+sms:'M3 4h18v13H9l-6 4zM7 9h10M7 13h6',
+qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4h-7z',
+apps:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',
+back:'',check:'M4 12l5 5L20 6'}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'
+const logo='<svg aria-label="SecureX" role="img" viewBox="270 65 860 225"><text x="276" y="246" fill="currentColor" font-family="Bahnschrift,Arial,sans-serif" font-weight="600" font-size="200" letter-spacing="-5" textLength="600" lengthAdjust="spacingAndGlyphs">Secure</text><g transform="translate(889 68) scale(.52) translate(-288 -300)" fill="#FFC629"><polygon points="607,300 740,300 566,522 492,420"/><polygon points="430,514 504,614 420,724 288,724"/><polygon points="300,300 414,300 724,724 610,724"/></g></svg>'
+function art(done){return '<svg class="art" aria-hidden="true" viewBox="0 0 126 134"><circle cx="64" cy="69" r="56" fill="var(--wash)"/><g transform="rotate(-10 60 68)" stroke="#25282c" stroke-width="3" stroke-linejoin="round"><rect x="28" y="10" width="65" height="111" rx="12" fill="#55585e"/><rect x="23" y="7" width="65" height="111" rx="12" fill="#fffdf7"/><path d="M43 8h25l-3 6H46Z" fill="#25282c"/><path d="M47 110h17M35 32h39M35 40h24" stroke-linecap="round"/><circle cx="52" cy="72" r="19" fill="#ffebaf" stroke="none"/><path d="M44 71l6 6 11-13" fill="none"/></g><g stroke="#25282c" stroke-linecap="round" stroke-linejoin="round"><path d="'+(done?'M76 83V68a15 15 0 0 1 30 0v15':'M75 83V65a15 15 0 0 1 30 0')+'" stroke-width="9" fill="none"/><rect x="64" y="77" width="53" height="43" rx="9" stroke-width="3" fill="#ffc629"/><path d="'+(done?'M80 98l7 7 14-15':'M90 96v9')+'" fill="none" stroke-width="5"/>'+(done?'':'<circle cx="90" cy="94" r="4" fill="#25282c"/>')+'</g><path d="M107 18v18m-9-9h18M10 93v12m-6-6h12" stroke="#d59a00" stroke-width="3" stroke-linecap="round"/></svg>'}
+const btn=(id,a,q=false)=>'<button class="action '+(q?'quiet':'')+'" data-go="'+id+'">'+a+'</button>'
+const row=(id,k,a,b='')=>'<button class="row" data-go="'+id+'">'+icon(k)+'<span>'+a+'<small>'+b+'</small></span><i aria-hidden="true">'+t('‹','›')+'</i></button>'
+const note=a=>'<p class="note">'+a+'</p>', h=a=>'<h2>'+a+'</h2>'
+function render(){
+const dir=ar?'rtl':'ltr'
+document.documentElement.dir=panel.dir=phone.dir=dir
+document.documentElement.lang=ar?'ar':'en'
+phone.className=dark?'dark':''
+paths.back=t('M4 12h16m-7-7 7 7-7 7','M20 12H4m7-7-7 7 7 7')
+const tabs={home:t('الرئيسية','Home'),device:t('الجهاز','Device'),network:t('الشبكة','Network'),content:t('المحتوى','Content'),settings:t('الإعدادات','Settings')}
+const modes={done:t('تم التفعيل','Enabled'),same:t('لم يتغيّر','Still off'),unknown:t('تعذّر التحقق','Unavailable'),failed:t('فشل الحفظ','Save failed')}
+panel.innerHTML='<strong>'+t('معاينة تفاعلية · بيانات تجريبية','Interactive concept · Sample data')+'</strong><p>'+t('ابدأ بقفل الشاشة. اختر نتيجة إعادة الفحص لتجربة مسار مختلف. لن يتغيّر أي إعداد فعلي.','Start with screen lock. Choose a recheck result to try another path. No device settings change.')+'</p><label>'+t('نتيجة إعادة الفحص','Recheck outcome')+'<select id="out">'+Object.entries(modes).map(([k,v])=>'<option value="'+k+'" '+(outcome===k?'selected':'')+'>'+v+'</option>').join('')+'</select></label><div><button data-go="lang">'+t('EN','عربي')+'</button><button data-go="theme">'+(dark?t('فاتح','Light'):t('داكن','Dark'))+'</button><button data-go="reset">'+t('إعادة','Reset')+'</button></div>'
+const done=state==='done',unknown=state==='unknown',failed=saveFailed
+const stamp=state==='before'?'10:30':'10:35'
+const last=t('آخر فحص · اليوم ','Last check · Today ')+stamp
+const lock=t('قفل الشاشة','Screen lock'),apps=t('أذونات التطبيقات','App permissions'),gap=t('تعذّر تحديد مستوى أمان شبكة Wi-Fi','Wi-Fi security could not be determined')
+const scope=t('يشمل الفحص إعدادات الجهاز وبيانات مجمّعة للتطبيقات الظاهرة والاتصال الافتراضي.','Checks device settings, visible app totals and the default connection.')
+const title=state==='same'?t('لا يزال القفل غير مفعّل','Screen lock is still off'):done?t('قفل الشاشة مفعّل','Screen lock is on'):unknown?t('تعذّر التحقق من القفل','Couldn’t verify screen lock'):t('قفل الشاشة غير مفعّل','Screen lock is off')
+const detail=done?t('تأكّدنا من التغيير عند 10:35.','Change confirmed at 10:35.'):unknown?t('كان غير مفعّل عند 10:30.','Last seen off at 10:30.'):t('قد يتمكن من يحمل هاتفك من فتحه والوصول إلى بياناتك.','Someone holding your phone may be able to access your data.')
+const lead='<div class="hero"><div><small class="'+(done?'ok':unknown?'':'warn')+'">'+(done?t('تم التحقق','Confirmed'):unknown?t('ملاحظة سابقة','Earlier finding'):t('إجراء واحد','1 action'))+'</small><h1>'+title+'</h1><p>'+detail+'</p></div>'+art(done)+'</div>'
+const coverage=t('نتائج الفحص','Assessment details'),counts=unknown?t('4 مُقيّمة · 8 معلومات · 2 غير محسومة','4 assessed · 8 informational · 2 unanswered'):t('5 مُقيّمة · 8 معلومات · 1 غير محسومة','5 assessed · 8 informational · 1 unanswered')
+const warning=page==='returned'?note(t('لم نتحقق من التغيير بعد. أعد الفحص للتأكد.','Change not yet verified. Check again to confirm.')):failed?note(t('تعذّر الحفظ. نعرض آخر فحص محفوظ عند '+stamp+'.','Save failed. Showing the previous check from '+stamp+'.')):''
+const access=t('التحكم في الإنترنت','Internet controls'),history=t('البيانات والخصوصية','Data & privacy'),again=t('إعادة الفحص للتأكد','Check again to confirm')
+const content={link:t('رابط','Link'),qr:t('رمز QR','QR code'),sms:t('رسالة','Message'),apk:t('ملف APK','APK file')}
+const action=btn(done?'details':'lock',done?t('عرض ما تغيّر','See what changed'):unknown?t('مراجعة الفحص السابق','Review earlier finding'):t('إعداد قفل الشاشة','Set up screen lock'))
+let body='',sub=''
+switch(page){
+case 'home':
+body='<small>'+last+'</small>'+warning+lead+action+row('device','device',tabs.device,title)+row('details','clock',coverage,counts)+row('network','network',tabs.network,gap)+h(t('فحص سريع','Quick checks'))+'<div class="short">'+['link','qr','sms'].map(k=>'<button data-go="'+k+'">'+icon(k)+content[k]+'</button>').join('')+'</div>';break
+case 'device':
+body='<small>'+last+'</small>'+warning+lead+action+row('scan','device',t('فحص جديد','New check'))+row('apps','apps',apps,t('استعراض التطبيقات والأذونات','Browse apps and access'))+row('applock','lock',t('قفل التطبيقات','App Lock'),t('غير مفعّل · اختياري','Off · Optional'))+row('details','clock',t('الفحص والتغييرات','Check and changes'));break
+case 'lock':case 'returned':case 'result':
+sub=lock;body='<small>'+last+'</small>'+warning+lead+note(scope)+(!done&&(page==='lock'||state==='same'&&page==='result')?btn('handoff',t('فتح إعدادات الأمان','Open security settings')):'')+(done?btn('details',t('عرض النتيجة','View results')):btn('verify',again,page==='lock'))+row('details','clock',coverage,counts);break
+case 'handoff':
+sub=t('خطوة توضيحية','Example handoff');body='<h1>'+t('إعدادات Android','Android settings')+'</h1><p>'+t('على الهاتف، اختر قفلًا مناسبًا ثم عُد إلى SecureX. هذه المعاينة لا تغيّر إعداداتك.','On your phone, choose a screen lock, then return to SecureX. This preview changes no settings.')+'</p>'+note(t('العودة وحدها لا تؤكد التغيير.','Returning alone cannot confirm a change.'))+btn('return',t('العودة إلى SecureX','Return to SecureX'));break
+case 'details':
+sub=coverage;body='<small>'+last+'</small>'+warning+h(counts)+note(scope)+row('lock','lock',title,done?t('10:30 غير مفعّل ← 10:35 مفعّل','10:30 Off → 10:35 On'):detail)+row('network','network',tabs.network,gap)+row('apps','apps',apps,t('معلومات فقط','Information only'))+btn('scan',t('فحص جديد','New check'),true)+btn('home',tabs.home,true);break
+case 'apps':
+sub=apps;body='<h1>'+t('تطبيق المسح الضوئي','Example scanner')+'</h1>'+h(t('الكاميرا · مسموح','Camera · Allowed'))+note(t('هذا الإذن لا يثبت أن التطبيق استخدم الكاميرا مؤخرًا.','This permission does not show recent camera use.'))+'<p>'+t('هل تستخدم التطبيق لالتقاط الصور؟ يمكنك مراجعة الإذن في إعدادات Android. تظهر هنا التطبيقات المرئية فقط.','Do you take photos with this app? Review its permission in Android settings. Only visible apps are included.')+'</p>';break
+case 'scan':
+sub=t('فحص جديد','New check');body='<h1>'+t('فحص الجهاز والاتصال','Check device and connection')+'</h1>'+note(scope)+'<p>'+t('ستُحدَّث النتائج المحفوظة عند اكتمال الفحص. لا يشمل ذلك اختبارات الشبكة الاختيارية.','A completed check updates saved results. Optional network tests are separate.')+'</p>'+btn('run',t('بدء الفحص التجريبي','Start sample check'));break
+case 'network':
+body='<small>'+last+'</small><h1>'+t('فحص الاتصال','Connection check')+'</h1>'+warning+'<p>'+scope+'</p>'+btn('scan',t('بدء فحص جديد','Start a new check'))+row('details','clock',t('نتائج الجهاز والشبكة','Device and network results'),counts)+row('control','settings',access,blocked?t('يعمل · تطبيق واحد','Running · 1 app'):t('متوقف','Off'))+h(t('آخر اتصال تم فحصه','Last connection checked'))+note(gap)+'<p>'+t('أبلغ Android عن شبكة شخصية واتصال بالإنترنت. لم يحدّد إصدار التشفير.','Android reported personal Wi-Fi and validated internet access. The encryption version was unavailable.')+'</p>';break
+case 'control':
+sub=access;body='<h1>'+t('تطبيق تجريبي','Test app')+'</h1>'+h(blocked?t('خدمة الحظر تعمل','Blocking service running'):t('الحظر متوقف','Blocking off'))+note(t('يتطلب الحظر موافقة Android على اتصال VPN محلي وقد يحل محل اتصال VPN آخر.','Blocking needs Android approval for a local VPN and may replace another VPN.'))+btn('toggle',blocked?t('إيقاف الحظر التجريبي','Stop example blocking'):t('معاينة الحظر بعد الموافقة','Preview blocking after consent'))+'<p>'+t('هذه معاينة فقط. تحقّق من الأثر داخل التطبيق على الجهاز.','Preview only. Confirm the effect in the app on the handset.')+'</p>';break
+case 'content':
+body='<h1>'+t('ماذا تريد أن تفحص؟','What would you like to check?')+'</h1><p>'+t('اختر مثالًا لعرض النتيجة. لا تؤثر النتيجة في فحص الجهاز.','Choose a sample result. It won’t affect your device check.')+'</p>'+Object.keys(content).map(k=>row(k,k==='apk'?'apps':k,content[k])).join('');break
+case 'link':case 'qr':case 'sms':
+sub=content[page];body='<h1>'+t('لا تُدخل بياناتك','Don’t enter your details')+'</h1>'+h('<bdi dir="ltr">signin.example</bdi>')+note(t('يطلب المثال تسجيل الدخول بشكل عاجل على نطاق مختلف عن نطاق الخدمة المتوقع.','This example urges you to sign in on a different domain from the expected service.'))+'<p>'+t('افتح التطبيق الرسمي بنفسك للتحقق. لم نفتح الرابط.','Open the official app independently to verify the request. The link was never opened.')+'</p>'+btn('content',t('إنهاء المراجعة','Finish review'));break
+case 'apk':
+sub=content.apk;body='<h1>'+t('تعذّر تأكيد الناشر','Publisher unconfirmed')+'</h1>'+note(t('لم نجد مرجعًا مطابقًا للتوقيع. لا يكفي ذلك للحكم على الملف.','No matching signature reference. This alone cannot establish file safety.'))+btn('content',t('تجاهل الملف','Leave file unopened'));break
+case 'settings':
+body=row('privacy','lock',history)+row('lang','content',t('اللغة','Language'),t('العربية','English'))+row('theme','settings',t('المظهر','Appearance'),dark?t('داكن','Dark'):t('فاتح','Light'))+row('details','clock',coverage,last);break
+case 'privacy':
+sub=history;body=h(t('سجل الروابط · متوقف','Link history · Off'))+note(t('حفظ السجل المنقّح اختياري. لا تُحفظ الرسائل الكاملة.','Redacted history is optional. Full messages are not saved.'))+h(t('سجل الفحوصات','Assessment history'))+'<p>'+t('حذف الفحوصات المحلية منفصل عن سجل الروابط ولا يغيّر موافقتك.','Deleting local checks is separate from link history and does not change consent.')+'</p>';break
+case 'applock':
+sub=t('قفل التطبيقات','App Lock');body=h(t('الحماية متوقفة','Protection off'))+note(t('اختيار تطبيق لا يفعّل القفل وحده. يلزم إعداد المصادقة وتشغيل الخدمة ثم تجربة القفل.','Selecting an app alone does not lock it. Set up authentication, enable the service and test a challenge.'));break
+}
+phone.innerHTML='<header>'+(sub?'<button dir="'+dir+'" data-go="back">'+icon('back')+t('رجوع','Back')+'</button>':logo)+'<span>'+ (sub||tabs[page])+'</span></header><section aria-live="polite">'+body+'</section>'+(sub?'':'<nav>'+Object.keys(tabs).map(k=>'<button data-go="'+k+'" '+(page===k?'aria-current="page"':'')+'><span>'+icon(k)+'</span>'+tabs[k]+'</button>').join('')+'</nav>')
+}
+document.addEventListener('change',e=>{if(e.target.id==='out')outcome=e.target.value})
+document.addEventListener('click',e=>{
+const k=e.target.closest('[data-go]')?.dataset.go
+if(!k)return
+if(k==='lang')ar=!ar
+else if(k==='theme')dark=!dark
+else if(k==='reset'){state='before';page='home';stack=[];blocked=false;saveFailed=false;outcome='done'}
+else if(k==='back')page=stack.pop()||'home'
+else if(k==='toggle')blocked=!blocked
+else if(k==='return'){stack.pop();page='returned'}
+else if(k==='verify'||k==='run'){saveFailed=outcome==='failed';if(!saveFailed)state=outcome;page=k==='run'?'details':'result'}
+else{if(['home','device','network','content','settings'].includes(k))stack=[];else stack.push(page);page=k}
+render()
+})
+render()
+</script></html>

@@ -11,10 +11,20 @@ require(diagnosticsOrigin.isEmpty() || Regex("https://[A-Za-z0-9.-]+").matches(d
     "Use a fixed HTTPS hostname for securex.networkDiagnosticsOrigin."
 }
 
+require(!diagnosticsOrigin.equals("https://speed.cloudflare.com", ignoreCase = true)) {
+    "The public measurement operator is reserved for the graduation debug build."
+}
+
 android {
     namespace = "com.securex.core.data"
     buildFeatures { resValues = true }
     defaultConfig { resValue("string", "network_diagnostics_origin", diagnosticsOrigin) }
+    buildTypes.named("debug") {
+        // ADR-0020. Only an unconfigured graduation debug build uses the public operator.
+        if (diagnosticsOrigin.isEmpty()) {
+            resValue("string", "network_diagnostics_origin", "https://speed.cloudflare.com")
+        }
+    }
     testOptions { unitTests.isIncludeAndroidResources = true }
 }
 

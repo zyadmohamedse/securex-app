@@ -1,6 +1,10 @@
 # ADR-0016 — Server-backed URL phishing detection
 
-7 November 2026. Accepted product direction. Implementation and validation are pending.
+7 November 2026. Accepted product direction. The [optional debug pilot](../learning/phase-url-combined-scan.md) supplements the [bundled local detector](../learning/phase-url-e8-integration.md). Production rollout remains pending.
+
+## Message links · 15 December 2026
+
+Selecting an extracted link fills the URL input locally. The message body stays outside this handoff. The URL screen retains its disclosure, explicit submission and history preference. Opening it does not submit the link. A configured quota check carries no link. This adds no new network operation.
 
 ## Scope
 

@@ -1,0 +1,29 @@
+<resources>
+    <string name="network_connected_now">متصل الآن</string>
+    <string name="network_no_live_details">تعذّر عرض تفاصيل Wi-Fi</string>
+    <string name="network_missing_band">النطاق غير متاح</string>
+    <string name="network_missing_encryption">التشفير غير متاح</string>
+    <string name="network_selected_both">الفحص الأساسي والراوتر وHTTPS</string>
+    <string name="network_selected_https">الفحص الأساسي وHTTPS</string>
+    <string name="network_selected_router">الفحص الأساسي والراوتر</string>
+    <string name="network_https_timing">عند كل فحص تتلقى Google عنوان IP العام وبيانات الاتصال التقنية.</string>
+    <string name="network_router_timing">يتصل كل فحص ببوابة Wi-Fi المصرّح بفحصها. قد تسجّل البوابة الطلبات.</string>
+    <string name="network_included">مع كل فحص</string>
+    <string name="network_basic_scope">يعرض أندرويد نوع حماية Wi-Fi وما إذا كان الاتصال يتطلب تسجيل الدخول.</string>
+    <string name="network_options_timing">يحفظ التطبيق اختياراتك لهذه الجلسة. تبدأ الاختبارات فقط عندما تبدأ الفحص.</string>
+    <string name="network_consent_timing">لن يُرسل أي طلب حتى تبدأ الفحص.</string>
+    <string name="network_keep_disabled">إبقاء الاختبار معطّلًا</string>
+    <string name="network_help_title">مساعدة الاتصال</string>
+    <string name="network_strength_advice">الإصدار غير مؤكد. تحقّق من وجود WPA2 مع AES أو WPA3 في الراوتر.</string>
+    <string name="network_checking_router">جارٍ فحص خدمات الراوتر…</string>
+    <string name="network_checking_https">جارٍ فحص اتصال HTTPS…</string>
+    <string name="network_basic_complete">لم يظهر ما يستدعي المراجعة في الفحوص الأساسية للاتصال المُستخدم حينها.</string>
+    <string name="network_session_result">هذه الجلسة</string>
+    <string name="network_optional_unknown">تعذّر حسم نتيجة اختبار اختياري. راجع التفاصيل قبل إعادة المحاولة.</string>
+    <string name="network_proxy_advice">إذا لم تتوقع وجود وسيط اتصال، اسأل مالك الشبكة. وجود الوسيط وحده لا يدل على هجوم.</string>
+    <string name="network_https_stage">اختبار HTTPS</string>
+    <string name="network_router_stage">بوابة Wi-Fi</string>
+    <string name="network_previous_advice">راجع التنبيه السابق أدناه. أعد الفحص على الشبكة الأصلية للتحقق من التغيير.</string>
+    <string name="network_personal_title">شبكة Wi-Fi شخصية (PSK)</string>
+    <string name="network_enterprise_title">شبكة Wi-Fi مؤسسية (EAP)</string>
+</resources>

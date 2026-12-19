@@ -1,3 +1,11 @@
+15 December · [Graduation Stage 4](phase-9-graduation-stage-4.md) connects the five workspaces and separates saved findings, current protection and individual content checks.
+
+15 December · [Graduation Stage 3](phase-9-graduation-stage-3.md) covers explicit verification and the pending device walkthrough.
+
+14 December · [Graduation Stage 2](phase-9-graduation-stage-2.md) explains how saved evidence becomes scoped actions and coverage.
+
+14 December · [Graduation Stage 1](phase-9-graduation-stage-1.md) records the agreed decision rules, baseline tests and expected differences before the policy changes.
+
 29 October Network-only extension: [action/test implementation and limits](phase-9-network-actions.md)
 and [pending phone matrix](../testing/network-actions-2026-10-29.md). The owner rejected the
 28 October reading guide. ADR-0014 adds explicitly consented gateway/HTTPS tests; the candidate
@@ -574,3 +582,7 @@ On the installed app, open **Device**, run a scan and choose **Scan details**. W
 The revised Android action still requests the public Developer options page first. If Android rejects the launch or has no handler, SecureX tries the phone's general Settings page. An explicit phone-settings action also covers devices that accept the shortcut but land on an unhelpful page. Search there for **USB debugging**, change it if desired, then run an explicit scan to verify. Opening Settings leaves the finding as recorded.
 
 The debug APK built. The three navigator tests passed, including missing-handler and denied-launch fallback. The full unit suite reported two failures in the Arabic and English native gallery fixtures while looking for a historical Device protection disclosure. Network-module lint reported a missing-permission error at the default-network callback. App lint passed on a retry with a 1 GB Gradle heap for that run. The securityscore feature’s lint and tests passed. Browser checks covered all 60 portrait layouts in both themes, stage selection, pause/resume, reduced motion and the narrow preview. Physical verification of the reported Settings landing page is pending because ADB found no connected device. Large text, English reflow and TalkBack for the proposed layouts also remain pending.
+
+### Stage 4A design refinement · 16 December 2026
+
+See the [review and verification record](phase-9-graduation-stage-4a.md#refinement-review--16-december-2026) for the revised native components, feature checks, captures and outstanding phone validation.

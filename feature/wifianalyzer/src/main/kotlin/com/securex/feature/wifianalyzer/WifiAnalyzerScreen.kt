@@ -1,13 +1,8 @@
 package com.securex.feature.wifianalyzer
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -22,7 +17,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
-import com.securex.core.designsystem.component.SecureXCard
+import com.securex.core.designsystem.R as Art
+import com.securex.core.designsystem.component.SecureXDevicePanel
 import com.securex.core.designsystem.component.SecureXDisclosure
 import com.securex.core.designsystem.component.SecureXListDivider
 import com.securex.core.designsystem.component.SecureXListGroup
@@ -34,15 +30,16 @@ import com.securex.core.designsystem.component.SecureXSecondaryButton
 import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.designsystem.theme.illustrationColors
 import com.securex.core.designsystem.theme.secureXDateTime
 import com.securex.core.domain.network.FirewallStatus
 import com.securex.core.model.health.HealthCheckId
 import com.securex.core.model.health.HealthObservation
-import com.securex.core.model.health.IssueStatus
 import com.securex.core.model.health.SecurityDomain
 import com.securex.core.ui.R as HealthR
+import com.securex.core.ui.health.HealthScanScope
 import com.securex.core.ui.health.HealthUiState
-import com.securex.core.ui.health.failureMessageRes
+import com.securex.core.ui.health.assessmentFor
 import com.securex.core.ui.health.titleRes
 
 /** Counts describe evidence, never a percentage of network safety. */
@@ -69,7 +66,7 @@ internal fun WifiAnalyzerScreen(
     onPrivateDnsGuide: (() -> Unit)? = null,
     initiallyShowOptions: Boolean = false
 ) {
-    var online by remember { mutableStateOf(session.consented) }
+    var online by remember(session.consented) { mutableStateOf(session.consented) }
     var consentDialog by remember { mutableStateOf(false) }
     var router by remember { mutableStateOf(session.routerAuthorized) }
     var routerDialog by remember { mutableStateOf(false) }
@@ -93,9 +90,44 @@ internal fun WifiAnalyzerScreen(
         }
     }
     LaunchedEffect(requestScan, working) {
-        if (requestScan && !working) {
+        if (requestScan) {
             onRequestConsumed()
-            beginScan()
+            if (!working) beginScan()
+        }
+    }
+    val choices: @Composable () -> Unit = {
+        SecureXListGroup {
+            NetworkMasterRule(
+                active = online,
+                enabled = !networkBlocking,
+                title = stringResource(R.string.network_action_online),
+                supporting = stringResource(R.string.network_https_timing),
+                icon = Art.drawable.sx_solar_lock,
+                scanOption = true
+            ) { enabled ->
+                if (enabled) {
+                    consentDialog = true
+                } else {
+                    online = false
+                    if (!initiallyShowOptions) onOnlineChange(false)
+                }
+            }
+            SecureXListDivider()
+            NetworkMasterRule(
+                active = router,
+                enabled = !networkBlocking,
+                title = stringResource(R.string.network_action_router),
+                supporting = stringResource(R.string.network_router_timing),
+                icon = Art.drawable.sx_solar_server,
+                scanOption = true
+            ) { enabled ->
+                if (enabled) {
+                    routerDialog = true
+                } else {
+                    router = false
+                    if (!initiallyShowOptions) onRouterChange(false)
+                }
+            }
         }
     }
     val options: @Composable () -> Unit = {
@@ -124,46 +156,7 @@ internal fun WifiAnalyzerScreen(
                     onClick = onPrivateDnsGuide
                 )
             }
-            SecureXNavRow(
-                icon = SecureXIcons.Wifi,
-                title = stringResource(R.string.network_action_router),
-                supporting = stringResource(
-                    if (router) {
-                        R.string.network_action_online_on
-                    } else {
-                        R.string.network_action_online_off
-                    }
-                ),
-                tone = if (router) Tone.INFO else Tone.NEUTRAL,
-                onClick = {
-                    if (router) {
-                        router = false
-                        onRouterChange(false)
-                    } else {
-                        routerDialog = true
-                    }
-                }
-            )
-            SecureXNavRow(
-                icon = SecureXIcons.Lock,
-                title = stringResource(R.string.network_action_online),
-                supporting = stringResource(
-                    if (online) {
-                        R.string.network_action_online_on
-                    } else {
-                        R.string.network_action_online_off
-                    }
-                ),
-                tone = if (online) Tone.INFO else Tone.NEUTRAL,
-                onClick = {
-                    if (online) {
-                        online = false
-                        onOnlineChange(false)
-                    } else {
-                        consentDialog = true
-                    }
-                }
-            )
+            choices()
         }
     }
     SecureXPage(
@@ -194,12 +187,12 @@ internal fun WifiAnalyzerScreen(
                 ) {
                     SecureXPrimaryButton(stringResource(R.string.gallery_save_options), {
                         onOnlineChange(online)
-                        onRouterChange(router)
+                        if (router != session.routerAuthorized) onRouterChange(router)
                         onBack?.invoke()
                     }, containerColor = c.gold, contentColor = c.onGold)
                 }
 
-                !working && state.snapshot != null && onBack != null -> {
+                !working && !state.failed && state.snapshot != null && onBack != null -> {
                     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                         SecureXPrimaryButton(
                             stringResource(R.string.gallery_done),
@@ -220,114 +213,38 @@ internal fun WifiAnalyzerScreen(
             }
         }
     ) {
-        if (networkBlocking && !working) {
-            SecureXNote(SecureXIcons.Info, stringResource(R.string.network_ref_pause_scope))
-            SecureXSecondaryButton(
-                stringResource(firewallActionLabel),
-                onStopFirewall,
-                enabled = firewallStatus == FirewallStatus.ACTIVE
-            )
-        }
         if (!working && initiallyShowOptions) {
-            androidx.compose.material3.Text(
-                stringResource(R.string.options_heading),
-                style = androidx.compose.material3.MaterialTheme.typography.headlineSmall
-            )
-            androidx.compose.material3.Text(
-                stringResource(R.string.gallery_basic),
-                androidx.compose.ui.Modifier.padding(top = 12.dp),
-                style = androidx.compose.material3.MaterialTheme.typography.titleMedium
-            )
-            SecureXCard(contentPadding = 12.dp, itemSpacing = 2.dp) {
-                for ((index, label) in listOf(
-                    R.string.network_scan_encryption,
-                    R.string.gallery_portal
-                ).withIndex()) {
-                    if (index > 0) SecureXListDivider()
-                    Row(
-                        androidx.compose.ui.Modifier.heightIn(min = 50.dp),
-                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        androidx.compose.material3.Icon(
-                            androidx.compose.ui.res.painterResource(
-                                if (label ==
-                                    R.string.network_scan_encryption
-                                ) {
-                                    SecureXIcons.Wifi
-                                } else {
-                                    SecureXIcons.Contacts
-                                }
-                            ),
-                            null
-                        )
-                        androidx.compose.material3.Text(
-                            stringResource(label),
-                            modifier = androidx.compose.ui.Modifier.weight(1f),
-                            style = androidx.compose.material3.MaterialTheme.typography.titleMedium
-                        )
-                        androidx.compose.material3.Icon(
-                            androidx.compose.ui.res.painterResource(SecureXIcons.Check),
-                            null,
-                            modifier = androidx.compose.ui.Modifier.size(
-                                25.dp
-                            ).background(
-                                SecureXTheme.colors.greenText,
-                                androidx.compose.foundation.shape.RoundedCornerShape(5.dp)
-                            ).padding(3.dp),
-                            tint = SecureXTheme.colors.paper
-                        )
-                    }
-                }
+            SecureXDevicePanel(
+                title = stringResource(R.string.gallery_basic),
+                description = stringResource(HealthR.string.verify_scope),
+                artwork = Art.drawable.sx_art_router,
+                badge = stringResource(R.string.network_included),
+                badgeIcon = Art.drawable.sx_solar_checklist
+            ) {
+                Text(
+                    stringResource(R.string.network_basic_scope),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = illustrationColors.supporting
+                )
             }
-            androidx.compose.material3.Text(
+            Text(
                 stringResource(R.string.gallery_optional),
-                androidx.compose.ui.Modifier.padding(top = 12.dp),
-                style = androidx.compose.material3.MaterialTheme.typography.titleMedium
+                style = MaterialTheme.typography.titleMedium
             )
-            SecureXListGroup {
-                NetworkMasterRule(
-                    online,
-                    !networkBlocking,
-                    stringResource(R.string.network_action_online),
-                    stringResource(R.string.network_ref_https_scope),
-                    icon = SecureXIcons.Lock,
-                    scanOption = true
-                ) { enabled ->
-                    if (enabled) consentDialog = true else online = false
-                }
-                SecureXListDivider()
-                NetworkMasterRule(
-                    router,
-                    !networkBlocking,
-                    stringResource(R.string.network_ref_router_services),
-                    stringResource(R.string.network_action_router_consent),
-                    icon = R.drawable.network_ic_router,
-                    scanOption = true
-                ) { enabled ->
-                    if (enabled) routerDialog = true else router = false
-                }
-                Row(
-                    androidx.compose.ui.Modifier.fillMaxWidth().padding(8.dp)
-                        .background(
-                            SecureXTheme.colors.amberSoft,
-                            com.securex.core.designsystem.theme.SecureXShapes.control
-                        ).padding(10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
-                ) {
-                    androidx.compose.material3.Icon(
-                        androidx.compose.ui.res.painterResource(SecureXIcons.Info),
-                        null,
-                        tint = SecureXTheme.colors.amberText
-                    )
-                    androidx.compose.material3.Text(
-                        stringResource(R.string.options_router_note),
-                        style = androidx.compose.material3.MaterialTheme.typography.bodySmall
-                    )
-                }
+            Text(
+                stringResource(R.string.network_options_timing),
+                style = MaterialTheme.typography.bodyMedium,
+                color = SecureXTheme.colors.muted
+            )
+            if (networkBlocking) {
+                NetworkBlockingNote(firewallStatus, firewallActionLabel, onStopFirewall)
             }
+            choices()
             return@SecureXPage
+        }
+        if (!working && state.snapshot == null && !state.failed) HealthScanScope()
+        if (session.cancelled && !working) {
+            SecureXNote(SecureXIcons.Info, stringResource(R.string.network_action_cancelled))
         }
         NetworkScanVisuals(
             state,
@@ -337,29 +254,27 @@ internal fun WifiAnalyzerScreen(
             onSettings,
             onRouterAdvice = onAdditional
         )
-        if (state.failed) {
-            SecureXNote(SecureXIcons.Alert, stringResource(state.failureMessageRes))
-            SecureXPrimaryButton(
-                stringResource(HealthR.string.health_retry),
-                onRetry,
-                enabled = !working
-            )
+        if (!working && state.failed) {
+            if (state.writeFailed) HealthScanScope()
+            SecureXPrimaryButton(stringResource(HealthR.string.health_retry), onRetry)
         }
-        if (session.cancelled) {
-            SecureXNote(
-                SecureXIcons.Info,
-                stringResource(R.string.network_action_cancelled)
-            )
+        if (!working && networkBlocking) {
+            NetworkBlockingNote(firewallStatus, firewallActionLabel, onStopFirewall)
         }
-        NetworkActionFindings(state, working, onSettings, onIssue)
+        NetworkActionFindings(state, working, onIssue)
         if (!working) {
-            if (state.snapshot != null) {
+            if (state.snapshot != null && !state.failed) {
                 NetworkTestDetails(state, session)
+                HealthScanScope()
                 if (onBack == null) NetworkRescanButton(beginScan)
             }
-            if (!initiallyShowOptions && (onBack == null || state.snapshot == null)) options()
+            if (!initiallyShowOptions && !state.failed &&
+                (onBack == null || state.snapshot == null)
+            ) {
+                options()
+            }
         }
-        if (!working && onAdditional != null) NetworkAdditionalEntry(onAdditional)
+        if (!working && !state.failed && onAdditional != null) NetworkAdditionalEntry(onAdditional)
         if (settingsFailed) {
             SecureXNote(SecureXIcons.Alert, stringResource(HealthR.string.health_settings_failed))
             SecureXSecondaryButton(
@@ -399,29 +314,39 @@ internal fun WifiAnalyzerScreen(
 }
 
 @Composable
+private fun NetworkBlockingNote(status: FirewallStatus, label: Int, onStop: () -> Unit) {
+    SecureXNote(SecureXIcons.Info, stringResource(R.string.network_ref_pause_scope))
+    SecureXSecondaryButton(stringResource(label), onStop, enabled = status == FirewallStatus.ACTIVE)
+}
+
+@Composable
 internal fun NetworkActionFindings(
     state: HealthUiState,
     working: Boolean,
-    onSettings: () -> Unit,
     onIssue: (String) -> Unit
 ) {
-    state.snapshot?.issues.orEmpty().filter {
-        it.domain == SecurityDomain.NETWORK && it.status == IssueStatus.OPEN
-    }.forEach { issue ->
-        val historical =
-            state.failed || working || issue.observedAtMillis != state.snapshot?.checkedAtMillis
-        if (historical || issue.checkId != HealthCheckId.WIFI_SECURITY) {
+    val network = state.assessmentFor(SecurityDomain.NETWORK)
+    network?.visible?.forEach { item ->
+        val help = item in network.connectionHelp
+        val issue = item.issue
+        val historical = state.failed || working || !item.reconfirmed
+        if (issue.checkId != null) {
             SecureXNavRow(
-                SecureXIcons.Alert,
+                if (help) Art.drawable.sx_solar_globe else SecureXIcons.Alert,
                 stringResource(issue.checkId?.titleRes ?: HealthR.string.health_issue_detail),
                 supporting = if (historical) {
                     stringResource(R.string.network_action_previous) +
                         " · \u2066${secureXDateTime(issue.observedAtMillis, short = true)}\u2069"
+                } else if (help) {
+                    stringResource(HealthR.string.health_help)
                 } else {
-                    stringResource(R.string.network_action_connection)
+                    stringResource(
+                        HealthR.string.health_checked_at,
+                        secureXDateTime(issue.observedAtMillis)
+                    )
                 },
-                tone = Tone.CAUTION,
-                onClick = { if (historical) onIssue(issue.id) else onSettings() }
+                tone = if (help || historical) Tone.INFO else Tone.CAUTION,
+                onClick = { onIssue(issue.id) }
             )
         }
     }

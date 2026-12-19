@@ -14,19 +14,32 @@ import java.time.ZoneId
 fun RenderSettingsAudit(name: String) {
     val settings = SettingsUiState(
         loading = name == "settings-loading",
+        busy = name == "settings-busy",
+        themeMode = if (com.securex.core.designsystem.theme.SecureXTheme.colors.isDark) {
+            ThemeMode.DARK
+        } else {
+            ThemeMode.LIGHT
+        },
         error = when (name) {
+            "settings-language-error" -> SettingsError.LANGUAGE_FAILED
             "settings-error" -> SettingsError.READ_FAILED
             "settings-save-error" -> SettingsError.WRITE_FAILED
             else -> null
         }
     )
     val history = HistoryUiState(
-        enabled = name == "data-on",
+        enabled = name in setOf("data-on", "history-empty", "history-list"),
         loading = name == "history-loading",
-        failed = name == "data-error",
+        failed = name == "data-error" || name == "history-error",
         busy = name == "data-busy",
         confirmClear = name == "data-confirm",
-        entries = if (name == "history-list") sampleHistory() else emptyList()
+        entries = if (name == "history-list" ||
+            name == "history-paused"
+        ) {
+            sampleHistory()
+        } else {
+            emptyList()
+        }
     )
     when (name) {
         "language" -> LanguageScreen(null, {}, {})
@@ -37,9 +50,11 @@ fun RenderSettingsAudit(name: String) {
 
         "about" -> AboutScreen({})
 
-        "capabilities" -> CapabilitiesScreen({})
+        "capabilities" -> CapabilitiesScreen({}, {}, {}, {}, {})
 
-        "history", "history-list", "history-loading" -> HistoryScreen(history, {}, {}, {}, {}, {})
+        "history", "history-list", "history-loading",
+        "history-empty", "history-error", "history-paused" ->
+            HistoryScreen(history, {}, {}, {}, {}, {}, {})
 
         "data", "data-on", "data-error", "data-busy", "data-confirm", "health-confirm" -> {
             DataControlsScreen(
@@ -65,7 +80,7 @@ fun RenderSettingsAudit(name: String) {
             )
         }
 
-        else -> SettingsScreen(settings, SettingsActions())
+        else -> SettingsScreen(settings, SettingsActions(), history = HistoryPreference.OFF)
     }
 }
 

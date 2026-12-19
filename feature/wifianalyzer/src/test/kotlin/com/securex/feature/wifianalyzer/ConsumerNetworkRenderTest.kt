@@ -6,7 +6,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -15,6 +19,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.domain.health.CalculateSecurityHealth
 import com.securex.core.domain.health.RouterService
 import com.securex.core.domain.health.RouterServiceCheck
 import com.securex.core.domain.health.RouterServiceResult
@@ -22,12 +27,16 @@ import com.securex.core.domain.health.SecureConnectionResult
 import com.securex.core.model.health.HealthCheckId
 import com.securex.core.model.health.HealthRefreshProgress
 import com.securex.core.model.health.WifiSecurityType
+import com.securex.core.testing.GraduationHealthFixture
 import com.securex.core.ui.health.HealthUiState
 import java.io.File
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -78,11 +87,17 @@ class ConsumerNetworkRenderTest {
         val output = File(root, "output/network-action/native").apply { mkdirs() }
         val clear = networkFixture()
         val review = networkFixture(WifiSecurityType.OPEN)
-        val retained = review.copy(
-            snapshot = requireNotNull(review.snapshot).copy(
-                checkedAtMillis = requireNotNull(review.snapshot).checkedAtMillis + 10000
+        val later = runBlocking {
+            val fixture = GraduationHealthFixture()
+            fixture.scan(wifi = WifiSecurityType.OPEN)
+            val snapshot = fixture.scan(wifi = WifiSecurityType.PERSONAL)
+            // Project the fixture clock's two ticks onto the same date as the other examples.
+            snapshot.copy(
+                checkedAtMillis = 1_793_145_600_000L,
+                issues = snapshot.issues.map { it.copy(observedAtMillis = 1_793_142_000_000L) }
             )
-        )
+        }
+        val retained = HealthUiState(later, CalculateSecurityHealth()(later), loading = false)
         val states = listOf(
             "idle" to HealthUiState(loading = false),
             "clear" to clear,
@@ -193,6 +208,11 @@ class ConsumerNetworkRenderTest {
                     checkedAtMillis = 1793145600000,
                     routerCheckedAtMillis = 1793145600000
                 ),
+            "inconclusive" to NetworkTestSession(
+                result = SecureConnectionResult.UNAVAILABLE,
+                consented = true,
+                checkedAtMillis = 1793145600000
+            ),
             "certificate-review" to
                 NetworkTestSession(
                     result = SecureConnectionResult.CERTIFICATE_REJECTED,
@@ -209,6 +229,60 @@ class ConsumerNetworkRenderTest {
                 }
                 save(File(output, "$locale-${if (theme) "dark" else "light"}-$name.png"))
             }
+        }
+    }
+
+    @Test fun englishConsentAfterTap() = captureConsent("en", LayoutDirection.Ltr)
+
+    @Test
+    @Config(qualifiers = "ar-w412dp-h892dp-mdpi")
+    fun arabicConsentAfterTap() = captureConsent("ar", LayoutDirection.Rtl)
+
+    private fun captureConsent(locale: String, direction: LayoutDirection) {
+        val dark = mutableStateOf(false)
+        var starts = 0
+        compose.setContent {
+            CompositionLocalProvider(LocalLayoutDirection provides direction) {
+                SecureXTheme(darkTheme = dark.value) {
+                    NetworkMeasurementContent(
+                        speed = true,
+                        ui = DiagnosticsUi(),
+                        link = NetworkLinkDetails(),
+                        host = "measure.example",
+                        back = {},
+                        onRun = { starts++ },
+                        onCancel = {}
+                    )
+                }
+            }
+        }
+        val app = RuntimeEnvironment.getApplication()
+        val root = generateSequence(File(requireNotNull(System.getProperty("user.dir")))) {
+            it.parentFile
+        }.take(6).first { File(it, "settings.gradle.kts").isFile }
+        val output = File(root, "output/network-action/native").apply { mkdirs() }
+        for (theme in listOf(false, true)) {
+            compose.runOnIdle { dark.value = theme }
+            compose.onNodeWithText(app.getString(R.string.measure_start)).performClick()
+            val cancel = compose.onNodeWithText(app.getString(R.string.resolver_cancel))
+            cancel.performScrollTo().assertIsDisplayed()
+            val dialog = compose.onNode(isDialog())
+            val heading = compose.onNode(
+                hasText(app.getString(R.string.gallery_speed)) and hasAnyAncestor(isDialog())
+            ).fetchSemanticsNode().boundsInRoot
+            val center = dialog.fetchSemanticsNode().boundsInRoot.center.x
+            assertEquals(direction == LayoutDirection.Rtl, heading.center.x > center)
+            val bitmap = dialog.captureToImage().asAndroidBitmap()
+            val mode = if (theme) "dark" else "light"
+            try {
+                File(output, "$locale-$mode-measure-consent.png").outputStream().use {
+                    check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+                }
+            } finally {
+                bitmap.recycle()
+            }
+            cancel.performClick()
+            compose.runOnIdle { assertEquals(0, starts) }
         }
     }
 

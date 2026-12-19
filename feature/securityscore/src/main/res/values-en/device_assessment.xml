@@ -1,4 +1,4 @@
 <resources>
     <string name="device_assessment_title">Device protection assessment</string>
-    <string name="device_assessment_scope">Device settings, visible apps and the default network.</string>
+    <string name="device_assessment_scope">Device settings, access counts for visible apps and the default network.</string>
 </resources>

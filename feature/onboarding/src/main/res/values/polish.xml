@@ -1,0 +1,4 @@
+<resources>
+    <string name="intro_step_first">الخطوة 1 من 2</string>
+    <string name="intro_step_last">الخطوة 2 من 2</string>
+</resources>

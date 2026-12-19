@@ -7,6 +7,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -38,6 +40,8 @@ fun UrlScannerRoute(
     val context = LocalContext.current
     val focus = LocalFocusManager.current
     var clipboardEmpty by remember { mutableStateOf(false) }
+    // A replacement share must not inherit the last draft's scroll position or selection.
+    var shareRevision by remember { mutableIntStateOf(0) }
     val root = otherChecks != null
     val focused = state is UrlScannerUiState.Loading || state is UrlScannerUiState.Success
     val notifyFocus by rememberUpdatedState(onFocusChanged)
@@ -54,8 +58,10 @@ fun UrlScannerRoute(
     }
     LaunchedEffect(sharedInput) {
         if (sharedInput != null) {
+            focus.clearFocus()
             clipboardEmpty = false
             viewModel.acceptExternal(sharedInput.text)
+            shareRevision++
             onShareConsumed()
         }
     }
@@ -67,32 +73,34 @@ fun UrlScannerRoute(
             onManual = viewModel::stopQr
         )
     } else {
-        UrlScannerScreen(
-            uiState = state,
-            input = input,
-            clipboardEmpty = clipboardEmpty,
-            onAnalyze = {
-                focus.clearFocus()
-                viewModel.analyze(input)
-            },
-            onInputChanged = {
-                clipboardEmpty = false
-                viewModel.onInputChanged(it)
-            },
-            onPaste = {
-                val text = plainClipboardText(context)
-                clipboardEmpty = text.isNullOrEmpty()
-                if (!text.isNullOrEmpty()) {
-                    viewModel.onInputChanged(text.take(UrlParser.MAX_LENGTH + 1).toString())
-                }
-            },
-            onScanQr = if (root) onSelectQr ?: viewModel::startQr else viewModel::startQr,
-            onBack = if (focused) viewModel::returnToDraft else onBack,
-            otherChecks = otherChecks,
-            onlineConfigured = viewModel.onlineConfigured,
-            quota = quota,
-            inputHost = inputHost
-        )
+        key(shareRevision) {
+            UrlScannerScreen(
+                uiState = state,
+                input = input,
+                clipboardEmpty = clipboardEmpty,
+                onAnalyze = {
+                    focus.clearFocus()
+                    viewModel.analyze(input)
+                },
+                onInputChanged = {
+                    clipboardEmpty = false
+                    viewModel.onInputChanged(it)
+                },
+                onPaste = {
+                    val text = plainClipboardText(context)
+                    clipboardEmpty = text.isNullOrEmpty()
+                    if (!text.isNullOrEmpty()) {
+                        viewModel.onInputChanged(text.take(UrlParser.MAX_LENGTH + 1).toString())
+                    }
+                },
+                onScanQr = if (root) onSelectQr ?: viewModel::startQr else viewModel::startQr,
+                onBack = if (focused) viewModel::returnToDraft else onBack,
+                otherChecks = otherChecks,
+                onlineConfigured = viewModel.onlineConfigured,
+                quota = quota,
+                inputHost = inputHost
+            )
+        }
     }
 }
 

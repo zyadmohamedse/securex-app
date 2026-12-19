@@ -50,12 +50,18 @@ class NetworkRepairTest {
         values.forEach { (value, text) -> assertEquals(text, compactPacketCount(value)) }
     }
 
-    @Test fun reportedPersonalEncryptionConfirmsPresenceWithoutClaimingStrength() {
-        val rows = networkTestRows(networkFixture(WifiSecurityType.PERSONAL), NetworkTestSession())
-        val wifi = rows.first { it.title == R.string.network_scan_encryption }
-        assertEquals(TestStatus.CONFIRMED, wifi.status)
-        assertEquals(R.string.network_repair_encrypted_link, wifi.detail)
-        assertFalse(rows.any { it.status == TestStatus.NOT_ENABLED })
+    @Test fun linkTypeAndProxyAreContextWithoutClaimingStrength() {
+        for (type in listOf(WifiSecurityType.PERSONAL, WifiSecurityType.ENTERPRISE)) {
+            val state = networkFixture(type, proxyConfigured = true)
+            val rows = networkTestRows(state, NetworkTestSession())
+            val wifi = rows.first { it.title == R.string.network_scan_encryption }
+            assertEquals(TestStatus.OBSERVED, wifi.status)
+            assertEquals(R.string.network_repair_encrypted_link, wifi.detail)
+            val proxy = rows.first { it.title == R.string.network_scan_proxy_step }
+            assertEquals(TestStatus.OBSERVED, proxy.status)
+            assertFalse(rows.any { it.status == TestStatus.NOT_ENABLED })
+            assertTrue(networkReviewRows(state, NetworkTestSession()).isEmpty())
+        }
     }
 
     @Test fun onlyExplicitRefusalPassesThePortQuestion() {

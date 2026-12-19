@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.securex.core.domain.network.DnsDiagnostics
 import com.securex.core.domain.network.ResolverNetworkFacts
 import com.securex.core.domain.network.ResolverObservation
+import com.securex.core.domain.network.ResolverOutcome
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Job
@@ -30,20 +31,23 @@ internal class DnsDiagnosticsViewModel @Inject constructor(
     private var refresh: Job? = null
 
     fun refresh() {
+        task?.cancel()
         refresh?.cancel()
-        mutableState.update { it.copy(loading = true, observation = null) }
+        mutableState.value = DnsDiagnosticsUiState()
         refresh = viewModelScope.launch {
-            val facts = diagnostics.readFacts()
+            val facts = readFacts()
             mutableState.update { it.copy(facts = facts, loading = false) }
         }
     }
 
     fun test() {
-        if (!state.value.facts.canTest || task?.isActive == true) return
+        if (state.value.loading || !state.value.facts.canTest || task?.isActive == true) return
         mutableState.update { it.copy(running = true, observation = null) }
         task = viewModelScope.launch {
-            val result = diagnostics.test()
-            val facts = diagnostics.readFacts()
+            val result = diagnosticRead(ResolverObservation(ResolverOutcome.UNAVAILABLE)) {
+                diagnostics.test()
+            }
+            val facts = readFacts()
             mutableState.update { it.copy(running = false, observation = result, facts = facts) }
         }
     }
@@ -51,6 +55,10 @@ internal class DnsDiagnosticsViewModel @Inject constructor(
     fun cancel() {
         task?.cancel()
         refresh?.cancel()
-        mutableState.update { it.copy(running = false, observation = null) }
+        mutableState.update { it.copy(loading = false, running = false, observation = null) }
+    }
+
+    private suspend fun readFacts() = diagnosticRead(ResolverNetworkFacts()) {
+        diagnostics.readFacts()
     }
 }

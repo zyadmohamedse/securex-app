@@ -50,17 +50,17 @@ internal fun ConsumerReviewPanel(
         SecureXScopeCaption(SecureXIcons.Clock, stringResource(HealthR.string.health_not_assessed))
         return
     }
-    if (actions.findings.isEmpty()) {
+    if (actions.visible.isEmpty()) {
         SecureXScopeCaption(SecureXIcons.Info, stringResource(R.string.actions_empty))
     }
-    actions.findings.filter {
+    actions.visible.filter {
         it.issue.severity == com.securex.core.model.Severity.CRITICAL
     }.forEach { finding ->
         finding.issue.checkId?.let { check ->
             SecureXNote(SecureXIcons.Alert, stringResource(check.titleRes), tone = Tone.REVIEW)
         }
     }
-    actions.findings.groupBy {
+    actions.visible.groupBy {
         it.issue.domain.presentationCategory()
     }.forEach { (category, findings) ->
         var expanded by rememberSaveable(category) { mutableStateOf(false) }
@@ -126,7 +126,7 @@ internal fun ConsumerReviewPanel(
             }
         }
     }
-    if (actions.unassessed.isNotEmpty()) {
+    if (actions.unanswered.isNotEmpty()) {
         var expanded by rememberSaveable { mutableStateOf(false) }
         SecureXDisclosure(
             stringResource(R.string.actions_missing),
@@ -142,7 +142,7 @@ internal fun ConsumerReviewPanel(
                 }
             )
         ) {
-            actions.unassessed.forEach { check ->
+            actions.unanswered.forEach { check ->
                 SecureXNavRow(SecureXIcons.Info, stringResource(check.titleRes))
             }
         }

@@ -6,9 +6,11 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -22,6 +24,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
@@ -48,11 +51,11 @@ class DataControlsScreenTest {
     @Test fun `unreadable consent cannot be enabled`() {
         compose.setContent {
             SecureXTheme {
-                DataControlsScreen(HistoryUiState(loading = false, failed = true), {
+                DataControlsScreen(HistoryUiState(loading = false, enabled = true, failed = true), {
                 }, {}, {}, {}, {}, {})
             }
         }
-        compose.onNode(switch).assertIsNotEnabled()
+        compose.onNode(switch).assertIsNotEnabled().assertIsOff()
     }
 
     @Test fun `clearing history requires visible confirmation`() {
@@ -64,7 +67,7 @@ class DataControlsScreenTest {
                 }, {}, { requests++ }, { confirmations++ }, {}, {})
             }
         }
-        compose.onNodeWithText("Clear history").performScrollTo().performClick()
+        compose.onNodeWithText("Clear link history").performScrollTo().performClick()
         compose.runOnIdle {
             assertEquals(1, requests)
             assertEquals(0, confirmations)
@@ -107,10 +110,82 @@ class DataControlsScreenTest {
                 )
             }
         }
-        compose.onNodeWithText("Cancel").performClick()
+        compose.onNodeWithText("Cancel").performScrollTo().performClick()
         compose.runOnIdle {
             assertEquals(1, cancellations)
             assertEquals(0, confirmations)
         }
+    }
+
+    @Test fun failedOptOutStillShowsThePreviouslySavedPreference() {
+        var reloads = 0
+        compose.setContent {
+            SecureXTheme {
+                DataControlsScreen(
+                    HistoryUiState(
+                        loading = false,
+                        enabled = true,
+                        failed = true,
+                        failedWrite = true
+                    ),
+                    {},
+                    {},
+                    {},
+                    {},
+                    {},
+                    { reloads++ }
+                )
+            }
+        }
+        compose.onNode(switch).assertIsNotEnabled().assertIsOn()
+        compose.onNodeWithText("Retry").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(1, reloads) }
+    }
+
+    @Test
+    @Config(qualifiers = "ar-w320dp-h640dp-mdpi")
+    fun arabicLinkConfirmationReachesPreservedDataAndBothActions() {
+        checkArabicConfirmation(
+            DeletionScope.LINKS,
+            R.string.history_clear_body,
+            R.string.gallery_clear_history
+        )
+    }
+
+    @Test
+    @Config(qualifiers = "ar-w320dp-h640dp-mdpi")
+    fun arabicPhoneConfirmationReachesPreservedDataAndBothActions() {
+        checkArabicConfirmation(
+            DeletionScope.HEALTH,
+            R.string.gallery_health_keep_links,
+            R.string.gallery_health_clear
+        )
+    }
+
+    private fun checkArabicConfirmation(scope: DeletionScope, disclosure: Int, confirm: Int) {
+        val context = RuntimeEnvironment.getApplication()
+        var deletes = 0
+        var cancellations = 0
+        compose.setContent {
+            CompositionLocalProvider(
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+                LocalDensity provides Density(1f, fontScale = 2f)
+            ) {
+                SecureXTheme(darkTheme = true) {
+                    DeletionPage(scope, onConfirm = { deletes++ }, onCancel = { cancellations++ })
+                }
+            }
+        }
+        compose.onNodeWithText(context.getString(disclosure)).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.history_cancel))
+            .performScrollTo().assertIsDisplayed().performClick()
+        compose.runOnIdle {
+            assertEquals(1, cancellations)
+            assertEquals(0, deletes)
+        }
+        compose.onNodeWithText(
+            context.getString(confirm)
+        ).performScrollTo().assertIsDisplayed().performClick()
+        compose.runOnIdle { assertEquals(1, deletes) }
     }
 }

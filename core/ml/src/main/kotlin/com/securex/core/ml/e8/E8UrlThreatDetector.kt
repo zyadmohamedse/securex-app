@@ -32,7 +32,8 @@ class E8UrlThreatDetector @Inject constructor(@ApplicationContext private val co
         val features: E8UrlFeatures,
         val tree: E8TreeScorer,
         val lexical: E8LexicalScorer,
-        val cnn: E8CnnScorer
+        val cnn: E8CnnScorer,
+        val policy: E8Policy
     )
 
     private val model by lazy {
@@ -47,7 +48,10 @@ class E8UrlThreatDetector @Inject constructor(@ApplicationContext private val co
         val cnn = assets.open("e8/cnn.bin").use {
             E8CnnScorer(DataInputStream(BufferedInputStream(it)))
         }
-        Model(features, tree, lexical, cnn)
+        val policy = assets.open("e8/policy.bin").use {
+            E8Policy(DataInputStream(BufferedInputStream(it)))
+        }
+        Model(features, tree, lexical, cnn, policy)
     }
 
     override suspend fun analyze(url: String): ThreatSignal = withContext(Dispatchers.Default) {
@@ -63,11 +67,15 @@ class E8UrlThreatDetector @Inject constructor(@ApplicationContext private val co
         }
         val loaded = model
         val input = parsed.url.analytical
-        val score = 0.25 * loaded.tree.score(loaded.features.extract(input)) +
-            0.50 * loaded.lexical.score(input) + 0.25 * loaded.cnn.score(input)
-        check(score.isFinite() && score in 0.0..1.0)
+        val features = loaded.features.extract(input)
+        val warned = loaded.policy.warns(
+            input,
+            features,
+            loaded.tree.score(features),
+            loaded.lexical.score(input),
+            loaded.cnn.score(input)
+        )
         currentCoroutineContext().ensureActive()
-        val warned = score >= THRESHOLD
         ThreatSignal(
             if (warned) Verdict.PHISHING else Verdict.NO_SIGNIFICANT_RISK,
             // A raw classifier score does not establish calibrated confidence.
@@ -77,12 +85,11 @@ class E8UrlThreatDetector @Inject constructor(@ApplicationContext private val co
             } else {
                 emptyList()
             },
-            EngineInfo(EngineKind.ON_DEVICE_MODEL, "url-local-2")
+            EngineInfo(EngineKind.ON_DEVICE_MODEL, "url-local-4")
         )
     }
 
     private companion object {
-        const val THRESHOLD = 0.8828738721456407
         const val FEATURES = "url_length hostname_length path_length query_length dot_count " +
             "hyphen_count underscore_count slash_count question_mark_count " +
             "equal_count ampersand_count " +

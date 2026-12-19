@@ -1,0 +1,19 @@
+<resources>
+    <string name="access_by_app">By app</string>
+    <string name="access_requested">Requested only</string>
+    <string name="access_unknown">Grant status unavailable</string>
+    <string name="access_no_grants">No grants observed in visible apps.</string>
+    <string name="access_no_rows">No supported permissions observed.</string>
+    <string name="access_no_report">Inspect visible apps to see reported grants.</string>
+    <string name="access_granted_count">Apps with access · %1$s</string>
+    <string name="access_camera_impact">Removing access may stop photos and video calls.</string>
+    <string name="access_mic_impact">Removing access may interrupt calls and voice recording.</string>
+    <string name="access_declaration">Declared capabilities</string>
+    <string name="access_reported">Reported enabled by Android</string>
+    <string name="access_absent">Unreported access remains unassessed.</string>
+    <string name="access_overlay">Show content over other apps</string>
+    <string name="access_admin">Enforce device rules such as screen lock</string>
+    <string name="access_unknown_apps">Request installs from outside the store</string>
+    <string name="access_installer_limit">The installer does not establish trust.</string>
+    <string name="access_history">Last app inspection</string>
+</resources>

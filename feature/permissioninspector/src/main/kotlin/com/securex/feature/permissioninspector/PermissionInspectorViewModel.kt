@@ -8,6 +8,7 @@ import com.securex.core.domain.health.HealthRepository
 import com.securex.core.domain.health.RunSecurityHealthRefresh
 import com.securex.core.model.AppInspection
 import com.securex.core.model.InspectedApp
+import com.securex.core.model.PermissionCluster
 import com.securex.core.ui.health.HealthStateController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -25,7 +26,8 @@ data class InspectorUiState(
     val query: String = "",
     val enabledSpecialAccessOnly: Boolean = false,
     val selectedPackage: String? = null,
-    val focusedCluster: com.securex.core.model.PermissionCluster? = null
+    val fromGroup: Boolean = false,
+    val focusedCluster: PermissionCluster? = null
 )
 
 internal fun InspectorUiState.appsWithReportedSpecialAccess() = report?.apps.orEmpty().filter {
@@ -86,9 +88,17 @@ class PermissionInspectorViewModel @Inject constructor(
         mutable.update { it.copy(enabledSpecialAccessOnly = enabledSpecialAccessOnly) }
     }
     fun select(packageName: String?) {
-        mutable.update { it.copy(selectedPackage = packageName, focusedCluster = null) }
+        mutable.update {
+            it.copy(selectedPackage = packageName, focusedCluster = null, fromGroup = false)
+        }
     }
-    fun focus(cluster: com.securex.core.model.PermissionCluster?) {
+    fun openGrant(name: String, cluster: PermissionCluster) {
+        mutable.update {
+            it.copy(selectedPackage = name, focusedCluster = cluster, fromGroup = true)
+        }
+    }
+
+    fun focus(cluster: PermissionCluster?) {
         mutable.update { it.copy(focusedCluster = cluster) }
     }
 
@@ -111,7 +121,7 @@ class PermissionInspectorViewModel @Inject constructor(
                         },
                         focusedCluster = it.focusedCluster?.takeIf { focused ->
                             report.apps.firstOrNull { app -> app.packageName == it.selectedPackage }
-                                ?.grantedClusters?.contains(focused) == true
+                                ?.let { app -> focused in app.observedClusters } == true
                         }
                     )
                 }

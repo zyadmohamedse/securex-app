@@ -97,7 +97,7 @@ class NetworkPosturePolicyTest {
         assertEquals(6, network.total)
         assertEquals(3, network.assessed)
         assertEquals("health-coverage-3", snapshot.policyVersion)
-        assertEquals("health-coverage-4", summary.policyVersion)
+        assertEquals("health-coverage-5", summary.policyVersion)
     }
 
     @Test fun portalAndValidationWarningsDoNotChangeOtherFacts() {

@@ -24,9 +24,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.securex.core.designsystem.component.SecureXCard
+import com.securex.core.designsystem.R as Art
+import com.securex.core.designsystem.component.SecureXDevicePanel
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.designsystem.theme.illustrationColors
 import com.securex.core.domain.network.TrafficBytes
 import com.securex.core.domain.network.TrafficRate
 import java.math.BigDecimal
@@ -182,43 +184,65 @@ internal fun TrafficRateLine(rate: TrafficRate) {
 
 @Composable
 internal fun LiveTrafficCard(rate: TrafficRate?, unavailable: Boolean) {
-    val c = SecureXTheme.colors
-    SecureXCard(contentPadding = 11.dp, itemSpacing = 7.dp) {
-        Text(
-            stringResource(R.string.traffic_live_title),
-            style = MaterialTheme.typography.titleLarge,
-            color = c.ink
-        )
-        if (rate == null) {
+    val scope = when {
+        rate == null && unavailable -> R.string.traffic_empty_rates
+        rate == null -> R.string.traffic_live_wait
+        rate.defaultInterfaceOnly -> R.string.traffic_live_connection_scope
+        else -> R.string.traffic_live_scope
+    }
+    SecureXDevicePanel(
+        title = stringResource(R.string.traffic_live_title),
+        description = stringResource(scope),
+        artwork = Art.drawable.sx_art_phone
+    ) {
+        if (rate != null) {
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                if (maxWidth < 252.dp || LocalDensity.current.fontScale > 1.3f) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        LiveReading(rate, download = true, modifier = Modifier.fillMaxWidth())
+                        LiveReading(rate, download = false, modifier = Modifier.fillMaxWidth())
+                    }
+                } else {
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        LiveReading(rate, download = true, modifier = Modifier.weight(1f))
+                        LiveReading(rate, download = false, modifier = Modifier.weight(1f))
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LiveReading(rate: TrafficRate, download: Boolean, modifier: Modifier) {
+    val accent = if (download) illustrationColors.glyph else illustrationColors.highlight
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                painterResource(R.drawable.network_ic_direction),
+                null,
+                Modifier.size(18.dp).rotate(if (download) 180f else 0f),
+                tint = accent
+            )
             Text(
                 stringResource(
-                    if (unavailable) R.string.traffic_empty_rates else R.string.traffic_live_wait
+                    if (download) R.string.traffic_download_short else R.string.gallery_upload
                 ),
-                color = c.muted
+                color = illustrationColors.supporting,
+                style = MaterialTheme.typography.labelLarge
             )
-        } else {
-            val scope = if (rate.defaultInterfaceOnly) {
-                R.string.traffic_live_connection_scope
-            } else {
-                R.string.traffic_live_scope
-            }
-            Text(stringResource(scope), style = MaterialTheme.typography.bodySmall, color = c.muted)
-            val sample = rate.sampledBytes
-            TrafficTiles(
-                download = liveTrafficRateLabel(rate.downloadMbps),
-                upload = liveTrafficRateLabel(rate.uploadMbps),
-                downloadSupporting = sample?.let {
-                    stringResource(
-                        R.string.traffic_sample_bytes,
-                        "\u2066${trafficBytesLabel(it.received)}\u2069"
-                    )
-                },
-                uploadSupporting = sample?.let {
-                    stringResource(
-                        R.string.traffic_sample_bytes,
-                        "\u2066${trafficBytesLabel(it.sent)}\u2069"
-                    )
-                }
+        }
+        Text(
+            liveTrafficRateLabel(if (download) rate.downloadMbps else rate.uploadMbps),
+            color = accent,
+            style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Ltr)
+        )
+        rate.sampledBytes?.let {
+            val amount = trafficBytesLabel(if (download) it.received else it.sent)
+            Text(
+                stringResource(R.string.traffic_sample_bytes, "\u2066$amount\u2069"),
+                style = MaterialTheme.typography.bodySmall,
+                color = illustrationColors.metadata
             )
         }
     }

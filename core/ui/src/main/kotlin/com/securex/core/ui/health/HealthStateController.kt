@@ -1,5 +1,6 @@
 package com.securex.core.ui.health
 
+import com.securex.core.model.health.HealthCheckId
 import com.securex.core.model.health.HealthRefreshProgress
 import com.securex.core.model.health.HealthSnapshot
 import com.securex.core.model.health.HealthSummary
@@ -22,7 +23,8 @@ class HealthStateController(
         suspend ((HealthRefreshProgress) -> Unit) -> HealthSnapshot
     )? = null,
     sharedProgress: Flow<HealthRefreshProgress?>? = null,
-    sharedFailure: Flow<Boolean>? = null
+    sharedFailure: Flow<Boolean>? = null,
+    private val verifySaved: (suspend (HealthSnapshot) -> HealthSnapshot?)? = null
 ) {
     private val mutable = MutableStateFlow(HealthUiState())
     val state = mutable.asStateFlow()
@@ -46,7 +48,11 @@ class HealthStateController(
                 progress.collect { next ->
                     globalProgress = next
                     mutable.update {
-                        it.copy(busy = localBusy || next != null, progress = next)
+                        it.copy(
+                            busy = localBusy || next != null,
+                            progress = next,
+                            verification = it.verification?.takeIf { next == null || localBusy }
+                        )
                     }
                 }
             }
@@ -54,7 +60,7 @@ class HealthStateController(
     }
 
     fun retry() {
-        if (mutable.value.busy) return
+        if (mutable.value.loading || mutable.value.busy) return
         if (mutable.value.writeFailed) refresh() else reload()
     }
 
@@ -67,13 +73,53 @@ class HealthStateController(
             try {
                 snapshots.collect { snapshot ->
                     mutable.update {
-                        it.copy(snapshot = snapshot, summary = summarize(snapshot), loading = false)
+                        it.withSnapshot(snapshot).copy(loading = false)
                     }
                 }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
                 mutable.update { it.copy(loading = false, readFailed = true) }
+            }
+        }
+    }
+
+    private fun HealthUiState.withSnapshot(saved: HealthSnapshot?) = copy(
+        snapshot = saved,
+        summary = summarize(saved),
+        verification = verification?.takeIf { it.matches(saved) }
+    )
+
+    fun verify(id: HealthCheckId) {
+        val run = verifySaved ?: return
+        val current = mutable.value
+        val before = current.snapshot ?: return
+        val actions = current.assessment ?: return
+        val issue = actions.visible.firstOrNull { it.issue.checkId == id } ?: return
+        if (current.readFailed || !beginRefresh(restartObserver = false)) return
+        scope.launch {
+            try {
+                val saved = run(before) ?: return@launch
+                val prior = actions.readings.firstOrNull { it.id == id }
+                val verification = HealthVerification(
+                    id = id,
+                    previous = prior?.takeIf { issue.reconfirmed },
+                    observedAt = issue.issue.observedAtMillis,
+                    saved = saved
+                )
+                mutable.update { state ->
+                    if (state.snapshot == before || verification.matches(state.snapshot)) {
+                        state.withSnapshot(saved).copy(verification = verification)
+                    } else {
+                        state
+                    }
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                mutable.update { it.copy(writeFailed = true) }
+            } finally {
+                finishRefresh()
             }
         }
     }
@@ -90,11 +136,13 @@ class HealthStateController(
         return performRefresh(yieldBeforeRead = true)
     }
 
-    private fun beginRefresh(): Boolean {
+    private fun beginRefresh(restartObserver: Boolean = true): Boolean {
         if (mutable.value.loading || mutable.value.busy) return false
         localBusy = true
-        mutable.update { it.copy(busy = true, readFailed = false, writeFailed = false) }
-        reload()
+        mutable.update {
+            it.copy(busy = true, readFailed = false, writeFailed = false, verification = null)
+        }
+        if (restartObserver) reload()
         return true
     }
 
@@ -105,7 +153,7 @@ class HealthStateController(
                 mutable.update { it.copy(progress = progress) }
             } ?: refreshHealth()
             // Save success cannot establish that the independent observer is still alive.
-            mutable.update { it.copy(snapshot = snapshot, summary = summarize(snapshot)) }
+            mutable.update { it.withSnapshot(snapshot) }
             return true
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -113,10 +161,12 @@ class HealthStateController(
             mutable.update { it.copy(writeFailed = true) }
             return false
         } finally {
-            localBusy = false
-            mutable.update {
-                it.copy(busy = globalProgress != null, progress = globalProgress)
-            }
+            finishRefresh()
         }
+    }
+
+    private fun finishRefresh() {
+        localBusy = false
+        mutable.update { it.copy(busy = globalProgress != null, progress = globalProgress) }
     }
 }

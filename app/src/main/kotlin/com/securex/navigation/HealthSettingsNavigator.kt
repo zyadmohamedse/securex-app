@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Build
 import android.provider.Settings
 import com.securex.core.model.health.HealthAction
+import com.securex.feature.securityscore.ManualCheck
 
 /** Network repair opens the actual Wi-Fi controls instead of an informational app subpage. */
 internal fun openWifiSettings(context: Context): Boolean {
@@ -45,6 +46,21 @@ internal fun openPrivateDnsSetup(context: Context): Boolean =
 
 internal fun openDeveloperOptions(context: Context): Boolean =
     openSettings(context, listOf(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS))
+
+internal fun openManualCheck(context: Context, check: ManualCheck): Boolean {
+    val target = when (check) {
+        ManualCheck.DISPLAY -> Settings.ACTION_DISPLAY_SETTINGS
+
+        ManualCheck.CLOCK -> Settings.ACTION_DATE_SETTINGS
+
+        ManualCheck.UPDATES -> if (Build.VERSION.SDK_INT >= 37) {
+            Settings.ACTION_SYSTEM_UPDATE_SETTINGS
+        } else {
+            Settings.ACTION_SETTINGS
+        }
+    }
+    return openSettings(context, listOf(target, Settings.ACTION_SETTINGS).distinct())
+}
 
 private fun openSettings(context: Context, targets: List<String>): Boolean {
     for (target in targets) {

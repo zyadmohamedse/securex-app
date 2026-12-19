@@ -84,7 +84,11 @@ private fun LockSecretInputContent(
     onComplete: () -> Unit = {}
 ) {
     val colors = SecureXTheme.colors
-    val keyTile = colors.line.copy(alpha = .5f)
+    val keyTile = colors.paper
+    val keyColors = androidx.compose.material3.ButtonDefaults.textButtonColors(
+        contentColor = colors.ink,
+        disabledContentColor = colors.muted
+    )
     val entered = stringResource(R.string.lock_entered, state.digits)
     if (state.method == LockMethod.PIN) {
         Row(
@@ -98,7 +102,7 @@ private fun LockSecretInputContent(
                 Box(
                     Modifier.padding(7.dp).size(12.dp).then(
                         if (index < state.digits) {
-                            Modifier.background(colors.ink, CircleShape)
+                            Modifier.background(colors.blueText, CircleShape)
                         } else {
                             Modifier.border(1.dp, colors.muted, CircleShape)
                         }
@@ -118,10 +122,12 @@ private fun LockSecretInputContent(
                 ) {
                     row.forEach { digit ->
                         TextButton(
+                            colors = keyColors,
                             onClick = { onDigit(digit) },
                             enabled = state.credentialInputEnabled,
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                                 .background(keyTile, SecureXShapes.control)
+                                .border(1.dp, colors.line, SecureXShapes.control)
                         ) {
                             Text(
                                 secureXNumber(digit),
@@ -139,20 +145,24 @@ private fun LockSecretInputContent(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 TextButton(
+                    colors = keyColors,
                     onClick = onClear,
                     enabled = state.credentialInputEnabled,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                         .background(keyTile, SecureXShapes.control)
+                        .border(1.dp, colors.line, SecureXShapes.control)
                 ) {
                     Text(stringResource(R.string.lock_clear))
                 }
                 TextButton(
+                    colors = keyColors,
                     onClick = {
                         onDigit(0)
                     },
                     enabled = state.credentialInputEnabled,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                         .background(keyTile, SecureXShapes.control)
+                        .border(1.dp, colors.line, SecureXShapes.control)
                 ) {
                     Text(
                         secureXNumber(0),
@@ -164,6 +174,7 @@ private fun LockSecretInputContent(
                     enabled = state.credentialInputEnabled,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                         .background(keyTile, SecureXShapes.control)
+                        .border(1.dp, colors.line, SecureXShapes.control)
                 ) {
                     Icon(
                         painterResource(SecureXIcons.ArrowBack),
@@ -195,9 +206,13 @@ internal fun PatternInput(
     var cursor by remember { mutableStateOf<Offset?>(null) }
     val ink = SecureXTheme.colors.ink
     val line = SecureXTheme.colors.muted
-    val gold = SecureXTheme.colors.gold
+    val gold = SecureXTheme.colors.goldText
     Box(
-        Modifier.widthIn(max = 240.dp).fillMaxWidth().aspectRatio(1f).clipToBounds()
+        Modifier.widthIn(
+            max = 240.dp
+        ).fillMaxWidth().aspectRatio(
+            1f
+        ).background(SecureXTheme.colors.paper, SecureXShapes.card).clipToBounds()
             .testTag("lock-pattern-input")
             .semantics {
                 customActions = listOf(
@@ -263,7 +278,17 @@ internal fun PatternInput(
                 drawLine(gold, center(last), tip, 4.dp.toPx(), cap = StrokeCap.Round)
             }
             for (node in 1..9) {
-                if (node in nodes) drawCircle(gold.copy(alpha = .18f), 18.dp.toPx(), center(node))
+                drawCircle(
+                    if (node in
+                        nodes
+                    ) {
+                        gold.copy(alpha = .18f)
+                    } else {
+                        line.copy(alpha = .09f)
+                    },
+                    19.dp.toPx(),
+                    center(node)
+                )
                 drawCircle(
                     if (node in nodes) ink else line,
                     7.dp.toPx(),

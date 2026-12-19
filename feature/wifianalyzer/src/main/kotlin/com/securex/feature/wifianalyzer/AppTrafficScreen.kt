@@ -1,13 +1,11 @@
 package com.securex.feature.wifianalyzer
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,7 +23,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import com.securex.core.designsystem.R as Art
 import com.securex.core.designsystem.component.SecureXCard
+import com.securex.core.designsystem.component.SecureXDevicePanel
 import com.securex.core.designsystem.component.SecureXListDivider
 import com.securex.core.designsystem.component.SecureXListGroup
 import com.securex.core.designsystem.component.SecureXPage
@@ -33,12 +33,11 @@ import com.securex.core.designsystem.component.SecureXPrimaryButton
 import com.securex.core.designsystem.component.SecureXSecondaryButton
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.domain.network.AppTrafficTotal
 import com.securex.core.domain.network.BlockedHistory
 import com.securex.core.domain.network.FirewallApp
 import com.securex.core.domain.network.TrafficPeriod
 import com.securex.core.domain.network.TrafficUsage
-import com.securex.core.ui.InstalledAppIcon
-import com.securex.core.ui.R as UiR
 import kotlinx.coroutines.flow.Flow
 
 @Composable
@@ -52,20 +51,18 @@ internal fun AppTrafficScreen(
     blocked: () -> Flow<BlockedHistory>,
     isBlocked: Boolean = false,
     blockEnabled: Boolean = true,
+    hasDraft: Boolean = false,
     actionFailed: Boolean = false,
     onRange: (TrafficPeriod) -> Unit = {},
+    consentFailed: Boolean = false,
     onBlock: () -> Unit
 ) {
     val c = SecureXTheme.colors
     val usage = traffic.usage as? TrafficUsage.Available
     val total = usage?.apps?.firstOrNull { app.packageName in it.packages }
     var showUsage by rememberSaveable { mutableStateOf(true) }
-    var details by rememberSaveable { mutableStateOf(false) }
     SecureXPage(
-        stringResource(
-            R.string.traffic_app_title,
-            app.label
-        ),
+        stringResource(R.string.traffic_app_title, app.label),
         back,
         itemSpacing = 8.dp,
         footer = {
@@ -75,115 +72,105 @@ internal fun AppTrafficScreen(
                         if (isBlocked) R.string.traffic_app_blocked else R.string.traffic_block_app
                     ),
                     onBlock,
-                    enabled = blockEnabled && !isBlocked,
+                    enabled = blockEnabled && !isBlocked && !hasDraft,
                     containerColor = c.ink,
                     contentColor = c.paper,
-                    icon = com.securex.core.designsystem.icon.SecureXIcons.Shield
+                    icon = Art.drawable.sx_solar_shield_network
                 )
             }
         }
     ) {
-        SecureXCard(contentPadding = 12.dp, itemSpacing = 10.dp) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                InstalledAppIcon(app.packageName, Modifier.size(40.dp))
-                Text(
-                    app.label,
-                    Modifier.weight(1f),
-                    color = c.ink,
-                    style = MaterialTheme.typography.titleLarge
-                )
-                UsageRange(traffic.period, onRange)
-            }
-            TrafficByteTiles(total?.bytes)
-            if (total != null && total.packages.size > 1) {
-                Text(
-                    stringResource(R.string.traffic_scope_shared),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = c.muted
-                )
-            }
-            NetworkChoicePair(showUsage, R.string.traffic_app_usage, R.string.network_ref_blocked) {
-                showUsage =
-                    it
-            }
+        SecureXDevicePanel(
+            title = stringResource(R.string.network_hub_blocking),
+            description = stringResource(
+                when {
+                    hasDraft -> R.string.network_draft_hint
+                    consentFailed -> R.string.access_retry_consent
+                    actionFailed -> R.string.traffic_block_failed
+                    isBlocked -> R.string.traffic_app_blocked
+                    else -> R.string.access_volume
+                }
+            ),
+            symbol = Art.drawable.sx_solar_shield_network
+        )
+        NetworkChoicePair(showUsage, R.string.traffic_app_usage, R.string.network_ref_blocked) {
+            showUsage = it
+        }
+        SecureXCard(contentPadding = 14.dp, itemSpacing = 10.dp) {
             if (showUsage) {
-                val points = total?.intervals.orEmpty()
-                if (points.any { it.bytes != null }) {
-                    var selected by remember(app.packageName, traffic.period, points) {
-                        mutableStateOf<Int?>(null)
-                    }
-                    val focused = selected?.let(points::get)
-                    if (focused != null) {
-                        Text(
-                            trafficWindowLabel(focused.window),
-                            color = c.muted,
-                            style = MaterialTheme.typography.labelMedium
-                        )
-                        TrafficByteTiles(focused.bytes)
-                    }
-                    TrafficPeriodChart(points, selected) { index ->
-                        selected =
-                            index.takeUnless { it == selected }
-                    }
-                } else if (usage != null) {
-                    Text(
-                        stringResource(R.string.traffic_period_empty),
-                        style = MaterialTheme.typography.bodySmall,
+                TrafficHeading(
+                    stringResource(R.string.access_usage),
+                    traffic.period,
+                    enabled = !traffic.loading,
+                    onLoad = onRange
+                )
+                when {
+                    traffic.loading -> Text(
+                        stringResource(R.string.traffic_reading),
                         color = c.muted
                     )
+
+                    usage == null -> TrafficRecovery(
+                        traffic.usage,
+                        onUsageSettings,
+                        usageSettingsFailed,
+                        onRefresh
+                    )
+
+                    else -> {
+                        AppUsageChart(total)
+                        TrafficScope(usage)
+                    }
                 }
             } else if (isBlocked) {
                 BlockedAttemptsPanel(app.packageName, blocked)
             } else {
                 Text(
-                    stringResource(R.string.traffic_enable_block_history),
+                    stringResource(R.string.access_inactive_watch),
                     style = MaterialTheme.typography.bodySmall,
                     color = c.muted
                 )
             }
         }
-        com.securex.core.designsystem.component.SecureXDisclosure(
-            title = stringResource(R.string.traffic_connection_details),
-            expanded = details,
-            onToggle = {
-                details =
-                    !details
-            },
-            compact = true,
-            insetSurface = true,
-            stateLabel = stringResource(
-                if (details) {
-                    UiR.string.redesign_expanded
-                } else {
-                    UiR.string.redesign_collapsed
-                }
-            )
-        ) {
-            Text(stringResource(R.string.traffic_scope_shared), color = c.muted)
-            Text(stringResource(R.string.measure_blocked_scope), color = c.muted)
-        }
-        if (traffic.usage == TrafficUsage.NeedsAccess) {
-            Text(stringResource(R.string.traffic_access_scope), color = c.muted)
-            SecureXSecondaryButton(stringResource(R.string.traffic_access), onUsageSettings)
-            if (usageSettingsFailed) {
-                Text(
-                    stringResource(R.string.traffic_settings_failed),
-                    color = c.amberText
-                )
-            }
-        } else if (usage == null) {
-            SecureXSecondaryButton(
-                stringResource(
-                    if (traffic.loading) R.string.traffic_reading else R.string.traffic_retry
-                ),
-                onRefresh,
-                enabled = !traffic.loading
+        if (!isBlocked && !hasDraft) {
+            Text(
+                stringResource(R.string.access_optional),
+                color = c.muted,
+                style = MaterialTheme.typography.bodyMedium
             )
         }
-        if (actionFailed) Text(stringResource(R.string.traffic_block_failed), color = c.amberText)
+    }
+}
+
+@Composable
+private fun AppUsageChart(total: AppTrafficTotal?) {
+    val c = SecureXTheme.colors
+    if (total == null) {
+        Text(stringResource(R.string.traffic_period_empty), color = c.muted)
+        return
+    }
+    val points = total.intervals
+    var selected by remember(points) { mutableStateOf<Int?>(null) }
+    val focused = selected?.let(points::getOrNull)
+    if (focused != null) {
+        Text(
+            trafficWindowLabel(focused.window),
+            color = c.ink,
+            style = MaterialTheme.typography.labelLarge
+        )
+    }
+    TrafficByteTiles(if (focused == null) total.bytes else focused.bytes)
+    if (total.packages.size > 1) {
+        Text(
+            stringResource(R.string.traffic_scope_shared),
+            style = MaterialTheme.typography.bodySmall,
+            color = c.muted
+        )
+    }
+    if (points.any { it.bytes != null }) {
+        TrafficPeriodChart(points, selected) { index ->
+            selected = index.takeUnless { it == selected }
+        }
     }
 }
 
@@ -193,7 +180,12 @@ private fun BlockedAttemptsPanel(packageName: String, blocked: () -> Flow<Blocke
     var watching by remember(packageName) { mutableStateOf(false) }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { watching = false }
     Text(
-        stringResource(R.string.traffic_blocked_session),
+        stringResource(R.string.measure_blocked_scope),
+        color = c.muted,
+        style = MaterialTheme.typography.bodySmall
+    )
+    Text(
+        stringResource(R.string.access_observe),
         color = c.muted,
         style = MaterialTheme.typography.bodySmall
     )
@@ -201,10 +193,11 @@ private fun BlockedAttemptsPanel(packageName: String, blocked: () -> Flow<Blocke
         SecureXSecondaryButton(stringResource(R.string.measure_blocked_start), { watching = true })
         return
     }
+    SecureXSecondaryButton(stringResource(R.string.measure_blocked_stop), { watching = false })
     val flow = remember(packageName) { blocked() }
     val history by flow.collectAsState(initial = null)
     when (val current = history) {
-        null -> Text(stringResource(R.string.traffic_reading), color = c.muted)
+        null -> Text(stringResource(R.string.traffic_blocked_session), color = c.muted)
 
         BlockedHistory.Unavailable -> Text(
             stringResource(R.string.measure_blocked_unavailable),
@@ -260,20 +253,10 @@ private fun BlockedAttemptsPanel(packageName: String, blocked: () -> Flow<Blocke
                                     style = MaterialTheme.typography.bodySmall
                                 )
                             }
-                            Text(
-                                stringResource(R.string.traffic_blocked_badge),
-                                Modifier.background(
-                                    c.amberSoft,
-                                    CircleShape
-                                ).padding(horizontal = 8.dp, vertical = 5.dp),
-                                color = c.amberText,
-                                style = MaterialTheme.typography.labelMedium
-                            )
                         }
                     }
                 }
             }
         }
     }
-    SecureXSecondaryButton(stringResource(R.string.measure_blocked_stop), { watching = false })
 }

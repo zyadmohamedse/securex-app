@@ -11,7 +11,7 @@
     <string name="lock_gallery_restore">Restore access</string>
     <string name="lock_gallery_restore_scope">Use biometrics or a recovery code</string>
     <string name="lock_gallery_keep_code">Keep the code outside this phone</string>
-    <string name="lock_gallery_code_warning">The code appears once. Anyone with it can remove App Lock.</string>
+    <string name="lock_gallery_code_warning">Keep this private. Anyone with the code can remove App Lock.</string>
     <string name="lock_gallery_confirm">Confirm the lock</string>
     <string name="lock_gallery_unlock">Unlock apps</string>
     <string name="lock_gallery_disable">Disable App Lock?</string>

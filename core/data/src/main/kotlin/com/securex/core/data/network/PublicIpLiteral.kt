@@ -7,22 +7,24 @@ internal enum class PublicIpFamily { IPV4, IPV6 }
 
 internal data class PublicIpLiteral(val address: String, val family: PublicIpFamily)
 
-/** The platform numeric parser performs no resolver lookup. Reject addresses outside public egress scope. */
+/** Numeric literals only. Neither path resolves a host name. */
 internal fun parsePublicIpLiteral(value: String): PublicIpLiteral? {
     if (value.length !in 1..45 || value.any { it !in "0123456789abcdefABCDEF.:" }) return null
-    val isIpv6 = ':' in value
-    val family = if (isIpv6) OsConstants.AF_INET6 else OsConstants.AF_INET
-    val address = Os.inet_pton(family, value) ?: return null
-    val bytes = address.address.map { it.toInt() and 0xff }
-    if (isIpv6) {
-        if (bytes.size != 16 || !isPublicIpv6(bytes)) return null
-    } else {
-        if (bytes.size != 4 || bytes.joinToString(".") != value || !isPublicIpv4(bytes)) return null
+    if (':' !in value) {
+        val parts = value.split('.')
+        if (parts.size != 4) return null
+        val bytes = parts.map { part ->
+            val number = part.toIntOrNull() ?: return null
+            if (number !in 0..255 || number.toString() != part) return null
+            number
+        }
+        if (!isPublicIpv4(bytes)) return null
+        return PublicIpLiteral(value, PublicIpFamily.IPV4)
     }
-    return PublicIpLiteral(
-        address.hostAddress ?: return null,
-        if (isIpv6) PublicIpFamily.IPV6 else PublicIpFamily.IPV4
-    )
+    val address = Os.inet_pton(OsConstants.AF_INET6, value) ?: return null
+    val bytes = address.address.map { it.toInt() and 0xff }
+    if (bytes.size != 16 || !isPublicIpv6(bytes)) return null
+    return PublicIpLiteral(address.hostAddress ?: return null, PublicIpFamily.IPV6)
 }
 
 private fun isPublicIpv4(bytes: List<Int>): Boolean {

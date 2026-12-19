@@ -1,0 +1,25 @@
+<resources>
+    <string name="tools_devices_intro">الأجهزة الظاهرة على Wi-Fi</string>
+    <string name="tools_devices_scope">تظهر فقط الأجهزة التي تعلن عن خدمات مدعومة.</string>
+    <string name="tools_devices_partial">لم يكتمل البحث. قد تكون هناك أجهزة أخرى متصلة.</string>
+    <string name="tools_devices_error">البحث غير متاح</string>
+    <string name="tools_devices_changed">تغيّر الاتصال</string>
+    <string name="tools_devices_retry">ابدأ بحثًا جديدًا على شبكة Wi-Fi الحالية.</string>
+    <string name="tools_speed_off">اختبار السرعة غير متاح</string>
+    <string name="tools_ip_off">عنوان IP العام غير متاح</string>
+    <string name="tools_speed_ready">قياس سرعة الإنترنت</string>
+    <string name="tools_ip_ready">معرفة عنوان IP العام</string>
+    <string name="tools_ip_scope">اعرف العنوان الذي يراه خادم الاختبار لهذا الطلب.</string>
+    <string name="tools_link_scope">بين الهاتف والراوتر فقط. قد تختلف سرعة الإنترنت.</string>
+    <string name="tools_local_scope">قد يكون للهاتف أكثر من عنوان IP.</string>
+    <string name="tools_dns_details">تفاصيل الاستعلام</string>
+    <string name="tools_dns_scope">يخصّ هذا الاستعلام اتصال Android الافتراضي. قد تستخدم التطبيقات إعدادات DNS مختلفة.</string>
+    <string name="tools_dns_answer">أعاد DNS إجابة</string>
+    <string name="tools_dns_limit">يُحتسب حتى 16 إجابة. قد يستخدم Android إجابة مخزّنة مؤقتًا.</string>
+    <string name="tools_sign_in">يلزم تسجيل الدخول</string>
+    <string name="tools_sign_in_scope">رصد Android صفحة تسجيل دخول على الاتصال الافتراضي. افتح إعدادات Wi-Fi للمتابعة.</string>
+    <string name="tools_optional">إعداد اختياري</string>
+    <string name="tools_guide_scope">تشرح هذه الأدلة إعدادات يمكنك تغييرها بنفسك. تظل نتيجة الفحص المحفوظة كما هي.</string>
+    <string name="tools_dns_setup_scope">يساعد DNS الخاص على تشفير الاستعلامات. المزوّدان هنا مثالان. احفظ التغيير في إعدادات Android.</string>
+    <string name="tools_dns_paste">اختر اسم مضيف مزوّد DNS الخاص، ثم الصق الاسم الذي نسخته واضغط على حفظ.</string>
+</resources>

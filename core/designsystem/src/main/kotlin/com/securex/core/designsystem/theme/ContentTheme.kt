@@ -18,7 +18,7 @@ val SecureXColors.contentHighlight: Color
     get() = galleryHighlight
 
 val SecureXColors.gallerySubtle: Color
-    get() = if (isDark) Color(0xFF2A2F2A) else Color(0xFFF0F0EB)
+    get() = if (isDark) Color(0xFF19243E) else Color(0xFFF0F0EB)
 
 val SecureXColors.galleryHighlight: Color
     get() = if (isDark) Color(0xFF41371D) else Color(0xFFFFF0BC)
@@ -44,8 +44,7 @@ fun SecureXGalleryTheme(content: @Composable () -> Unit) {
     val base = SecureXTheme.colors
     val colors = if (base.isDark) {
         base.copy(
-            canvas = Color(0xFF161917), paper = Color(0xFF222623), ink = Color(0xFFF0F1E9),
-            muted = Color(0xFFB2B8AE), line = Color(0xFF3A403A), brand = Color(0xFFE6E9DF),
+            brand = Color(0xFFE6E9DF),
             onBrand = Color(0xFF1E241E), onGold = Color(0xFF1E241F),
             amberText = Color(0xFFF5C47D), amberSoft = Color(0xFF3D2E1C),
             coralText = Color(0xFFFFB3A6), coralSoft = Color(0xFF402825),

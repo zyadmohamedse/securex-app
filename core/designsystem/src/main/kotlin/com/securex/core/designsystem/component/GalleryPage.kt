@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.R
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXGalleryTheme
+import com.securex.core.designsystem.theme.SecureXSpacing
 import com.securex.core.designsystem.theme.SecureXTheme
 
 private val GalleryGutter = 18.dp
@@ -46,7 +47,7 @@ fun SecureXGalleryPage(
     GalleryFrame(title, onBack, separateBackRow, showWordmark) {
         SecureXPage(
             title = title,
-            horizontalPadding = GalleryGutter,
+            horizontalPadding = if (showWordmark) SecureXSpacing.page else GalleryGutter,
             itemSpacing = itemSpacing,
             footer = footer,
             content = content

@@ -1,0 +1,11 @@
+<resources>
+    <string name="network_live_heading">الاتصال الحالي · بيانات مباشرة</string>
+    <string name="network_saved_heading">آخر فحص محفوظ</string>
+    <string name="network_rule_draft">تغييرات غير محفوظة · لن تتغير القواعد حتى الحفظ.</string>
+    <string name="network_rule_undo">تراجع عن التغييرات</string>
+    <string name="network_rule_selected">محدّد في المسودة</string>
+    <string name="network_rule_unselected">غير محدّد في المسودة</string>
+    <string name="network_saved_count">التطبيقات المحددة في القاعدة المحفوظة · %1$s</string>
+    <string name="network_consent_missing">لم يُمنح إذن VPN. الحظر غير نشط.</string>
+    <string name="network_draft_hint">احفظ التغييرات أو تراجع عنها في إدارة التطبيقات قبل الحظر.</string>
+</resources>

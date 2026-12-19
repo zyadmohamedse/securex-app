@@ -3,9 +3,8 @@ package com.securex.feature.securityscore
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.securex.core.domain.health.CalculateSecurityHealth
-import com.securex.core.domain.health.HealthActions
 import com.securex.core.domain.health.HealthRepository
-import com.securex.core.domain.health.ProjectHealthActions
+import com.securex.core.model.health.HealthActions
 import com.securex.core.ui.health.HealthUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -17,14 +16,13 @@ import kotlinx.coroutines.launch
 
 data class ActionCenterUiState(
     val health: HealthUiState = HealthUiState(),
-    val actions: HealthActions? = null
+    val actions: HealthActions? = health.assessment
 )
 
 @HiltViewModel
 class ActionCenterViewModel @Inject constructor(
     private val repository: HealthRepository,
-    private val calculate: CalculateSecurityHealth,
-    private val project: ProjectHealthActions
+    private val calculate: CalculateSecurityHealth
 ) : ViewModel() {
     private val mutable = MutableStateFlow(ActionCenterUiState())
     val state = mutable.asStateFlow()
@@ -45,8 +43,7 @@ class ActionCenterViewModel @Inject constructor(
                             snapshot = snapshot,
                             summary = calculate(snapshot),
                             loading = false
-                        ),
-                        actions = snapshot?.let(project::invoke)
+                        )
                     )
                 }
             } catch (cancelled: CancellationException) {

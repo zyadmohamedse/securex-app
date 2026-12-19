@@ -1,7 +1,11 @@
 package com.securex.feature.permissioninspector
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -12,6 +16,7 @@ import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -35,6 +40,51 @@ import org.robolectric.annotation.Config
 @Config(sdk = [28], qualifiers = "en", application = android.app.Application::class)
 class PermissionInspectorScreenTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test fun scanReviewSeparatesGrantsFromDeclarationsAndHandlesLostSession() {
+        val app = InspectedApp(
+            packageName = "example.notes",
+            grantedClusters = setOf(PermissionCluster.MICROPHONE),
+            declaredSpecialAccess = setOf(SpecialAccess.OVERLAY),
+            installSource = InstallSourceStatus.UNKNOWN,
+            requestedClusters = setOf(PermissionCluster.CAMERA),
+            unknownGrantClusters = setOf(PermissionCluster.LOCATION)
+        )
+        val report = mutableStateOf<AppInspection?>(AppInspection(listOf(app), true))
+        val opened = mutableListOf<AccessReviewDestination>()
+        var apps = 0
+        compose.setContent {
+            SecureXTheme {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    AccessReviewContent(report.value, { apps++ }) { opened += it }
+                }
+            }
+        }
+        compose.onNodeWithText("Partial app list", substring = true).assertExists()
+        compose.onNodeWithText("Camera").assertDoesNotExist()
+        compose.onNodeWithText("Location").assertDoesNotExist()
+        compose.onNodeWithText("Active special access").assertDoesNotExist()
+        compose.onNodeWithText("Microphone").performScrollTo().performClick()
+        compose.runOnIdle {
+            assertEquals(listOf(AccessReviewDestination("MICROPHONE")), opened)
+            val active = app.copy(
+                reportedEnabledSpecialAccess = setOf(SpecialAccess.DEVICE_ADMIN),
+                grantedClusters = PermissionCluster.entries.toSet()
+            )
+            report.value = AppInspection(listOf(active), false)
+        }
+        compose.onNodeWithText("Active special access").performScrollTo().performClick()
+        compose.onNodeWithText("Show all granted permissions").performScrollTo().performClick()
+        compose.onNodeWithText("Location").performScrollTo().performClick()
+        compose.runOnIdle {
+            assertEquals(AccessReviewDestination(), opened[1])
+            assertEquals(AccessReviewDestination("LOCATION"), opened[2])
+            report.value = null
+        }
+        compose.onNodeWithText("Microphone").assertDoesNotExist()
+        compose.onNodeWithText("Review by app").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(1, apps) }
+    }
 
     @Test fun savedOverviewIsExplicitAndDisabledWhileAnotherAssessmentRuns() {
         val assessment = mutableStateOf(
@@ -250,17 +300,17 @@ class PermissionInspectorScreenTest {
         compose.onNodeWithText("Installation source").performScrollTo().performClick()
         compose.onNodeWithText("\u2066example.app\u2069").assertExists()
         compose.onNodeWithText("Unknown; not a trust verdict", substring = true).assertExists()
-        compose.onNodeWithText(
-            "Reported enabled special access (absence is unassessed): Accessibility services",
-            substring = true
-        ).assertExists()
+        compose.onNodeWithText("Special access").performScrollTo().performClick()
+        compose.onNodeWithText("Reported enabled by Android").assertExists()
+        compose.onNodeWithText("Accessibility services").assertExists()
+        compose.onNodeWithText("Declared capabilities").assertExists()
         compose.onNodeWithText(
             "Open Application settings"
         ).performClick()
         compose.runOnIdle { assertEquals("example.app", selected) }
     }
 
-    @Test fun permissionGroupsStartCollapsedAndNeverListAnAppWithoutThatGrant() {
+    @Test fun permissionGroupsOnlyOpenObservedGrantsAndReturnToThatGroup() {
         val access =
             InspectedApp(
                 "example.camera",
@@ -277,18 +327,29 @@ class PermissionInspectorScreenTest {
                 InstallSourceStatus.UNKNOWN,
                 displayName = "Plain app"
             )
+        val state = mutableStateOf(
+            InspectorUiState(report = AppInspection(listOf(access, plain), false))
+        )
+        var settings: String? = null
         compose.setContent {
             SecureXTheme {
                 PermissionInspectorScreen(
-                    InspectorUiState(
-                        report = AppInspection(listOf(access, plain), false)
-                    ),
+                    state.value,
                     false,
-                    {
+                    onBack = {
+                        state.value =
+                            state.value.copy(selectedPackage = null, focusedCluster = null)
                     },
-                    {},
-                    {},
-                    {}
+                    onRefresh = {},
+                    onAppSettings = { settings = it },
+                    onSpecialSettings = {},
+                    onOpenGrant = { name, cluster ->
+                        state.value = state.value.copy(
+                            selectedPackage = name,
+                            focusedCluster = cluster,
+                            fromGroup = true
+                        )
+                    }
                 )
             }
         }
@@ -297,6 +358,14 @@ class PermissionInspectorScreenTest {
         compose.onNode(hasScrollAction()).performScrollToNode(hasText("Photo app"))
         compose.onNodeWithText("Photo app").assertExists()
         compose.onNodeWithText("Plain app").assertDoesNotExist()
+        compose.onNodeWithText("Photo app").performClick()
+        compose.onNodeWithText("Camera permission").assertExists()
+        compose.runOnIdle { assertEquals(null, settings) }
+        compose.onNodeWithText("Open Photo app settings").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(access.packageName, settings) }
+        compose.onNodeWithContentDescription("Back").performClick()
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText("Photo app"))
+        compose.onNodeWithText("Browse by permission").assertExists()
     }
 
     @Test fun busyAppSettingsRowKeepsDisabledButtonSemantics() {
@@ -330,6 +399,8 @@ class PermissionInspectorScreenTest {
                 )
             }
         }
+        compose.onNodeWithText("Choose Permissions, then Camera.").assertDoesNotExist()
+        compose.onNodeWithText("Change permission").performScrollTo().performClick()
         compose.onNodeWithText("Choose Permissions, then Camera.").performScrollTo().assertExists()
         compose.onNodeWithText(
             "Open Document reader settings"

@@ -40,6 +40,32 @@ class InternetAccessViewModelTest {
         assertTrue(model.ui.value.saveFailed)
     }
 
+    @Test fun undoRestoresSavedRulesWithoutStartingOrOverwritingTheVpn() = runTest {
+        val fake = FakeInternetFirewall().apply {
+            apps = listOf(FirewallApp("a", "Alpha"), FirewallApp("b", "Beta"))
+        }
+        val model = InternetAccessViewModel(fake)
+        model.load()
+        advanceUntilIdle()
+        model.select("a", true)
+        model.save()
+        advanceUntilIdle()
+        val saved = fake.state.value
+        model.changeMode()
+        model.select("b", true)
+        assertTrue(model.ui.value.hasDraft(saved))
+        model.start()
+        model.blockApp("b") { error("Must not replace the draft") }
+        advanceUntilIdle()
+        assertEquals(0, fake.starts)
+        assertEquals(saved, fake.state.value)
+        model.discardDraft()
+        assertFalse(model.ui.value.hasDraft(saved))
+        assertEquals(setOf("a"), model.ui.value.selection)
+        assertEquals(saved.mode, model.ui.value.mode)
+        assertEquals(saved, fake.state.value)
+    }
+
     @Test fun modeSwitchClearsDraftAndRequiresAnExplicitBlockedApp() = runTest {
         val fake = FakeInternetFirewall().apply {
             apps = listOf(FirewallApp("test.game", "Game"))
@@ -61,6 +87,35 @@ class InternetAccessViewModelTest {
         model.start()
         assertEquals(FirewallMode.BLOCK_SELECTED, fake.state.value.mode)
         assertEquals(setOf("test.game"), fake.state.value.selectedPackages)
+    }
+
+    @Test fun filtersFollowEffectiveAccessInBothModes() {
+        for (mode in FirewallMode.entries) {
+            val state = InternetAccessState(
+                apps = listOf(FirewallApp("a", "Alpha"), FirewallApp("b", "Beta")),
+                selection = setOf("a"),
+                mode = mode,
+                loaded = true
+            )
+            val allowList = mode == FirewallMode.ALLOW_SELECTED
+            val allowed = state.copy(filter = InternetAppFilter.ALLOWED)
+            val blocked = state.copy(filter = InternetAppFilter.BLOCKED)
+            assertEquals(if (allowList) "a" else "b", allowed.matching.single().packageName)
+            assertEquals(if (allowList) "b" else "a", blocked.matching.single().packageName)
+            assertTrue(blocked.copy(query = allowed.matching.single().label).matching.isEmpty())
+        }
+    }
+
+    @Test fun delayedActivationCannotStartTwice() = runTest {
+        val fake = FakeInternetFirewall()
+        val model = InternetAccessViewModel(fake)
+        model.load()
+        advanceUntilIdle()
+        model.start()
+        model.start()
+        fake.state.value = fake.state.value.copy(status = FirewallStatus.ACTIVE)
+        model.start()
+        assertEquals(1, fake.starts)
     }
 
     @Test fun filtersShowDraftRulesAndResetPagingWithoutApplyingThem() = runTest {
@@ -128,17 +183,15 @@ class InternetAccessViewModelTest {
         val model = InternetAccessViewModel(fake)
         model.load()
         advanceUntilIdle()
-        model.select("a", true)
         model.start()
-        model.select("a", false)
-        assertEquals(setOf("a"), model.ui.value.selection)
+        model.select("a", true)
+        assertTrue(model.ui.value.selection.isEmpty())
         fake.state.value = fake.state.value.copy(status = FirewallStatus.ACTIVE)
         advanceUntilIdle()
-        model.select("a", false)
-        assertEquals(emptySet<String>(), model.ui.value.selection)
+        model.select("a", true)
+        assertEquals(setOf("a"), model.ui.value.selection)
         assertEquals(1, fake.starts)
         assertEquals(emptySet<String>(), fake.state.value.selectedPackages)
-        model.select("a", true)
         model.save()
         advanceUntilIdle()
         assertEquals(setOf("a"), fake.state.value.selectedPackages)
@@ -170,6 +223,7 @@ class InternetAccessViewModelTest {
         model.load()
         advanceUntilIdle()
         assertFalse(model.ui.value.failed)
+        assertFalse(model.ui.value.loading)
         assertEquals(0, fake.starts)
     }
 }

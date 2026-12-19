@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="apk_review_file">Choose an Android app file (.apk)</string>
+    <string name="apk_review_scope">Check for known malware on this phone without uploading or installing the file.</string>
+    <string name="apk_review_signal_scope">Compares the package and signer only with the APK from signal.org.</string>
+    <string name="apk_review_smaller">Choose a smaller APK to try again.</string>
+    <string name="apk_review_caution">Use the publisher’s official source before installing.</string>
+    <string name="apk_review_fingerprints">Fingerprint comparison</string>
+    <string name="apk_review_version">Local list version %1$s</string>
+    <string name="apk_review_exact_only">Only an identical file can match a fingerprint in the list.</string>
+</resources>

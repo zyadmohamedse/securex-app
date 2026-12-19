@@ -1,5 +1,24 @@
 # ADR-0009 — Passive default-network posture and least-permission capability matrix
 
+## Graduation Stage 2 · 14 December 2026
+
+The saved assessment separates connection help from priority actions. Personal and enterprise identify the observed Wi-Fi type only. Strength remains unanswered. Changes describe the connection observed at each check without assuming a common router. See the [implementation guide](../learning/phase-9-graduation-stage-2.md).
+
+## Graduation Stage 1 · 14 December 2026
+
+For the next presentation update, show the saved default connection with its assessment
+time separately from live transport and opt-in diagnostics. Personal and enterprise labels
+leave Wi-Fi strength unanswered even if Android validated internet access. Never substitute
+a transport label for a policy PASS. Open and WEP observations merit a dated action.
+Portal and validation warnings form one connection-help group with both readings.
+
+Open → personal retains the earlier concern with original time. A subsequent supported
+WPA3 observation may close the coded issue. Describe what Android observed at the next
+check, including for an existing clearance event. Never claim the same router changed.
+No identity tracking or active check is needed. Reverting the presentation loses this
+distinction and must not be used as evidence of improvement. Stage 1 changes no reader,
+threshold, consent or network behavior.
+
 29 October: [ADR-0014](0014-explicit-network-security-test.md) explicitly extends Network with optional, session-only gateway/HTTPS tests and INTERNET permission. The passive health provider, policy and storage below are unchanged. The 28 October reading guide is removed from the Network page.
 
 ## Network presentation follow-up — 28 October 2026

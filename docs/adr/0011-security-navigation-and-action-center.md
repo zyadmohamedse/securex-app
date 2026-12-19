@@ -1,5 +1,57 @@
 # ADR-0011 — Security categories and a shared Action Center
 
+## Stage 4B · 18 December 2026
+
+The owner requested a scan that makes existing reviews easier to act on. Home can open connection help and optional reviews by the existing issue ID, preserving original times for unconfirmed observations. Explicit Back to results opens the complete report, reusing its entry when immediately below detail. System Back still returns to the opener.
+
+All results and the All and Device filters in Findings can open the existing app inspector at a permission group or its reported-enabled filter. The alternate entry carries only a permission category or the enabled filter. No new tab or user-facing screen. Back unwinds the app detail and group to the report. The latest in-memory inspection has its own label and lifetime. It cannot establish who appeared in an older snapshot or turn a capability into a finding. ADR-0010 and health-coverage-5 still apply. See the [review guide](../learning/phase-9-graduation-stage-4b.md).
+
+## Stage 4A · approved B2 presentation · 15 December 2026
+
+The B2 owner decision replaces the warm contour with a continuous illustrated Home header and
+plain root headers. Preserve the physical-left wordmark and locale-aware Back. Home’s four tools
+open their existing Content-owned flows. All tools opens Content. Changes opens the existing
+timeline. All results opens the existing coverage breakdown. Device and Network links open
+their tabs consistently. Only explicit finding actions open the prioritized detail by stable ID.
+Keep the full scope beside every scan action. The five tabs, focused screens, Back behavior,
+saved assessment and domain rules remain unchanged.
+
+## Graduation Stage 4 · 15 December 2026
+
+Settings links to existing camera, app access, network and App Lock tools through app callbacks. Home and Device read the same saved check. Live connection facts and editable internet rules stay separate from that check. A message result can open a link draft on request. Its contents travel in memory outside navigation arguments and saved state. See the [workspace guide](../learning/phase-9-graduation-stage-4.md).
+
+## Graduation Stage 3 · 15 December 2026
+
+A finding route carries only its stable ID and optional category. Next replaces the current detail and preserves the opening entry. A verification request must own a fresh scan, match its baseline under the existing save lock and receive the committed result. The comparison lives only in the detail ViewModel. Opening Settings, returning or restoring a route cannot prove resolution. See the [implementation and device checklist](../learning/phase-9-graduation-stage-3.md).
+
+## Graduation Stage 2 · 14 December 2026
+
+The shared assessment filters by scope before choosing the lead and next action. Current actions, previous concerns, connection help and optional reviews stay separate. The return from Settings and run-specific verification flow remain Stage 3 work. See the [implementation guide](../learning/phase-9-graduation-stage-2.md).
+
+## Graduation Stage 1 · 14 December 2026
+
+Adopt the [decision table](../graduation/decision-rules.md) for the upcoming shared projection.
+Until the implementation lands the existing app uses the older ordering below. Keep five
+destinations and current share ownership. The category filter precedes every count, gap,
+lead and Next selection. Within each scope first show a reconfirmed missing lock, then
+open/WEP Wi-Fi. Order by check ID priority explicitly. Existing severity remains evidence.
+A global severity/time tie previously sent Home and results to different details.
+
+Keep retained concerns separate from fresh actions, then show missing decision evidence,
+connection help (portal before validation) and optional Device review (USB before developer
+options). Group related routes once while keeping individual outcomes. Informational app
+access never competes for the lead. Technical coverage and legacy records stay accessible.
+
+Disclose the full shared scan scope at every entry. Navigate by check code and originating
+scope through app callbacks. Back restores the opener, filter and scroll. Opening or returning
+from Settings proves nothing. Offer an explicit recheck of the full assessment. Compare the
+target against its prior observation only after that requested run commits. An unrelated
+in-flight run, changed baseline, deletion or lost target cannot confirm it. On failure offer
+retry. On unknown retain the old time. On unchanged show guidance. On confirmation show
+both observations and recompute Next without the current item. Recreate only nonsensitive
+routes after process loss. A rollback may remove the shortcut but must keep manual recheck
+and the original evidence. Never introduce a second findings store.
+
 ## Navigation motion — 9 December 2026
 
 Switching workspaces uses a short fade-through. Opening a detail page moves it in from the

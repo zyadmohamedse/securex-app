@@ -30,7 +30,16 @@ fun RenderUrlscannerAudit(
     } else {
         "account.example"
     }
-    val url = "https://$host/verify"
+    val url = when (name) {
+        "qr-decoded" -> "https://menu.example/today"
+
+        "qr-decoded-long" ->
+            "https://offers.menu.example/today/lunch%20menu?item=tea&item=coffee#dessert"
+
+        "url-shared" -> "https://$host/verify?item=one&item=two#details"
+
+        else -> "https://$host/verify"
+    }
     val result =
         UrlAnalysisResult(
             analyzedUrl = url,
@@ -74,8 +83,9 @@ fun RenderUrlscannerAudit(
             }
         )
     when {
-        name in setOf("qr-permission", "qr-camera", "qr-error") -> QrScannerScreen(
-            granted = name != "qr-permission",
+        name in setOf("qr-permission", "qr-denied", "qr-camera", "qr-error") -> QrScannerScreen(
+            granted = name != "qr-permission" && name != "qr-denied",
+            permissionRequested = name == "qr-denied",
             failed =
                 name == "qr-error",
             onAllow = {
@@ -96,10 +106,11 @@ fun RenderUrlscannerAudit(
                     UrlAnalysisProgress(UrlAnalysisStage.LOCAL_ANALYSIS, host)
                 )
 
-                "qr-decoded" -> UrlScannerUiState.Decoded(
-                    "menu.example",
-                    "https://menu.example/today"
-                )
+                "qr-decoded" -> UrlScannerUiState.Decoded("menu.example", url)
+
+                "qr-decoded-long" -> UrlScannerUiState.Decoded("offers.menu.example", url)
+
+                "url-shared" -> UrlScannerUiState.Shared
 
                 "qr-unsupported" -> UrlScannerUiState.Error(UrlScannerError.NON_URL_QR)
 
@@ -118,7 +129,7 @@ fun RenderUrlscannerAudit(
                 {},
                 otherChecks = otherChecks,
                 onlineConfigured = true,
-                inputHost = host.takeIf { name == "url-filled" },
+                inputHost = host.takeIf { name in setOf("url-filled", "url-shared", "url-error") },
                 animateScan = false
             )
         }

@@ -5,6 +5,10 @@ import com.securex.core.domain.policy.RiskVerdictPolicy
 import com.securex.core.domain.url.AnalyzeUrlUseCase
 import com.securex.core.domain.url.UrlAnalysisProgress
 import com.securex.core.domain.url.UrlAnalysisStage
+import com.securex.core.domain.url.UrlReputationLookup
+import com.securex.core.model.UrlLookupQuota
+import com.securex.core.model.UrlReputation
+import com.securex.core.model.UrlReputationStatus
 import com.securex.core.testing.FakeUrlHistoryRepository
 import com.securex.core.testing.FakeUrlThreatDetector
 import com.securex.core.testing.MainDispatcherRule
@@ -96,6 +100,104 @@ class UrlScannerViewModelTest {
         assertEquals(UrlScannerUiState.Idle, vm.uiState.value)
         assertEquals("new.example.com", vm.input.value)
         assertTrue(history.recorded.isEmpty())
+    }
+
+    @Test fun withheldAddressPreservesTheAllowanceAndNeverCallsTheLookup() = runTest {
+        var calls = 0
+        val lookup = object : UrlReputationLookup {
+            override val configured = true
+            override suspend fun quota() = UrlLookupQuota(5, 4, 2_000_000_000L)
+            override suspend fun lookup(url: String): UrlReputation {
+                calls++
+                return UrlReputation(UrlReputationStatus.NO_MATCH)
+            }
+        }
+        val vm = UrlScannerViewModel(
+            AnalyzeUrlUseCase(detector, RiskVerdictPolicy(), reputation = lookup),
+            history
+        )
+        vm.refreshQuota()
+        advanceUntilIdle()
+        vm.analyze("https://trusted.example@example.com/a")
+        advanceUntilIdle()
+        val result = (vm.uiState.value as UrlScannerUiState.Success).result
+        assertEquals(0, calls)
+        assertEquals("example.com", result.host)
+        assertEquals(4, vm.quota.value?.remaining)
+        assertEquals(LookupNotice.WITHHELD, result.lookupNotice(true, vm.quota.value))
+    }
+
+    @Test fun cancelledQuotaReadCannotOverwriteTheNewLimit() = runTest {
+        val limit = UrlLookupQuota(5, 0, 2_000_000_000L)
+        val lookup = object : UrlReputationLookup {
+            override val configured = true
+            override suspend fun quota() = withContext(NonCancellable) {
+                delay(500)
+                limit.copy(remaining = 4)
+            }
+            override suspend fun lookup(url: String) =
+                UrlReputation(UrlReputationStatus.LIMIT_REACHED, limit)
+        }
+        val vm = UrlScannerViewModel(
+            AnalyzeUrlUseCase(detector, RiskVerdictPolicy(), reputation = lookup),
+            history
+        )
+        vm.refreshQuota()
+        runCurrent()
+        vm.analyze("example.com")
+        advanceUntilIdle()
+        assertEquals(limit, vm.quota.value)
+    }
+
+    @Test fun limitWithoutCountersInvalidatesThePreviousAllowance() = runTest {
+        val lookup = object : UrlReputationLookup {
+            override val configured = true
+            override suspend fun quota() = UrlLookupQuota(5, 4, 123456789)
+            override suspend fun lookup(url: String) =
+                UrlReputation(UrlReputationStatus.LIMIT_REACHED)
+        }
+        val vm = UrlScannerViewModel(
+            AnalyzeUrlUseCase(detector, RiskVerdictPolicy(), reputation = lookup),
+            history
+        )
+        vm.refreshQuota()
+        advanceUntilIdle()
+        assertEquals(4, vm.quota.value?.remaining)
+        vm.analyze("example.com")
+        advanceUntilIdle()
+        val success = vm.uiState.value as UrlScannerUiState.Success
+        assertEquals(null, vm.quota.value)
+        assertEquals(LookupNotice.EXHAUSTED, success.result.lookupNotice(true, vm.quota.value))
+    }
+
+    @Test fun repeatedSharesReplaceTheActiveItemAndCancelThePreviousCheck() = runTest {
+        history.enabled.value = true
+        val vm = viewModel()
+        val first = "https://Example.com/path%2Fone?x=1#top"
+        val second = "https://Example.com/path%2Fone?x=2#top"
+        vm.acceptExternal(first)
+        vm.analyze(vm.input.value)
+        runCurrent()
+        val submitted = detector.inputs.size
+        vm.acceptExternal(second)
+        vm.acceptExternal(second)
+        advanceUntilIdle()
+        assertEquals(submitted, detector.inputs.size)
+        assertTrue(history.recorded.isEmpty())
+        assertEquals(UrlScannerUiState.Shared, vm.uiState.value)
+        assertEquals(second, vm.input.value)
+        assertEquals("example.com", vm.inputHost.value)
+        vm.analyze(vm.input.value)
+        advanceUntilIdle()
+        vm.returnToDraft()
+        assertEquals(UrlScannerUiState.Shared, vm.uiState.value)
+        assertEquals(second, vm.input.value)
+        vm.onInputChanged(first)
+        assertEquals(UrlScannerUiState.Idle, vm.uiState.value)
+        vm.acceptExternal(null)
+        assertEquals("", vm.input.value)
+        assertEquals(null, vm.inputHost.value)
+        assertEquals(UrlScannerUiState.Error(UrlScannerError.INVALID_SHARE), vm.uiState.value)
     }
 
     @Test fun `share and QR require confirmation and non URL QR is explicit`() = runTest {

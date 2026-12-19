@@ -1,0 +1,34 @@
+<resources>
+    <string name="access_vpn_conflict">SecureX uses a local VPN. Starting it replaces your current VPN. It cannot work with “Block connections without VPN”.</string>
+    <string name="access_vpn_block">Selected apps lose network access. Other apps keep their usual connection.</string>
+    <string name="access_vpn_allow">Only selected apps keep their usual connection. Other covered apps lose access, including new apps. An empty list blocks all covered apps.</string>
+    <string name="access_vpn_scope">Applies to Wi-Fi and mobile data in this profile. Some system apps may be exempt. Apps sharing an Android identity follow the same rule. Notifications and updates may stop.</string>
+    <string name="access_vpn_local">No remote server or content inspection. SecureX saves rules on this phone and may resume after restart and unlock if permission remains. Stop blocking in Overview or revoke VPN access to end it.</string>
+    <string name="access_saved">Saved · %1$s · %2$s selected</string>
+    <string name="access_saving">Saving rules…</string>
+    <string name="access_stopping">Stopping blocking…</string>
+    <string name="access_failed">Blocking failed</string>
+    <string name="access_off">Saving does not start blocking. Start it in Overview.</string>
+    <string name="access_active">Save to apply changes now. Stop blocking in Overview to switch modes.</string>
+    <string name="access_stop_link">Open Overview to stop blocking</string>
+    <string name="access_mode_reset">Switching modes clears the draft selection.</string>
+    <string name="access_block_switch">Switch on to block an app. Other apps keep their connection.</string>
+    <string name="access_allow_switch">Switch on to allow an app. Other covered apps are blocked, including new ones.</string>
+    <string name="access_allow_empty">No apps selected. This rule blocks all covered apps when active.</string>
+    <string name="access_draft">Unsaved · Undo discards these edits only.</string>
+    <string name="access_save_error">Change failed. Review your rules and try again.</string>
+    <string name="access_draft_allow">Draft · allow</string>
+    <string name="access_draft_block">Draft · block</string>
+    <string name="access_saved_allow">Rule · allow</string>
+    <string name="access_saved_block">Rule · block</string>
+    <string name="access_now">Now · %1$s</string>
+    <string name="access_usage">Android app totals</string>
+    <string name="access_volume">Data volume alone cannot tell you whether an app is harmful.</string>
+    <string name="access_partial">Some intervals are missing. Totals include reported intervals only.</string>
+    <string name="access_counts">Rule preview · %1$s allowed · %2$s blocked</string>
+    <string name="access_optional">Blocking is optional. It can interrupt updates and notifications.</string>
+    <string name="access_observe">Watching is optional. Addresses and ports clear when you stop, leave this view or switch apps. Android may miss attempts.</string>
+    <string name="access_inactive_watch">Watching is available only while this app is blocked. You can still view its recorded usage.</string>
+    <string name="access_session">Blocked packets · current session</string>
+    <string name="access_retry_consent">Blocking is off. Try again and approve the Android VPN request to start.</string>
+</resources>

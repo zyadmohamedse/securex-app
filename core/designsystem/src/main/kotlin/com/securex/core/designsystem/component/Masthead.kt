@@ -16,8 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -33,12 +31,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.securex.core.designsystem.R
 import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXSpacing
 import com.securex.core.designsystem.theme.SecureXTheme
 /**
@@ -57,7 +57,9 @@ fun SecureXMasthead(
     titleIcon: Int? = null,
     showWordmark: Boolean = false,
     titleStyle: TextStyle = MaterialTheme.typography.headlineLarge.copy(
-        fontSize = if (showWordmark) 18.sp else 21.sp
+        fontSize = if (showWordmark) 18.sp else 21.sp,
+        lineHeight = if (showWordmark) 27.sp else 31.sp,
+        fontWeight = FontWeight.ExtraBold
     )
 ) {
     val colors = SecureXTheme.colors
@@ -88,27 +90,15 @@ fun SecureXMasthead(
                     BoxWithConstraints(Modifier.weight(1f)) {
                         val back = @Composable {
                             if (onBack != null) {
+                                val tile = if (quietBack) {
+                                    Modifier
+                                } else {
+                                    Modifier.background(colors.paper, SecureXShapes.control)
+                                        .border(1.dp, colors.line, SecureXShapes.control)
+                                }
                                 IconButton(
                                     onClick = onBack,
-                                    modifier = if (quietBack ||
-                                        !showWordmark
-                                    ) {
-                                        Modifier
-                                    } else {
-                                        Modifier.background(
-                                            colors.paper,
-                                            RoundedCornerShape(
-                                                14.dp
-                                            )
-                                        )
-                                            .border(
-                                                1.dp,
-                                                colors.line,
-                                                RoundedCornerShape(
-                                                    14.dp
-                                                )
-                                            )
-                                    }
+                                    modifier = Modifier.size(48.dp).then(tile)
                                 ) {
                                     Icon(
                                         painterResource(SecureXIcons.ArrowBack),
@@ -116,7 +106,7 @@ fun SecureXMasthead(
                                             R.string.designsystem_back
                                         ),
                                         tint = colors.ink,
-                                        modifier = Modifier.size(24.dp)
+                                        modifier = Modifier.size(22.dp)
                                     )
                                 }
                             }

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="urlscanner_eyebrow">Link or address</string>
-    <string name="urlscanner_title">Check link</string>
+    <string name="urlscanner_title">Link destination</string>
     <string name="urlscanner_subtitle">Paste it here. We do not visit it during analysis.</string>
     <string name="urlscanner_input_label">Link</string>
     <string name="urlscanner_privacy_title">We will not open the link for you.</string>
-    <string name="urlscanner_privacy_body">Check link analyzes the URL on your device.</string>
+    <string name="urlscanner_privacy_body">This check runs on your phone without opening the link.</string>
     <string name="urlscanner_analyze">Check link</string>
 
     <string name="urlscanner_error_empty">Paste a link first.</string>
@@ -27,7 +27,7 @@
     <string name="qr_permission">Camera access is needed to scan. You can also paste a link.</string>
     <string name="qr_allow">Allow camera</string>
     <string name="qr_settings">Open camera settings</string>
-    <string name="qr_error">Camera unavailable. Retry or paste a link.</string>
+    <string name="qr_error">Try again or enter the link manually.</string>
     <string name="qr_retry">Scan again</string>
     <string name="qr_not_url">This QR code does not contain a supported web link. It was not opened or analyzed.</string>
     <string name="qr_return">Return to link input</string>
@@ -36,5 +36,5 @@
     <string name="urlscanner_online_remaining">%1$d of %2$d online checks left today</string>
     <string name="urlscanner_online_limit">Daily limit reached. This result uses the checks available on your device.</string>
     <string name="urlscanner_online_unavailable">Online reputation check unavailable.</string>
-    <string name="urlscanner_combined_disclosure">Online checks share the URL, including query parameters, with SecureX and Google.</string>
+    <string name="urlscanner_combined_disclosure">Online checks send the full URL, including query parameters, to SecureX and Google. The fragment after # stays on your phone.</string>
 </resources>

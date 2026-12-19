@@ -3,11 +3,13 @@
     <string name="discovery_title">أجهزة الشبكة</string>
     <string name="discovery_scope">قد لا تظهر كل الأجهزة.</string>
     <string name="discovery_start">البحث عن الأجهزة</string>
-    <string name="discovery_running">جارٍ البحث…</string>
+    <string name="discovery_running">جارٍ البحث على Wi-Fi…</string>
     <string name="discovery_cancel">إلغاء</string>
-    <string name="discovery_unavailable">البحث غير متاح على هذا الجهاز أو الاتصال. جرّب شبكة Wi-Fi مباشرة بدون VPN.</string>
+    <string name="discovery_unavailable">يتطلب أندرويد 14 أو أحدث واتصال Wi-Fi مباشرًا.</string>
     <string name="discovery_changed">تغيّرت الشبكة. ابدأ البحث من جديد.</string>
     <string name="discovery_partial">تغطية البحث جزئية.</string>
-    <string name="discovery_empty">لم تظهر أجهزة تعلن عن خدمات خلال البحث.</string>
+    <string name="discovery_empty">لم تظهر أجهزة أخرى</string>
     <string name="discovery_consent">تابع فقط إذا كنت تملك شبكة Wi-Fi الحالية أو لديك إذن بفحصها.</string>
+    <string name="discovery_listening">نحو 8 ثوانٍ · طابعات وأجهزة بث وخدمات ويب</string>
+    <string name="discovery_router_list">للقائمة الكاملة، افتح «الأجهزة المتصلة» في تطبيق الراوتر.</string>
 </resources>

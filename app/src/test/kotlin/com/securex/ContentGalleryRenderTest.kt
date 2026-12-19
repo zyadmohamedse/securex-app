@@ -20,13 +20,14 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import com.securex.core.designsystem.theme.SecureXContentTheme
 import com.securex.core.designsystem.theme.SecureXTheme
 import java.io.File
 import org.junit.Rule
@@ -109,23 +110,21 @@ class ContentGalleryRenderTest {
                 LocalDensity provides Density(1f, fontScale)
             ) {
                 SecureXTheme(darkTheme = dark.value) {
-                    SecureXContentTheme {
-                        // Match the source phone's inset envelope. No Android status UI is synthesized.
-                        Box(
-                            Modifier.fillMaxSize().background(
-                                SecureXTheme.colors.canvas
-                            ).padding(top = 31.dp, bottom = 20.dp)
-                        ) {
-                            key(name.value, dark.value) {
-                                Gallery(name.value) {
-                                    if (preview != null) {
-                                        Image(
-                                            preview,
-                                            null,
-                                            Modifier.fillMaxSize(),
-                                            contentScale = ContentScale.Crop
-                                        )
-                                    }
+                    // Match the source phone's inset envelope. No Android status UI is synthesized.
+                    Box(
+                        Modifier.fillMaxSize().background(
+                            SecureXTheme.colors.canvas
+                        ).padding(top = 31.dp, bottom = 20.dp)
+                    ) {
+                        key(name.value, dark.value) {
+                            Gallery(name.value) {
+                                if (preview != null) {
+                                    Image(
+                                        preview,
+                                        null,
+                                        Modifier.fillMaxSize(),
+                                        contentScale = ContentScale.Crop
+                                    )
                                 }
                             }
                         }
@@ -150,12 +149,19 @@ class ContentGalleryRenderTest {
                     bitmap.recycle()
                 }
                 if (scenario == "qr-decoded") {
-                    compose.onNodeWithText(
+                    val disclosure = compose.onNodeWithText(
+                        resources.getString(
+                            com.securex.feature.urlscanner.R.string.urlscanner_combined_disclosure
+                        )
+                    )
+                    disclosure.performScrollTo().assertIsDisplayed()
+                    val submit = compose.onNodeWithText(
                         resources.getString(
                             com.securex.feature.urlscanner.R.string.urlscanner_analyze
                         )
                     )
-                        .assertIsDisplayed()
+                    if (!submit.isDisplayed()) submit.performScrollTo()
+                    submit.assertIsDisplayed()
                 }
                 if (scenario == "apk-unreadable") {
                     compose.onNodeWithText(

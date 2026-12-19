@@ -1,14 +1,26 @@
 package com.securex.feature.permissioninspector
 
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
+import com.securex.core.designsystem.R as Art
+import com.securex.core.designsystem.component.SecureXDisclosure
 import com.securex.core.designsystem.component.SecureXNavRow
+import com.securex.core.designsystem.component.SecureXNote
+import com.securex.core.designsystem.component.SecureXScopeCaption
+import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.secureXDateTime
 import com.securex.core.model.InspectedApp
 import com.securex.core.model.InstallSourceStatus
 import com.securex.core.model.PermissionCluster
 import com.securex.core.model.SpecialAccess
+import com.securex.core.ui.R as UiR
 
 @Composable
 internal fun InspectorScope(incomplete: Boolean) {
@@ -44,40 +56,70 @@ internal val PermissionCluster.titleRes: Int get() = when (this) {
 }
 
 @Composable
-internal fun InspectorAppDetails(app: InspectedApp, newlyVisible: Boolean) {
-    val grants = app.grantedClusters.sortedBy { it.ordinal }.map { stringResource(it.titleRes) }
-        .joinToString(stringResource(R.string.inspector_separator))
-    val special = app.declaredSpecialAccess.sortedBy {
-        it.ordinal
-    }.map { stringResource(it.titleRes) }
-        .joinToString(stringResource(R.string.inspector_separator))
+internal fun AppAccessDetails(app: InspectedApp, newlyVisible: Boolean) {
+    var access by remember(app.packageName) { mutableStateOf(false) }
+    var source by remember(app.packageName) { mutableStateOf(false) }
+    val open = stringResource(UiR.string.redesign_expanded)
+    val closed = stringResource(UiR.string.redesign_collapsed)
     val none = stringResource(R.string.inspector_none_observed)
-    val enabledAccess = app.reportedEnabledSpecialAccess.sortedBy { it.ordinal }
-        .map {
-            stringResource(it.titleRes)
-        }.joinToString(stringResource(R.string.inspector_separator))
-    val source = when (app.installSource) {
-        InstallSourceStatus.REPORTED -> "\u2066${app.installerPackageName.orEmpty()}\u2069"
-        InstallSourceStatus.UNKNOWN -> stringResource(R.string.inspector_source_unknown)
-        InstallSourceStatus.UNSUPPORTED -> stringResource(R.string.inspector_source_unsupported)
+    val enabled = app.reportedEnabledSpecialAccess.sortedBy { it.ordinal }
+        .map { stringResource(it.titleRes) }.joinToString(" · ")
+    SecureXDisclosure(
+        stringResource(R.string.gallery_special_title),
+        access,
+        { access = !access },
+        if (access) open else closed,
+        icon = Art.drawable.sx_solar_profile,
+        supporting = if (enabled.isEmpty()) {
+            none
+        } else {
+            stringResource(R.string.gallery_app_reported_access, enabled)
+        }
+    ) {
+        val declared = app.declaredSpecialAccess.sortedBy { it.ordinal }
+            .map { stringResource(it.titleRes) }.joinToString(" · ")
+        SecureXNavRow(
+            Art.drawable.sx_solar_layers,
+            stringResource(R.string.access_declaration),
+            supporting = declared.ifEmpty { none },
+            tone = Tone.BRAND
+        )
+        SecureXNavRow(
+            Art.drawable.sx_solar_eye,
+            stringResource(R.string.access_reported),
+            supporting = enabled.ifEmpty { none },
+            tone = Tone.INFO
+        )
+        SecureXScopeCaption(
+            Art.drawable.sx_solar_info,
+            stringResource(R.string.gallery_special_scope)
+        )
+        SecureXScopeCaption(Art.drawable.sx_solar_question, stringResource(R.string.access_absent))
     }
-    val date =
-        app.firstInstallTimeMillis?.let { secureXDateTime(it) }
-            ?: none
-    val details = listOf(
-        stringResource(R.string.inspector_grants, grants.ifEmpty { none }),
-        stringResource(R.string.inspector_declared, special.ifEmpty { none }),
-        stringResource(R.string.inspector_reported_enabled, enabledAccess.ifEmpty { none }),
-        stringResource(R.string.inspector_source, source),
-        stringResource(R.string.inspector_installed, "\u2066$date\u2069"),
-        if (newlyVisible) stringResource(R.string.inspector_newly_visible) else "",
-        stringResource(R.string.inspector_app_action)
-    ).filter { it.isNotEmpty() }.joinToString("\n")
-    com.securex.core.designsystem.component.SecureXNote(
-        SecureXIcons.Info,
-        "\u2066${app.packageName}\u2069",
-        body = details
-    )
+    SecureXDisclosure(
+        stringResource(R.string.gallery_install_source),
+        source,
+        { source = !source },
+        if (source) open else closed,
+        icon = Art.drawable.sx_solar_box,
+        supporting = stringResource(R.string.gallery_android_source)
+    ) {
+        val installer = when (app.installSource) {
+            InstallSourceStatus.REPORTED -> "\u2066${app.installerPackageName.orEmpty()}\u2069"
+            InstallSourceStatus.UNKNOWN -> stringResource(R.string.inspector_source_unknown)
+            InstallSourceStatus.UNSUPPORTED -> stringResource(R.string.inspector_source_unsupported)
+        }
+        Text("\u2066${app.packageName}\u2069", style = MaterialTheme.typography.titleSmall)
+        Text(installer)
+        app.firstInstallTimeMillis?.let {
+            Text(stringResource(R.string.inspector_installed, "\u2066${secureXDateTime(it)}\u2069"))
+        }
+        if (newlyVisible) Text(stringResource(R.string.inspector_newly_visible))
+        SecureXScopeCaption(
+            Art.drawable.sx_solar_info,
+            stringResource(R.string.access_installer_limit)
+        )
+    }
 }
 
 @Composable

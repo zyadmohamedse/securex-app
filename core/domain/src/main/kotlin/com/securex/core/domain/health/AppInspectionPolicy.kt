@@ -25,23 +25,16 @@ class AppInspectionPolicy @Inject constructor() {
         }
         val sources = report.apps.count { it.installSource == InstallSourceStatus.REPORTED }
         return listOf(
-            review(HealthCheckId.APP_PERMISSION_GRANTS, grants),
-            review(HealthCheckId.APP_SPECIAL_CAPABILITIES, special),
-            policyHealthCheck(
-                id = HealthCheckId.APP_INSTALL_SOURCE,
-                availability = CapabilityAvailability.LIMITED,
-                outcome = CheckOutcome.NOT_ASSESSED,
-                observation = HealthObservation.OBSERVED_COUNT,
-                number = sources.toLong()
-            )
+            aggregate(HealthCheckId.APP_PERMISSION_GRANTS, grants),
+            aggregate(HealthCheckId.APP_SPECIAL_CAPABILITIES, special),
+            aggregate(HealthCheckId.APP_INSTALL_SOURCE, sources)
         )
     }
 
-    private fun review(id: HealthCheckId, count: Int) = policyHealthCheck(
+    private fun aggregate(id: HealthCheckId, count: Int) = policyHealthCheck(
         id = id,
         availability = CapabilityAvailability.LIMITED,
-        // A positive observation supports review. Incomplete visibility never establishes a PASS.
-        outcome = if (count > 0) CheckOutcome.WARNING else CheckOutcome.NOT_ASSESSED,
+        outcome = CheckOutcome.NOT_ASSESSED,
         observation = HealthObservation.OBSERVED_COUNT,
         number = count.toLong()
     )

@@ -11,7 +11,7 @@
     <string name="lock_gallery_restore">استعادة الوصول</string>
     <string name="lock_gallery_restore_scope">بالبصمة أو برمز الاسترداد</string>
     <string name="lock_gallery_keep_code">احتفظ بالرمز خارج هذا الهاتف</string>
-    <string name="lock_gallery_code_warning">يظهر الرمز مرة واحدة. من يملكه يستطيع إزالة قفل التطبيقات.</string>
+    <string name="lock_gallery_code_warning">لا تشارك الرمز. من يملكه يستطيع إزالة قفل التطبيقات.</string>
     <string name="lock_gallery_confirm">تأكيد القفل</string>
     <string name="lock_gallery_unlock">فتح قفل التطبيقات</string>
     <string name="lock_gallery_disable">تعطيل قفل التطبيقات؟</string>

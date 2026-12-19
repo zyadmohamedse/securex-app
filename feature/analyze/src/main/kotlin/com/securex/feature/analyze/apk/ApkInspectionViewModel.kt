@@ -61,8 +61,12 @@ class ApkInspectionViewModel @Inject constructor(private val inspector: ApkInspe
         }
         mutableState.value = ApkUiState(reference = current.reference, working = true)
         job = viewModelScope.launch {
+            val request = currentCoroutineContext()
             val result = inspector.inspect(documentUri, current.reference) { stage, name ->
                 withContext(Dispatchers.Main.immediate) {
+                    // A provider can finish a callback after cancellation. Check the
+                    // original request even when the callback uses a different context.
+                    request.ensureActive()
                     mutableState.value = mutableState.value.copy(stage = stage, displayName = name)
                 }
             }

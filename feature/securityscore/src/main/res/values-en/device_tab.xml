@@ -20,5 +20,5 @@
     <string name="device_assessment_usb_enabled">USB debugging is on</string>
     <string name="device_assessment_usb_action">How to turn off USB debugging</string>
     <string name="device_access_review_short">Permissions and access to review</string>
-    <string name="device_permission_examples">Camera, microphone and location</string>
+    <string name="device_permission_examples">Camera and microphone</string>
 </resources>

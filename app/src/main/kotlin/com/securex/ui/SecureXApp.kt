@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -36,13 +35,9 @@ import com.securex.R
 import com.securex.core.designsystem.component.SecureXBottomBar
 import com.securex.core.designsystem.component.SecureXBottomBarItem
 import com.securex.core.designsystem.component.SecureXDestinationRow
-import com.securex.core.designsystem.component.SecureXNavigationRail
-import com.securex.core.designsystem.component.SecureXNavigationRailItem
 import com.securex.core.designsystem.component.SecureXReveal
-import com.securex.core.designsystem.component.SecureXToolbarAction
 import com.securex.core.designsystem.component.SecureXUtilityRow
 import com.securex.core.designsystem.icon.SecureXIcons
-import com.securex.core.designsystem.theme.SecureXContentTheme
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.feature.onboarding.navigation.OnboardingGraph
 import com.securex.feature.smsscanner.SmsScannerDestination
@@ -106,6 +101,12 @@ internal fun SecureXNavigationShell(
     val inDeviceTool = destination?.hasRoute(
         com.securex.feature.permissioninspector.PermissionInspectorDestination::class
     ) == true ||
+        destination?.hasRoute(
+            com.securex.feature.permissioninspector.AccessReviewDestination::class
+        ) == true ||
+        destination?.hasRoute(
+            com.securex.feature.permissioninspector.SpecialAccessDestination::class
+        ) == true ||
         destination?.hasRoute(com.securex.feature.analyze.DeviceAdditionalDestination::class) ==
         true
     LaunchedEffect(primary, inContentTool, inDeviceTool) {
@@ -152,41 +153,32 @@ internal fun SecureXNavigationShell(
             contentWindowInsets = WindowInsets(0),
             bottomBar = {
                 SecureXReveal(showNavigation, from = Alignment.Bottom) {
-                    val navigation: @Composable () -> Unit = {
-                        if (adaptive) {
-                            SecureXUtilityRow(
-                                SecureXIcons.List,
-                                stringResource(R.string.nav_menu),
-                                modifier = Modifier.navigationBarsPadding(),
-                                onClick = {
-                                    menuOpen = true
-                                }
-                            )
-                        } else {
-                            SecureXBottomBar {
-                                TopLevelDestination.visible.forEach { tab ->
-                                    SecureXBottomBarItem(
-                                        selected = tab == selectedTab,
-                                        onClick = {
-                                            if (tab !=
-                                                primary
-                                            ) {
-                                                navController.navigateToTopLevel(tab)
-                                            }
-                                        },
-                                        icon = tab.icon,
-                                        label = stringResource(tab.label)
-                                    )
-                                }
+                    if (adaptive) {
+                        SecureXUtilityRow(
+                            SecureXIcons.List,
+                            stringResource(R.string.nav_menu),
+                            modifier = Modifier.navigationBarsPadding(),
+                            onClick = {
+                                menuOpen = true
+                            }
+                        )
+                    } else {
+                        SecureXBottomBar {
+                            TopLevelDestination.visible.forEach { tab ->
+                                SecureXBottomBarItem(
+                                    selected = tab == selectedTab,
+                                    onClick = {
+                                        if (tab !=
+                                            primary
+                                        ) {
+                                            navController.navigateToTopLevel(tab)
+                                        }
+                                    },
+                                    icon = tab.icon,
+                                    label = stringResource(tab.label)
+                                )
                             }
                         }
-                    }
-                    if (primary ==
-                        TopLevelDestination.CONTENT
-                    ) {
-                        SecureXContentTheme(navigation)
-                    } else {
-                        navigation()
                     }
                 }
             }

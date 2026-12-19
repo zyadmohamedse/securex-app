@@ -8,9 +8,6 @@ import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -21,7 +18,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -32,7 +28,6 @@ import androidx.navigation.compose.composable
 import com.securex.core.designsystem.component.LocalSecureXCompactPage
 import com.securex.core.designsystem.component.LocalSecureXWorkspaceHeader
 import com.securex.core.designsystem.component.SecureXPageTransition
-import com.securex.core.designsystem.theme.SecureXNetworkTheme
 import com.securex.core.domain.network.FirewallApp
 import com.securex.core.domain.network.FirewallMode
 import com.securex.core.domain.network.FirewallStatus
@@ -167,27 +162,12 @@ fun NavGraphBuilder.wifiAnalyzerScreen(
             }
         }
         if (showFirewallConsent) {
-            AlertDialog(
-                onDismissRequest = { showFirewallConsent = false },
-                title = { Text(stringResource(R.string.firewall_start)) },
-                text = {
-                    val disclosure = if (firewall.mode == FirewallMode.BLOCK_SELECTED) {
-                        R.string.firewall_block_selected_disclosure
-                    } else {
-                        R.string.firewall_disclosure
-                    }
-                    Text(stringResource(disclosure))
-                },
-                confirmButton = {
-                    TextButton(onClick = {
-                        showFirewallConsent = false
-                        activateFirewall()
-                    }) { Text(stringResource(R.string.firewall_start)) }
-                },
-                dismissButton = {
-                    TextButton(onClick = { showFirewallConsent = false }) {
-                        Text(stringResource(R.string.firewall_cancel))
-                    }
+            InternetAccessConsent(
+                mode = firewall.mode,
+                onDismiss = { showFirewallConsent = false },
+                onConfirm = {
+                    showFirewallConsent = false
+                    activateFirewall()
                 }
             )
         }
@@ -200,183 +180,189 @@ fun NavGraphBuilder.wifiAnalyzerScreen(
             showScanOptions = true
             panel = NetworkPanel.SCANS
         }
-        SecureXNetworkTheme {
-            SecureXPageTransition(
-                panel,
-                label = "network-workspace",
-                depth = NetworkPanel::depth
-            ) { visiblePanel ->
-                val header: (@Composable () -> Unit)? = if (visiblePanel.isRoot) {
-                    { NetworkGalleryHeader(visiblePanel, selectRoot, onBack) }
-                } else {
-                    null
-                }
-                CompositionLocalProvider(
-                    LocalSecureXWorkspaceHeader provides header,
-                    LocalSecureXCompactPage provides true
-                ) {
-                    when (visiblePanel) {
-                        NetworkPanel.APPS -> InternetAccessScreen(
-                            ui = access, firewall = firewall, onBack = back,
-                            onSelect = internet::select,
-                            onQuery = internet::search,
-                            onMore = internet::more,
-                            onReload = internet::load,
-                            onSave = internet::save,
-                            onFilter = internet::filter,
-                            onModeChange = internet::changeMode
-                        )
+        SecureXPageTransition(
+            panel,
+            label = "network-workspace",
+            depth = NetworkPanel::depth
+        ) { visiblePanel ->
+            val header: (@Composable () -> Unit)? = if (visiblePanel.isRoot) {
+                { NetworkGalleryHeader(visiblePanel, selectRoot, onBack) }
+            } else {
+                null
+            }
+            CompositionLocalProvider(
+                LocalSecureXWorkspaceHeader provides header,
+                LocalSecureXCompactPage provides true
+            ) {
+                when (visiblePanel) {
+                    NetworkPanel.APPS -> InternetAccessScreen(
+                        ui = access, firewall = firewall, onBack = back,
+                        onSelect = internet::select,
+                        onQuery = internet::search,
+                        onMore = internet::more,
+                        onReload = internet::load,
+                        onSave = internet::save,
+                        onUndo = internet::discardDraft,
+                        onFilter = internet::filter,
+                        onModeChange = internet::changeMode,
+                        onStop = { selectRoot(NetworkPanel.HUB) }
+                    )
 
-                        NetworkPanel.APP_ACTIVITY -> activityApp?.let { app ->
-                            AppTrafficScreen(
-                                app, traffic, back, onRefresh = {
-                                    trafficModel.load(access.apps)
-                                },
-                                onUsageSettings = openUsageSettings,
-                                usageSettingsFailed = trafficSettingsFailed,
-                                blocked = { internet.watchBlocked(app.packageName) },
-                                isBlocked = firewall.status == FirewallStatus.ACTIVE &&
-                                    (
-                                        (app.packageName in firewall.selectedPackages) ==
-                                            (firewall.mode == FirewallMode.BLOCK_SELECTED)
-                                        ),
-                                blockEnabled =
-                                    access.loaded && !access.saving && !access.failed &&
-                                        firewall.status in setOf(
-                                            FirewallStatus.ACTIVE,
-                                            FirewallStatus.OFF,
-                                            FirewallStatus.FAILED
-                                        ),
-                                onRange = { trafficModel.load(access.apps, it) },
-                                actionFailed = access.saveFailed || access.consentFailed ||
-                                    firewall.status == FirewallStatus.FAILED
-                            ) {
-                                internet.blockApp(app.packageName) { showFirewallConsent = true }
-                            }
-                        }
-
-                        NetworkPanel.ACTIVITY -> InternetActivityScreen(
-                            firewall, back,
-                            traffic = traffic, apps = access.apps,
-                            appsReady =
-                                access.loaded && !access.failed,
-                            onLoadUsage = { trafficModel.load(access.apps, it) },
-                            onRetryApps = internet::load, appsFailed = access.failed,
+                    NetworkPanel.APP_ACTIVITY -> activityApp?.let { app ->
+                        AppTrafficScreen(
+                            app, traffic, back, onRefresh = {
+                                trafficModel.load(access.apps)
+                            },
                             onUsageSettings = openUsageSettings,
                             usageSettingsFailed = trafficSettingsFailed,
-                            onAppActivity = { app ->
-                                activityApp = app
-                                panel = NetworkPanel.APP_ACTIVITY
-                            }
+                            blocked = { internet.watchBlocked(app.packageName) },
+                            isBlocked = firewall.status == FirewallStatus.ACTIVE &&
+                                (
+                                    (app.packageName in firewall.selectedPackages) ==
+                                        (firewall.mode == FirewallMode.BLOCK_SELECTED)
+                                    ),
+                            hasDraft = access.hasDraft(firewall),
+                            blockEnabled =
+                                access.loaded && !access.saving && !access.failed &&
+                                    !access.hasDraft(firewall) &&
+                                    firewall.status in setOf(
+                                        FirewallStatus.ACTIVE,
+                                        FirewallStatus.OFF,
+                                        FirewallStatus.FAILED
+                                    ),
+                            onRange = { trafficModel.load(access.apps, it) },
+                            consentFailed = access.consentFailed,
+                            actionFailed = access.saveFailed ||
+                                firewall.status == FirewallStatus.FAILED
                         ) {
-                            appsParent = NetworkPanel.ACTIVITY
-                            panel = NetworkPanel.APPS
+                            internet.blockApp(app.packageName) { showFirewallConsent = true }
                         }
+                    }
 
-                        NetworkPanel.ADDITIONAL -> NetworkAdditionalScreen(
-                            showPrivateDns = showPrivateDns,
-                            onOpenPrivateDns = onNetworkSettings,
-                            onBack = back
-                        )
+                    NetworkPanel.ACTIVITY -> InternetActivityScreen(
+                        firewall, back,
+                        traffic = traffic, apps = access.apps,
+                        appsReady =
+                            access.loaded && !access.failed,
+                        onLoadUsage = { trafficModel.load(access.apps, it) },
+                        onRetryApps = internet::load, appsFailed = access.failed,
+                        onUsageSettings = openUsageSettings,
+                        usageSettingsFailed = trafficSettingsFailed,
+                        onStop = { selectRoot(NetworkPanel.HUB) },
+                        onAppActivity = { app ->
+                            activityApp = app
+                            panel = NetworkPanel.APP_ACTIVITY
+                        }
+                    ) {
+                        appsParent = NetworkPanel.ACTIVITY
+                        panel = NetworkPanel.APPS
+                    }
 
-                        NetworkPanel.TOOLS -> NetworkTools(
-                            go = { panel = it },
-                            options = options,
-                            guide = { dns ->
-                                additionalParent = NetworkPanel.TOOLS
-                                showPrivateDns = dns
-                                panel = NetworkPanel.ADDITIONAL
-                            }
-                        )
+                    NetworkPanel.ADDITIONAL -> NetworkAdditionalScreen(
+                        showPrivateDns = showPrivateDns,
+                        onOpenPrivateDns = onNetworkSettings,
+                        onBack = back
+                    )
 
-                        NetworkPanel.SPEED, NetworkPanel.PUBLIC_IP -> NetworkMeasurementScreen(
-                            speed = visiblePanel == NetworkPanel.SPEED,
-                            back = back
-                        )
+                    NetworkPanel.TOOLS -> NetworkTools(
+                        measurementAvailable =
+                            hiltViewModel<DiagnosticsViewModel>().host != null,
+                        go = { panel = it },
+                        options = options,
+                        guide = { dns ->
+                            additionalParent = NetworkPanel.TOOLS
+                            showPrivateDns = dns
+                            panel = NetworkPanel.ADDITIONAL
+                        }
+                    )
 
-                        NetworkPanel.DEVICES -> NetworkDevicesRoute(onBack = back)
+                    NetworkPanel.SPEED, NetworkPanel.PUBLIC_IP -> NetworkMeasurementScreen(
+                        speed = visiblePanel == NetworkPanel.SPEED,
+                        back = back
+                    )
 
-                        NetworkPanel.DNS -> DnsDiagnosticsScreen(
-                            onBack = back,
-                            onOpenWifiSettings = onSettings,
-                            onPrivateDnsGuide = {
-                                additionalParent = NetworkPanel.DNS
-                                showPrivateDns = true
-                                panel = NetworkPanel.ADDITIONAL
-                            }
-                        )
+                    NetworkPanel.DEVICES -> NetworkDevicesRoute(onBack = back)
 
-                        NetworkPanel.HUB -> NetworkHubScreen(
-                            state, session, firewall, onBack,
-                            onApps = {
+                    NetworkPanel.DNS -> DnsDiagnosticsScreen(
+                        onBack = back,
+                        onOpenWifiSettings = onSettings,
+                        onPrivateDnsGuide = {
+                            additionalParent = NetworkPanel.DNS
+                            showPrivateDns = true
+                            panel = NetworkPanel.ADDITIONAL
+                        }
+                    )
+
+                    NetworkPanel.HUB -> NetworkHubScreen(
+                        state, session, firewall, onBack,
+                        onApps = {
+                            appsParent = NetworkPanel.HUB
+                            panel = NetworkPanel.APPS
+                        }, onActivity = { selectRoot(NetworkPanel.ACTIVITY) },
+                        onScan = {
+                            showScanOptions = false
+                            requestScan = true
+                            panel = NetworkPanel.SCANS
+                        }, onAdditional = {
+                            showPrivateDns = false
+                            additionalParent = NetworkPanel.HUB
+                            panel = NetworkPanel.ADDITIONAL
+                        },
+                        onSettings = { settingsFailed = !onSettings() }, onIssue = onIssue,
+                        onStop = internet::stop,
+                        onEnable = {
+                            if (internet.canActivate) {
+                                showFirewallConsent = true
+                            } else {
                                 appsParent = NetworkPanel.HUB
                                 panel = NetworkPanel.APPS
-                            }, onActivity = { selectRoot(NetworkPanel.ACTIVITY) },
-                            onScan = {
-                                showScanOptions = false
-                                requestScan = true
-                                panel = NetworkPanel.SCANS
-                            }, onAdditional = {
-                                showPrivateDns = true
-                                additionalParent = NetworkPanel.HUB
-                                panel = NetworkPanel.ADDITIONAL
-                            },
-                            onSettings = { settingsFailed = !onSettings() }, onIssue = onIssue,
-                            onStop = internet::stop,
-                            onEnable = {
-                                if (internet.canActivate) {
-                                    showFirewallConsent = true
-                                } else {
-                                    appsParent = NetworkPanel.HUB
-                                    panel = NetworkPanel.APPS
-                                }
-                            }, onLatest = {
-                                showScanOptions = false
-                                requestScan = false
-                                panel =
-                                    NetworkPanel.SCANS
-                            },
-                            onTools = { selectRoot(NetworkPanel.TOOLS) },
-                            onDevices = { panel = NetworkPanel.DEVICES },
-                            settingsFailed = settingsFailed,
-                            firewallConsentFailed = access.consentFailed,
-                            firewallReady = access.restored && !access.saving,
-                            onScanOptions = options,
-                            trafficRate = traffic.rate,
-                            trafficRateUnavailable = traffic.rateUnavailable
-                        )
-
-                        NetworkPanel.SCANS -> WifiAnalyzerScreen(
-                            state = state, settingsFailed = settingsFailed, onBack = back,
-                            onRefresh = {
-                                viewModel.refresh(basicOnly = true)
-                            }, onRetry = viewModel::reload,
-                            onIssue = onIssue, onSettings = { settingsFailed = !onSettings() },
-                            session = session,
-                            onScan = { online ->
-                                showScanOptions = false
-                                viewModel.refresh(online)
-                            },
-                            onOnlineChange = viewModel::setOnlineEnabled,
-                            onRouterChange = viewModel::setRouterEnabled,
-                            onCancel = viewModel::cancel,
-                            onAdditional = {
-                                showPrivateDns = false
-                                additionalParent = NetworkPanel.SCANS
-                                panel =
-                                    NetworkPanel.ADDITIONAL
-                            },
-                            requestScan = requestScan, onRequestConsumed = { requestScan = false },
-                            firewallStatus = firewall.status, onStopFirewall = back,
-                            firewallActionLabel = R.string.network_back_to_controls,
-                            initiallyShowOptions = showScanOptions,
-                            onPrivateDnsGuide = {
-                                showPrivateDns = true
-                                additionalParent = NetworkPanel.SCANS
-                                panel = NetworkPanel.ADDITIONAL
                             }
-                        )
-                    }
+                        }, onLatest = {
+                            showScanOptions = false
+                            requestScan = false
+                            panel =
+                                NetworkPanel.SCANS
+                        },
+                        onTools = { selectRoot(NetworkPanel.TOOLS) },
+                        onDevices = { panel = NetworkPanel.DEVICES },
+                        settingsFailed = settingsFailed,
+                        firewallConsentFailed = access.consentFailed,
+                        firewallReady = access.restored && !access.saving,
+                        onScanOptions = options,
+                        trafficRate = traffic.rate,
+                        trafficRateUnavailable = traffic.rateUnavailable
+                    )
+
+                    NetworkPanel.SCANS -> WifiAnalyzerScreen(
+                        state = state, settingsFailed = settingsFailed, onBack = back,
+                        onRefresh = {
+                            viewModel.refresh(basicOnly = true)
+                        }, onRetry = viewModel::reload,
+                        onIssue = onIssue, onSettings = { settingsFailed = !onSettings() },
+                        session = session,
+                        onScan = { online ->
+                            showScanOptions = false
+                            viewModel.refresh(online)
+                        },
+                        onOnlineChange = viewModel::setOnlineEnabled,
+                        onRouterChange = viewModel::setRouterEnabled,
+                        onCancel = viewModel::cancel,
+                        onAdditional = {
+                            showPrivateDns = false
+                            additionalParent = NetworkPanel.SCANS
+                            panel =
+                                NetworkPanel.ADDITIONAL
+                        },
+                        requestScan = requestScan, onRequestConsumed = { requestScan = false },
+                        firewallStatus = firewall.status, onStopFirewall = back,
+                        firewallActionLabel = R.string.network_back_to_controls,
+                        initiallyShowOptions = showScanOptions,
+                        onPrivateDnsGuide = {
+                            showPrivateDns = true
+                            additionalParent = NetworkPanel.SCANS
+                            panel = NetworkPanel.ADDITIONAL
+                        }
+                    )
                 }
             }
         }

@@ -13,7 +13,7 @@ import javax.inject.Inject
 class CalculateSecurityHealth @Inject constructor() {
     operator fun invoke(snapshot: HealthSnapshot?): HealthSummary? {
         if (snapshot == null) return null
-        val byId = snapshot.checks.map { it.normalizedForAssessment() }.associateBy { it.id }
+        val byId = snapshot.uniqueReadings()
         val domains = SecurityDomain.entries.map { domain ->
             val ids = HealthCheckId.entries.filter { it.domain == domain }
             val outcomes = ids.map { id ->
@@ -41,7 +41,8 @@ class CalculateSecurityHealth @Inject constructor() {
             passed = domains.sumOf { it.passed },
             review = domains.sumOf { it.review },
             unassessed = domains.sumOf { it.total - it.assessed },
-            policyVersion = RunSecurityHealthRefresh.POLICY_VERSION
+            policyVersion = RunSecurityHealthRefresh.POLICY_VERSION,
+            actions = ProjectHealthActions()(snapshot)
         )
     }
 }

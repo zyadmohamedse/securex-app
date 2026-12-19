@@ -19,7 +19,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,11 +35,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
+import com.securex.core.designsystem.R as Art
 import com.securex.core.designsystem.component.SecureXCard
 import com.securex.core.designsystem.component.SecureXDisclosure
 import com.securex.core.designsystem.component.SecureXListDivider
 import com.securex.core.designsystem.component.SecureXNavRow
-import com.securex.core.designsystem.component.SecureXPrimaryButton
 import com.securex.core.designsystem.component.SecureXSecondaryButton
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXShapes
@@ -72,10 +71,12 @@ internal fun InternetActivityScreen(
     onApps: () -> Unit
 ) {
     var details by rememberSaveable { mutableStateOf(false) }
-    var history by rememberSaveable { mutableStateOf(false) }
     val c = SecureXTheme.colors
-    HealthScaffold(title = stringResource(R.string.firewall_activity), onBack = onBack) {
+    HealthScaffold(title = stringResource(R.string.gallery_activity), onBack = onBack) {
         LiveTrafficCard(traffic.rate, traffic.rateUnavailable)
+        if (firewall.status == FirewallStatus.ACTIVE && onStop != null) {
+            SecureXSecondaryButton(stringResource(R.string.access_stop_link), onStop)
+        }
         TrafficOverview(
             traffic,
             appsReady,
@@ -86,11 +87,16 @@ internal fun InternetActivityScreen(
             usageSettingsFailed
         )
         val usage = traffic.usage as? TrafficUsage.Available
-        if (usage != null) AppUsagePanel(usage, apps, onAppActivity)
+        if (usage != null && appsReady && !appsFailed) AppUsagePanel(usage, apps, onAppActivity)
+        Text(
+            stringResource(R.string.access_session),
+            style = MaterialTheme.typography.labelLarge,
+            color = c.muted
+        )
         val blockedCount = compactPacketCount(firewall.discardedPackets)
         SecureXDisclosure(
             title = stringResource(R.string.network_ref_packets_rule),
-            icon = SecureXIcons.Shield,
+            icon = Art.drawable.sx_solar_shield_network,
             compact = true,
             insetSurface = true,
             trailing = {
@@ -115,35 +121,6 @@ internal fun InternetActivityScreen(
                 title = stringResource(R.string.firewall_manage),
                 onClick = onApps
             )
-            if (firewall.status == FirewallStatus.ACTIVE && onStop != null) {
-                SecureXSecondaryButton(stringResource(R.string.firewall_stop), onStop)
-            }
-        }
-        SecureXDisclosure(
-            title = stringResource(R.string.activity_history),
-            icon = SecureXIcons.List,
-            compact = true,
-            insetSurface = true,
-            expanded = history,
-            onToggle = { history = !history },
-            stateLabel = stringResource(
-                if (history) HealthR.string.redesign_expanded else HealthR.string.redesign_collapsed
-            )
-        ) {
-            Text(stringResource(R.string.activity_history_scope), color = c.muted)
-            if (usage != null) {
-                Text(
-                    stringResource(
-                        if (usage.mobileIncluded) {
-                            R.string.traffic_scope_mobile
-                        } else {
-                            R.string.traffic_scope_wifi
-                        }
-                    ),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = c.muted
-                )
-            }
         }
     }
 }
@@ -165,60 +142,34 @@ private fun TrafficOverview(
     }
     val focused = selected?.let { usage?.intervals?.getOrNull(it) }
     val total = usage?.intervals?.mapNotNull { it.bytes }?.reduceOrNull(TrafficBytes::plus)
-    SecureXCard(contentPadding = 11.dp, itemSpacing = 7.dp) {
-        Row(
-            Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            Text(
-                stringResource(R.string.gallery_activity_title),
-                Modifier.weight(1f),
-                style = MaterialTheme.typography.titleLarge,
-                color = c.ink
-            )
-            UsageRange(ui.period, onLoad, enabled = appsReady && !appsFailed)
-        }
+    SecureXCard(contentPadding = 14.dp, itemSpacing = 9.dp) {
+        TrafficHeading(
+            title = stringResource(R.string.access_usage),
+            period = ui.period,
+            enabled = appsReady && !appsFailed && !ui.loading,
+            onLoad = onLoad
+        )
         when {
-            appsFailed -> SecureXSecondaryButton(
-                stringResource(R.string.firewall_retry),
-                onRetryApps
-            )
+            appsFailed -> {
+                Text(stringResource(R.string.firewall_load_failed), color = c.amberText)
+                SecureXSecondaryButton(stringResource(R.string.firewall_retry), onRetryApps)
+            }
 
             ui.loading || !appsReady -> Text(
                 stringResource(R.string.traffic_reading),
                 color = c.muted
             )
 
-            ui.usage == TrafficUsage.NeedsAccess -> {
-                Text(stringResource(R.string.traffic_access_scope), color = c.muted)
-                SecureXPrimaryButton(stringResource(R.string.traffic_access), onSettings)
-                if (settingsFailed) {
-                    Text(
-                        stringResource(R.string.traffic_settings_failed),
-                        color = c.amberText
-                    )
-                }
-            }
-
-            usage == null -> {
-                if (ui.usage ==
-                    TrafficUsage.Unavailable
-                ) {
-                    Text(stringResource(R.string.gallery_unavailable), color = c.muted)
-                }
-                SecureXSecondaryButton(stringResource(R.string.traffic_retry), {
-                    onLoad(ui.period)
-                })
-            }
+            usage == null -> TrafficRecovery(
+                ui.usage,
+                onSettings,
+                settingsFailed,
+                onRefresh = { onLoad(ui.period) }
+            )
 
             else -> {
                 TrafficByteTiles(if (focused != null) focused.bytes else total)
-                Text(
-                    stringResource(R.string.traffic_usage_delay),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = c.muted
-                )
+                TrafficScope(usage)
                 if (focused != null) {
                     Text(
                         trafficWindowLabel(focused.window),
@@ -255,6 +206,11 @@ private fun AppUsagePanel(
             stringResource(R.string.traffic_apps_title),
             style = MaterialTheme.typography.titleMedium,
             color = c.ink
+        )
+        Text(
+            stringResource(R.string.access_volume),
+            style = MaterialTheme.typography.bodySmall,
+            color = c.muted
         )
         val byPackage = apps.associateBy { it.packageName }
         val ranked = usage.apps.filter { it.bytes.received > 0 || it.bytes.sent > 0 }

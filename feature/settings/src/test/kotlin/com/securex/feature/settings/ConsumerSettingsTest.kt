@@ -72,6 +72,25 @@ class ConsumerSettingsTest {
         compose.runOnIdle { assertEquals(listOf("history", "data", "timeline"), opened) }
     }
 
+    @Test fun accessSetupLinksToEachOwningControl() {
+        val opened = mutableListOf<String>()
+        compose.setContent {
+            SecureXTheme {
+                CapabilitiesScreen(
+                    onBack = {},
+                    onCamera = { opened += "qr" },
+                    onApps = { opened += "apps" },
+                    onNetwork = { opened += "network" },
+                    onAppLock = { opened += "lock" }
+                )
+            }
+        }
+        for (title in listOf("QR scanner", "App permissions", "Network", "App Lock")) {
+            compose.onNodeWithText(title).performScrollTo().performClick()
+        }
+        compose.runOnIdle { assertEquals(listOf("qr", "apps", "network", "lock"), opened) }
+    }
+
     @Test fun helpStartsCollapsedAndOpensPrivacy() {
         var opens = 0
         compose.setContent {
@@ -83,9 +102,30 @@ class ConsumerSettingsTest {
             }
         }
         compose.onNodeWithText("Privacy").assertDoesNotExist()
-        compose.onNodeWithText("Help and privacy").performScrollTo().performClick()
+        compose.onNodeWithText("Privacy and sharing").performScrollTo().performClick()
         compose.onNodeWithText("Privacy").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(1, opens) }
+    }
+
+    @Test fun expandedHelpKeepsAboutAndReplayIndependent() {
+        val opened = mutableListOf<String>()
+        compose.setContent {
+            SecureXTheme {
+                SettingsScreen(
+                    SettingsUiState(loading = false),
+                    SettingsActions(
+                        onOpenAbout = { opened += "about" },
+                        onReplayIntroduction = { opened += "replay" }
+                    ),
+                    history = HistoryPreference.OFF
+                )
+            }
+        }
+        compose.onNodeWithText("Off").assertExists()
+        compose.onNodeWithText("Privacy and sharing").performScrollTo().performClick()
+        compose.onNodeWithText("About SecureX").performScrollTo().performClick()
+        compose.onNodeWithText("Replay introduction").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(listOf("about", "replay"), opened) }
     }
 
     @Test fun appearanceSaveFailureKeepsPreviousSelectionAndAllowsRetry() {
@@ -104,6 +144,8 @@ class ConsumerSettingsTest {
             }
         }
         compose.onNodeWithText("Your previous appearance is still in use.").assertExists()
+        compose.onNodeWithText("Data controls").assertExists()
+        compose.onNodeWithText("Access setup").assertExists()
         compose.onNodeWithText("Light").assertIsSelected()
         compose.onNodeWithText("Dark").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(ThemeMode.DARK, retried) }

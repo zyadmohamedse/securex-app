@@ -53,14 +53,14 @@
     <string name="health_coverage_title">تغطية التقييم</string>
     <string name="health_counts">قُيّم %1$d من %2$d · دون ملاحظة %3$d · للمراجعة %4$d · غير مقيّم %5$d</string>
     <string name="health_checked_at">آخر فحص: %1$s</string>
-    <string name="health_limits">نتيجة محدودة بالمعلومات المتاحة والتطبيقات الظاهرة القابلة للتشغيل. الإصدار وعمر التحديث والمثبّت المبلّغ عنه معلومات فقط. قد تستحق منح الأذونات ومؤشرات القدرات الخاصة المراجعة؛ الوصول غير المبلّغ عنه ومنح التراكب والتثبيت تظل دون تقييم. لا نكشف البرمجيات الخبيثة ولا نعرض درجة أمان شاملة.</string>
+    <string name="health_limits">يشمل الفحص الإعدادات المتاحة والتطبيقات الظاهرة القابلة للتشغيل. إصدار Android وعمر التصحيح والمثبّت المبلّغ عنه وأعداد التطبيقات ذات الوصول هي معلومات فقط. إعلان القدرة لا يثبت تفعيلها، ويظلّ الوصول الذي لم يُبلّغ عنه غير معلوم. لا يقدّم هذا الفحص حكمًا على البرمجيات الخبيثة أو درجة أمان شاملة.</string>
     <string name="health_refresh">تحديث التقييم</string>
     <string name="health_storage">يقرأ تحديث الصحة حالة الجهاز والشبكة الافتراضية وبيانات التطبيقات الظاهرة القابلة للتشغيل. يحفظ ملخصاً محدوداً وأعداداً إجمالية وآخر 100 تغيّر مرمّز محلياً حتى المسح. لا تُحفظ قوائم التطبيقات أو معرفات المثبّت أو أسماء الشبكات أو معرفات الجهاز.</string>
-    <string name="health_breakdown">تفاصيل التغطية</string>
+    <string name="health_breakdown">كل النتائج</string>
     <string name="health_domain_counts">قُيّم %1$d من %2$d · للمراجعة %3$d</string>
     <string name="health_issue_detail">تفاصيل الملاحظة</string>
     <string name="health_issue_missing">الملاحظة غير موجودة الآن. قد تكون أزيلت بعد فحص ناجح أو مسح النتائج.</string>
-    <string name="health_issues">ملاحظات مفتوحة</string>
+    <string name="health_issues">الإجراءات والملاحظات الأخرى</string>
     <string name="health_retained">تبقى الملاحظة السابقة مفتوحة إذا تعذرت إعادة قراءتها؛ راجع وقت رصدها.</string>
     <string name="health_open_settings">فتح إعدادات النظام</string>
     <string name="health_settings_failed">تعذر فتح الإعدادات. افتحها يدوياً من تطبيق إعدادات الجهاز.</string>
@@ -78,7 +78,7 @@
     <string name="health_app_sources_body">عدد التطبيقات الظاهرة ذات مصدر تثبيت مبلّغ عنه على أندرويد 11 فأحدث. هوية المثبّت لا تثبت الثقة. المصادر المفقودة أو غير المدعومة تظل دون تقييم.</string>
     <string name="health_app_count">التطبيقات المرصودة: %1$d · %2$s</string>
     <string name="health_provisional">قراءات أولية · لم تُحفظ بعد</string>
-    <string name="health_retained_count">%1$d ملاحظات سابقة ما زالت تحتاج مراجعة</string>
+    <string name="health_retained_count">ملاحظات سابقة تعذّر التحقق منها: %1$d</string>
     <string name="health_read_failed">تعذّر تحميل التقييم المحفوظ. أعد المحاولة.</string>
     <string name="health_save_failed">لم تُحفظ نتيجة المحاولة الأخيرة. أي نتيجة معروضة هي التقييم المحفوظ السابق.</string>
     <string name="health_read_and_save_failed">تعذّر تحميل التقييم وحفظ المحاولة الأخيرة. أعد المحاولة.</string>

@@ -13,7 +13,9 @@ import com.securex.core.model.SpecialAccess
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -65,6 +67,13 @@ class AppInspectorProviderTest {
         assertEquals(1234L, app.firstInstallTimeMillis)
     }
 
+    @Test fun emptyLauncherQueryStillReturnsAnEmptyReport() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val report = AndroidAppInspector(context, AndroidSpecialAccessReader(context)).inspect()
+        assertTrue(report.apps.isEmpty())
+        assertFalse(report.incomplete)
+    }
+
     @Test fun disappearedPackageMarksPartialInsteadOfPassing() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<Context>()
         shadowOf(context.packageManager).addResolveInfoForIntent(
@@ -74,9 +83,25 @@ class AppInspectorProviderTest {
                     ActivityInfo().apply { packageName = "example.missing" }
             }
         )
-        val report = AndroidAppInspector(context, AndroidSpecialAccessReader(context)).inspect()
+        val inspector = AndroidAppInspector(context, AndroidSpecialAccessReader(context))
+        try {
+            inspector.inspect()
+            fail("Unreadable packages cannot establish zero counts")
+        } catch (_: IllegalStateException) {
+            assertNull(inspector.latest.value)
+        }
+
+        val manager = shadowOf(context.packageManager)
+        manager.installPackage(PackageInfo().apply { packageName = "example.readable" })
+        manager.addResolveInfoForIntent(
+            Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER),
+            ResolveInfo().apply {
+                activityInfo = ActivityInfo().apply { packageName = "example.readable" }
+            }
+        )
+        val report = inspector.inspect()
         assertTrue(report.incomplete)
-        assertTrue(report.apps.none { it.packageName == "example.missing" })
+        assertEquals("example.readable", report.apps.single().packageName)
     }
 
     @Test fun duplicateLaunchersAreDeduplicatedAndMetadataWorkIsBounded() = runBlocking {

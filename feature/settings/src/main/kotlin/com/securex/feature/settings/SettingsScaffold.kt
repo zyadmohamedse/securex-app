@@ -3,17 +3,23 @@ package com.securex.feature.settings
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalConfiguration
-import com.securex.core.designsystem.component.SecureXGalleryPage
+import androidx.compose.ui.unit.dp
+import com.securex.core.designsystem.component.SecureXPage
 import com.securex.core.model.preferences.AppLanguage
 
 @Composable
 internal fun SettingsScaffold(
     title: String,
     onBack: (() -> Unit)? = null,
-    footer: @Composable (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    SecureXGalleryPage(title, onBack, footer, showWordmark = onBack == null, content = content)
+    SecureXPage(
+        title = title,
+        onBack = onBack,
+        itemSpacing = if (onBack == null) 7.dp else 10.dp,
+        showWordmark = onBack == null,
+        content = content
+    )
 }
 
 /**

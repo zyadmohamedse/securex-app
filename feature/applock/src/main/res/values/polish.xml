@@ -1,0 +1,4 @@
+<resources>
+    <string name="lock_step_first">الخطوة 1 من 2</string>
+    <string name="lock_step_last">الخطوة 2 من 2</string>
+</resources>

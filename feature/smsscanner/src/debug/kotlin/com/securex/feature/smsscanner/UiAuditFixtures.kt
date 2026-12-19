@@ -18,8 +18,12 @@ import com.securex.core.model.UrlAnalysisResult
 import com.securex.core.model.Verdict
 /** Debug-only synthetic UI fixtures. No detector, storage or platform assessment runs. */
 @Composable
-fun RenderSmsscannerAudit(name: String) {
-    val url = "https://account.example/verify"
+fun RenderSmsscannerAudit(name: String, onReviewLink: (String) -> Unit = {}) {
+    val url = if (name == "sms-link-long") {
+        "https://account.example/verify/request?id=1&next=%2Fprofile#details"
+    } else {
+        "https://account.example/verify"
+    }
     val message = stringResource(R.string.content_message_fixture, url)
     val verdict =
         RiskVerdict(
@@ -54,20 +58,21 @@ fun RenderSmsscannerAudit(name: String) {
         )
     val state = when (name) {
         "sms-result" -> SmsScannerUiState.Success(result)
-        "sms-link" -> SmsScannerUiState.Success(result, selectedLink = 0)
+        "sms-link", "sms-link-long" -> SmsScannerUiState.Success(result, selectedLink = 0)
         "sms-loading" -> SmsScannerUiState.Loading(SmsAnalysisStage.LINKS)
         "sms-error" -> SmsScannerUiState.Error(invalidShare = true)
         else -> SmsScannerUiState.Idle
     }
     SmsScannerScreen(
         state,
-        if (name == "sms") "" else message,
+        if (name == "sms" || name == "sms-error") "" else message,
         false,
         {},
         {},
         {},
         {},
         {},
-        animateScan = false
+        animateScan = false,
+        onReviewLink = onReviewLink
     )
 }

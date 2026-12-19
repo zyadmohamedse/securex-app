@@ -22,9 +22,11 @@ class SecurityHealthViewModel @Inject constructor(
         summarize = calculate::invoke,
         refreshWithProgress = { progress -> refreshHealth(progress) },
         sharedProgress = refreshHealth.progress,
-        sharedFailure = refreshHealth.failed
+        sharedFailure = refreshHealth.failed,
+        verifySaved = refreshHealth::verify
     )
     val state = controller.state
     fun reload() = controller.retry()
     fun refresh() = controller.refresh()
+    fun verify(id: com.securex.core.model.health.HealthCheckId) = controller.verify(id)
 }

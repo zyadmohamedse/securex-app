@@ -13,6 +13,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.securex.core.designsystem.component.SecureXPrimaryButton
+import com.securex.core.designsystem.component.SecureXStepPair
 import com.securex.core.designsystem.theme.SecureXTheme
 
 @Composable
@@ -43,8 +44,14 @@ internal fun WelcomeScreen(onNext: () -> Unit) {
             )
             Text(
                 stringResource(R.string.onboarding_fidelity_welcome_body),
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodyLarge,
                 color = colors.muted
+            )
+            SecureXStepPair(stringResource(R.string.intro_step_first), second = false)
+            Text(
+                stringResource(R.string.intro_optional_next),
+                style = MaterialTheme.typography.labelLarge,
+                color = colors.ink
             )
         }
     }

@@ -9,8 +9,11 @@ import android.net.wifi.WifiManager
 import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.launch
 
 internal data class NetworkLinkDetails(
     val name: String? = null,
@@ -21,20 +24,43 @@ internal data class NetworkLinkDetails(
     val wifiTransmitMbps: Int? = null
 )
 
+/** Ignore the initial notification, duplicate availability and loss of an older link. */
+internal class DefaultLinkSession<T : Any>(private val invalidate: () -> Unit) {
+    var current: T? = null
+        private set
+
+    fun available(next: T) {
+        if (current != null && next != current) invalidate()
+        current = next
+    }
+
+    fun lost(previous: T) {
+        if (previous != current) return
+        current = null
+        invalidate()
+    }
+}
+
 /** Displays public default-link facts in memory while the overview is composed. */
 @Composable
 internal fun rememberNetworkLinkDetails(
-    includeAddresses: Boolean = false
+    includeAddresses: Boolean = false,
+    onConnectionChanged: () -> Unit = {}
 ): State<NetworkLinkDetails> {
     val context = LocalContext.current
+    val invalidate by rememberUpdatedState(onConnectionChanged)
     return produceState(NetworkLinkDetails(), context, includeAddresses) {
         val manager =
             context.getSystemService(ConnectivityManager::class.java) ?: return@produceState
         val callback = object : ConnectivityManager.NetworkCallback() {
-            private var current: Network? = null
+            private val session = DefaultLinkSession<Network> {
+                // The system callback runs off main. Disposal cancels pending notifications.
+                launch { invalidate() }
+            }
 
             override fun onAvailable(network: Network) {
-                current = network
+                if (network == session.current) return
+                session.available(network)
                 value = NetworkLinkDetails()
             }
 
@@ -42,16 +68,14 @@ internal fun rememberNetworkLinkDetails(
                 network: Network,
                 capabilities: NetworkCapabilities
             ) {
-                if (network ==
-                    current
-                ) {
+                if (network == session.current) {
                     value =
                         capabilities.linkDetails().copy(localAddresses = value.localAddresses)
                 }
             }
 
             override fun onLinkPropertiesChanged(network: Network, properties: LinkProperties) {
-                if (network != current || !includeAddresses) return
+                if (network != session.current || !includeAddresses) return
                 val addresses = properties.linkAddresses.asSequence()
                     .map { it.address }
                     .filterNot {
@@ -64,8 +88,8 @@ internal fun rememberNetworkLinkDetails(
             }
 
             override fun onLost(network: Network) {
-                if (network == current) {
-                    current = null
+                if (network == session.current) {
+                    session.lost(network)
                     value = NetworkLinkDetails()
                 }
             }

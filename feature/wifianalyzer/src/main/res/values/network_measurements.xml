@@ -1,9 +1,9 @@
 <resources>
     <string name="measure_start">بدء اختبار السرعة</string>
-    <string name="measure_refresh">تحديث عنوان IP</string>
+    <string name="measure_refresh">فحص عنوان IP العام</string>
     <string name="measure_running">جارٍ القياس…</string>
     <string name="measure_failed">تعذّر إكمال القياس. جرّب اتصالًا مباشرًا دون VPN ثم أعد المحاولة.</string>
-    <string name="measure_speed_scope">السرعة وزمن استجابة HTTPS إلى خادم الاختبار.</string>
+    <string name="measure_speed_scope">سرعة التنزيل والرفع وزمن الاستجابة لخادم الاختبار.</string>
     <string name="measure_egress_scope">المزوّد هو شبكة الخروج. الموقع تقدير للدولة حسب عنوان IP.</string>
     <string name="measure_speed_consent">سيتلقى %1$s عنوان IP العام وبيانات الاتصال. يُنقل حتى 32 MiB من بيانات الاختبار.</string>
     <string name="measure_ip_consent">سيتلقى %1$s عنوان IP العام لتحديد عنوان الخروج وشبكته والدولة التقريبية.</string>
@@ -15,4 +15,7 @@
     <string name="measure_blocked_empty">لم تُرصد محاولات محجوبة منذ بدء العرض.</string>
     <string name="measure_blocked_unavailable">يتطلب العرض Android 10 أو أحدث وحجب هذا التطبيق.</string>
     <string name="measure_blocked_protocol">%1$s · %2$s</string>
+    <string name="measure_public_speed_consent">يتلقى %1$s عنوان IP العام وبيانات الاتصال. ينقل الاختبار 5 ميبيبايت من بيانات تجريبية عبر Wi-Fi.</string>
+    <string name="measure_public_ip_consent">يتلقى %1$s عنوان IP العام وبيانات الاتصال لعرض العنوان والدولة التقريبية عبر Wi-Fi فقط.</string>
+    <string name="measure_wifi_retry">لم يكتمل القياس. تحقّق من Wi-Fi ثم أعد المحاولة. لا يدعم الاختبار اتصال VPN.</string>
 </resources>

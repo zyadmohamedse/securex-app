@@ -1,0 +1,6 @@
+<resources>
+    <string name="message_link_review">مراجعة الرابط بشكل منفصل</string>
+    <string name="message_link_scope">هذه المراجعة محلية. ينتقل الرابط وحده إلى مسودة منفصلة. لن يُرسل الرابط إلا عند بدء الفحص هناك.</string>
+    <string name="message_link_exact">الرابط كما ورد في الرسالة</string>
+    <string name="message_link_number">الرابط %1$d · %2$s</string>
+</resources>

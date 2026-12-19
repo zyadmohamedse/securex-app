@@ -39,7 +39,11 @@ data object SettingsDestination
 fun NavGraphBuilder.settingsSection(
     navController: NavController,
     onReplayIntroduction: () -> Unit = {},
-    onOpenTimeline: () -> Unit = {}
+    onOpenTimeline: () -> Unit = {},
+    onCamera: (() -> Unit)? = null,
+    onApps: (() -> Unit)? = null,
+    onNetwork: (() -> Unit)? = null,
+    onAppLock: (() -> Unit)? = null
 ) {
     val back: () -> Unit = { navController.popBackStack() }
 
@@ -60,9 +64,16 @@ fun NavGraphBuilder.settingsSection(
     }
     composable<LanguageDestination> { LanguageRoute(onBack = back) }
     composable<AppearanceDestination> { AppearanceRoute(onBack = back) }
-    composable<HistoryDestination> { HistoryRoute(onBack = back) }
+    composable<HistoryDestination> {
+        HistoryRoute(
+            onBack = back,
+            onDataControls = { navController.navigate(DataControlsDestination) }
+        )
+    }
     composable<DataControlsDestination> { DataControlsRoute(onBack = back) }
-    composable<CapabilitiesDestination> { CapabilitiesScreen(onBack = back) }
+    composable<CapabilitiesDestination> {
+        CapabilitiesScreen(back, onCamera, onApps, onNetwork, onAppLock)
+    }
     composable<AboutDestination> { AboutScreen(onBack = back) }
     composable<PrivacyDestination> { PrivacyScreen(onBack = back) }
 }

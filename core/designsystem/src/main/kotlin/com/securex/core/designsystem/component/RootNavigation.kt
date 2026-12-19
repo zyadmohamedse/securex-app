@@ -22,6 +22,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.securex.core.designsystem.icon.navigationSymbol
 import com.securex.core.designsystem.theme.SecureXTheme
 /** Shared by every destination selection: theme changes color, never these bounds. */
 @Composable
@@ -36,9 +37,9 @@ fun SecureXNavigationIndicator(selected: Boolean, icon: Int) {
         contentAlignment = Alignment.Center
     ) {
         Icon(
-            painterResource(icon),
+            painterResource(navigationSymbol(icon, selected)),
             null,
-            tint = if (selected) SecureXTheme.colors.onGold else SecureXTheme.colors.ink,
+            tint = if (selected) SecureXTheme.colors.onGold else SecureXTheme.colors.faint,
             modifier = Modifier.size(24.dp)
         )
     }

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="content_message_prompt">Review the message text</string>
+    <string name="content_message_prompt">What is the message asking you to do?</string>
     <string name="content_message_scope">The text is checked on your phone without reading your inbox or saving it.</string>
-    <string name="content_message_hint">Paste the message here</string>
+    <string name="content_message_hint">Type or paste the message</string>
     <string name="content_message_check_text">Analyze text</string>
     <string name="content_message_check_text_body">Check for signs of deception in the message</string>
-    <string name="content_message_check_links">Extract links</string>
-    <string name="content_message_check_links_body">Identify and check web addresses in the text</string>
+    <string name="content_message_check_links">Reviewing links</string>
+    <string name="content_message_check_links_body">Looking for web addresses without opening them.</string>
     <string name="content_message_subject">Selected text</string>
-    <string name="content_message_on_phone">The text is checked on your phone.</string>
+    <string name="content_message_on_phone">On this phone</string>
     <string name="content_message_review">Verify before acting</string>
     <string name="content_message_sender">The sender’s identity is unverified.</string>
     <string name="content_message_link">Link in the message</string>

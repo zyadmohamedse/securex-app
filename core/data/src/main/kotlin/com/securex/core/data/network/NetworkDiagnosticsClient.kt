@@ -30,10 +30,17 @@ internal class NetworkDiagnosticsClient(
                 it.query == null && it.fragment == null && it.path in listOf("", "/")
         )
     }
+    private val cloudflare = origin.host == "speed.cloudflare.com"
     private val busy = AtomicBoolean()
 
     suspend fun publicIp(): PublicIpResponse? = runBounded(8_000) { session ->
-        session.request("public-ip", 200) { response ->
+        if (cloudflare) {
+            return@runBounded session.request("/cdn-cgi/trace", 200) { response ->
+                if (response.contentType?.substringBefore(';') != "text/plain") return@request null
+                response.inputStream.use(NetworkDiagnosticsProtocol::readTrace)
+            }
+        }
+        session.request("/v1/network/public-ip", 200) { response ->
             if (!response.contentType.orEmpty().startsWith("application/json")) return@request null
             response.inputStream.use(NetworkDiagnosticsProtocol::readPublicIp)
         }
@@ -45,15 +52,32 @@ internal class NetworkDiagnosticsClient(
             repeat(5) {
                 if (System.nanoTime() < latencyEnd) {
                     val start = System.nanoTime()
-                    session.request("latency", 204) { (System.nanoTime() - start) / 1_000_000 }
-                        ?.let(::add)
+                    val path = if (cloudflare) "/__down?bytes=0" else "/v1/network/latency"
+                    session.request(path, if (cloudflare) 200 else 204) { response ->
+                        if (cloudflare && !response.emptyResponse("application/octet-stream")) {
+                            return@request null
+                        }
+                        (System.nanoTime() - start) / 1_000_000
+                    }?.let(::add)
                 }
             }
         }.sorted()
         val downloadSamples = mutableListOf<DownloadSample>()
-        val download = session.request("download", 200, timeoutMillis = 10_000) { response ->
-            if (response.contentType != "application/octet-stream") return@request null
-            val limit = NetworkDiagnosticsProtocol.DOWNLOAD_LIMIT
+        val downloadBytes = if (cloudflare) {
+            4L * 1024 * 1024
+        } else {
+            NetworkDiagnosticsProtocol.DOWNLOAD_LIMIT
+        }
+        val downloadPath = if (cloudflare) {
+            "/__down?bytes=$downloadBytes"
+        } else {
+            "/v1/network/download"
+        }
+        val download = session.request(downloadPath, 200, timeoutMillis = 10_000) { response ->
+            if (response.contentType?.substringBefore(';') != "application/octet-stream") {
+                return@request null
+            }
+            val limit = downloadBytes
             if (response.contentLengthLong !in listOf(-1L, limit)) return@request null
             response.inputStream.use { body ->
                 val buffer = ByteArray(64 * 1024)
@@ -96,13 +120,14 @@ internal class NetworkDiagnosticsClient(
             }
         }
         val uploadStarted = System.nanoTime()
+        val uploadBytes = if (cloudflare) 1024L * 1024 else NetworkDiagnosticsProtocol.UPLOAD_LIMIT
         val upload = session.request(
-            "upload",
+            if (cloudflare) "/__up" else "/v1/network/upload",
             200,
             method = "POST",
             timeoutMillis = 8_000,
             write = { connection ->
-                val limit = NetworkDiagnosticsProtocol.UPLOAD_LIMIT
+                val limit = uploadBytes
                 connection.setFixedLengthStreamingMode(limit)
                 connection.setRequestProperty("Content-Type", "application/octet-stream")
                 val buffer = ByteArray(64 * 1024).also(SecureRandom()::nextBytes)
@@ -114,10 +139,16 @@ internal class NetworkDiagnosticsClient(
                 }
             }
         ) { response ->
-            val limit = NetworkDiagnosticsProtocol.UPLOAD_LIMIT
-            val acknowledged = response.inputStream.use {
-                NetworkDiagnosticsProtocol.readUploadAcknowledgment(it, limit)
-            } ?: return@request null
+            val limit = uploadBytes
+            val acknowledged = if (cloudflare) {
+                // Cloudflare returns an empty 200 after the fixed-length POST, no byte receipt.
+                if (!response.emptyResponse("text/plain")) return@request null
+                limit
+            } else {
+                response.inputStream.use {
+                    NetworkDiagnosticsProtocol.readUploadAcknowledgment(it, limit)
+                } ?: return@request null
+            }
             NetworkDiagnosticsProtocol.throughputMbps(
                 acknowledged,
                 System.nanoTime() - uploadStarted,
@@ -133,6 +164,9 @@ internal class NetworkDiagnosticsClient(
             }.orEmpty()
         )
     }
+
+    private fun HttpsURLConnection.emptyResponse(type: String): Boolean =
+        contentType?.substringBefore(';') == type && inputStream.use { it.read() == -1 }
 
     private suspend fun <T> runBounded(timeoutMillis: Long, block: (Session) -> T?): T? {
         if (!busy.compareAndSet(false, true)) return null
@@ -179,7 +213,7 @@ internal class NetworkDiagnosticsClient(
         ): T? {
             if (stopped.get()) return null
             val connection = try {
-                open(origin.resolve("/v1/network/" + path).toURL())
+                open(origin.resolve(path).toURL())
             } catch (_: IOException) {
                 return null
             }
@@ -191,6 +225,13 @@ internal class NetworkDiagnosticsClient(
                 connection.connectTimeout = minOf(timeoutMillis, 4_000)
                 connection.readTimeout = minOf(timeoutMillis, 4_000)
                 connection.requestMethod = method
+                if (cloudflare) {
+                    connection.setRequestProperty(
+                        "User-Agent",
+                        "SecureX/0.2 (Android; graduation project)"
+                    )
+                    connection.setRequestProperty("Cache-Control", "no-store")
+                }
                 connection.setRequestProperty("Accept-Encoding", "identity")
                 connection.setRequestProperty("Connection", "close")
                 if (write != null) {

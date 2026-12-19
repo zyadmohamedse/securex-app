@@ -7,7 +7,7 @@
     <string name="activity_history">عرض السجل</string>
     <string name="activity_history_scope">قد تتأخر قراءات Android أو تكون تقريبية.</string>
     <string name="activity_seconds_ago">منذ %1$s ث</string>
-    <string name="measure_local_addresses">عناوين الجهاز على الاتصال</string>
+    <string name="measure_local_addresses">عناوين IP للجهاز</string>
     <string name="measure_local_scope">يعرض Android العناوين المخصّصة لهذه الواجهة. تظهر معلومات الخروج في اختبار عنوان IP العام.</string>
     <string name="measure_speed_no_server">يتطلب قياس سرعة الإنترنت وزمن الاستجابة خادم اختبار مهيّأ.</string>
     <string name="measure_egress_no_server">يتطلب عنوان IP العام والمزوّد والموقع التقريبي خادم قياس مهيّأ.</string>
@@ -58,8 +58,14 @@
     <string name="resolver_wait_note">انتظار ردّ المحلّل</string>
     <string name="discovery_this_phone">هذا الهاتف</string>
     <string name="discovery_your_device">جهازك</string>
-    <string name="tools_visible_devices">اعرف الأجهزة الظاهرة على شبكتك</string>
+    <string name="tools_visible_devices">اكتشف الطابعات والشاشات والأجهزة الظاهرة</string>
     <string name="tools_manual">بنفسك</string>
     <string name="tools_router_settings">إعدادات الراوتر</string>
     <string name="traffic_enable_block_history">احجب التطبيق لمراقبة المحاولات.</string>
+    <string name="local_ipv4">عنوان الجهاز IPv4</string>
+    <string name="local_ipv6">عنوان الجهاز IPv6</string>
+    <string name="address_number">%1$s · %2$s</string>
+    <string name="copy_named_address">نسخ %1$s</string>
+    <string name="link_heading">من الهاتف إلى الراوتر</string>
+    <string name="local_ip_heading">هذا الهاتف</string>
 </resources>

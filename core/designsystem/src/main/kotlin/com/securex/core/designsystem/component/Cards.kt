@@ -25,6 +25,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.MinTouchTarget
@@ -220,14 +222,14 @@ fun SecureXNote(
     }
 }
 
-/** Small uppercase-style section label above a group, e.g. "Other ways to check". */
+/** Expose the start of a new group to heading navigation. */
 @Composable
 fun SecureXSectionTitle(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
         style = MaterialTheme.typography.titleMedium,
         color = SecureXTheme.colors.ink,
-        modifier = modifier
+        modifier = modifier.semantics { heading() }
     )
 }
 

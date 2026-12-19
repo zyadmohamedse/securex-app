@@ -49,7 +49,7 @@ class UrlScannerViewModel @Inject constructor(
     private var analysisJob: Job? = null
     private var requestGeneration = 0L
     private var initializedMode = false
-    private var decoded: UrlScannerUiState.Decoded? = null
+    private var draftState: UrlScannerUiState = UrlScannerUiState.Idle
     fun initializeMode(qr: Boolean) {
         if (initializedMode) return
         initializedMode = true
@@ -59,7 +59,9 @@ class UrlScannerViewModel @Inject constructor(
     fun refreshQuota() {
         if (!onlineConfigured || quotaJob?.isActive == true || analysisJob?.isActive == true) return
         quotaJob = viewModelScope.launch {
-            analyzeUrl.onlineQuota()?.let { _quota.value = it }
+            val current = analyzeUrl.onlineQuota()
+            currentCoroutineContext().ensureActive()
+            if (current != null) _quota.value = current
         }
     }
 
@@ -81,7 +83,10 @@ class UrlScannerViewModel @Inject constructor(
             if (generation != requestGeneration) return@launch
             var historyFailed = false
             if (outcome is UrlAnalysisOutcome.Success) {
-                outcome.result.reputation?.quota?.let { _quota.value = it }
+                // A lookup can return a limit without counters. Never reuse a previous allowance.
+                if (!outcome.result.lookupWithheld) {
+                    outcome.result.reputation?.let { _quota.value = it.quota }
+                }
                 val progress = _uiState.value as UrlScannerUiState.Loading
                 _uiState.value = progress.copy(saving = true)
                 try {
@@ -108,7 +113,7 @@ class UrlScannerViewModel @Inject constructor(
     fun onInputChanged(input: String = _input.value) {
         requestGeneration++
         analysisJob?.cancel()
-        decoded = null
+        draftState = UrlScannerUiState.Idle
         setDraft(input.take(UrlParser.MAX_LENGTH + 1))
         _uiState.value = UrlScannerUiState.Idle
     }
@@ -116,7 +121,7 @@ class UrlScannerViewModel @Inject constructor(
     fun returnToDraft() {
         requestGeneration++
         analysisJob?.cancel()
-        _uiState.value = decoded ?: UrlScannerUiState.Idle
+        _uiState.value = draftState
     }
 
     fun startQr() {
@@ -131,15 +136,17 @@ class UrlScannerViewModel @Inject constructor(
         stopQr()
         requestGeneration++
         analysisJob?.cancel()
-        decoded = null
+        draftState = UrlScannerUiState.Idle
         val parsed = input?.let(inputParser::parse)
         if (parsed is UrlParseOutcome.Valid) {
             _input.value = parsed.url.original
             _inputHost.value = parsed.url.asciiHost
-            decoded = parsed.url.takeIf { fromQr }?.let {
-                UrlScannerUiState.Decoded(it.asciiHost, it.analytical)
+            draftState = if (fromQr) {
+                UrlScannerUiState.Decoded(parsed.url.asciiHost, parsed.url.analytical)
+            } else {
+                UrlScannerUiState.Shared
             }
-            _uiState.value = decoded ?: UrlScannerUiState.Idle
+            _uiState.value = draftState
         } else {
             setDraft("")
             _uiState.value =

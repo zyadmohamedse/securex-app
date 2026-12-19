@@ -12,6 +12,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.securex.core.designsystem.R as Art
 import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
@@ -25,10 +26,7 @@ import com.securex.core.model.apk.ApkReference
 import com.securex.core.ui.content.ContentDisclosure
 import com.securex.core.ui.content.ContentDivider
 import com.securex.core.ui.content.ContentNote
-import com.securex.core.ui.content.ContentResultHero
 import com.securex.core.ui.content.ContentRow
-import com.securex.core.ui.content.ContentSectionTitle
-import com.securex.core.ui.content.ContentSubject
 import com.securex.feature.analyze.R
 
 @Composable
@@ -38,63 +36,82 @@ internal fun ApkReport(
     onOfficialSource: (ApkReference) -> Unit
 ) {
     val malware = report.malware
-    val (icon, title, caption, tone) = when (malware) {
-        is ApkMalwareCheck.KnownMatch -> ApkHeadline(
-            SecureXIcons.Alert,
-            if (malware.campaign ==
-                ApkMalwareCampaign.DROIDWARE_V2
-            ) {
-                R.string.apk_malware_dataset_match
-            } else {
-                R.string.apk_malware_match
-            },
-            R.string.content_apk_match_summary,
-            Tone.REVIEW
-        )
+    val title = when (malware) {
+        is ApkMalwareCheck.KnownMatch -> if (malware.campaign == ApkMalwareCampaign.DROIDWARE_V2) {
+            R.string.apk_malware_dataset_match
+        } else {
+            R.string.apk_malware_match
+        }
 
-        is ApkMalwareCheck.NoKnownMatch -> ApkHeadline(
-            SecureXIcons.Search,
-            R.string.apk_malware_no_match,
-            R.string.apk_malware_no_match_body,
-            Tone.INFO
-        )
+        is ApkMalwareCheck.NoKnownMatch -> R.string.apk_malware_no_match
 
-        ApkMalwareCheck.Unavailable -> ApkHeadline(
-            SecureXIcons.File,
-            R.string.apk_malware_unavailable,
-            R.string.apk_malware_unavailable_body,
-            Tone.CAUTION
-        )
+        ApkMalwareCheck.Unavailable -> R.string.apk_malware_unavailable
     }
-    val summary = if (malware is ApkMalwareCheck.NoKnownMatch) {
-        stringResource(caption, malware.referenceCount)
-    } else {
-        stringResource(caption)
+    val summary = when (malware) {
+        is ApkMalwareCheck.KnownMatch -> R.string.content_apk_match_summary
+        is ApkMalwareCheck.NoKnownMatch -> R.string.content_apk_catalog_limit
+        ApkMalwareCheck.Unavailable -> R.string.apk_malware_unavailable_body
     }
-    ContentResultHero(icon, stringResource(title), summary, tone)
-    ContentSubject(
-        state.displayName ?: stringResource(R.string.content_apk_selected),
-        forceLtr = state.displayName != null
+    ApkComparisonHeader(
+        title = stringResource(title),
+        summary = stringResource(summary),
+        file = state.displayName,
+        check = malware
     )
     when (malware) {
         is ApkMalwareCheck.KnownMatch -> ApkMatchWarning(malware.campaign)
 
         is ApkMalwareCheck.NoKnownMatch -> ContentNote(
-            SecureXIcons.Info,
-            stringResource(R.string.content_apk_catalog_limit)
+            Art.drawable.sx_solar_info,
+            stringResource(R.string.apk_review_caution),
+            Tone.CAUTION
         )
 
         ApkMalwareCheck.Unavailable -> Unit
     }
+    ApkFingerprintDetails(malware)
     val manifest = report.manifest
     if (manifest != null) {
         ApkManifestDetails(manifest, state, malware is ApkMalwareCheck.KnownMatch, onOfficialSource)
     } else {
-        ContentNote(SecureXIcons.Info, stringResource(R.string.apk_metadata_unavailable))
+        ContentNote(Art.drawable.sx_solar_info, stringResource(R.string.apk_metadata_unavailable))
     }
 }
 
-private data class ApkHeadline(val icon: Int, val title: Int, val caption: Int, val tone: Tone)
+@Composable
+private fun ApkFingerprintDetails(check: ApkMalwareCheck) {
+    val version = when (check) {
+        is ApkMalwareCheck.KnownMatch -> check.version
+        is ApkMalwareCheck.NoKnownMatch -> check.version
+        ApkMalwareCheck.Unavailable -> return
+    }
+    ContentDisclosure(
+        title = stringResource(R.string.apk_review_fingerprints),
+        icon = Art.drawable.sx_solar_fingerprint,
+        supporting = if (check is ApkMalwareCheck.NoKnownMatch) {
+            stringResource(R.string.apk_malware_no_match_body, check.referenceCount)
+        } else {
+            stringResource(R.string.content_apk_full_match)
+        }
+    ) {
+        if (check is ApkMalwareCheck.KnownMatch) {
+            ContentNote(
+                Art.drawable.sx_solar_guide,
+                stringResource(
+                    R.string.content_apk_match_source,
+                    stringResource(check.campaign.labelRes)
+                )
+            )
+        } else {
+            ContentNote(Art.drawable.sx_solar_info, stringResource(R.string.apk_review_exact_only))
+        }
+        Text(
+            stringResource(R.string.apk_review_version, version),
+            color = SecureXTheme.colors.muted,
+            style = MaterialTheme.typography.bodySmall
+        )
+    }
+}
 
 @Composable
 private fun ApkMatchWarning(campaign: ApkMalwareCampaign) {
@@ -104,13 +121,6 @@ private fun ApkMatchWarning(campaign: ApkMalwareCampaign) {
         else -> stringResource(R.string.apk_malware_match_body, stringResource(campaign.labelRes))
     }
     ContentNote(SecureXIcons.Alert, warning, Tone.REVIEW)
-    ContentSectionTitle(stringResource(R.string.content_apk_match_details))
-    ContentRow(
-        SecureXIcons.File,
-        stringResource(R.string.content_apk_full_match),
-        stringResource(R.string.content_apk_match_source, stringResource(campaign.labelRes)),
-        Tone.REVIEW
-    )
 }
 
 @Composable
@@ -137,7 +147,7 @@ private fun ApkManifestDetails(
     Column {
         if (showPublisher) {
             ContentRow(
-                SecureXIcons.Shield,
+                publisherSymbol(report.publisher),
                 stringResource(title),
                 stringResource(description),
                 tone = if (reference != null &&
@@ -151,7 +161,7 @@ private fun ApkManifestDetails(
         }
         if (reference != null && report.publisher != ApkPublisherCheck.MATCH) {
             ContentRow(
-                SecureXIcons.Link,
+                Art.drawable.sx_solar_globe,
                 stringResource(R.string.apk_official_source),
                 modifier = Modifier.clickable(role = Role.Button) { onOfficialSource(reference) },
                 trailing = {
@@ -180,6 +190,7 @@ private fun ApkManifestDetails(
                     R.string.content_apk_declarations_title
                 }
             ),
+            icon = Art.drawable.sx_solar_checklist,
             supporting = if (knownMatch) null else stringResource(report.capabilities.summaryRes)
         ) {
             val colors = SecureXTheme.colors
@@ -215,6 +226,12 @@ private fun ApkManifestDetails(
             ContentNote(SecureXIcons.Info, stringResource(R.string.apk_result_scope))
         }
     }
+}
+
+internal fun publisherSymbol(check: ApkPublisherCheck): Int = when (check) {
+    ApkPublisherCheck.MATCH -> Art.drawable.sx_solar_protection
+    ApkPublisherCheck.NO_REFERENCE, ApkPublisherCheck.SIGNATURE_UNAVAILABLE -> SecureXIcons.Question
+    ApkPublisherCheck.DIFFERENT_PACKAGE, ApkPublisherCheck.DIFFERENT_SIGNER -> SecureXIcons.Alert
 }
 
 private val Set<ApkCapability>.summaryRes: Int

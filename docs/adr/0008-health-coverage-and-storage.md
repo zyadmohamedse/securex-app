@@ -1,5 +1,31 @@
 # ADR-0008: Health coverage, device observations and bounded storage
 
+## Graduation Stage 2 · 14 December 2026
+
+New explicit refreshes record health-coverage-5. Keep the original policy and raw coverage of older assessments. The shared interpretation assigns each ID to assessed, informational or unanswered. Room stays at schema v2. See the [implementation guide](../learning/phase-9-graduation-stage-2.md).
+
+## Graduation Stage 1 · 14 December 2026
+
+Adopt [health-coverage-5](../graduation/decision-rules.md) for the next implementation.
+Stage 1 still runs health-coverage-4. Policy versions and Room schema versions are independent.
+Keep schema 2, the tested 1→2 migration, stable IDs and four domains. Do not rewrite on read.
+
+Six checks can produce assessed outcomes (lock, developer options, USB, Wi-Fi, portal,
+validation). Eight supply context. Present each expected ID once as assessed, informational
+or unanswered. Only readable context with a meaningful value, including a valid zero count,
+is informational. Missing or inconsistent evidence is unanswered. Preserve the raw breakdown
+and recorded policy/time, separately label the current interpretation and count missing IDs
+as unanswered. A historical aggregate warning remains in its original breakdown only.
+Neither a percentage of 14 nor a count of raw warnings measures security.
+
+Keep one explicit, serialized full refresh with atomic snapshot and event writes. Separate
+per-tab saves would mix assessment times. A read retry, permission reload or service state
+change must never create a health event. Retain prior non-passing issues under the existing
+rule, including legacy aggregates. A failed write or cancellation gives no credit.
+Reverting readers can expose historical items as warnings again. A v4 refresh cannot
+reconstruct earlier facts or distinguish past declarations from enabled access. Preserve
+stored evidence on rollback and never replay or manufacture events.
+
 Date: 2026-10-08. Implements the owner's Phase 5 request; Phase 6 follows only after Phase 5 checks.
 
 ## Decisions and assumptions

@@ -68,5 +68,6 @@ data class HealthSummary(
     val passed: Int,
     val review: Int,
     val unassessed: Int,
-    val policyVersion: String
+    val policyVersion: String,
+    val actions: HealthActions? = null
 )

@@ -75,6 +75,8 @@ internal fun DeviceTabAuditFixture(name: String) {
         onPermissions = {},
         refreshContent = { com.securex.feature.securityscore.RenderSecurityscoreAudit(name) },
         lockContent = { com.securex.feature.applock.RenderDeviceAppLockAudit() },
+        permissionIcons = { com.securex.feature.permissioninspector.PermissionExamples() },
+        onSpecial = {},
         onAdditional = {},
         onFindings = {},
         onGuide = {}

@@ -1,7 +1,6 @@
 package com.securex.feature.securityscore
 
 import com.securex.core.domain.health.CalculateSecurityHealth
-import com.securex.core.domain.health.ProjectHealthActions
 import com.securex.core.model.health.HealthSnapshot
 import com.securex.core.testing.FakeHealthRepository
 import com.securex.core.testing.MainDispatcherRule
@@ -23,7 +22,7 @@ class ActionCenterViewModelTest {
     @Test fun readErrorRetryEmptyAssessmentAndDeletionAreDistinctWithoutWriting() = runTest {
         val repository = FakeHealthRepository().apply { readFailure = IllegalStateException() }
         val viewModel =
-            ActionCenterViewModel(repository, CalculateSecurityHealth(), ProjectHealthActions())
+            ActionCenterViewModel(repository, CalculateSecurityHealth())
         advanceUntilIdle()
         assertTrue(viewModel.state.value.health.failed)
         assertNull(viewModel.state.value.actions)
@@ -45,7 +44,7 @@ class ActionCenterViewModelTest {
     @Test fun cancelledReadDoesNotBecomeAnErrorAndTimelineRetryRecovers() = runTest {
         val repository = FakeHealthRepository().apply { readFailure = CancellationException() }
         val actions =
-            ActionCenterViewModel(repository, CalculateSecurityHealth(), ProjectHealthActions())
+            ActionCenterViewModel(repository, CalculateSecurityHealth())
         advanceUntilIdle()
         assertFalse(actions.state.value.health.failed)
         repository.readFailure = IllegalStateException()

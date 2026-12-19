@@ -1,17 +1,18 @@
 package com.securex.feature.wifianalyzer
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,12 +23,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -40,20 +35,26 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.securex.core.designsystem.component.SecureXCard
+import com.securex.core.designsystem.R as Art
+import com.securex.core.designsystem.component.SecureXDevicePanel
+import com.securex.core.designsystem.component.SecureXDisclosure
+import com.securex.core.designsystem.component.SecureXLeadAction
 import com.securex.core.designsystem.component.SecureXListDivider
 import com.securex.core.designsystem.component.SecureXListGroup
 import com.securex.core.designsystem.component.SecureXNote
 import com.securex.core.designsystem.component.SecureXPage
 import com.securex.core.designsystem.component.SecureXPrimaryButton
 import com.securex.core.designsystem.component.SecureXSecondaryButton
+import com.securex.core.designsystem.component.SecureXSymbol
 import com.securex.core.designsystem.component.Tone
-import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.designsystem.theme.ToolTint
+import com.securex.core.designsystem.theme.illustrationColors
 import com.securex.core.domain.network.ResolverNetworkFacts
 import com.securex.core.domain.network.ResolverObservation
 import com.securex.core.domain.network.ResolverOutcome
+import com.securex.core.ui.R as UiR
 
 @Composable
 internal fun DnsDiagnosticsScreen(
@@ -121,7 +122,7 @@ internal fun DnsDiagnosticsContent(
                         enabled = state.facts.canTest && !state.loading,
                         containerColor = c.gold,
                         contentColor = c.onGold,
-                        icon = R.drawable.network_ic_search
+                        icon = Art.drawable.sx_solar_globe
                     )
                     SecureXSecondaryButton(stringResource(R.string.resolver_cancel), back)
                 }
@@ -131,11 +132,13 @@ internal fun DnsDiagnosticsContent(
                     onCancel
                 )
 
-                observation != null -> SecureXSecondaryButton(
-                    stringResource(R.string.measure_repeat),
-                    { consent = true },
-                    enabled =
-                        state.facts.canTest && !state.loading
+                observation != null -> SecureXPrimaryButton(
+                    text = stringResource(R.string.measure_repeat),
+                    onClick = { consent = true },
+                    enabled = state.facts.canTest && !state.loading,
+                    containerColor = c.gold,
+                    contentColor = c.onGold,
+                    icon = Art.drawable.sx_solar_refresh
                 )
 
                 else -> {
@@ -145,7 +148,7 @@ internal fun DnsDiagnosticsContent(
                             { consent = true },
                             containerColor = c.gold,
                             contentColor = c.onGold,
-                            icon = R.drawable.network_ic_search
+                            icon = Art.drawable.sx_solar_globe
                         )
                     }
                     SecureXSecondaryButton(
@@ -158,12 +161,15 @@ internal fun DnsDiagnosticsContent(
     }) {
         when {
             consent -> {
-                ResolverEmblem(
-                    SecureXIcons.Globe,
-                    c.navActive,
-                    c.onGold,
-                    R.string.resolver_consent_title,
-                    R.string.resolver_test_hostname
+                SecureXDevicePanel(
+                    title = stringResource(R.string.resolver_consent_title),
+                    description = stringResource(R.string.resolver_current_scope),
+                    symbol = Art.drawable.sx_solar_globe
+                )
+                Text(
+                    stringResource(R.string.resolver_test_hostname),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = c.ink
                 )
                 ResolverHostname()
                 DiagnosticBanner(stringResource(R.string.resolver_disclosure))
@@ -172,87 +178,47 @@ internal fun DnsDiagnosticsContent(
             state.loading -> Text(stringResource(R.string.resolver_loading))
 
             state.running -> {
-                Column(
-                    Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    NetworkWorkDial(1, 2, dns = true)
-                    Text(
-                        stringResource(R.string.resolver_wait_answer),
-                        Modifier.semantics {
-                            liveRegion =
-                                LiveRegionMode.Polite
-                        },
-                        style = MaterialTheme.typography.headlineSmall
-                    )
-                    Text(
-                        stringResource(R.string.gallery_step, "2", "2"),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = c.muted
-                    )
-                    Row(
-                        Modifier.padding(vertical = 9.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(7.dp)
-                    ) {
-                        Icon(
-                            painterResource(SecureXIcons.Globe),
-                            null,
-                            Modifier.size(17.dp),
-                            tint = c.muted
-                        )
-                        Text(
-                            stringResource(R.string.gallery_dns_host),
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                textDirection = TextDirection.Ltr
-                            ),
-                            color = c.muted,
-                            textAlign = TextAlign.Center
-                        )
-                    }
-                }
-                Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                    NetworkWorkRow(
-                        R.string.resolver_query_started,
-                        active = false,
-                        completed = true,
-                        detail = R.string.resolver_query_target,
-                        icon = SecureXIcons.Globe
-                    )
-                    SecureXListDivider()
-                    NetworkWorkRow(
-                        R.string.resolver_wait_answer,
-                        active = true,
-                        completed = false,
-                        detail = R.string.resolver_wait_note,
-                        icon = SecureXIcons.List
-                    )
-                }
+                ResolverRequest()
+                ResolverHostname()
             }
 
             observation != null -> ResolverResult(observation)
 
             else -> {
-                ResolverFacts(state.facts)
-                if (state.facts.captivePortal == true) {
-                    SecureXSecondaryButton(stringResource(R.string.resolver_open_wifi), {
-                        settingsFailed = !onOpenWifiSettings()
-                    })
+                val signIn = state.facts.captivePortal == true
+                SecureXDevicePanel(
+                    title = stringResource(
+                        if (signIn) R.string.tools_sign_in else R.string.resolver_current
+                    ),
+                    description = stringResource(
+                        if (signIn) {
+                            R.string.tools_sign_in_scope
+                        } else {
+                            R.string.resolver_current_scope
+                        }
+                    ),
+                    artwork = Art.drawable.sx_art_router
+                ) {
+                    if (signIn) {
+                        SecureXLeadAction(
+                            text = stringResource(R.string.resolver_open_wifi),
+                            onClick = { settingsFailed = !onOpenWifiSettings() },
+                            modifier = Modifier.fillMaxWidth(),
+                            icon = Art.drawable.sx_solar_settings
+                        )
+                    }
                 }
-                if (settingsFailed) {
-                    Text(
-                        stringResource(com.securex.core.ui.R.string.health_settings_failed),
-                        color = c.amberText
-                    )
+                if (settingsFailed && signIn) {
+                    Text(stringResource(UiR.string.health_settings_failed), color = c.amberText)
                 }
                 if (!state.facts.canTest) {
                     SecureXNote(
-                        SecureXIcons.Info,
+                        Art.drawable.sx_solar_info,
                         stringResource(R.string.resolver_unavailable),
                         tone = Tone.NEUTRAL
                     )
                 }
+                ResolverFacts(state.facts)
             }
         }
     }
@@ -260,43 +226,15 @@ internal fun DnsDiagnosticsContent(
 
 @Composable
 private fun ResolverFacts(facts: ResolverNetworkFacts) {
-    val c = SecureXTheme.colors
-    SecureXCard(containerColor = c.navActive) {
-        Row(
-            Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    stringResource(R.string.resolver_current),
-                    color = c.onGold,
-                    style = MaterialTheme.typography.titleLarge
-                )
-                Text(
-                    stringResource(R.string.resolver_current_scope),
-                    color = c.onGold,
-                    style = MaterialTheme.typography.bodySmall
-                )
-            }
-            ConnectionIllustration()
-        }
-    }
     if (!facts.connectionObserved) {
-        SecureXNote(
-            SecureXIcons.Info,
-            stringResource(R.string.resolver_no_connection_facts),
-            tone = Tone.NEUTRAL
-        )
+        DiagnosticBanner(stringResource(R.string.resolver_no_connection_facts))
         return
     }
     SecureXListGroup {
         ResolverFact(
-            SecureXIcons.Wifi,
+            Art.drawable.sx_solar_network,
             R.string.resolver_internet,
-            if (facts.validated ==
-                true
-            ) {
+            if (facts.validated == true) {
                 R.string.resolver_validated
             } else {
                 R.string.resolver_validation_unknown
@@ -305,7 +243,7 @@ private fun ResolverFacts(facts: ResolverNetworkFacts) {
         )
         SecureXListDivider()
         ResolverFact(
-            SecureXIcons.Lock,
+            Art.drawable.sx_solar_lock,
             R.string.resolver_private_dns,
             when (facts.privateDns) {
                 true -> R.string.resolver_private_active
@@ -313,42 +251,17 @@ private fun ResolverFacts(facts: ResolverNetworkFacts) {
                 null -> R.string.resolver_private_unknown
             }
         )
-        SecureXListDivider()
-        ResolverFact(
-            SecureXIcons.Globe,
-            R.string.gallery_portal,
-            when (facts.captivePortal) {
-                true -> R.string.resolver_sign_in_required
-                false -> R.string.resolver_no_portal_report
-                null -> R.string.resolver_portal_unknown
-            }
-        )
-    }
-}
-
-@Composable
-private fun ConnectionIllustration() {
-    val c = SecureXTheme.colors
-    Canvas(Modifier.size(width = 86.dp, height = 76.dp)) {
-        val outline = if (c.isDark) c.ink else c.onGold
-        scale(size.width / 86f, pivot = Offset.Zero) {
-            drawCircle(c.gold.copy(alpha = .50f), 35f, Offset(42f, 39f))
-            val shell = Offset(6f, 14f)
-            drawRoundRect(c.paper, shell, Size(62f, 49f), CornerRadius(6f))
-            drawRoundRect(outline, shell, Size(62f, 49f), CornerRadius(6f), style = Stroke(2f))
-            drawLine(outline.copy(alpha = .45f), Offset(7f, 25f), Offset(67f, 25f), 1.5f)
-            for (x in listOf(
-                13f,
-                19f,
-                25f
-            )) {
-                drawCircle(outline.copy(alpha = .55f), 1.1f, Offset(x, 19.5f))
-            }
-            drawGlobe(outline, Offset(28f, 42f), 9f, 1.6f)
-            val badge = Offset(50f, 42f)
-            drawRoundRect(c.gold, badge, Size(29f, 28f), CornerRadius(6f))
-            drawRoundRect(c.onGold, badge, Size(29f, 28f), CornerRadius(6f), style = Stroke(2f))
-            drawGlobe(c.onGold, Offset(64.5f, 56f), 6.5f, 1.3f)
+        if (facts.captivePortal != true) {
+            SecureXListDivider()
+            ResolverFact(
+                Art.drawable.sx_solar_globe,
+                R.string.gallery_portal,
+                if (facts.captivePortal == false) {
+                    R.string.resolver_no_portal_report
+                } else {
+                    R.string.resolver_portal_unknown
+                }
+            )
         }
     }
 }
@@ -361,14 +274,7 @@ private fun ResolverFact(icon: Int, label: Int, detail: Int, positive: Boolean =
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Box(
-            Modifier.size(
-                40.dp
-            ).background(if (positive) c.mint else c.line.copy(alpha = .4f), SecureXShapes.control),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(painterResource(icon), null, tint = if (positive) c.greenText else c.ink)
-        }
+        SecureXSymbol(icon, if (positive) Tone.POSITIVE else Tone.INFO)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(stringResource(label), style = MaterialTheme.typography.titleMedium, color = c.ink)
             Text(
@@ -384,101 +290,48 @@ private fun ResolverFact(icon: Int, label: Int, detail: Int, positive: Boolean =
 private fun ResolverResult(result: ResolverObservation) {
     val c = SecureXTheme.colors
     val answered = result.outcome == ResolverOutcome.ANSWERS
-    ResolverEmblem(
-        if (answered) SecureXIcons.Check else SecureXIcons.Info,
-        if (answered) c.mint else c.line.copy(alpha = .4f),
-        if (answered) c.greenText else c.muted,
-        when (result.outcome) {
-            ResolverOutcome.ANSWERS -> R.string.resolver_answered
-            ResolverOutcome.NO_ANSWERS -> R.string.resolver_empty
-            ResolverOutcome.NAME_NOT_FOUND -> R.string.resolver_name_not_found
-            ResolverOutcome.TIMEOUT -> R.string.resolver_timeout
-            ResolverOutcome.NETWORK_CHANGED -> R.string.resolver_network_changed
-            ResolverOutcome.BUSY -> R.string.resolver_busy
-            ResolverOutcome.UNAVAILABLE -> R.string.resolver_unavailable
-        },
-        R.string.resolver_result_scope
-    )
+    val outcome = when (result.outcome) {
+        ResolverOutcome.ANSWERS -> R.string.tools_dns_answer
+        ResolverOutcome.NO_ANSWERS -> R.string.resolver_empty
+        ResolverOutcome.NAME_NOT_FOUND -> R.string.resolver_name_not_found
+        ResolverOutcome.TIMEOUT -> R.string.resolver_timeout
+        ResolverOutcome.NETWORK_CHANGED -> R.string.resolver_network_changed
+        ResolverOutcome.BUSY -> R.string.resolver_busy
+        ResolverOutcome.UNAVAILABLE -> R.string.resolver_unavailable
+    }
+    Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
+        SecureXDevicePanel(
+            title = stringResource(outcome),
+            description = stringResource(R.string.tools_dns_scope),
+            artwork = if (answered) Art.drawable.sx_art_router else Art.drawable.sx_art_unknown,
+            tint = if (answered) ToolTint.CONFIRMED else ToolTint.INCONCLUSIVE
+        )
+    }
     ResolverHostname()
     if (answered) {
-        Row(
-            Modifier.fillMaxWidth().background(
-                c.line.copy(alpha = .4f),
-                SecureXShapes.control
-            ).padding(12.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        var details by remember(result) { mutableStateOf(false) }
+        SecureXDisclosure(
+            title = stringResource(R.string.tools_dns_details),
+            expanded = details,
+            onToggle = { details = !details },
+            stateLabel = stringResource(
+                if (details) UiR.string.redesign_expanded else UiR.string.redesign_collapsed
+            ),
+            icon = Art.drawable.sx_solar_server,
+            compact = true
         ) {
-            ResolverMetric(
-                result.answerCount.toString(),
+            NetworkMetricPair(
                 R.string.resolver_answer_count,
-                Modifier.weight(1f)
-            )
-            ResolverMetric(
-                result.elapsedMillis?.toString() ?: stringResource(R.string.gallery_unavailable),
+                result.answerCount.toString(),
                 R.string.resolver_elapsed,
-                Modifier.weight(1f)
+                result.elapsedMillis?.toString() ?: stringResource(R.string.gallery_unavailable)
+            )
+            Text(
+                stringResource(R.string.tools_dns_limit),
+                style = MaterialTheme.typography.bodyMedium,
+                color = c.muted
             )
         }
-        DiagnosticBanner(stringResource(R.string.resolver_cached))
-    }
-}
-
-@Composable
-private fun ResolverMetric(value: String, caption: Int, modifier: Modifier) {
-    val c = SecureXTheme.colors
-    Column(
-        modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
-        Text(
-            value,
-            style = MaterialTheme.typography.headlineSmall,
-            color = c.ink,
-            textAlign = TextAlign.Center
-        )
-        Text(
-            stringResource(caption),
-            style = MaterialTheme.typography.bodySmall,
-            color = c.muted,
-            textAlign = TextAlign.Center
-        )
-    }
-}
-
-@Composable
-private fun ResolverEmblem(
-    icon: Int,
-    surface: androidx.compose.ui.graphics.Color,
-    foreground: androidx.compose.ui.graphics.Color,
-    title: Int,
-    detail: Int
-) {
-    val c = SecureXTheme.colors
-    Column(
-        Modifier.fillMaxWidth().padding(vertical = 18.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        Box(
-            Modifier.size(76.dp).background(surface, CircleShape),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(painterResource(icon), null, Modifier.size(36.dp), tint = foreground)
-        }
-        Text(
-            stringResource(title),
-            Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            style = MaterialTheme.typography.headlineSmall,
-            color = c.ink,
-            textAlign = TextAlign.Center
-        )
-        Text(
-            stringResource(detail),
-            style = MaterialTheme.typography.bodyMedium,
-            color = c.muted,
-            textAlign = TextAlign.Center
-        )
     }
 }
 
@@ -495,4 +348,39 @@ private fun ResolverHostname() {
         color = c.ink,
         textAlign = TextAlign.Center
     )
+}
+
+/** A request in flight. No invented stages, elapsed time or claimed external response. */
+@Composable
+private fun ResolverRequest() {
+    Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
+        SecureXDevicePanel(
+            title = stringResource(R.string.resolver_wait_answer),
+            description = stringResource(R.string.resolver_current_scope)
+        ) {
+            Row(
+                Modifier.fillMaxWidth().padding(vertical = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                ResolverEndpoint(Art.drawable.sx_solar_device)
+                LinearProgressIndicator(
+                    modifier = Modifier.weight(1f).height(5.dp),
+                    color = illustrationColors.highlight,
+                    trackColor = illustrationColors.outline
+                )
+                ResolverEndpoint(Art.drawable.sx_solar_server)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ResolverEndpoint(icon: Int) {
+    Box(
+        Modifier.size(54.dp).background(illustrationColors.background, CircleShape),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(painterResource(icon), null, Modifier.size(32.dp), tint = illustrationColors.glyph)
+    }
 }

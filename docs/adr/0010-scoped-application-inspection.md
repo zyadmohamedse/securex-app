@@ -1,5 +1,25 @@
 # ADR-0010 — Scoped application inspection without a stored inventory
 
+## Graduation Stage 2 · 14 December 2026
+
+Readable app aggregates are limited observations, including zero. Earlier warnings remain dated evidence only. Reclassification never creates a resolution or an action. Visibility and storage boundaries are unchanged. See the [implementation guide](../learning/phase-9-graduation-stage-2.md).
+
+## Graduation Stage 1 · 14 December 2026
+
+For health-coverage-5 this supersedes the December 9 decision to retain aggregate review
+warnings. Production stays on v4 during Stage 1. A grant, declaration or enabled capability
+cannot establish misuse. A count cannot identify which app or feature needs attention.
+Use LIMITED / OBSERVED_COUNT / NOT_ASSESSED for readable grant and combined special counts,
+including zero. Unknown counts remain unanswered. Installer information remains contextual.
+Do not split the combined number or infer disabled access from absence. Keep the enabled-only
+session filter and app-specific Android controls.
+
+Previously saved aggregate issues remain dated legacy evidence in details only. Exclude
+them from actions, reviews, Next and improvement counts both before and after a new scan.
+No resolution event for a policy change or disappearing app. Retaining a neutral legacy
+record avoids silently deleting evidence or fabricating a PASS. A rollback to v4 can
+resume aggregate warnings. No new inventory, permission, app identity or schema is required.
+
 **21 October 2026 amendment:** [ADR-0013](0013-app-lock-capability-proposal.md) authorizes a separate opt-in App Lock capability: bounded encrypted selected-package choices and transient foreground package events. The inspection feature itself still persists no inventory and keeps all requested/granted/declaration/observation distinctions below.
 
 Date: 2026-10-08. Phase 7. This deliberately limits the original roadmap scope.

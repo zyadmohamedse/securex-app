@@ -1,13 +1,17 @@
 package com.securex.feature.home
 
+import com.securex.core.domain.health.CalculateSecurityHealth
 import com.securex.core.model.Severity
 import com.securex.core.model.health.DomainCoverage
+import com.securex.core.model.health.HealthCheckId
 import com.securex.core.model.health.HealthSnapshot
 import com.securex.core.model.health.HealthSummary
 import com.securex.core.model.health.IssueStatus
 import com.securex.core.model.health.SecurityDomain
 import com.securex.core.model.health.SecurityIssue
+import com.securex.core.testing.GraduationHealthFixture
 import com.securex.core.ui.health.HealthUiState
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -34,22 +38,14 @@ class OverviewProjectionTest {
         assertEquals(OverviewStatus.COMPLETE_PASS, state(5, 5, 5).overview(domain).status)
     }
 
-    @Test fun aRetainedFindingRemainsReviewEvenWhenCurrentCoveragePasses() {
-        val issue = SecurityIssue(
-            id = "test",
-            domain = domain,
-            severity = Severity.LOW,
-            evidence = emptyList(),
-            status = IssueStatus.OPEN,
-            observedAtMillis = 1234
-        )
-        val result = state(
-            5,
-            5,
-            5
-        ).copy(snapshot = HealthSnapshot(1234, "test", emptyList(), listOf(issue))).overview(domain)
-        assertEquals(OverviewStatus.REVIEW, result.status)
-        assertEquals(1, result.review)
+    @Test fun aRetainedFindingRequiresRecheckWithoutCountingAFreshAction() = runTest {
+        val fixture = GraduationHealthFixture()
+        fixture.scan(lock = false)
+        val saved = fixture.scan(lock = null)
+        val state = HealthUiState(saved, CalculateSecurityHealth()(saved), loading = false)
+        assertEquals(OverviewStatus.PARTIAL, state.overview(domain).status)
+        assertEquals(0, state.overview(domain).review)
+        assertEquals(false, state.homeAssessment().deviceFinding?.reconfirmed)
     }
 
     @Test fun networkAndAppFactsDoNotAcquireDevicePassPresentation() {
@@ -63,43 +59,23 @@ class OverviewProjectionTest {
         }
     }
 
-    @Test fun appTileIncludesTrustCoverageAndRetainedSpecialCapabilityFindings() {
+    @Test fun legacyAppWarningDoesNotBecomeAnAction() {
+        val id = HealthCheckId.APP_SPECIAL_CAPABILITIES
         val issue = SecurityIssue(
-            id = "special",
-            domain = SecurityDomain.APPLICATION_TRUST,
+            id = id.name,
+            domain = id.domain,
             severity = Severity.LOW,
             evidence = emptyList(),
             status = IssueStatus.OPEN,
+            checkId = id,
             observedAtMillis = 100
         )
-        val initial = state(0, 3, 0)
-        val source = initial.copy(
-            summary = requireNotNull(initial.summary).copy(
-                domains = listOf(
-                    DomainCoverage(SecurityDomain.PRIVACY, 1, 1, 0, 1),
-                    DomainCoverage(SecurityDomain.APPLICATION_TRUST, 0, 2, 0, 0)
-                )
-            ),
-            snapshot = HealthSnapshot(200, "test", emptyList(), listOf(issue))
-        )
+        val saved = HealthSnapshot(200, "health-coverage-4", emptyList(), listOf(issue))
+        val source = HealthUiState(saved, CalculateSecurityHealth()(saved), loading = false)
         val tile = source.overview(SecurityDomain.PRIVACY, SecurityDomain.APPLICATION_TRUST)
-        assertEquals(OverviewStatus.REVIEW, tile.status)
-        assertEquals(1, tile.assessed)
+        assertEquals(0, tile.review)
         assertEquals(3, tile.total)
-        assertEquals(1, tile.review)
-        val resolved = source.copy(
-            summary = requireNotNull(source.summary).copy(
-                domains = listOf(DomainCoverage(SecurityDomain.APPLICATION_TRUST, 0, 2, 0, 0))
-            ),
-            snapshot = source.snapshot?.copy(
-                issues = listOf(issue.copy(status = IssueStatus.RESOLVED))
-            )
-        )
-        val resolvedTile = resolved.overview(
-            SecurityDomain.PRIVACY,
-            SecurityDomain.APPLICATION_TRUST
-        )
-        assertEquals(OverviewStatus.UNASSESSED, resolvedTile.status)
-        assertEquals(0, resolvedTile.review)
+        assertEquals(OverviewStatus.UNASSESSED, tile.status)
+        assertEquals(issue, source.assessment?.legacy?.single()?.issue)
     }
 }

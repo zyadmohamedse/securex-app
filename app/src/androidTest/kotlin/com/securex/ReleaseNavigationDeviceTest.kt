@@ -70,7 +70,7 @@ class ReleaseNavigationDeviceTest {
         compose.awaitHome()
         repeat(2) {
             if (it == 0) tab(R.string.nav_content).performClick()
-            compose.onNodeWithText(label(UrlR.string.content_segment_qr))
+            compose.onNodeWithText(label(com.securex.feature.analyze.R.string.analyze_qr_title))
                 .performScrollTo().performClick()
             compose.onNodeWithText(label(UrlR.string.qr_allow))
                 .assertDoesNotExist()

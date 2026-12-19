@@ -3,13 +3,11 @@ package com.securex.feature.smsscanner
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -17,31 +15,33 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.error
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
+import com.securex.core.designsystem.R as Art
+import com.securex.core.designsystem.component.SecureXDevicePanel
 import com.securex.core.designsystem.component.SecureXPageTransition
 import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.designsystem.theme.ToolTint
+import com.securex.core.designsystem.theme.illustrationColors
 import com.securex.core.domain.sms.InvalidSmsReason
+import com.securex.core.domain.sms.SmsAnalysisStage
 import com.securex.core.domain.sms.SmsTextNormalizer
-import com.securex.core.ui.content.ContentArt
 import com.securex.core.ui.content.ContentButton
 import com.securex.core.ui.content.ContentButtonStyle
-import com.securex.core.ui.content.ContentCheckProgress
-import com.securex.core.ui.content.ContentCheckStep
-import com.securex.core.ui.content.ContentDivider
-import com.securex.core.ui.content.ContentField
-import com.securex.core.ui.content.ContentIllustration
 import com.securex.core.ui.content.ContentNote
 import com.securex.core.ui.content.ContentToolPage
 import kotlinx.serialization.Serializable
@@ -58,9 +58,12 @@ data class SharedSmsInput(val id: Long, val text: String?)
 fun NavGraphBuilder.smsScannerScreen(
     onBack: () -> Unit,
     sharedInput: SharedSmsInput? = null,
-    onShareConsumed: () -> Unit = {}
+    onShareConsumed: () -> Unit = {},
+    onReviewLink: (String) -> Unit
 ) {
-    composable<SmsScannerDestination> { SmsScannerRoute(onBack, sharedInput, onShareConsumed) }
+    composable<SmsScannerDestination> {
+        SmsScannerRoute(onBack, sharedInput, onShareConsumed, onReviewLink)
+    }
 }
 
 @Composable
@@ -68,6 +71,7 @@ private fun SmsScannerRoute(
     onBack: () -> Unit,
     sharedInput: SharedSmsInput?,
     onShareConsumed: () -> Unit,
+    onReviewLink: (String) -> Unit,
     viewModel: SmsScannerViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -125,7 +129,8 @@ private fun SmsScannerRoute(
             viewModel.clear()
         },
         onBack = localBack ?: onBack,
-        onSelectLink = viewModel::selectLink
+        onSelectLink = viewModel::selectLink,
+        onReviewLink = onReviewLink
     )
 }
 
@@ -141,7 +146,8 @@ internal fun SmsScannerScreen(
     onClear: () -> Unit,
     onBack: () -> Unit,
     onSelectLink: (Int) -> Unit = {},
-    animateScan: Boolean = true
+    animateScan: Boolean = true,
+    onReviewLink: ((String) -> Unit)? = null
 ) {
     SecureXPageTransition(
         state,
@@ -156,7 +162,8 @@ internal fun SmsScannerScreen(
                 visibleState,
                 onSelectLink,
                 onClear,
-                onBack
+                onBack,
+                onReviewLink
             )
 
             else -> SmsInputPage(
@@ -175,14 +182,14 @@ internal fun SmsScannerScreen(
 private val SmsScannerUiState.pageDepth: Int
     get() = when (this) {
         is SmsScannerUiState.Loading -> 1
-        is SmsScannerUiState.Success -> 2
+        is SmsScannerUiState.Success -> if (selectedLink == null) 2 else 3
         else -> 0
     }
 
 @Composable
 private fun SmsInputPage(
     input: String,
-    error: SmsScannerUiState.Error?,
+    inputError: SmsScannerUiState.Error?,
     clipboardEmpty: Boolean,
     onInputChanged: (String) -> Unit,
     onAnalyze: () -> Unit,
@@ -195,40 +202,44 @@ private fun SmsInputPage(
         actions = {
             ContentButton(
                 stringResource(R.string.sms_analyze),
-                SecureXIcons.Search,
+                Art.drawable.sx_solar_chat,
                 onAnalyze,
                 enabled = input.isNotBlank()
             )
         }
     ) {
         val colors = SecureXTheme.colors
-        Row(
-            Modifier.fillMaxWidth().heightIn(min = 127.dp),
-            horizontalArrangement = Arrangement.spacedBy(11.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    stringResource(R.string.content_message_prompt),
-                    style = MaterialTheme.typography.titleLarge,
-                    color = colors.ink
-                )
-                Text(
-                    stringResource(R.string.smsscanner_subtitle),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.ink
-                )
-            }
-            ContentIllustration(ContentArt.MESSAGE, Modifier.size(105.dp, 100.dp))
-        }
-        ContentDivider()
-        ContentField(
+        SecureXDevicePanel(
+            title = stringResource(R.string.content_message_prompt),
+            description = stringResource(R.string.content_message_scope),
+            artwork = Art.drawable.sx_art_message,
+            tint = ToolTint.MESSAGE
+        )
+        val validation = inputError?.let { stringResource(it.messageRes) }
+        OutlinedTextField(
             value = input,
             onValueChange = onInputChanged,
-            label = stringResource(R.string.sms_input),
-            placeholder = stringResource(R.string.content_message_hint),
-            errorMessage = error?.let { stringResource(it.messageRes) }
+            modifier = Modifier.fillMaxWidth().semantics {
+                if (validation != null) error(validation)
+            },
+            label = { Text(stringResource(R.string.sms_input)) },
+            placeholder = { Text(stringResource(R.string.content_message_hint)) },
+            minLines = 5,
+            maxLines = 9,
+            shape = SecureXShapes.control,
+            isError = validation != null,
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = colors.paper,
+                unfocusedContainerColor = colors.paper,
+                errorContainerColor = colors.paper,
+                unfocusedBorderColor = colors.muted,
+                focusedBorderColor = colors.blueText,
+                focusedLabelColor = colors.blueText
+            )
         )
+        if (validation != null) {
+            ContentNote(SecureXIcons.Alert, validation, Tone.CAUTION)
+        }
         if (input.isBlank()) {
             ContentButton(
                 stringResource(R.string.sms_paste),
@@ -244,7 +255,6 @@ private fun SmsInputPage(
                 Tone.CAUTION
             )
         }
-        ContentNote(SecureXIcons.Lock, stringResource(R.string.content_message_scope))
     }
 }
 
@@ -255,26 +265,35 @@ private fun SmsProgressPage(
     animate: Boolean
 ) {
     ContentToolPage(title = stringResource(R.string.smsscanner_title), onBack = onBack) {
-        ContentCheckProgress(
-            art = ContentArt.MESSAGE,
-            subject = stringResource(R.string.content_message_subject),
-            subjectIcon = SecureXIcons.Message,
-            steps = listOf(
-                ContentCheckStep(
-                    SecureXIcons.Message,
-                    stringResource(R.string.content_message_check_text),
-                    stringResource(R.string.content_message_check_text_body)
-                ),
-                ContentCheckStep(
-                    SecureXIcons.Link,
-                    stringResource(R.string.content_message_check_links),
-                    stringResource(R.string.content_message_check_links_body)
-                )
-            ),
-            activeIndex = state.stage.ordinal,
-            animate = animate
-        )
-        ContentNote(SecureXIcons.Info, stringResource(R.string.content_message_on_phone))
+        val textStage = state.stage == SmsAnalysisStage.TEXT
+        val label = if (textStage) {
+            R.string.content_message_check_text
+        } else {
+            R.string.content_message_check_links
+        }
+        val body = if (textStage) {
+            R.string.content_message_check_text_body
+        } else {
+            R.string.content_message_check_links_body
+        }
+        Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
+            SecureXDevicePanel(
+                title = stringResource(label),
+                description = stringResource(body),
+                artwork = Art.drawable.sx_art_message,
+                tint = ToolTint.MESSAGE,
+                badge = stringResource(R.string.content_message_on_phone),
+                badgeIcon = Art.drawable.sx_solar_lock
+            ) {
+                if (animate) {
+                    LinearProgressIndicator(
+                        modifier = Modifier.fillMaxWidth(),
+                        color = illustrationColors.highlight,
+                        trackColor = illustrationColors.outline
+                    )
+                }
+            }
+        }
     }
 }
 

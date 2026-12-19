@@ -15,6 +15,7 @@ import java.time.LocalDate
 import java.time.ZoneOffset
 import java.time.temporal.ChronoUnit
 import javax.inject.Inject
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -56,6 +57,10 @@ class AndroidDeviceProtectionProvider @Inject constructor(
 
     private fun <T> read(block: () -> T): T? = try {
         block()
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: IllegalStateException) {
+        null
     } catch (_: SecurityException) {
         null
     } catch (_: Settings.SettingNotFoundException) {

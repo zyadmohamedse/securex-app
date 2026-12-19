@@ -3,6 +3,7 @@ package com.securex.feature.wifianalyzer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -15,18 +16,19 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.securex.core.designsystem.component.SecureXCard
+import com.securex.core.designsystem.R as Art
 import com.securex.core.designsystem.component.SecureXListDivider
 import com.securex.core.designsystem.component.SecureXListGroup
 import com.securex.core.designsystem.component.SecureXMasthead
 import com.securex.core.designsystem.component.SecureXPage
 import com.securex.core.designsystem.component.SecureXRootMasthead
-import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.component.SecureXSegment
+import com.securex.core.designsystem.component.SecureXSegments
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
 
@@ -98,61 +100,42 @@ internal fun NetworkGalleryHeader(
         } else {
             SecureXMasthead(title, onBack = onBack)
         }
-        Row(
-            Modifier.fillMaxWidth().selectableGroup().padding(horizontal = 18.dp, vertical = 5.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            rootLabels.forEach { (panel, label) ->
-                val active = selected == panel
-                val weight = if (androidx.compose.ui.platform.LocalDensity.current.fontScale >
-                    1.3f
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 5.dp)) {
+            val panels = rootLabels.keys.toList()
+            if (LocalDensity.current.fontScale <= 1.3f) {
+                SecureXSegments(
+                    options = rootLabels.values.map { SecureXSegment(stringResource(it)) },
+                    selected = panels.indexOf(selected),
+                    onSelect = { select(panels[it]) },
+                    galleryStyle = true
+                )
+            } else {
+                // Let whole words flow to the next line at large text sizes.
+                FlowRow(
+                    Modifier.fillMaxWidth().selectableGroup(),
+                    horizontalArrangement = Arrangement.spacedBy(3.dp)
                 ) {
-                    stringResource(label).length.toFloat().coerceAtLeast(5f)
-                } else {
-                    1f
-                }
-                Column(
-                    Modifier.weight(weight).selectable(active, role = Role.Tab, onClick = {
-                        select(panel)
-                    })
-                        .heightIn(min = 48.dp),
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Text(
-                        stringResource(label),
-                        Modifier.fillMaxWidth().clip(SecureXShapes.control)
-                            .background(
-                                if (active &&
-                                    panel != NetworkPanel.ACTIVITY
-                                ) {
-                                    c.navActive
-                                } else {
-                                    c.canvas
-                                }
-                            ).padding(vertical = 7.dp),
-                        style = MaterialTheme.typography.labelLarge,
-                        textAlign = TextAlign.Center,
-                        color = if (active &&
-                            panel != NetworkPanel.ACTIVITY
+                    panels.forEach { panel ->
+                        val active = selected == panel
+                        Row(
+                            Modifier.background(
+                                if (active) c.gold else c.canvas,
+                                SecureXShapes.control
+                            )
+                                .selectable(active, role = Role.Tab, onClick = { select(panel) })
+                                .heightIn(min = 48.dp).padding(horizontal = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            c.onGold
-                        } else if (active) {
-                            c.ink
-                        } else {
-                            c.muted
+                            Text(
+                                stringResource(rootLabels.getValue(panel)),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = if (active) c.onGold else c.ink
+                            )
                         }
-                    )
-                    if (active && panel == NetworkPanel.ACTIVITY) {
-                        HorizontalDivider(
-                            Modifier.padding(horizontal = 12.dp),
-                            thickness = 3.dp,
-                            color = c.gold
-                        )
                     }
                 }
             }
         }
-        HorizontalDivider(Modifier.padding(horizontal = 18.dp), color = c.line)
     }
 }
 
@@ -160,7 +143,8 @@ internal fun NetworkGalleryHeader(
 internal fun NetworkTools(
     go: (NetworkPanel) -> Unit,
     options: () -> Unit,
-    guide: (Boolean) -> Unit
+    guide: (Boolean) -> Unit,
+    measurementAvailable: Boolean = true
 ) {
     val c = SecureXTheme.colors
     SecureXPage(stringResource(R.string.network_tools_title), itemSpacing = 12.dp) {
@@ -170,15 +154,7 @@ internal fun NetworkTools(
             style = MaterialTheme.typography.titleLarge,
             color = c.ink
         )
-        SecureXCard(containerColor = c.amberSoft, contentPadding = 6.dp) {
-            GalleryToolRow(
-                R.drawable.network_ic_laptop,
-                R.string.discovery_title,
-                R.string.tools_visible_devices
-            ) {
-                go(NetworkPanel.DEVICES)
-            }
-        }
+        DiscoveryShortcut { go(NetworkPanel.DEVICES) }
         Text(
             stringResource(R.string.gallery_diagnostics),
             Modifier.padding(top = 9.dp),
@@ -186,15 +162,31 @@ internal fun NetworkTools(
             color = c.ink
         )
         SecureXListGroup {
-            GalleryToolRow(R.drawable.network_ic_speed, R.string.gallery_speed) {
+            GalleryToolRow(
+                Art.drawable.sx_solar_clock,
+                if (measurementAvailable) R.string.gallery_speed else R.string.measure_wifi_link,
+                if (measurementAvailable) null else R.string.tools_link_scope
+            ) {
                 go(NetworkPanel.SPEED)
             }
             SecureXListDivider()
-            GalleryToolRow(SecureXIcons.Globe, R.string.gallery_ip) { go(NetworkPanel.PUBLIC_IP) }
+            GalleryToolRow(
+                Art.drawable.sx_solar_globe,
+                if (measurementAvailable) R.string.gallery_ip else R.string.measure_local_addresses,
+                if (measurementAvailable) null else R.string.tools_local_scope
+            ) {
+                go(NetworkPanel.PUBLIC_IP)
+            }
             SecureXListDivider()
-            GalleryToolRow(SecureXIcons.Settings, R.string.network_scan_options, onClick = options)
+            GalleryToolRow(
+                Art.drawable.sx_solar_tuning,
+                R.string.network_scan_options,
+                onClick = options
+            )
             SecureXListDivider()
-            GalleryToolRow(SecureXIcons.Wifi, R.string.network_tools_dns) { go(NetworkPanel.DNS) }
+            GalleryToolRow(Art.drawable.sx_solar_server, R.string.network_tools_dns) {
+                go(NetworkPanel.DNS)
+            }
         }
         Text(
             stringResource(R.string.network_additional_title),
@@ -203,12 +195,12 @@ internal fun NetworkTools(
             color = c.ink
         )
         SecureXListGroup {
-            GalleryToolRow(SecureXIcons.Book, R.string.network_dns_setup, manual = true) {
+            GalleryToolRow(Art.drawable.sx_solar_guide, R.string.network_dns_setup, manual = true) {
                 guide(true)
             }
             SecureXListDivider()
             GalleryToolRow(
-                R.drawable.network_ic_router,
+                Art.drawable.sx_solar_network_selected,
                 R.string.tools_router_settings,
                 manual = true
             ) {

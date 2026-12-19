@@ -54,7 +54,7 @@ class HealthEvidenceConsistencyTest {
             assertEquals(observation.name, 0, CalculateSecurityHealth()(snapshot)!!.assessed)
             val actions = ProjectHealthActions()(snapshot)
             assertTrue(id in actions.unassessed)
-            assertFalse(actions.findings.single().reconfirmed)
+            assertFalse(actions.previous.single().reconfirmed)
         }
     }
 

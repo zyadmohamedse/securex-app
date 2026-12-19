@@ -1,0 +1,16 @@
+﻿<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SecureX · Stage 4A</title>
+<style>
+*{box-sizing:border-box}body{margin:0}nav{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+button,select{font:600 13px var(--font-sans);padding:7px 9px;cursor:pointer;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:var(--radius)}
+button[aria-pressed=true]{background:var(--foreground);color:var(--background)}select{margin-left:auto}
+section:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+figure{margin:0}figcaption,p{font:550 13px var(--font-sans);color:var(--muted-foreground);margin:0 0 7px}img{width:100%;height:auto;display:block;border-radius:var(--radius);border:1px solid var(--border)}
+p{margin:10px 0 0}@media(max-width:500px){section:not([hidden]){display:flex;overflow-x:auto;scroll-snap-type:x mandatory}figure{flex:0 0 80%;scroll-snap-align:start}}
+</style>
+<nav>__BUTTONS__<select aria-label="Capture set"><option>العربية · داكن</option><option>English · Dark</option><option>العربية · فاتح</option><option>English · Light</option></select></nav>
+__PREVIEWS__<p>Native Compose screens · synthetic examples · host renders</p>
+<script>
+const buttons=[...document.querySelectorAll("button")],language=document.querySelector("select");let active=0;
+function show(n){active=n;buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===n)));document.querySelectorAll("section").forEach((s,i)=>s.hidden=i!==n+buttons.length*language.selectedIndex)}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));language.onchange=()=>show(active);show(0)
+</script></html>

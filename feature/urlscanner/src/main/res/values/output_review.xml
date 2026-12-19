@@ -1,0 +1,5 @@
+<resources>
+    <string name="lookup_local_only">الفحص عبر الإنترنت غير مفعّل في هذا الإصدار.</string>
+    <string name="lookup_withheld">بقي الرابط على هاتفك لأن الجزء قبل @ قد يتضمن بيانات دخول.</string>
+    <string name="lookup_available_again">أصبح الفحص عبر الإنترنت متاحًا. النتيجة الحالية من فحص الهاتف فقط.</string>
+</resources>

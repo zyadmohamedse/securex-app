@@ -58,7 +58,9 @@ class AndroidNetworkDiagnostics @Inject constructor(@ApplicationContext context:
     private fun isEligible(connectivity: ConnectivityManager, network: Network): Boolean =
         connectivity.activeNetwork == network &&
             connectivity.getNetworkCapabilities(network)?.let {
-                !it.hasTransport(NetworkCapabilities.TRANSPORT_VPN) &&
+                val allowed = host != "speed.cloudflare.com" ||
+                    it.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
+                allowed && !it.hasTransport(NetworkCapabilities.TRANSPORT_VPN) &&
                     it.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
             } == true
 }

@@ -1,41 +1,117 @@
 package com.securex.feature.home
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.securex.core.designsystem.component.SecureXPrimaryButton
-import com.securex.core.designsystem.component.SecureXSecondaryButton
+import androidx.compose.ui.unit.sp
+import com.securex.core.designsystem.R as Art
+import com.securex.core.designsystem.component.SecureXIllustratedLead
+import com.securex.core.designsystem.component.SecureXLeadAction
+import com.securex.core.designsystem.component.secureXNumber
 import com.securex.core.designsystem.icon.SecureXIcons
-import com.securex.core.designsystem.theme.SecureXShapes
-import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.designsystem.theme.illustrationColors
 import com.securex.core.designsystem.theme.secureXDateTime
-import com.securex.core.model.health.SecurityDomain
+import com.securex.core.model.health.HealthCheckId
 import com.securex.core.ui.R as UiR
-import com.securex.core.ui.health.HealthCoverageStrip
 import com.securex.core.ui.health.HealthUiState
-import com.securex.core.ui.health.NetworkCheckup
-import com.securex.core.ui.health.failureMessageRes
-import com.securex.core.ui.health.networkCheckup
+
+internal data class LeadContent(val headline: Int, val art: Int, val explanation: Int? = null)
+
+internal fun HomeAssessment.content(state: HealthUiState): LeadContent = when (status) {
+    HomeAssessmentStatus.FIRST_CHECK -> LeadContent(
+        R.string.home_start_title,
+        Art.drawable.sx_art_neutral,
+        R.string.home_scope
+    )
+
+    HomeAssessmentStatus.LOADING -> LeadContent(
+        UiR.string.health_visual_loading,
+        Art.drawable.sx_art_neutral
+    )
+
+    HomeAssessmentStatus.CHECKING -> LeadContent(progressLabel, Art.drawable.sx_art_neutral)
+
+    HomeAssessmentStatus.UNAVAILABLE -> LeadContent(
+        when {
+            state.readFailed && state.writeFailed -> UiR.string.health_read_and_save_failed
+            state.writeFailed -> R.string.home_save_error
+            else -> R.string.home_read_error
+        },
+        Art.drawable.sx_art_error,
+        R.string.home_save_recovery.takeIf { state.writeFailed && !state.readFailed }
+    )
+
+    HomeAssessmentStatus.REVIEW -> when {
+        finding?.issue?.checkId == HealthCheckId.SECURE_LOCK -> LeadContent(
+            R.string.home_lock_off,
+            Art.drawable.sx_art_shield,
+            R.string.home_lock_reason
+        )
+
+        finding?.issue?.checkId == HealthCheckId.WIFI_SECURITY && wep -> LeadContent(
+            R.string.home_wep,
+            Art.drawable.sx_art_router,
+            R.string.home_wep_reason
+        )
+
+        finding?.issue?.checkId == HealthCheckId.WIFI_SECURITY -> LeadContent(
+            R.string.home_open_wifi,
+            Art.drawable.sx_art_router,
+            R.string.home_open_reason
+        )
+
+        else -> LeadContent(R.string.home_summary_needs_review, Art.drawable.sx_art_error)
+    }
+
+    HomeAssessmentStatus.UNASSESSED -> LeadContent(
+        R.string.home_no_decision,
+        Art.drawable.sx_art_unknown,
+        R.string.home_scope
+    )
+
+    HomeAssessmentStatus.INCOMPLETE -> LeadContent(
+        when {
+            state.assessment?.previous?.isNotEmpty() == true -> UiR.string.health_previous
+            wifiTypeTitle != null -> wifiTypeTitle
+            gaps.isNotEmpty() -> UiR.string.health_incomplete
+            state.assessment?.connectionHelp?.isNotEmpty() == true -> UiR.string.health_help
+            else -> UiR.string.health_optional
+        },
+        if (showWifiStrength) Art.drawable.sx_art_router else Art.drawable.sx_art_unknown,
+        R.string.home_scope
+    )
+
+    HomeAssessmentStatus.NO_FINDINGS -> LeadContent(
+        R.string.home_summary_completed_clear,
+        if (state.assessment?.unanswered.isNullOrEmpty()) {
+            Art.drawable.sx_art_completed
+        } else {
+            Art.drawable.sx_art_neutral
+        },
+        R.string.home_scope
+    )
+}
 
 @Composable
 internal fun HomeLead(
@@ -44,216 +120,170 @@ internal fun HomeLead(
     onRefresh: () -> Unit,
     onRetry: () -> Unit,
     onOpenFinding: (String) -> Unit,
-    onOpenDevice: () -> Unit,
-    onOpenNetwork: () -> Unit
+    onResults: () -> Unit
 ) {
-    val colors = SecureXTheme.colors
-    val device = state.overview(
-        SecurityDomain.DEVICE_PROTECTION,
-        SecurityDomain.PRIVACY,
-        SecurityDomain.APPLICATION_TRUST
-    )
-    val network = state.overview(SecurityDomain.NETWORK)
-    // Rows always describe saved readings, including during a new scan.
-    val networkStatus = when (
-        state.copy(
-            busy = false,
-            loading = false,
-            readFailed = false,
-            writeFailed = false
-        ).networkCheckup()
+    val lead = assessment.content(state)
+    val working = state.busy || state.loading
+    SecureXIllustratedLead(
+        title = stringResource(R.string.home_tab),
+        artwork = lead.art,
+        prioritizeOutcome = working || state.failed
     ) {
-        NetworkCheckup.NOT_CHECKED -> OverviewStatus.UNASSESSED
-
-        NetworkCheckup.INCOMPLETE ->
-            if (network.assessed > 0) OverviewStatus.PARTIAL else OverviewStatus.UNASSESSED
-
-        NetworkCheckup.REVIEW -> OverviewStatus.REVIEW
-
-        NetworkCheckup.OK -> OverviewStatus.COMPLETE_PASS
-    }
-    Column(
-        Modifier.fillMaxWidth()
-            .background(colors.homeSummary, SecureXShapes.card)
-            .border(1.dp, colors.line, SecureXShapes.card)
-            .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(9.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            HomeQuickMark(QuickMark.SHIELD, iconSize = 37.dp)
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    stringResource(R.string.home_summary_title),
-                    Modifier.semantics { heading() },
-                    style = MaterialTheme.typography.titleLarge,
-                    color = colors.ink
-                )
-                if (assessment.status == HomeAssessmentStatus.FIRST_CHECK) {
-                    Text(
-                        stringResource(R.string.home_gallery_scope),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.muted
-                    )
-                }
-            }
+        if (!working && !state.failed) {
+            state.snapshot?.let { LastCheck(it.checkedAtMillis) }
         }
-        if (assessment.status != HomeAssessmentStatus.FIRST_CHECK) {
-            HomeResultBanner(state, assessment)
-        }
-        Column(
-            Modifier.fillMaxWidth().clip(SecureXShapes.control)
-                .background(colors.homeReading)
-                .border(1.dp, colors.line, SecureXShapes.control)
-        ) {
-            HomeSummaryRow(
-                state = state,
-                overview = device,
-                finding = assessment.deviceFinding,
-                title = R.string.home_domain_device,
-                artwork = QuickMark.DEVICE,
-                openLabel = R.string.home_summary_open_device,
-                noFindings = R.string.consumer_no_findings,
-                onOpen = onOpenDevice,
-                onOpenFinding = onOpenFinding
-            )
-            HorizontalDivider(Modifier.padding(horizontal = 12.dp), color = colors.line)
-            HomeSummaryRow(
-                state = state,
-                overview = network.copy(status = networkStatus),
-                finding = assessment.networkFinding,
-                title = R.string.home_domain_network,
-                artwork = QuickMark.NETWORK,
-                openLabel = R.string.home_summary_open_network,
-                noFindings = UiR.string.network_checkup_ok,
-                onOpen = onOpenNetwork,
-                onOpenFinding = onOpenFinding
+        Text(
+            stringResource(lead.headline),
+            Modifier.semantics {
+                heading()
+                liveRegion = LiveRegionMode.Polite
+            },
+            style = MaterialTheme.typography.headlineSmall.copy(
+                fontSize = 25.sp,
+                lineHeight = 37.sp,
+                fontWeight = FontWeight.ExtraBold
+            ),
+            color = illustrationColors.title,
+            textAlign = TextAlign.Center
+        )
+        lead.explanation?.let {
+            Text(
+                stringResource(it),
+                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                color = illustrationColors.supporting,
+                textAlign = TextAlign.Center
             )
         }
-        if (state.busy) HealthCoverageStrip(state)
-        HomeSummaryFooter(state, onRefresh, onRetry)
+        when {
+            working -> ScanProgress(state)
+
+            state.failed -> SecureXLeadAction(
+                stringResource(UiR.string.health_retry),
+                onRetry,
+                Modifier.padding(top = 12.dp).fillMaxWidth(),
+                SecureXIcons.Retry
+            )
+
+            state.snapshot == null -> SecureXLeadAction(
+                stringResource(R.string.home_gallery_start),
+                onRefresh,
+                Modifier.padding(top = 12.dp).fillMaxWidth(),
+                SecureXIcons.Scan
+            )
+
+            else -> ResultActions(assessment, onOpenFinding, onRefresh, onResults)
+        }
     }
 }
 
 @Composable
-private fun HomeResultBanner(state: HealthUiState, assessment: HomeAssessment) {
-    val colors = SecureXTheme.colors
-    val status = assessment.status
-    val urgent = assessment.finding.isUrgent()
-    val label = when (status) {
-        HomeAssessmentStatus.LOADING -> UiR.string.health_visual_loading
-
-        HomeAssessmentStatus.CHECKING -> R.string.home_consumer_working
-
-        HomeAssessmentStatus.UNAVAILABLE -> R.string.home_gallery_unavailable
-
-        HomeAssessmentStatus.UNASSESSED -> UiR.string.health_visual_no_assessment
-
-        HomeAssessmentStatus.NO_FINDINGS -> R.string.home_summary_completed_clear
-
-        HomeAssessmentStatus.REVIEW -> if (urgent) {
-            R.string.home_summary_urgent
-        } else {
-            R.string.home_summary_needs_review
-        }
-
-        HomeAssessmentStatus.FIRST_CHECK -> R.string.home_gallery_scope
-    }
-    val (background, foreground, icon) = when (status) {
-        HomeAssessmentStatus.REVIEW -> if (urgent) {
-            Triple(colors.coralSoft, colors.coralText, SecureXIcons.Alert)
-        } else {
-            Triple(colors.amberSoft, colors.amberText, SecureXIcons.Alert)
-        }
-
-        HomeAssessmentStatus.NO_FINDINGS -> Triple(
-            colors.mint,
-            colors.greenText,
-            SecureXIcons.Check
+private fun ResultActions(
+    assessment: HomeAssessment,
+    onOpenFinding: (String) -> Unit,
+    onRefresh: () -> Unit,
+    onResults: () -> Unit
+) {
+    val issue = assessment.finding?.issue
+    val lock = issue?.checkId == HealthCheckId.SECURE_LOCK
+    val resultsFirst = assessment.showWifiStrength
+    val action: @Composable (Modifier) -> Unit = { modifier ->
+        SecureXLeadAction(
+            text = stringResource(
+                when {
+                    issue == null -> R.string.home_gallery_check_again
+                    lock -> R.string.home_review_lock
+                    issue.checkId == HealthCheckId.WIFI_SECURITY -> R.string.home_review_wifi
+                    else -> R.string.home_gallery_review
+                }
+            ),
+            icon = when {
+                issue == null -> SecureXIcons.Retry
+                lock -> SecureXIcons.Unlock
+                issue.checkId == HealthCheckId.WIFI_SECURITY -> Art.drawable.sx_solar_network
+                else -> SecureXIcons.Alert
+            },
+            onClick = { if (issue == null) onRefresh() else onOpenFinding(issue.id) },
+            modifier = modifier,
+            primary = !resultsFirst
         )
-
-        HomeAssessmentStatus.UNAVAILABLE -> Triple(colors.sky, colors.blueText, SecureXIcons.Info)
-
-        else -> Triple(colors.homeReading, colors.ink, SecureXIcons.Info)
     }
+    val results: @Composable (Modifier) -> Unit = { modifier ->
+        SecureXLeadAction(
+            stringResource(UiR.string.health_breakdown),
+            onResults,
+            modifier,
+            primary = resultsFirst
+        )
+    }
+    val primary = if (resultsFirst) results else action
+    val secondary = if (resultsFirst) action else results
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 12.dp)) {
+        val narrow = maxWidth < 350.dp
+        if (maxWidth < 320.dp || LocalDensity.current.fontScale > 1.1f) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                primary(Modifier.fillMaxWidth())
+                secondary(Modifier.fillMaxWidth())
+            }
+        } else {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                primary(Modifier.weight(if (narrow) 1.85f else 1.62f))
+                secondary(Modifier.weight(if (resultsFirst) 1.45f else 1f))
+            }
+        }
+    }
+}
 
+@Composable
+private fun LastCheck(time: Long) {
     Row(
-        Modifier.fillMaxWidth().background(background, SecureXShapes.control)
-            .padding(horizontal = 11.dp, vertical = 10.dp)
-            .semantics { liveRegion = LiveRegionMode.Polite },
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(painterResource(icon), null, Modifier.size(19.dp), tint = foreground)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            Text(
-                stringResource(label),
-                style = MaterialTheme.typography.titleSmall,
-                color = foreground
-            )
-            if (status in listOf(HomeAssessmentStatus.REVIEW, HomeAssessmentStatus.NO_FINDINGS) &&
-                (state.summary?.unassessed ?: 0) > 0
-            ) {
-                Text(
-                    stringResource(R.string.home_gallery_checked_scope),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = foreground
-                )
-            }
-            if (state.failed && !state.loading && !state.busy) {
-                Text(
-                    stringResource(state.failureMessageRes),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = foreground
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun HomeSummaryFooter(state: HealthUiState, onRefresh: () -> Unit, onRetry: () -> Unit) {
-    val colors = SecureXTheme.colors
-    val saved = state.snapshot
-    val enabled = !state.loading && !state.busy
-    val retry = state.failed && enabled
-    val label = stringResource(
-        when {
-            retry -> UiR.string.health_retry
-            state.busy -> R.string.home_check_in_progress
-            saved != null -> R.string.home_gallery_check_again
-            else -> R.string.home_gallery_start
-        }
-    )
-    val onClick = if (retry) onRetry else onRefresh
-    if (saved == null) {
-        SecureXPrimaryButton(
-            label,
-            onClick,
-            icon = SecureXIcons.Scan,
-            enabled = enabled,
-            containerColor = colors.homeAction,
-            contentColor = colors.onGold
+        Icon(
+            painterResource(SecureXIcons.Clock),
+            null,
+            Modifier.size(16.dp),
+            tint = illustrationColors.metadata
         )
-    } else {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(
-                stringResource(R.string.home_summary_saved_at, homeDate(saved.checkedAtMillis)),
-                Modifier.padding(horizontal = 2.dp),
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.muted
-            )
-            SecureXSecondaryButton(
-                label,
-                onClick,
-                icon = R.drawable.home_ic_refresh,
-                enabled = enabled
-            )
-        }
+        Text(
+            stringResource(R.string.home_last_check, homeDate(time)),
+            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+            color = illustrationColors.metadata,
+            textAlign = TextAlign.Center
+        )
     }
 }
 
 @Composable
 internal fun homeDate(millis: Long): String = "\u2066${secureXDateTime(millis, short = true)}\u2069"
+
+/** Number processed includes unavailable observations. It never means passed. */
+@Composable
+private fun ScanProgress(state: HealthUiState) {
+    val phase = state.progress
+    val rail = Modifier.padding(horizontal = 16.dp, vertical = 14.dp).fillMaxWidth()
+    if (phase == null || phase.saving || phase.total <= 0) {
+        LinearProgressIndicator(
+            modifier = rail,
+            color = illustrationColors.highlight,
+            trackColor = illustrationColors.outline
+        )
+    } else {
+        val processed = phase.completed.size.coerceAtMost(phase.total)
+        LinearProgressIndicator(
+            progress = { processed.toFloat() / phase.total },
+            modifier = rail,
+            color = illustrationColors.highlight,
+            trackColor = illustrationColors.outline
+        )
+        Text(
+            stringResource(
+                R.string.home_processed,
+                secureXNumber(processed),
+                secureXNumber(phase.total)
+            ),
+            style = MaterialTheme.typography.labelLarge,
+            color = illustrationColors.supporting
+        )
+    }
+}

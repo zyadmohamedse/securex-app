@@ -74,3 +74,19 @@ or small-pilot result becomes permission to claim a proven benefit.
 Record actual evidence in phase guides and the device validation record. Existing pending device and
 participant checks remain pending. If tests expose a safety misunderstanding, revise before accepting
 the design. A fallback layout must keep all three categories and Actions clearly discoverable.
+
+<a id="stage-4a-rehearsal"></a>
+## Stage 4A rehearsal
+
+Prepared 16 December 2026. Use matched synthetic examples from the host gallery (`output/graduation-stage-4a/final/SecureX-4A.html`) to prepare the moderator. Use the app for interaction tasks. Keep the answer key hidden. No participants or results have been recorded.
+
+| Ask without hints | Observe before offering help |
+|---|---|
+| What happened, what is uncertain and what would you tap? | Names the lock issue and Wi-Fi gap and points to the correct review. |
+| Which check was saved and when? | Identifies the earlier date during a failed or running attempt. |
+| Show all results and return to the original finding. | Reaches All results, distinguishes previous evidence and optional review, returns to the correct filter. |
+| Which app is blocked now and what would Undo do? | Uses the active mode and service status. Separates applied rules from unsaved edits. |
+| When would the link in this message leave the phone? | With the online configuration, identifies the separate submission, recipients and query scope. With local-only configuration, identifies that the draft stays local. |
+| Repeat the task after changing the language, theme, width or access method. | Records whether the same decision is reachable and which action or warning was difficult to find. |
+
+Record only anonymous task code, assigned order, layout, language, access method, unaided first action, accurate explanation, completion, help requested and observed obstacle. Mark unavailable hardware separately. Counterbalance configurations and keep the same decision policy. Use the existing study measures above. Stop on a privacy misunderstanding or unintended submission. Never collect raw personal examples.

@@ -1,0 +1,34 @@
+<resources>
+    <string name="access_vpn_conflict">يستخدم SecureX شبكة VPN محلية تحلّ محل أي شبكة VPN نشطة. لا تتوافق مع خيار «حظر الاتصالات بدون VPN».</string>
+    <string name="access_vpn_block">تفقد التطبيقات المحددة اتصالها بالشبكة، وتحتفظ بقية التطبيقات باتصالها المعتاد.</string>
+    <string name="access_vpn_allow">تحتفظ التطبيقات المحددة فقط باتصالها. يشمل الحظر بقية التطبيقات المشمولة، حتى الجديدة. إذا كانت القائمة فارغة تُحظر جميع التطبيقات المشمولة.</string>
+    <string name="access_vpn_scope">يسري على الواي فاي وبيانات الهاتف في هذا الملف الشخصي. قد تُستثنى بعض تطبيقات النظام. تشترك التطبيقات ذات المعرّف نفسه في القاعدة. قد تتوقف الإشعارات والتحديثات.</string>
+    <string name="access_vpn_local">لا يُرسل المحتوى إلى خادم ولا يُفحص. يحفظ SecureX القواعد على هذا الهاتف وقد يستأنف الحظر بعد إعادة التشغيل وفتح القفل إذا ظل الإذن ساريًا. أوقف الحظر من «نظرة عامة» أو ألغِ إذن VPN لإنهائه.</string>
+    <string name="access_saved">المحفوظ · %1$s · عدد التطبيقات المحددة %2$s</string>
+    <string name="access_saving">جارٍ حفظ القواعد…</string>
+    <string name="access_stopping">جارٍ إيقاف الحظر…</string>
+    <string name="access_failed">تعذّر تشغيل الحظر</string>
+    <string name="access_off">الحفظ لا يشغّل الحظر. شغّله من «نظرة عامة».</string>
+    <string name="access_active">احفظ لتطبيق التغييرات الآن. أوقف الحظر من «نظرة عامة» لتغيير الوضع.</string>
+    <string name="access_stop_link">افتح «نظرة عامة» لإيقاف الحظر</string>
+    <string name="access_mode_reset">تغيير الوضع يمسح اختيارات المسودة.</string>
+    <string name="access_block_switch">فعّل المفتاح لحظر التطبيق. تحتفظ بقية التطبيقات باتصالها.</string>
+    <string name="access_allow_switch">فعّل المفتاح للسماح للتطبيق. تُحظر بقية التطبيقات المشمولة، حتى الجديدة.</string>
+    <string name="access_allow_empty">لم تحدد أي تطبيق. عند تشغيل هذه القاعدة تُحظر كل التطبيقات المشمولة.</string>
+    <string name="access_draft">لم تُحفظ التغييرات. التراجع يلغي هذه التعديلات فقط.</string>
+    <string name="access_save_error">تعذّر تطبيق التغيير. راجع القواعد المحفوظة وأعِد المحاولة.</string>
+    <string name="access_draft_allow">المسودة · سماح</string>
+    <string name="access_draft_block">المسودة · حظر</string>
+    <string name="access_saved_allow">القاعدة · سماح</string>
+    <string name="access_saved_block">القاعدة · حظر</string>
+    <string name="access_now">الآن · %1$s</string>
+    <string name="access_usage">إجماليات التطبيقات من أندرويد</string>
+    <string name="access_volume">حجم البيانات وحده لا يحدد إن كان التطبيق ضارًا.</string>
+    <string name="access_partial">بعض الفترات غير متاحة. تشمل الإجماليات الفترات المسجّلة فقط.</string>
+    <string name="access_counts">معاينة القاعدة · المسموح %1$s · المحظور %2$s</string>
+    <string name="access_optional">الحظر اختياري وقد يوقف التحديثات والإشعارات.</string>
+    <string name="access_observe">المتابعة اختيارية. تُمسح العناوين والمنافذ عند إيقاف المتابعة أو مغادرة العرض أو تبديل التطبيق. قد لا يرصد أندرويد كل المحاولات.</string>
+    <string name="access_inactive_watch">تتوفر المتابعة أثناء حظر هذا التطبيق فقط. يمكنك الرجوع إلى استهلاكه المسجّل.</string>
+    <string name="access_session">الحزم المحجوبة · الجلسة الحالية</string>
+    <string name="access_retry_consent">الحظر متوقف. أعِد المحاولة ووافق على طلب VPN من أندرويد للتشغيل.</string>
+</resources>

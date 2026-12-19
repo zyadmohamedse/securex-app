@@ -1,36 +1,43 @@
 package com.securex.feature.smsscanner
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.securex.core.designsystem.R as Art
 import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.model.SmsLinkCheck
 import com.securex.core.model.SmsLinkStatus
 import com.securex.core.model.Verdict
+import com.securex.core.ui.R as UiR
 import com.securex.core.ui.content.ContentButton
 import com.securex.core.ui.content.ContentButtonStyle
 import com.securex.core.ui.content.ContentDisclosure
 import com.securex.core.ui.content.ContentDivider
 import com.securex.core.ui.content.ContentNote
-import com.securex.core.ui.content.ContentResultHero
 import com.securex.core.ui.content.ContentRow
 import com.securex.core.ui.content.ContentSectionTitle
 import com.securex.core.ui.content.ContentSubject
 import com.securex.core.ui.content.ContentToolPage
+import com.securex.core.ui.verdict.ContentDecision
+import com.securex.core.ui.verdict.ContentDestination
 import com.securex.core.ui.verdict.ContentEvidenceRow
+import com.securex.core.ui.verdict.ContentTechnicalValue
 import com.securex.core.ui.verdict.ContentVerdictAdvice
 import com.securex.core.ui.verdict.ContentVerdictDetails
-import com.securex.core.ui.verdict.ContentVerdictHero
 import com.securex.core.ui.verdict.contentVerdictLabel
 
 @Composable
@@ -38,12 +45,13 @@ internal fun SmsResultPage(
     state: SmsScannerUiState.Success,
     onSelectLink: (Int) -> Unit,
     onClear: () -> Unit,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onReviewLink: ((String) -> Unit)? = null
 ) {
     val result = state.result
     val selected = state.selectedLink
     if (selected != null) {
-        SmsLinkPage(result.links[selected], state.hostAt(selected), onBack)
+        SmsLinkPage(result.links[selected], state.hostAt(selected), onBack, onReviewLink)
         return
     }
     val verdict = result.verdict
@@ -59,23 +67,25 @@ internal fun SmsResultPage(
             )
         }
     ) {
-        val sender = stringResource(R.string.content_message_sender)
-        when (verdict.verdict) {
-            Verdict.SUSPICIOUS -> ContentResultHero(
-                SecureXIcons.Message,
-                stringResource(R.string.content_message_review),
-                sender,
-                Tone.CAUTION
-            )
+        ContentDecision(
+            verdict = verdict.verdict,
+            title = if (verdict.verdict == Verdict.SUSPICIOUS) {
+                stringResource(R.string.content_message_review)
+            } else {
+                contentVerdictLabel(verdict.verdict)
+            },
+            description = when (verdict.verdict) {
+                Verdict.UNCERTAIN -> stringResource(UiR.string.ui_verdict_uncertain_body)
 
-            Verdict.UNCERTAIN -> ContentVerdictHero(
-                verdict.verdict,
-                title = stringResource(R.string.content_message_review)
-            )
+                Verdict.NO_SIGNIFICANT_RISK ->
+                    stringResource(UiR.string.ui_verdict_no_significant_risk_body)
 
-            else -> ContentVerdictHero(verdict.verdict, description = sender)
-        }
+                else -> null
+            },
+            senderNotice = stringResource(R.string.content_message_sender)
+        )
         ContentVerdictAdvice(verdict, message = true)
+        verdict.evidence.firstOrNull()?.let { ContentEvidenceRow(it, Tone.CAUTION) }
         if (result.detectorFailed) {
             ContentNote(
                 SecureXIcons.Alert,
@@ -83,7 +93,6 @@ internal fun SmsResultPage(
                 Tone.CAUTION
             )
         }
-        verdict.evidence.firstOrNull()?.let { ContentEvidenceRow(it, Tone.CAUTION) }
         ContentSectionTitle(stringResource(R.string.sms_links))
         if (result.links.isEmpty()) {
             ContentNote(
@@ -91,16 +100,32 @@ internal fun SmsResultPage(
                 stringResource(R.string.sms_no_links)
             )
         }
-        Column {
+        Column(
+            Modifier.clip(SecureXShapes.card).background(SecureXTheme.colors.paper)
+        ) {
             result.links.forEachIndexed { index, link ->
                 if (index != 0) ContentDivider()
                 val host = state.hostAt(index)
+                val status = link.result?.verdict?.verdict?.let { contentVerdictLabel(it) }
+                    ?: stringResource(link.errorRes)
                 ContentRow(
-                    icon = SecureXIcons.Link,
+                    icon = Art.drawable.sx_solar_globe,
+                    iconTile = true,
+                    tone = when (link.result?.verdict?.verdict) {
+                        Verdict.PHISHING -> Tone.REVIEW
+                        Verdict.SUSPICIOUS -> Tone.CAUTION
+                        Verdict.NO_SIGNIFICANT_RISK -> Tone.POSITIVE
+                        else -> Tone.INFO
+                    },
                     title = host ?: stringResource(R.string.content_message_no_host),
-                    supporting = link.result?.verdict?.verdict?.let { contentVerdictLabel(it) }
-                        ?: stringResource(link.errorRes),
-                    modifier = Modifier.clickable(role = Role.Button) { onSelectLink(index) },
+                    supporting = if (result.links.size > 1) {
+                        stringResource(R.string.message_link_number, index + 1, status)
+                    } else {
+                        status
+                    },
+                    modifier = Modifier.clickable(role = Role.Button) {
+                        onSelectLink(index)
+                    }.padding(horizontal = 12.dp, vertical = 4.dp),
                     technicalTitle = host != null,
                     trailing = {
                         Icon(
@@ -130,14 +155,19 @@ internal fun SmsResultPage(
             topEvidenceShown = verdict.evidence.isNotEmpty()
         ) {
             ContentDisclosure(stringResource(R.string.redesign_message)) {
-                ContentNote(SecureXIcons.Message, result.message)
+                ContentNote(Art.drawable.sx_solar_chat, result.message)
             }
         }
     }
 }
 
 @Composable
-private fun SmsLinkPage(link: SmsLinkCheck, host: String?, onBack: () -> Unit) {
+private fun SmsLinkPage(
+    link: SmsLinkCheck,
+    host: String?,
+    onBack: () -> Unit,
+    onReviewLink: ((String) -> Unit)?
+) {
     val result = link.result
     ContentToolPage(
         title = stringResource(R.string.content_message_link),
@@ -151,30 +181,50 @@ private fun SmsLinkPage(link: SmsLinkCheck, host: String?, onBack: () -> Unit) {
             )
         }
     ) {
-        ContentVerdictHero(
-            result?.verdict?.verdict ?: Verdict.UNCERTAIN,
-            description = stringResource(R.string.content_message_link_subject)
-        )
-        ContentSubject(
-            host ?: stringResource(R.string.content_message_no_host),
-            forceLtr =
-                host != null
-        )
-        if (result == null) {
-            ContentNote(SecureXIcons.Alert, stringResource(link.errorRes), Tone.CAUTION)
-        } else {
-            if (result.verdict.verdict == Verdict.UNCERTAIN) {
-                ContentNote(
-                    SecureXIcons.Info,
-                    stringResource(com.securex.core.ui.R.string.ui_verdict_uncertain_body)
-                )
+        val verdict = result?.verdict
+        ContentDecision(
+            verdict = verdict?.verdict ?: Verdict.UNCERTAIN,
+            description = when (verdict?.verdict) {
+                null -> stringResource(link.errorRes)
+
+                Verdict.UNCERTAIN -> stringResource(UiR.string.ui_verdict_uncertain_body)
+
+                Verdict.NO_SIGNIFICANT_RISK ->
+                    stringResource(UiR.string.ui_verdict_no_significant_risk_body)
+
+                else -> null
             }
-            ContentVerdictAdvice(result.verdict, message = true)
-            ContentVerdictDetails(
-                result.verdict,
-                stringResource(R.string.content_message_link_details),
-                result
+        ) {
+            if (host != null) ContentDestination(host, announce = true)
+        }
+        if (host == null) {
+            ContentSubject(stringResource(R.string.content_message_no_host), forceLtr = false)
+        }
+        if (verdict != null) {
+            ContentVerdictAdvice(verdict, message = true)
+            verdict.evidence.firstOrNull()?.let { ContentEvidenceRow(it, Tone.CAUTION) }
+        }
+        ContentSectionTitle(stringResource(R.string.message_link_exact))
+        ContentTechnicalValue(link.url)
+        if (host != null && onReviewLink != null) {
+            ContentNote(Art.drawable.sx_solar_lock, stringResource(R.string.message_link_scope))
+            ContentButton(
+                stringResource(R.string.message_link_review),
+                SecureXIcons.Link,
+                { onReviewLink(link.url) }
             )
+        }
+        if (result != null) {
+            ContentVerdictDetails(
+                verdict = result.verdict,
+                title = stringResource(R.string.content_message_link_details),
+                topEvidenceShown = result.verdict.evidence.isNotEmpty()
+            ) {
+                if (result.analyticalUrl != link.url) {
+                    ContentSectionTitle(stringResource(UiR.string.ui_analytical_link))
+                    ContentTechnicalValue(result.analyticalUrl)
+                }
+            }
         }
     }
 }
@@ -183,9 +233,7 @@ private fun SmsScannerUiState.Success.hostAt(index: Int): String? =
     result.links[index].result?.host?.takeIf(String::isNotEmpty) ?: hosts.getOrNull(index)
 
 private val SmsLinkCheck.errorRes: Int
-    get() = if (status ==
-        SmsLinkStatus.INVALID
-    ) {
+    get() = if (status == SmsLinkStatus.INVALID) {
         R.string.sms_link_invalid
     } else {
         R.string.sms_link_failed

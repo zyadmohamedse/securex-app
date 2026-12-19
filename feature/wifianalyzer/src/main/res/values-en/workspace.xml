@@ -1,0 +1,11 @@
+<resources>
+    <string name="network_live_heading">Current connection · live details</string>
+    <string name="network_saved_heading">Last saved check</string>
+    <string name="network_rule_draft">Unsaved changes · rules only change when you save.</string>
+    <string name="network_rule_undo">Undo changes</string>
+    <string name="network_rule_selected">Selected in draft</string>
+    <string name="network_rule_unselected">Excluded from draft</string>
+    <string name="network_saved_count">Selected in saved rules · %1$s</string>
+    <string name="network_consent_missing">VPN permission was not granted. Blocking is inactive.</string>
+    <string name="network_draft_hint">Save or undo changes in Manage apps before blocking.</string>
+</resources>

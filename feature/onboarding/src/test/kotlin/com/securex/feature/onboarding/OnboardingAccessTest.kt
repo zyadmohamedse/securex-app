@@ -63,6 +63,26 @@ class OnboardingAccessTest {
         }
     }
 
+    @Test
+    @Config(qualifiers = "ar-w320dp-h640dp-mdpi")
+    fun canSkipEveryGrantAfterAnAccessFailure() {
+        val actions = mutableListOf<String>()
+        compose.setContent {
+            SecureXTheme {
+                SetupScreen(
+                    onContinue = { actions += "home" },
+                    onBack = {},
+                    usageSettingsFailed = true,
+                    onAllowCamera = { actions += "camera" },
+                    onUsageSettings = { actions += "usage" }
+                )
+            }
+        }
+        node(R.string.intro_settings_failed).performScrollTo().assertIsDisplayed()
+        node(R.string.setup_continue).performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(listOf("home"), actions) }
+    }
+
     private fun node(resource: Int) =
         compose.onNodeWithText(RuntimeEnvironment.getApplication().getString(resource))
 }

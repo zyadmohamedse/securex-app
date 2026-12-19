@@ -93,6 +93,17 @@ class ScanAuditRenderTest {
                 )
             )
         )
+        val retained = snapshot.copy(
+            checks = snapshot.checks.filter { it.id != HealthCheckId.SECURE_LOCK },
+            issues = listOf(
+                snapshot.issues.single().copy(
+                    id = HealthCheckId.SECURE_LOCK.name,
+                    checkId = HealthCheckId.SECURE_LOCK,
+                    domain = SecurityDomain.DEVICE_PROTECTION,
+                    severity = Severity.HIGH
+                )
+            )
+        )
         val saved = baseline.copy(
             snapshot = snapshot,
             summary = CalculateSecurityHealth()(snapshot)
@@ -133,7 +144,8 @@ class ScanAuditRenderTest {
             snapshot = reviewSnapshot,
             summary = CalculateSecurityHealth()(reviewSnapshot)
         )
-        val root = generateSequence(File(System.getProperty("user.dir"))) { it.parentFile }
+        val dir = File(requireNotNull(System.getProperty("user.dir")))
+        val root = generateSequence(dir) { it.parentFile }
             .take(6).first { File(it, "settings.gradle.kts").isFile }
         val output = File(root, "output/scan-usability-audit/native").apply { mkdirs() }
         compose.setContent {
@@ -142,7 +154,8 @@ class ScanAuditRenderTest {
                 LocalDensity provides Density(1f, fontScale)
             ) {
                 SecureXTheme(darkTheme = dark.value) {
-                    key(scenario.value, dark.value) {
+                    // Keep the theme change in the same composition, as on the phone.
+                    key(scenario.value) {
                         val state = when (scenario.value) {
                             "home-progress", "network-progress" -> saved.copy(
                                 busy = true,
@@ -156,6 +169,11 @@ class ScanAuditRenderTest {
                             )
 
                             "home-save-failed" -> saved.copy(writeFailed = true)
+
+                            "home-retained" -> baseline.copy(
+                                snapshot = retained,
+                                summary = CalculateSecurityHealth()(retained)
+                            )
 
                             "home-review" -> reviewState
 
@@ -195,22 +213,31 @@ class ScanAuditRenderTest {
                 if (name == "home-progress") {
                     compose.onNodeWithText(
                         RuntimeEnvironment.getApplication().getString(
-                            com.securex.feature.home.R.string.home_check_in_progress
+                            com.securex.feature.home.R.string.home_check_network
                         )
                     ).assertExists()
                 }
                 if (name == "home-areas") {
+                    val resources = RuntimeEnvironment.getApplication()
                     compose.onNodeWithText(
-                        RuntimeEnvironment.getApplication().getString(
-                            com.securex.core.ui.R.string.health_app_special
-                        )
+                        resources.getString(com.securex.core.ui.R.string.health_app_special)
+                    ).assertDoesNotExist()
+                    compose.onNodeWithText(
+                        resources.getString(com.securex.feature.home.R.string.home_gallery_review)
+                    ).assertDoesNotExist()
+                    compose.onNodeWithText(
+                        resources.getString(com.securex.feature.home.R.string.home_domain_device)
                     ).performScrollTo().assertExists()
                 }
                 val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
-                File(output, "$locale-${if (theme) "dark" else "light"}-$name.png")
-                    .outputStream().use {
-                        check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
-                    }
+                try {
+                    File(output, "$locale-${if (theme) "dark" else "light"}-$name.png")
+                        .outputStream().use {
+                            check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+                        }
+                } finally {
+                    bitmap.recycle()
+                }
             }
         }
     }

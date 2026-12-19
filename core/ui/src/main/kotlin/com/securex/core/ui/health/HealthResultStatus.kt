@@ -28,15 +28,15 @@ import com.securex.core.ui.R
 @Composable
 internal fun HealthResultStatus(state: HealthUiState, domain: SecurityDomain?) {
     val summary = state.summary
-    val coverage = summary?.domains?.firstOrNull { it.domain == domain }
-    val assessed = if (domain == null) summary?.assessed ?: 0 else coverage?.assessed ?: 0
-    val total = if (domain == null) summary?.total ?: 0 else coverage?.total ?: 0
+    val section = state.assessmentFor(domain)
+    val assessed = section?.assessed?.size ?: 0
     val review = state.reviewCount(domain)
-    val partial = assessed < total
+    val partial = section?.unanswered?.isNotEmpty() == true
+    val limited = partial || state.failed || section?.visible?.isNotEmpty() == true
     val tone = when {
         review > 0 -> Tone.CAUTION
         assessed == 0 -> Tone.NEUTRAL
-        partial -> Tone.INFO
+        limited -> Tone.INFO
         else -> Tone.POSITIVE
     }.colors()
     Row(
@@ -50,7 +50,7 @@ internal fun HealthResultStatus(state: HealthUiState, domain: SecurityDomain?) {
                     when {
                         review > 0 -> SecureXIcons.Alert
                         assessed == 0 -> SecureXIcons.Clock
-                        partial -> SecureXIcons.Info
+                        limited -> SecureXIcons.Info
                         else -> SecureXIcons.Check
                     }
                 ),
@@ -67,7 +67,21 @@ internal fun HealthResultStatus(state: HealthUiState, domain: SecurityDomain?) {
                     stringResource(
                         when {
                             state.snapshot == null -> R.string.health_visual_not_checked
+
+                            section?.previous?.isNotEmpty() == true -> R.string.health_previous
+
+                            section?.decisionGaps?.isNotEmpty() == true && assessed > 0 ->
+                                R.string.health_incomplete
+
+                            section?.connectionHelp?.isNotEmpty() == true -> R.string.health_help
+
+                            section?.reviews?.isNotEmpty() == true -> R.string.health_optional
+
+                            section?.informational?.isNotEmpty() == true && assessed == 0 &&
+                                section.decisionGaps.isEmpty() -> R.string.health_context
+
                             assessed == 0 -> R.string.health_visual_no_assessment
+
                             else -> R.string.health_visual_no_findings
                         }
                     )

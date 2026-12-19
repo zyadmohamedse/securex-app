@@ -3,11 +3,13 @@
     <string name="discovery_title">Network devices</string>
     <string name="discovery_scope">Some devices may be hidden.</string>
     <string name="discovery_start">Find devices</string>
-    <string name="discovery_running">Discovering…</string>
+    <string name="discovery_running">Listening on Wi-Fi…</string>
     <string name="discovery_cancel">Cancel</string>
-    <string name="discovery_unavailable">Discovery is unavailable on this device or connection. Try a direct Wi-Fi connection without a VPN.</string>
+    <string name="discovery_unavailable">Requires Android 14 or later and a direct Wi-Fi connection.</string>
     <string name="discovery_changed">The network changed. Start a new search.</string>
     <string name="discovery_partial">Discovery coverage was partial.</string>
-    <string name="discovery_empty">No devices advertised supported services during this search.</string>
+    <string name="discovery_empty">No other devices visible</string>
     <string name="discovery_consent">Continue only if you own the current Wi-Fi network or have permission to inspect it.</string>
+    <string name="discovery_listening">About 8 seconds · Printers, Cast and web services</string>
+    <string name="discovery_router_list">For the full list, open Connected devices in your router’s app.</string>
 </resources>

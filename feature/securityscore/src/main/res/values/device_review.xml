@@ -1,0 +1,8 @@
+<resources>
+    <string name="device_lock_at_check">قفل الشاشة</string>
+    <string name="device_lock_observation">لم يكن مفعّلًا عند آخر فحص.</string>
+    <string name="device_usb_at_check">تصحيح أخطاء USB</string>
+    <string name="device_usb_observation">كان مفعّلًا عند آخر فحص.</string>
+    <string name="device_review_lock">مراجعة إعدادات القفل</string>
+    <string name="device_review_issue">مراجعة الإعداد</string>
+</resources>

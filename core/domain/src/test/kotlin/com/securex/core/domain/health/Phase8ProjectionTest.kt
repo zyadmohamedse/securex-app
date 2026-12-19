@@ -54,7 +54,7 @@ class Phase8ProjectionTest {
         assertEquals(summary.assessed, summary.domains.sumOf { it.assessed })
     }
 
-    @Test fun findingsDeduplicateThenSortBySeverityTimeAndId() {
+    @Test fun previousAndOptionalItemsDeduplicateAndKeepTheLatestObservation() {
         val a = issue(HealthCheckId.SECURE_LOCK, time = 100)
         val b = issue(HealthCheckId.USB_DEBUGGING, severity = Severity.LOW, time = 300)
         val c = issue(HealthCheckId.DEVELOPER_OPTIONS, time = 200)
@@ -72,8 +72,9 @@ class Phase8ProjectionTest {
                 )
             )
         )
-        assertEquals(listOf(c.id, a.id, b.id), result.findings.map { it.issue.id })
-        assertTrue(result.findings.none { it.reconfirmed })
+        assertEquals(listOf(a.id, b.id, c.id), result.visible.map { it.issue.id })
+        assertEquals(a, result.previous.single().issue)
+        assertTrue(result.visible.none { it.reconfirmed })
     }
 
     @Test fun unavailableReviewAndOldTimestampAreNotReconfirmed() {
@@ -90,12 +91,12 @@ class Phase8ProjectionTest {
         assertFalse(
             ProjectHealthActions()(
                 snapshot.copy(checkedAtMillis = 200)
-            ).findings.single().reconfirmed
+            ).previous.single().reconfirmed
         )
         val unknown = snapshot.copy(
             checks = listOf(review.copy(availability = CapabilityAvailability.UNAVAILABLE))
         )
-        assertFalse(ProjectHealthActions()(unknown).findings.single().reconfirmed)
+        assertFalse(ProjectHealthActions()(unknown).previous.single().reconfirmed)
         assertTrue(id in ProjectHealthActions()(unknown).unassessed)
     }
 
@@ -139,11 +140,11 @@ class Phase8ProjectionTest {
         )
     }
 
-    @Test fun equalSeverityAndTimestampOrderByStableId() {
+    @Test fun usbReviewPrecedesDeveloperOptionsRegardlessOfInputOrder() {
         val first = issue(HealthCheckId.DEVELOPER_OPTIONS, time = 100)
         val second = issue(HealthCheckId.USB_DEBUGGING, time = 100)
         val actions =
             ProjectHealthActions()(HealthSnapshot(100, "test", emptyList(), listOf(second, first)))
-        assertEquals(listOf(first.id, second.id), actions.findings.map { it.issue.id })
+        assertEquals(listOf(second.id, first.id), actions.reviews.map { it.issue.id })
     }
 }

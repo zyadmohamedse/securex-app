@@ -53,14 +53,14 @@
     <string name="health_coverage_title">Assessment coverage</string>
     <string name="health_counts">Assessed %1$d of %2$d · no finding %3$d · review %4$d · unassessed %5$d</string>
     <string name="health_checked_at">Last checked: %1$s</string>
-    <string name="health_limits">A snapshot limited to available checks and visible launcher apps. Version, patch age and reported installers are information only. Permission grants and special capability indicators may need review; unreported special access, overlay and installation grants remain unassessed. No malware detection or overall security grade.</string>
+    <string name="health_limits">This check covers available settings and visible launcher apps. Android version, patch age, reported installers and app access counts are informational. A declaration does not establish enabled access. Unreported access remains unknown. This check provides no malware verdict or overall security grade.</string>
     <string name="health_refresh">Refresh assessment</string>
     <string name="health_storage">Health refresh reads device, default-network and visible launcher-app metadata. It saves a minimal snapshot, aggregate counts and the latest 100 coded health changes locally until deletion. App inventories, installer IDs, network names and device identifiers are not stored.</string>
-    <string name="health_breakdown">Coverage breakdown</string>
+    <string name="health_breakdown">All results</string>
     <string name="health_domain_counts">Assessed %1$d of %2$d · review %3$d</string>
     <string name="health_issue_detail">Finding details</string>
     <string name="health_issue_missing">This finding is no longer available. It may have been removed after a successful check or deletion.</string>
-    <string name="health_issues">Open findings</string>
+    <string name="health_issues">Actions and other observations</string>
     <string name="health_retained">An earlier finding stays open if reassessment is unavailable; check when it was observed.</string>
     <string name="health_open_settings">Open system settings</string>
     <string name="health_settings_failed">Could not open settings. Open the device Settings app manually.</string>
@@ -78,7 +78,7 @@
     <string name="health_app_sources_body">Count of visible apps with a reported installer on Android 11+. Installer identity does not prove trust. Missing or unsupported sources remain unassessed.</string>
     <string name="health_app_count">Observed apps: %1$d · %2$s</string>
     <string name="health_provisional">Provisional readings · not saved yet</string>
-    <string name="health_retained_count">%1$d earlier observations still need review</string>
+    <string name="health_retained_count">Earlier observations that could not be verified: %1$d</string>
     <string name="health_read_failed">The saved assessment could not load. Try again.</string>
     <string name="health_save_failed">The last attempt was not saved. Any result shown is the previous saved assessment.</string>
     <string name="health_read_and_save_failed">The assessment could not load and the last attempt was not saved. Try again.</string>

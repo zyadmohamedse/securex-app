@@ -3,12 +3,20 @@
 Use this index to find the plan, implementation decisions, and evidence for each area of the
 app. Release status is tracked in the [Phase 9 release gate ledger](release/phase-9-gates.md).
 
+## Graduation review
+
+- [Walk through a phone scan](learning/phase-9-graduation-stage-4b.md) and follow [the decision rules](graduation/decision-rules.md).
+- Review [the current URL detector](learning/phase-url-e8-integration.md) and [optional network measurements](adr/0020-requested-network-measurements.md).
+- Compare [19 December scan verification](testing/2026-12-19-scan-output-review.md), [two-phone tests](testing/2026-12-19-stage-4b-phones.md) and the [8 December App Lock checks](learning/phase-9-design-handset-2026-12-08.md). Each report identifies the version it covers.
+- Read the [graduation plan](graduation/README.md) and [design decisions](graduation/stage-4a.md).
+
+Generated galleries, APKs, raw device captures and private research inputs stay outside Git. Historical references to local outputs describe evidence available during development.
+
 ## Project and architecture
 
 | Resource | What it covers |
 | --- | --- |
 | [Roadmap](ROADMAP.md) | Delivery phases, dependencies, and remaining work |
-| [Codebase guide](CODEBASE.md) and [Kotlin file index](KOTLIN-INDEX.md) | Actual repository hierarchy, feature entry points, and file-level lookup for review and project defense |
 | [Codebase guide](CODEBASE.md) and [Kotlin file index](KOTLIN-INDEX.md) | Actual repository hierarchy, feature entry points, and file-level lookup for review and project defense |
 | [Phase 0 master plan](../Documentation/SecureX_Phase0_Master_Planning_Document.pdf) and [Phase 0.5 detection specification](../Documentation/SecureX_Phase0.5_Detection_Threat_Specification.pdf) | Original project planning and detection requirements |
 | [Architecture decisions](adr/) | Recorded decisions and their rationale, starting with [module boundaries](adr/0001-architecture-and-modules.md) |

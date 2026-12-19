@@ -1,0 +1,19 @@
+<resources>
+    <string name="device_lock_blocked">Lock screen could not open</string>
+    <string name="device_manage_lock">Manage App Lock</string>
+    <string name="device_set_lock">Set up App Lock</string>
+    <string name="lock_decline">Not now</string>
+    <string name="lock_access_steps">After setup, turn on SecureX in Accessibility to lock the apps you choose.</string>
+    <string name="lock_exposure">Notifications and previews stay visible. An app may appear briefly before it locks.</string>
+    <string name="lock_bypass">Force-stopping or uninstalling SecureX, or disabling the service, bypasses the lock.</string>
+    <string name="lock_privacy_fold">App Lock privacy</string>
+    <string name="lock_privacy_storage">Lock settings and selections are encrypted on this phone. SecureX keeps no usage history.</string>
+    <string name="lock_repeat_pin">Enter the same PIN again</string>
+    <string name="lock_code_before">Shown once. Save it outside this phone. If lost, it cannot be used to reset App Lock.</string>
+    <string name="lock_code_replace">Creating a new code immediately invalidates the previous one.</string>
+    <string name="lock_code_only">Use your recovery code</string>
+    <string name="lock_unreadable_code">Recovery settings could not be read.</string>
+    <string name="lock_challenge">To open this app</string>
+    <string name="lock_reset_methods">Reset methods</string>
+    <string name="lock_blocked_steps">Review SecureX in Accessibility before relying on App Lock.</string>
+</resources>

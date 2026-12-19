@@ -1,0 +1,12 @@
+<resources>
+    <string name="scan_access_title">مراجعة أذونات التطبيقات</string>
+    <string name="scan_access_scope">آخر مراجعة في هذه الجلسة · التطبيقات الظاهرة فقط</string>
+    <string name="scan_access_partial">قائمة جزئية من هذه الجلسة. تعذّر فحص بعض التطبيقات.</string>
+    <string name="scan_access_count">تطبيقات لديها إذن · %1$s</string>
+    <string name="scan_access_enabled">صلاحيات خاصة مفعّلة</string>
+    <string name="scan_access_all">مراجعة حسب التطبيق</string>
+    <string name="scan_access_refresh">افحص التطبيقات الظاهرة لعرض الأذونات ومصادر التثبيت.</string>
+    <string name="scan_access_reason">راجع حاجة كل تطبيق إلى أذوناته وتحقّق من مصدر تثبيته.</string>
+    <string name="scan_more">عرض كل الأذونات الممنوحة</string>
+    <string name="scan_less">عرض أذونات أقل</string>
+</resources>

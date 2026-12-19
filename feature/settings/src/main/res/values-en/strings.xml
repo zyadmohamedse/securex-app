@@ -50,15 +50,15 @@
 
     <!-- Capabilities -->
     <string name="capabilities_eyebrow">Transparency</string>
-    <string name="capabilities_title">Permissions and capabilities</string>
+    <string name="capabilities_title">Access setup</string>
     <string name="capabilities_subtitle">What is visible depends on your Android version and permissions.</string>
     <string name="capabilities_when_needed">Permissions only when needed</string>
-    <string name="capabilities_camera">Camera</string>
-    <string name="capabilities_camera_body">Requested only when you open QR scanning. Frames are never saved.</string>
+    <string name="capabilities_camera">QR scanner</string>
+    <string name="capabilities_camera_body">The scanner uses the camera only to read codes. Frames are never saved.</string>
     <string name="capabilities_network">Network</string>
     <string name="capabilities_network_body">Passive default-network observations use normal network-state access. No location or nearby-Wi-Fi prompt; unavailable facts stay unassessed.</string>
-    <string name="capabilities_apps">Visible apps</string>
-    <string name="capabilities_apps_body">Explicit inspection reads visible launcher apps only, up to 200. No broad package permission. App details stay in memory; special access is reviewed in system Settings.</string>
+    <string name="capabilities_apps">App permissions</string>
+    <string name="capabilities_apps_body">Inspect up to 200 visible launcher apps on request. Details stay in memory. Manage permissions in Android settings.</string>
     <string name="capabilities_never">What we never request</string>
     <string name="capabilities_never_sms">Reading your messages automatically</string>
     <string name="capabilities_never_sms_body">We only analyze text you paste or share with us.</string>
@@ -67,7 +67,7 @@
 
     <!-- About -->
     <string name="about_eyebrow">In plain words</string>
-    <string name="about_title">How do results work?</string>
+    <string name="about_title">About SecureX</string>
     <string name="about_subtitle">We show the evidence, the limits and the next step.</string>
     <string name="about_rule_label">The basic rule</string>
     <string name="about_rule">No check can guarantee absolute safety.</string>
@@ -75,9 +75,9 @@
     <string name="about_source_link">Link signals</string>
     <string name="about_source_link_body">Link structure and separate indicators</string>
     <string name="about_source_message">Message signals</string>
-    <string name="about_source_message_body">Pressure tactics and embedded links</string>
+    <string name="about_source_message_body">Local checks look for pressure tactics and embedded links. They can’t verify who sent the message.</string>
     <string name="about_source_device">Device state</string>
-    <string name="about_source_device_body">Facts Android reveals</string>
+    <string name="about_source_device_body">Checks use facts Android makes available. Missing observations stay unassessed.</string>
     <string name="about_uncertain_title">When do we stop short of a verdict?</string>
     <string name="about_uncertain_body">When evidence is missing, we show an inconclusive result instead of guessing.</string>
 
@@ -85,7 +85,7 @@
     <string name="history_eyebrow">Stored on your device</string>
     <string name="history_title">Link history</string>
     <string name="history_subtitle">Summaries only, never message content.</string>
-    <string name="history_empty_title">No history yet</string>
+    <string name="history_empty_title">No saved links yet</string>
     <string name="history_empty_body">This history keeps future URL analyses only after URL history is enabled in Data controls. Device, network, app-permission and message checks do not appear here. Enabling history does not save earlier results.</string>
     <string name="history_minimal_title">We keep as little as possible</string>
     <string name="history_minimal_body">Only hosts and result metadata are saved, up to 100 entries. Hosts can still identify services.</string>
@@ -109,11 +109,11 @@
     <string name="data_delete_body">Clearing removes saved summaries. Disabling history only stops future records.</string>
     <string name="history_enable">Keep URL history</string>
     <string name="history_enable_body">Off by default. Turning it off stops new records; clear history to remove existing ones.</string>
-    <string name="history_clear">Clear history</string>
+    <string name="history_clear">Clear link history</string>
     <string name="history_clear_title">Clear all URL history?</string>
-    <string name="history_clear_body">Removes all saved URL summaries. Language, appearance and history preference are kept.</string>
+    <string name="history_clear_body">Phone checks, recorded changes, the link saving preference, language and appearance are kept.</string>
     <string name="history_cancel">Cancel</string>
-    <string name="history_error">Could not access or update history.</string>
+    <string name="history_error">Couldn’t update history. Reload it and try again.</string>
     <string name="history_retry">Retry</string>
     <string name="history_uncertain">Inconclusive</string>
     <string name="history_suspicious">Worth reviewing</string>

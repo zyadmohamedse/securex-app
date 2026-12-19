@@ -1,4 +1,4 @@
 <resources>
     <string name="device_assessment_title">تقييم حماية الجهاز</string>
-    <string name="device_assessment_scope">إعدادات الجهاز والتطبيقات الظاهرة والشبكة الافتراضية.</string>
+    <string name="device_assessment_scope">إعدادات الجهاز وعدد أذونات التطبيقات الظاهرة والشبكة الافتراضية.</string>
 </resources>

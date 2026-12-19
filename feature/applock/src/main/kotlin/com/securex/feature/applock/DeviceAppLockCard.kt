@@ -1,15 +1,17 @@
 package com.securex.feature.applock
 
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
-import com.securex.core.designsystem.component.SecureXNavRow
-import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.R as Art
+import com.securex.core.designsystem.component.SecureXDevicePanel
 import com.securex.core.domain.applock.AppLockConfiguration
 import com.securex.core.domain.applock.AppLockRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -57,6 +59,8 @@ internal fun DeviceAppLockCardContent(
 
         !accessGranted -> stringResource(R.string.device_lock_access_off)
 
+        blocked -> stringResource(R.string.device_lock_blocked)
+
         !working -> stringResource(R.string.device_lock_disconnected)
 
         else -> pluralStringResource(
@@ -65,12 +69,20 @@ internal fun DeviceAppLockCardContent(
             configuration.selectedPackages.size
         )
     }
-    SecureXNavRow(
-        SecureXIcons.Lock,
+    SecureXDevicePanel(
         stringResource(R.string.device_lock_title),
-        supporting = status,
-        onClick = onOpen,
-        compact = true,
-        plainIcon = true
+        status,
+        symbol = Art.drawable.sx_solar_fingerprint,
+        badge = stringResource(
+            if (configuration.configured || configuration.readFailed ||
+                configuration.loading
+            ) {
+                R.string.device_manage_lock
+            } else {
+                R.string.device_set_lock
+            }
+        ),
+        badgeIcon = Art.drawable.sx_solar_key,
+        onClick = onOpen
     )
 }

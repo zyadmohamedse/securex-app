@@ -4,6 +4,10 @@ import android.content.Context
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
+import com.securex.core.data.health.HealthDatabase
+import com.securex.core.data.health.RoomHealthRepository
+import com.securex.core.domain.health.HealthCheckProvider
+import com.securex.core.domain.health.RunSecurityHealthRefresh
 import com.securex.core.model.Confidence
 import com.securex.core.model.EngineInfo
 import com.securex.core.model.EngineKind
@@ -12,16 +16,24 @@ import com.securex.core.model.RiskVerdict
 import com.securex.core.model.Severity
 import com.securex.core.model.UrlAnalysisResult
 import com.securex.core.model.Verdict
+import com.securex.core.model.health.HealthCheck
+import com.securex.core.model.health.HealthCheckId
+import com.securex.core.testing.FakeHealthClock
+import com.securex.core.testing.GraduationHealthFixture
 import java.io.File
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -57,6 +69,48 @@ class RoomUrlHistoryRepositoryTest {
         scope.cancel()
         database.close()
         preferencesFile.delete()
+    }
+
+    @Test fun healthDeletionWaitsForRoomRefreshAndPreservesHistoryAndConsent() = runBlocking {
+        val healthDb = Room.inMemoryDatabaseBuilder(
+            ApplicationProvider.getApplicationContext(),
+            HealthDatabase::class.java
+        ).build()
+        try {
+            repository.setEnabled(true)
+            repository.record(result())
+            val entries = repository.entries.first()
+            assertEquals(1, entries.size)
+            val health = RoomHealthRepository(healthDb)
+            val fixture = GraduationHealthFixture()
+            health.replace(fixture.scan())
+            val changed = fixture.scan(lock = false)
+            val entered = CompletableDeferred<Unit>()
+            val resume = CompletableDeferred<Unit>()
+            val provider = object : HealthCheckProvider {
+                override val checkIds = HealthCheckId.entries.toSet()
+
+                override suspend fun assess(): List<HealthCheck> {
+                    entered.complete(Unit)
+                    resume.await()
+                    return changed.checks
+                }
+            }
+            val refresh = RunSecurityHealthRefresh(setOf(provider), health, FakeHealthClock(20))
+            val save = async { refresh() }
+            entered.await()
+            val clear = async(start = CoroutineStart.UNDISPATCHED) { refresh.clearSavedResults() }
+            assertFalse(clear.isCompleted)
+            resume.complete(Unit)
+            assertEquals(HealthCheckId.SECURE_LOCK, save.await().issues.single().checkId)
+            clear.await()
+            assertNull(health.snapshot.first())
+            assertTrue(health.timeline.first().isEmpty())
+            assertTrue(repository.enabled.first())
+            assertEquals(entries, repository.entries.first())
+        } finally {
+            healthDb.close()
+        }
     }
 
     private fun result(index: Int = 0) = UrlAnalysisResult(

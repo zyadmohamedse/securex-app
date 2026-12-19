@@ -24,7 +24,11 @@ fun HealthCheck.normalizedForAssessment(): HealthCheck {
 
         missingEvidence -> copy(outcome = CheckOutcome.NOT_ASSESSED, number = null)
 
-        observation == HealthObservation.INFORMATION -> copy(outcome = CheckOutcome.NOT_ASSESSED)
+        !hasSupportedEvidence() -> copy(
+            outcome = CheckOutcome.NOT_ASSESSED,
+            observation = HealthObservation.UNKNOWN,
+            number = null
+        )
 
         else -> this
     }

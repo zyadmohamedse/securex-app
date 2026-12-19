@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.securex.core.domain.network.FirewallApp
 import com.securex.core.domain.network.FirewallMode
+import com.securex.core.domain.network.FirewallState
 import com.securex.core.domain.network.FirewallStatus
 import com.securex.core.domain.network.InternetFirewall
 import com.securex.core.domain.network.expandedAppLimit
@@ -31,15 +32,20 @@ internal data class InternetAccessState(
     val saveFailed: Boolean = false,
     val restored: Boolean = false
 ) {
+    fun hasDraft(saved: FirewallState): Boolean =
+        loaded && (selection != saved.selectedPackages || mode != saved.mode)
+
     val blocksSelection: Boolean get() = mode == FirewallMode.BLOCK_SELECTED
     val canStart: Boolean get() = !blocksSelection || selection.isNotEmpty()
+    fun allows(packageName: String): Boolean = (packageName in selection) != blocksSelection
+
     val matching: List<FirewallApp> get() = apps.filter {
         (listOf(it.label, it.packageName) + it.searchLabels).any { name ->
             name.contains(query.trim(), ignoreCase = true)
         } && when (filter) {
             InternetAppFilter.ALL -> true
-            InternetAppFilter.ALLOWED -> it.packageName in selection
-            InternetAppFilter.BLOCKED -> it.packageName !in selection
+            InternetAppFilter.ALLOWED -> allows(it.packageName)
+            InternetAppFilter.BLOCKED -> !allows(it.packageName)
         }
     }
 }
@@ -83,6 +89,7 @@ class InternetAccessViewModel @Inject constructor(private val firewall: Internet
                     failed = false
                 )
             } catch (cancelled: CancellationException) {
+                mutableUi.value = ui.value.copy(loading = false)
                 throw cancelled
             } catch (_: Exception) {
                 mutableUi.value = ui.value.copy(loading = false, failed = true)
@@ -105,6 +112,18 @@ class InternetAccessViewModel @Inject constructor(private val firewall: Internet
                 ui.value.selection -
                     packageName
             }
+        )
+    }
+
+    internal fun discardDraft() {
+        val current = ui.value
+        val saved = firewallState.value
+        if (current.saving || current.loading || !current.hasDraft(saved)) return
+        mutableUi.value = current.copy(
+            selection = saved.selectedPackages,
+            mode = saved.mode,
+            filter = InternetAppFilter.ALL,
+            saveFailed = false
         )
     }
 
@@ -145,9 +164,11 @@ class InternetAccessViewModel @Inject constructor(private val firewall: Internet
     }
 
     internal val canActivate: Boolean
-        get() = ui.value.restored && !ui.value.saving && firewallState.value.let {
-            it.mode == FirewallMode.ALLOW_SELECTED || it.selectedPackages.isNotEmpty()
-        }
+        get() = ui.value.restored && !ui.value.saving && !ui.value.hasDraft(firewallState.value) &&
+            firewallState.value.let {
+                (it.status == FirewallStatus.OFF || it.status == FirewallStatus.FAILED) &&
+                    (it.mode == FirewallMode.ALLOW_SELECTED || it.selectedPackages.isNotEmpty())
+            }
 
     internal fun save() {
         val draft = ui.value
@@ -169,7 +190,7 @@ class InternetAccessViewModel @Inject constructor(private val firewall: Internet
     internal fun blockApp(packageName: String, onActivationNeeded: () -> Unit) {
         val ui = mutableUi.value
         val saved = firewallState.value
-        if (!ui.loaded || ui.loading || ui.saving || ui.failed ||
+        if (!ui.loaded || ui.loading || ui.saving || ui.failed || ui.hasDraft(saved) ||
             ui.apps.none { it.packageName == packageName }
         ) {
             return

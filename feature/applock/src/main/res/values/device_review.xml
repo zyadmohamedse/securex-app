@@ -1,0 +1,19 @@
+<resources>
+    <string name="device_lock_blocked">تعذّر عرض شاشة القفل</string>
+    <string name="device_manage_lock">إدارة القفل</string>
+    <string name="device_set_lock">إعداد القفل</string>
+    <string name="lock_decline">ليس الآن</string>
+    <string name="lock_access_steps">بعد الإعداد، فعّل خدمة SecureX في تسهيل الاستخدام لقفل التطبيقات التي تختارها.</string>
+    <string name="lock_exposure">تبقى الإشعارات ومعاينات التطبيقات ظاهرة، وقد يظهر التطبيق للحظة قبل القفل.</string>
+    <string name="lock_bypass">يمكن تجاوز القفل بإيقاف SecureX إجباريًا أو حذفه أو تعطيل الخدمة.</string>
+    <string name="lock_privacy_fold">خصوصية القفل</string>
+    <string name="lock_privacy_storage">تُشفَّر إعدادات القفل واختياراتك على الهاتف. لا نحتفظ بسجلّ استخدام التطبيقات.</string>
+    <string name="lock_repeat_pin">أدخل رقم التعريف نفسه مرة أخرى</string>
+    <string name="lock_code_before">يظهر الرمز مرة واحدة. احفظه خارج الهاتف. إذا فقدته فلن تتمكن من إعادة الضبط به.</string>
+    <string name="lock_code_replace">إنشاء رمز جديد يُبطل الرمز السابق فورًا.</string>
+    <string name="lock_code_only">استخدم رمز الاسترداد</string>
+    <string name="lock_unreadable_code">تعذّر قراءة إعدادات الاسترداد.</string>
+    <string name="lock_challenge">لفتح هذا التطبيق</string>
+    <string name="lock_reset_methods">طرق إعادة الضبط</string>
+    <string name="lock_blocked_steps">تعذّر عرض القفل. راجع خدمة SecureX في تسهيل الاستخدام قبل الاعتماد عليها.</string>
+</resources>

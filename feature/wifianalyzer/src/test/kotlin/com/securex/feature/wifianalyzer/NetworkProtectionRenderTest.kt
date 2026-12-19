@@ -14,14 +14,12 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -37,7 +35,6 @@ import com.securex.core.designsystem.component.SecureXBottomBarItem
 import com.securex.core.designsystem.component.SecureXPage
 import com.securex.core.designsystem.component.SecureXUtilityRow
 import com.securex.core.designsystem.icon.SecureXIcons
-import com.securex.core.designsystem.theme.SecureXNetworkTheme
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.domain.health.RouterService
 import com.securex.core.domain.health.SecureConnectionResult
@@ -89,7 +86,15 @@ class NetworkProtectionRenderTest {
     @Config(qualifiers = "en-w320dp-h640dp-mdpi")
     fun narrowEnglishLargeTextRemainsScrollable() = renderAndInteract("en", true)
 
-    private fun renderAndInteract(locale: String, large: Boolean) {
+    @Test
+    @Config(qualifiers = "en-w390dp-h844dp-mdpi")
+    fun englishPhoneGallery() = renderAndInteract("en", false)
+
+    @Test
+    @Config(qualifiers = "ar-w800dp-h360dp-land-mdpi")
+    fun landscapeGallery() = renderAndInteract("ar", false, landscape = true)
+
+    private fun renderAndInteract(locale: String, large: Boolean, landscape: Boolean = false) {
         val page = mutableStateOf(0)
         val dark = mutableStateOf(false)
         val ui = mutableStateOf(
@@ -161,7 +166,6 @@ class NetworkProtectionRenderTest {
         )
         val rulesEnabled = mutableStateOf(true)
         val appBlocked = mutableStateOf(false)
-        val dialFraction = mutableStateOf(0f)
         var requestedPeriod: TrafficPeriod? = null
         var blockRequests = 0
         var starts = 0
@@ -173,275 +177,280 @@ class NetworkProtectionRenderTest {
                 LocalSecureXCompactPage provides true
             ) {
                 SecureXTheme(darkTheme = dark.value) {
-                    SecureXNetworkTheme {
-                        key(page.value, dark.value) {
-                            when (page.value) {
-                                0, 2, 6 -> Column(Modifier.fillMaxSize()) {
-                                    Box(Modifier.weight(1f)) {
-                                        val selected = when (page.value) {
-                                            2 -> NetworkPanel.ACTIVITY
-                                            6 -> NetworkPanel.TOOLS
-                                            else -> NetworkPanel.HUB
-                                        }
-                                        CompositionLocalProvider(
-                                            LocalSecureXWorkspaceHeader provides {
-                                                NetworkGalleryHeader(selected, { panel ->
-                                                    page.value = when (panel) {
-                                                        NetworkPanel.ACTIVITY -> 2
-                                                        NetworkPanel.TOOLS -> 6
-                                                        else -> 0
-                                                    }
-                                                })
-                                            }
-                                        ) {
-                                            when (selected) {
-                                                NetworkPanel.TOOLS -> NetworkTools({}, {}, {})
-
-                                                NetworkPanel.ACTIVITY -> InternetActivityScreen(
-                                                    firewall,
-                                                    {},
-                                                    appsReady = true,
-                                                    apps = ui.value.apps,
-                                                    traffic = totals,
-                                                    onLoadUsage = { requestedPeriod = it }
-                                                ) { page.value = 1 }
-
-                                                else -> NetworkHubScreen(
-                                                    networkFixture(
-                                                        WifiSecurityType.WPA3
-                                                    ),
-                                                    NetworkTestSession(), firewall, null,
-                                                    onApps = { page.value = 1 }, onActivity = {
-                                                        page.value =
-                                                            2
-                                                    },
-                                                    onScan = { page.value = 4 }, onAdditional = {
-                                                        page.value =
-                                                            3
-                                                    },
-                                                    onSettings = {}, onIssue = {},
-                                                    trafficRate = rates.last(),
-                                                    link = NetworkLinkDetails(
-                                                        name = "Home_WiFi",
-                                                        band = "5 GHz",
-                                                        encryption = R.string.network_link_wpa3
-                                                    )
-                                                )
-                                            }
-                                        }
+                    key(page.value, dark.value) {
+                        when (page.value) {
+                            0, 2, 6, 19 -> Column(Modifier.fillMaxSize()) {
+                                Box(Modifier.weight(1f)) {
+                                    val selected = when (page.value) {
+                                        2 -> NetworkPanel.ACTIVITY
+                                        6 -> NetworkPanel.TOOLS
+                                        else -> NetworkPanel.HUB
                                     }
-                                    if (large) {
-                                        SecureXUtilityRow(SecureXIcons.List, "Navigation", {})
-                                    } else {
-                                        RootNavigationFixture()
-                                    }
-                                }
+                                    CompositionLocalProvider(
+                                        LocalSecureXWorkspaceHeader provides {
+                                            NetworkGalleryHeader(selected, { panel ->
+                                                page.value = when (panel) {
+                                                    NetworkPanel.ACTIVITY -> 2
+                                                    NetworkPanel.TOOLS -> 6
+                                                    else -> 0
+                                                }
+                                            })
+                                        }
+                                    ) {
+                                        when (selected) {
+                                            NetworkPanel.TOOLS -> NetworkTools({}, {}, {})
 
-                                4 -> WifiAnalyzerScreen(
-                                    networkFixture(
-                                        com.securex.core.model.health.WifiSecurityType.WPA3
-                                    ),
-                                    false,
-                                    { page.value = 0 }, {}, {}, {}, {},
-                                    session = NetworkTestSession(
-                                        result = SecureConnectionResult.VERIFIED
-                                    ),
-                                    onAdditional = { page.value = 3 }
-                                )
+                                            NetworkPanel.ACTIVITY -> InternetActivityScreen(
+                                                firewall,
+                                                {},
+                                                appsReady = true,
+                                                apps = ui.value.apps,
+                                                traffic = totals,
+                                                onStop = { page.value = 0 },
+                                                onLoadUsage = { requestedPeriod = it }
+                                            ) { page.value = 1 }
 
-                                5 -> WifiAnalyzerScreen(
-                                    networkFixture(),
-                                    false,
-                                    { page.value = 0 },
-                                    {},
-                                    {},
-                                    {},
-                                    {},
-                                    session = NetworkTestSession(
-                                        work = NetworkWork.ROUTER,
-                                        consented = true,
-                                        routerAuthorized = true,
-                                        routerActive = RouterService.FTP
-                                    )
-                                )
-
-                                1 -> InternetAccessScreen(
-                                    ui = ui.value,
-                                    firewall = if (rulesEnabled.value) {
-                                        firewall.copy(
-                                            selectedPackages = setOf(
-                                                "synthetic.1",
-                                                "synthetic.2",
-                                                "synthetic.4"
-                                            )
-                                        )
-                                    } else {
-                                        FirewallState()
-                                    },
-                                    onBack = { page.value = 0 },
-                                    onSelect = { name, allowed ->
-                                        ui.value =
-                                            ui.value.copy(
-                                                selection = if (allowed) {
-                                                    ui.value.selection + name
+                                            else -> NetworkHubScreen(
+                                                networkFixture(
+                                                    WifiSecurityType.WPA3
+                                                ),
+                                                NetworkTestSession(),
+                                                if (page.value == 19) {
+                                                    firewall.copy(status = FirewallStatus.OFF)
                                                 } else {
-                                                    ui.value.selection -
-                                                        name
-                                                }
-                                            )
-                                    },
-                                    onQuery = { ui.value = ui.value.copy(query = it, limit = 20) },
-                                    onMore = {
-                                        ui.value =
-                                            ui.value.copy(
-                                                limit = expandedAppLimit(
-                                                    ui.value.limit,
-                                                    ui.value.matching.size
+                                                    firewall
+                                                },
+                                                null,
+                                                firewallConsentFailed = page.value == 19,
+                                                onApps = { page.value = 1 }, onActivity = {
+                                                    page.value =
+                                                        2
+                                                },
+                                                onScan = { page.value = 4 }, onAdditional = {
+                                                    page.value =
+                                                        3
+                                                },
+                                                onSettings = {}, onIssue = {},
+                                                trafficRate = rates.last(),
+                                                link = NetworkLinkDetails(
+                                                    name = "Home_WiFi",
+                                                    band = "5 GHz",
+                                                    encryption = R.string.network_link_wpa3
                                                 )
                                             )
-                                    },
-                                    onReload = {}, onSave = { starts++ },
-                                    onFilter = { ui.value = ui.value.copy(filter = it, limit = 20) }
-                                )
-
-                                3 -> NetworkAdditionalScreen(showPrivateDns = true) {
-                                    page.value = 0
-                                }
-
-                                7 -> WifiAnalyzerScreen(
-                                    networkFixture(),
-                                    false,
-                                    {},
-                                    {},
-                                    {},
-                                    {},
-                                    {},
-                                    initiallyShowOptions = true
-                                )
-
-                                8 -> NetworkDevicesScreen(
-                                    DevicesUi(
-                                        result = DeviceDiscoveryResult.Complete(
-                                            listOf(
-                                                VisibleDevice("192.168.1.20", "Living Room TV"),
-                                                VisibleDevice("192.168.1.24", "Laptop"),
-                                                VisibleDevice("192.168.1.36", null)
-                                            ),
-                                            partial = false,
-                                            localAddress = "192.168.1.12"
-                                        )
-                                    ),
-                                    sampleLink,
-                                    {},
-                                    {},
-                                    {},
-                                    {}
-                                )
-
-                                9 -> AppTrafficScreen(
-                                    ui.value.apps.first(),
-                                    totals,
-                                    {
-                                    },
-                                    {},
-                                    {},
-                                    false,
-                                    isBlocked = appBlocked.value,
-                                    blocked = {
-                                        flowOf(
-                                            BlockedHistory.Watching(
-                                                listOf(
-                                                    BlockedAttempt(
-                                                        "203.0.113.24",
-                                                        443,
-                                                        ConnectionProtocol.TCP,
-                                                        1_793_145_600_000
-                                                    )
-                                                )
-                                            )
-                                        )
-                                    }
-                                ) { blockRequests++ }
-
-                                10, 11 -> NetworkMeasurementContent(
-                                    speed = page.value == 10,
-                                    ui = if (page.value == 10) {
-                                        DiagnosticsUi(
-                                            speed = EndpointSpeed(
-                                                86.4,
-                                                18.2,
-                                                24,
-                                                rates.mapIndexed {
-                                                        index,
-                                                        rate
-                                                    ->
-                                                    DownloadSample(
-                                                        (index + 1) * 500_000_000L,
-                                                        rate.downloadMbps * 35
-                                                    )
-                                                }
-                                            )
-                                        )
-                                    } else {
-                                        DiagnosticsUi(
-                                            egress = EgressDetails(
-                                                "203.0.113.24",
-                                                "EG",
-                                                64500,
-                                                "Example provider"
-                                            )
-                                        )
-                                    },
-                                    link = sampleLink,
-                                    host = "measure.example",
-                                    back = {
-                                    },
-                                    onRun = {},
-                                    onCancel = {}
-                                )
-
-                                12, 13, 14 -> DnsDiagnosticsContent(
-                                    DnsDiagnosticsUiState(
-                                        facts = ResolverNetworkFacts(
-                                            connectionObserved = true,
-                                            validated = true,
-                                            canTest = true,
-                                            privateDns = true,
-                                            captivePortal = false
-                                        ),
-                                        loading = false,
-                                        running = page.value == 13,
-                                        observation = if (page.value ==
-                                            14
-                                        ) {
-                                            ResolverObservation(ResolverOutcome.ANSWERS, 2, 36)
-                                        } else {
-                                            null
                                         }
-                                    ),
-                                    {},
-                                    { false },
-                                    {},
-                                    {},
-                                    {}
-                                )
-
-                                19 -> NetworkDialFace(1, 2, dns = true) { dialFraction.value }
-
-                                16 -> NetworkAdditionalScreen(showPrivateDns = false) {}
-
-                                17, 18 -> NetworkMeasurementContent(
-                                    speed = page.value == 17,
-                                    ui = DiagnosticsUi(),
-                                    link = sampleLink,
-                                    host = null,
-                                    back = {},
-                                    onRun = {},
-                                    onCancel = {}
-                                )
-
-                                else -> error("Unknown preview")
+                                    }
+                                }
+                                if (large) {
+                                    SecureXUtilityRow(SecureXIcons.List, "Navigation", {})
+                                } else {
+                                    RootNavigationFixture()
+                                }
                             }
+
+                            4 -> WifiAnalyzerScreen(
+                                networkFixture(
+                                    com.securex.core.model.health.WifiSecurityType.WPA3
+                                ),
+                                false,
+                                { page.value = 0 }, {}, {}, {}, {},
+                                session = NetworkTestSession(
+                                    result = SecureConnectionResult.VERIFIED
+                                ),
+                                onAdditional = { page.value = 3 }
+                            )
+
+                            5 -> WifiAnalyzerScreen(
+                                networkFixture(),
+                                false,
+                                { page.value = 0 },
+                                {},
+                                {},
+                                {},
+                                {},
+                                session = NetworkTestSession(
+                                    work = NetworkWork.ROUTER,
+                                    consented = true,
+                                    routerAuthorized = true,
+                                    routerActive = RouterService.FTP
+                                )
+                            )
+
+                            1 -> InternetAccessScreen(
+                                ui = ui.value,
+                                firewall = if (rulesEnabled.value) {
+                                    firewall.copy(
+                                        selectedPackages = setOf(
+                                            "synthetic.1",
+                                            "synthetic.2",
+                                            "synthetic.4"
+                                        )
+                                    )
+                                } else {
+                                    FirewallState()
+                                },
+                                onBack = { page.value = 0 },
+                                onSelect = { name, allowed ->
+                                    ui.value =
+                                        ui.value.copy(
+                                            selection = if (allowed) {
+                                                ui.value.selection + name
+                                            } else {
+                                                ui.value.selection -
+                                                    name
+                                            }
+                                        )
+                                },
+                                onQuery = { ui.value = ui.value.copy(query = it, limit = 20) },
+                                onMore = {
+                                    ui.value =
+                                        ui.value.copy(
+                                            limit = expandedAppLimit(
+                                                ui.value.limit,
+                                                ui.value.matching.size
+                                            )
+                                        )
+                                },
+                                onReload = {}, onSave = { starts++ },
+                                onStop = { page.value = 0 },
+                                onFilter = { ui.value = ui.value.copy(filter = it, limit = 20) }
+                            )
+
+                            3 -> NetworkAdditionalScreen(showPrivateDns = true) {
+                                page.value = 0
+                            }
+
+                            7 -> WifiAnalyzerScreen(
+                                networkFixture(),
+                                false,
+                                {},
+                                {},
+                                {},
+                                {},
+                                {},
+                                initiallyShowOptions = true
+                            )
+
+                            8 -> NetworkDevicesScreen(
+                                DevicesUi(
+                                    result = DeviceDiscoveryResult.Complete(
+                                        listOf(
+                                            VisibleDevice("192.168.1.20", "Living Room TV"),
+                                            VisibleDevice("192.168.1.24", "Laptop"),
+                                            VisibleDevice("192.168.1.36", null)
+                                        ),
+                                        partial = false,
+                                        localAddress = "192.168.1.12"
+                                    )
+                                ),
+                                sampleLink,
+                                {},
+                                {},
+                                {},
+                                {}
+                            )
+
+                            9 -> AppTrafficScreen(
+                                ui.value.apps.first(),
+                                totals,
+                                {
+                                },
+                                {},
+                                {},
+                                false,
+                                isBlocked = appBlocked.value,
+                                blocked = {
+                                    flowOf(
+                                        BlockedHistory.Watching(
+                                            listOf(
+                                                BlockedAttempt(
+                                                    "203.0.113.24",
+                                                    443,
+                                                    ConnectionProtocol.TCP,
+                                                    1_793_145_600_000
+                                                )
+                                            )
+                                        )
+                                    )
+                                }
+                            ) { blockRequests++ }
+
+                            10, 11 -> NetworkMeasurementContent(
+                                speed = page.value == 10,
+                                ui = if (page.value == 10) {
+                                    DiagnosticsUi(
+                                        speed = EndpointSpeed(
+                                            86.4,
+                                            18.2,
+                                            24,
+                                            rates.mapIndexed {
+                                                    index,
+                                                    rate
+                                                ->
+                                                DownloadSample(
+                                                    (index + 1) * 500_000_000L,
+                                                    rate.downloadMbps * 35
+                                                )
+                                            }
+                                        )
+                                    )
+                                } else {
+                                    DiagnosticsUi(
+                                        egress = EgressDetails(
+                                            "203.0.113.24",
+                                            "EG",
+                                            64500,
+                                            "Example provider"
+                                        )
+                                    )
+                                },
+                                link = sampleLink,
+                                host = "measure.example",
+                                back = {
+                                },
+                                onRun = {},
+                                onCancel = {}
+                            )
+
+                            12, 13, 14 -> DnsDiagnosticsContent(
+                                DnsDiagnosticsUiState(
+                                    facts = ResolverNetworkFacts(
+                                        connectionObserved = true,
+                                        validated = true,
+                                        canTest = true,
+                                        privateDns = true,
+                                        captivePortal = false
+                                    ),
+                                    loading = false,
+                                    running = page.value == 13,
+                                    observation = if (page.value ==
+                                        14
+                                    ) {
+                                        ResolverObservation(ResolverOutcome.ANSWERS, 2, 36)
+                                    } else {
+                                        null
+                                    }
+                                ),
+                                {},
+                                { false },
+                                {},
+                                {},
+                                {}
+                            )
+
+                            16 -> NetworkAdditionalScreen(showPrivateDns = false) {}
+
+                            17, 18 -> NetworkMeasurementContent(
+                                speed = page.value == 17,
+                                ui = DiagnosticsUi(),
+                                link = sampleLink,
+                                host = null,
+                                back = {},
+                                onRun = {},
+                                onCancel = {}
+                            )
+
+                            else -> error("Unknown preview")
                         }
                     }
                 }
@@ -464,12 +473,17 @@ class NetworkProtectionRenderTest {
             .take(6).first { File(it, "settings.gradle.kts").isFile }
         val output = File(root, "output/network-fidelity/native").apply { mkdirs() }
         for (theme in listOf(false, true)) {
-            for (screen in (0..18).filterNot { it == 15 }) {
+            for (screen in (0..19).filterNot { it == 15 }) {
                 compose.runOnIdle {
                     dark.value = theme
                     page.value = screen
                 }
-                val name = "$locale-${if (theme) "dark" else "light"}-$screen"
+                val size = when {
+                    large -> "-large"
+                    landscape -> "-landscape"
+                    else -> ""
+                }
+                val name = "$locale$size-${if (theme) "dark" else "light"}-$screen"
                 fun capture(suffix: String = "") {
                     val image = compose.onRoot().captureToImage().asAndroidBitmap()
                     try {
@@ -493,18 +507,18 @@ class NetworkProtectionRenderTest {
                         com.securex.core.designsystem.R.string.designsystem_brand_name
                     )
                 val wordmark = compose.onNode(androidx.compose.ui.test.hasContentDescription(brand))
-                if (screen == 0 || screen == 2 || screen == 6) {
+                if (screen in setOf(0, 2, 6, 19)) {
                     wordmark.assertIsDisplayed()
                 } else {
                     wordmark.assertDoesNotExist()
                 }
                 capture()
-                if (!large && screen == 1) {
+                if (!large && !landscape && screen == 1) {
                     compose.runOnIdle { rulesEnabled.value = false }
                     capture("-off")
                     compose.runOnIdle { rulesEnabled.value = true }
                 }
-                if (!large && screen == 9) {
+                if (!large && !landscape && locale == "ar" && screen == 9) {
                     val before = blockRequests
                     compose.onNodeWithText(
                         stringResourceForTest(R.string.traffic_block_app)
@@ -520,7 +534,7 @@ class NetworkProtectionRenderTest {
                     capture("-blocked")
                     compose.runOnIdle { appBlocked.value = false }
                 }
-                if (!large && screen == 2) {
+                if (!large && !landscape && locale == "ar" && screen == 2) {
                     val label = trafficWindowLabel(windows.first())
                     compose.onNode(
                         hasContentDescription(label, substring = true)
@@ -546,22 +560,24 @@ class NetworkProtectionRenderTest {
                     ).performScrollTo()
                     capture("-expanded")
                 }
-                if (!large && screen == 13) {
+                if (!large && !landscape && screen == 13) {
                     compose.onNodeWithText(
                         stringResourceForTest(R.string.resolver_query_started)
-                    ).assertIsDisplayed()
-                    compose.onAllNodesWithText(
+                    ).assertDoesNotExist()
+                    compose.onNodeWithText(
                         stringResourceForTest(R.string.resolver_wait_answer)
-                    ).assertCountEquals(2)
-                    if (!theme) {
-                        compose.runOnIdle { page.value = 19 }
-                        repeat(12) { frame ->
-                            compose.runOnIdle { dialFraction.value = frame / 12f }
-                            capture("-motion-$frame")
-                        }
-                    }
+                    ).assertIsDisplayed()
                 }
-                if (!large && screen == 12) {
+                if (!large && !landscape && screen == 14) {
+                    compose.onNodeWithText(
+                        stringResourceForTest(R.string.tools_dns_details)
+                    ).performScrollTo().performClick()
+                    compose.onNodeWithText(
+                        stringResourceForTest(R.string.resolver_answer_count)
+                    ).performScrollTo().assertIsDisplayed()
+                    capture("-details")
+                }
+                if (!large && !landscape && screen == 12) {
                     compose.onNodeWithText(
                         stringResourceForTest(R.string.resolver_run)
                     ).assertIsDisplayed().performClick()
@@ -569,6 +585,7 @@ class NetworkProtectionRenderTest {
                 }
             }
         }
+        if (landscape) return
         compose.runOnIdle { page.value = 1 }
         compose.runOnIdle { assertEquals(20, ui.value.limit) }
         val more = if (locale == "ar") "عرض 10 إضافية" else "Show 10 more"

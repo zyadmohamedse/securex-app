@@ -17,10 +17,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.heading
@@ -31,57 +27,44 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.designsystem.theme.illustration
 
 /** Brand and title occupy fixed physical sides while text keeps its locale direction. */
 @Composable
-fun SecureXRootMasthead(title: String, canvas: Color = SecureXTheme.colors.canvas) {
+fun SecureXRootMasthead(title: String, onIllustration: Boolean = false, isHeading: Boolean = true) {
     val colors = SecureXTheme.colors
-    val wash = lerp(canvas, colors.amberSoft, 0.38f)
     val direction = LocalLayoutDirection.current
     val largeText = LocalDensity.current.fontScale > 1.3f
     val wordmark: @Composable () -> Unit = {
-        SecureXWordmark(Modifier.size(width = 92.dp, height = 28.dp))
+        SecureXWordmark(
+            Modifier.size(width = 92.dp, height = 28.dp),
+            onDarkSurface = colors.isDark
+        )
     }
     val heading: @Composable (Modifier) -> Unit = { modifier ->
         CompositionLocalProvider(LocalLayoutDirection provides direction) {
             Text(
                 title,
-                modifier.semantics { heading() },
+                modifier.semantics { if (isHeading) heading() },
                 style = MaterialTheme.typography.headlineSmall.copy(
-                    fontSize = 19.sp,
-                    lineHeight = 26.sp,
+                    fontSize = 21.sp,
+                    lineHeight = 30.sp,
                     fontWeight = FontWeight.ExtraBold
                 ),
-                color = colors.ink,
+                color = if (onIllustration) colors.illustration.title else colors.ink,
                 textAlign = TextAlign.Right
             )
         }
     }
     BoxWithConstraints(
         Modifier.fillMaxWidth()
-            .drawBehind {
-                val slope = minOf(size.width * 0.56f, 240.dp.toPx())
-                val washHeight = size.height - 9.dp.toPx()
-                drawPath(
-                    Path().apply {
-                        moveTo(0f, 0f)
-                        lineTo(slope, 0f)
-                        cubicTo(
-                            slope * 0.78f,
-                            washHeight * 0.46f,
-                            slope * 0.79f,
-                            washHeight,
-                            slope * 0.62f,
-                            washHeight
-                        )
-                        lineTo(0f, washHeight)
-                        close()
-                    },
-                    wash
-                )
-            }
             .windowInsetsPadding(WindowInsets.statusBars)
-            .absolutePadding(left = 18.dp, right = 18.dp, top = 5.dp, bottom = 17.dp)
+            .absolutePadding(
+                left = 20.dp,
+                right = 20.dp,
+                top = 6.dp,
+                bottom = if (onIllustration) 6.dp else 14.dp
+            )
     ) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             if (maxWidth < 266.dp || largeText) {
@@ -91,7 +74,7 @@ fun SecureXRootMasthead(title: String, canvas: Color = SecureXTheme.colors.canva
                 }
             } else {
                 Row(
-                    Modifier.fillMaxWidth().heightIn(min = 50.dp),
+                    Modifier.fillMaxWidth().heightIn(min = 52.dp),
                     horizontalArrangement = Arrangement.spacedBy(15.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {

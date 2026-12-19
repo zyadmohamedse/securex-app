@@ -17,7 +17,7 @@ import com.securex.core.model.health.SecurityDomain
 fun NetworkFacts(state: HealthUiState) {
     val checks = HealthCheckId.entries.filter { it.domain == SecurityDomain.NETWORK }.map { id ->
         state.progress?.completed?.firstOrNull { it.id == id }
-            ?: state.snapshot?.checks?.firstOrNull { it.id == id } ?: HealthCheck(
+            ?: state.assessment?.readings?.firstOrNull { it.id == id } ?: HealthCheck(
             id = id,
             availability = CapabilityAvailability.UNAVAILABLE,
             outcome = CheckOutcome.NOT_ASSESSED,

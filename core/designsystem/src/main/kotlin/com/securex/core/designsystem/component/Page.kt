@@ -51,7 +51,7 @@ fun SecureXPage(
         if (workspace != null) {
             workspace()
         } else if (showWordmark && onBack == null) {
-            SecureXRootMasthead(title, canvas = containerColor)
+            SecureXRootMasthead(title)
         } else {
             SecureXMasthead(
                 title = title,
@@ -84,6 +84,8 @@ fun SecureXLazyPage(
     quietBack: Boolean = false,
     horizontalPadding: Dp? = null,
     footer: @Composable (() -> Unit)? = null,
+    listState: androidx.compose.foundation.lazy.LazyListState =
+        androidx.compose.foundation.lazy.rememberLazyListState(),
     content: LazyListScope.() -> Unit
 ) {
     val compact = LocalSecureXCompactPage.current
@@ -99,6 +101,7 @@ fun SecureXLazyPage(
         }
         LazyColumn(
             Modifier.weight(1f),
+            state = listState,
             contentPadding = PaddingValues(
                 start = gutter,
                 end = gutter,

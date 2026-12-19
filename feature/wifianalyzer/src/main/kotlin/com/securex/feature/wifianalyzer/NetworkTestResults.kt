@@ -26,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.securex.core.designsystem.R as Art
 import com.securex.core.designsystem.component.SecureXCard
 import com.securex.core.designsystem.component.SecureXDisclosure
 import com.securex.core.designsystem.component.SecureXListDivider
@@ -77,10 +78,11 @@ internal fun networkTestRows(
         NetworkTestRow(
             R.string.network_scan_encryption,
             when (wifi?.observation) {
-                HealthObservation.WIFI_WPA3, HealthObservation.WIFI_ENHANCED_OPEN,
-                HealthObservation.WIFI_PERSONAL, HealthObservation.WIFI_ENTERPRISE -> {
+                HealthObservation.WIFI_WPA3, HealthObservation.WIFI_ENHANCED_OPEN ->
                     TestStatus.CONFIRMED
-                }
+
+                HealthObservation.WIFI_PERSONAL, HealthObservation.WIFI_ENTERPRISE ->
+                    TestStatus.OBSERVED
 
                 HealthObservation.WIFI_OPEN, HealthObservation.WIFI_WEP -> TestStatus.REVIEW
 
@@ -105,8 +107,7 @@ internal fun networkTestRows(
         NetworkTestRow(
             R.string.network_scan_proxy_step,
             when (proxy?.observation) {
-                HealthObservation.ENABLED -> TestStatus.REVIEW
-                HealthObservation.DISABLED -> TestStatus.CONFIRMED
+                HealthObservation.ENABLED, HealthObservation.DISABLED -> TestStatus.OBSERVED
                 else -> TestStatus.UNKNOWN
             },
             when (proxy?.observation) {
@@ -240,7 +241,7 @@ internal fun NetworkDirectActions(
 
 internal fun networkReviewRows(state: HealthUiState, session: NetworkTestSession) =
     networkTestRows(state, session).filter {
-        it.status == TestStatus.REVIEW && it.title != R.string.network_scan_proxy_step
+        it.status == TestStatus.REVIEW
     }
 
 internal val NetworkTestRow.isRouterReview: Boolean get() =
@@ -275,9 +276,10 @@ internal fun NetworkTestDetails(state: HealthUiState, session: NetworkTestSessio
             }
         }
     }
-    var expanded by rememberSaveable { mutableStateOf(false) }
+    var expanded by rememberSaveable(state.snapshot?.checkedAtMillis) { mutableStateOf(false) }
     SecureXDisclosure(
         title = stringResource(R.string.network_scan_details),
+        icon = Art.drawable.sx_solar_checklist,
         expanded = expanded,
         onToggle = { expanded = !expanded },
         stateLabel = stringResource(
@@ -318,12 +320,14 @@ internal fun NetworkTestDetails(state: HealthUiState, session: NetworkTestSessio
                 color = SecureXTheme.colors.muted
             )
         }
+        if (session.result != SecureConnectionResult.NOT_REQUESTED) {
+            Text(
+                stringResource(R.string.network_action_test_limit),
+                style = MaterialTheme.typography.bodySmall,
+                color = SecureXTheme.colors.muted
+            )
+        }
         NetworkScanDetails(state)
-        Text(
-            stringResource(R.string.network_action_test_limit),
-            style = MaterialTheme.typography.bodySmall,
-            color = SecureXTheme.colors.muted
-        )
     }
 }
 
@@ -331,7 +335,7 @@ internal fun NetworkTestDetails(state: HealthUiState, session: NetworkTestSessio
 private fun NetworkTestStatus(row: NetworkTestRow, compact: Boolean = false) {
     val c = SecureXTheme.colors
     Row(
-        Modifier.fillMaxWidth().then(
+        Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.then(
             if (compact) Modifier.heightIn(min = 53.dp).padding(vertical = 6.dp) else Modifier
         ),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -343,7 +347,7 @@ private fun NetworkTestStatus(row: NetworkTestRow, compact: Boolean = false) {
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    painterResource(SecureXIcons.Check),
+                    painterResource(Art.drawable.sx_solar_done),
                     stringResource(row.status.label),
                     Modifier.size(19.dp),
                     tint = c.greenText
@@ -358,7 +362,11 @@ private fun NetworkTestStatus(row: NetworkTestRow, compact: Boolean = false) {
             )
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            val title = if (!compact) {
+            val title = if (row.title == R.string.network_action_https &&
+                row.status != TestStatus.CONFIRMED
+            ) {
+                R.string.network_https_stage
+            } else if (!compact) {
                 row.title
             } else {
                 when (row.title) {

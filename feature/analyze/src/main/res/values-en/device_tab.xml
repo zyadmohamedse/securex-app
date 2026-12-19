@@ -1,6 +1,6 @@
 <resources>
     <string name="device_permissions_title">App permissions</string>
-    <string name="device_permissions_caption">Camera, microphone and location</string>
+    <string name="device_permissions_caption">Camera and microphone</string>
     <string name="device_review_permissions">Review permissions</string>
     <string name="device_additional_title">Additional protection</string>
     <string name="device_additional_manual">Do it yourself</string>
@@ -17,6 +17,6 @@
     <string name="device_developer_title">Turn off developer tools after use</string>
     <string name="device_developer_open">Open Developer options in Settings.</string>
     <string name="device_developer_disable">Turn off USB debugging when you have finished using it.</string>
-    <string name="device_recheck">Return to SecureX and scan again to confirm the change.</string>
+    <string name="device_recheck_instruction">Return to SecureX and scan again to confirm the change.</string>
     <string name="device_manual_scope">These manual steps do not contribute to the scan result.</string>
 </resources>

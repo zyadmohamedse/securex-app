@@ -79,6 +79,40 @@ internal object NetworkDiagnosticsProtocol {
         PublicIpResponse(address, country, asn, organization)
     }
 
+    /** Read only the public address and optional country. Never persist the trace. */
+    fun readTrace(body: InputStream): PublicIpResponse? {
+        val bytes = ByteArray(RESPONSE_LIMIT + 1)
+        var size = 0
+        while (size < bytes.size) {
+            val count = body.read(bytes, size, bytes.size - size)
+            if (count < 0) break
+            if (count == 0) return null
+            size += count
+        }
+        if (size > RESPONSE_LIMIT) return null
+        var address: PublicIpLiteral? = null
+        var region: String? = null
+        for (line in String(bytes, 0, size, Charsets.UTF_8).lineSequence()) {
+            when {
+                line.startsWith("ip=") -> {
+                    if (address != null) return null
+                    address = parsePublicIpLiteral(line.drop(3)) ?: return null
+                }
+
+                line.startsWith("loc=") -> {
+                    if (region != null) return null
+                    region = line.drop(4)
+                }
+            }
+        }
+        return PublicIpResponse(
+            address = address ?: return null,
+            countryCode = region?.takeIf { it in isoCountries },
+            asn = null,
+            organization = null
+        )
+    }
+
     private fun <T> decodeObject(body: InputStream, read: (JsonReader) -> T?): T? {
         return try {
             val bytes = ByteArray(RESPONSE_LIMIT + 1)

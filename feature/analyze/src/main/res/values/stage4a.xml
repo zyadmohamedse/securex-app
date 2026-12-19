@@ -1,0 +1,4 @@
+<resources>
+    <string name="content_host_tip">دليل الأمان • تحقّق من اسم الموقع قبل فتح الرابط</string>
+    <string name="content_example_host">shop.example.org</string>
+</resources>

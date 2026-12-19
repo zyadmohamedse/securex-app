@@ -70,7 +70,11 @@ internal fun LockInputStatus(
             R.string.lock_gallery_choose_pin
         }
 
-        LockStage.CONFIRM -> R.string.lock_gallery_repeat
+        LockStage.CONFIRM -> if (pattern) {
+            R.string.lock_pattern_confirm
+        } else {
+            R.string.lock_repeat_pin
+        }
 
         else -> if (pattern) R.string.lock_gallery_draw else R.string.lock_gallery_enter_pin
     }
@@ -81,9 +85,11 @@ internal fun LockInputStatus(
     ) {
         Text(
             stringResource(title),
-            style = MaterialTheme.typography.headlineMedium,
+            style = MaterialTheme.typography.titleLarge,
             textAlign = TextAlign.Center
         )
+        val showMessage = invalid || verifying || errorResource != null ||
+            (pattern && state.stage == LockStage.CREATE)
         Row(
             Modifier.fillMaxWidth().heightIn(min = 20.dp).semantics(mergeDescendants = true) {
                 // Keep the remaining time readable without a spoken interruption every second.
@@ -99,7 +105,8 @@ internal fun LockInputStatus(
                 Icon(painterResource(SecureXIcons.Alert), null, Modifier.size(20.dp), ink)
             }
             Text(
-                message,
+                if (showMessage) message else "",
+                minLines = if (pattern) 2 else 1,
                 color = ink,
                 style = MaterialTheme.typography.bodySmall,
                 textAlign = TextAlign.Center

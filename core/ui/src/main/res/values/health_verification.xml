@@ -1,0 +1,19 @@
+<resources>
+    <string name="verify_scope">يفحص الجهاز وأعداد الأذونات والوصول للتطبيقات الظاهرة والاتصال الافتراضي.</string>
+    <string name="verify_again">أعد الفحص للتأكد</string>
+    <string name="verify_before">قبل الفحص · %1$s · %2$s</string>
+    <string name="verify_after">آخر فحص · %1$s · %2$s</string>
+    <string name="verify_confirmed">تأكّدنا من تفعيل قفل الشاشة</string>
+    <string name="verify_unchanged">لا يزال قفل الشاشة غير مفعّل</string>
+    <string name="verify_unknown">تعذّر التحقق من هذه الملاحظة</string>
+    <string name="verify_observed">ما رصده الفحص الجديد</string>
+    <string name="verify_earlier">ملاحظة سابقة · %1$s</string>
+    <string name="verify_next">التالي · %1$s</string>
+    <string name="verify_results">العودة إلى النتائج</string>
+    <string name="verify_all">عرض كل الملاحظات</string>
+    <string name="verify_lock_path">افتح إعدادات Android ثم الأمان ثم قفل الشاشة.</string>
+    <string name="verify_dev_path">افتح إعدادات Android ثم النظام ثم خيارات المطوّر.</string>
+    <string name="verify_net_path">افتح إعدادات Android ثم الشبكة والإنترنت.</string>
+    <string name="verify_latest">آخر فحص · %1$s</string>
+    <string name="verify_missing">لم يُحسم · %1$s</string>
+</resources>

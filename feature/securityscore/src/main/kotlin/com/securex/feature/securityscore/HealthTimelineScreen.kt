@@ -1,9 +1,22 @@
 package com.securex.feature.securityscore
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -12,23 +25,24 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
-import com.securex.core.designsystem.component.SecureXGalleryPage
-import com.securex.core.designsystem.component.SecureXListDivider
-import com.securex.core.designsystem.component.SecureXListGroup
-import com.securex.core.designsystem.component.SecureXNavRow
-import com.securex.core.designsystem.component.SecureXNote
+import com.securex.core.designsystem.R as Art
+import com.securex.core.designsystem.component.SecureXObservation
 import com.securex.core.designsystem.component.SecureXPrimaryButton
 import com.securex.core.designsystem.component.SecureXScopeCaption
 import com.securex.core.designsystem.component.SecureXSectionTitle
 import com.securex.core.designsystem.component.Tone
+import com.securex.core.designsystem.component.colors
 import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.theme.SecureXShapes
+import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.secureXDate
 import com.securex.core.domain.health.HealthRepository
+import com.securex.core.domain.health.RunSecurityHealthRefresh
 import com.securex.core.model.health.HealthChange
 import com.securex.core.model.health.HealthCheckId
 import com.securex.core.model.health.HealthTimelineEvent
+import com.securex.core.model.health.SecurityDomain
 import com.securex.core.ui.R as HealthR
-import com.securex.core.ui.health.icon
 import com.securex.core.ui.health.titleRes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -97,88 +111,121 @@ internal fun HealthTimelineScreen(
     onBack: () -> Unit,
     onRetry: () -> Unit
 ) {
-    SecureXGalleryPage(
-        title = stringResource(R.string.gallery_timeline_title),
-        onBack = onBack,
-        separateBackRow = true
-    ) {
-        if (state.events.isNotEmpty()) {
-            DeviceReviewLead(
-                stringResource(R.string.gallery_timeline_latest),
-                stringResource(R.string.gallery_timeline_observed),
-                SecureXIcons.Clock
-            )
-        }
+    ResultPage(stringResource(R.string.gallery_timeline_title), onBack) {
         when {
-            state.loading -> SecureXNote(
-                SecureXIcons.Info,
+            state.loading -> SecureXScopeCaption(
+                SecureXIcons.Clock,
                 stringResource(R.string.timeline_loading)
             )
 
             state.failed -> {
-                SecureXNote(SecureXIcons.Alert, stringResource(HealthR.string.health_error))
+                ResultNotice(Art.drawable.sx_art_error, stringResource(HealthR.string.health_error))
                 SecureXPrimaryButton(stringResource(HealthR.string.health_retry), onRetry)
             }
 
-            state.events.isEmpty() -> SecureXNote(
-                SecureXIcons.Info,
-                stringResource(R.string.timeline_empty)
+            state.events.isEmpty() -> ResultNotice(
+                Art.drawable.sx_art_neutral,
+                stringResource(R.string.result_empty_title),
+                stringResource(R.string.result_empty_note)
             )
 
-            else -> state.events.groupBy {
-                secureXDate(it.assessedAtMillis)
-            }.values.forEach { events ->
-                SecureXSectionTitle(
-                    deviceReviewDay(events.first().assessedAtMillis, includeTodayDate = true),
-                    Modifier.padding(top = 8.dp)
+            else -> {
+                SecureXScopeCaption(
+                    SecureXIcons.Clock,
+                    stringResource(R.string.gallery_timeline_observed)
                 )
-                SecureXListGroup {
-                    events.forEachIndexed { index, event ->
-                        if (index > 0) SecureXListDivider()
-                        val (badge, caption, tone) = when (event.change) {
-                            HealthChange.FINDING_OPENED -> Triple(
-                                R.string.gallery_timeline_finding,
-                                R.string.gallery_timeline_finding_caption,
-                                Tone.CAUTION
-                            )
-
-                            HealthChange.FINDING_CLEARED -> Triple(
-                                R.string.gallery_timeline_verified,
-                                R.string.gallery_timeline_verified_caption,
-                                Tone.POSITIVE
-                            )
-
-                            HealthChange.CHECK_CHANGED -> Triple(
-                                R.string.gallery_timeline_changed,
-                                R.string.gallery_timeline_changed_caption,
-                                Tone.NEUTRAL
-                            )
-                        }
-                        val usb = event.checkId == HealthCheckId.USB_DEBUGGING
-                        val title = if (usb && event.change == HealthChange.FINDING_OPENED) {
-                            R.string.gallery_usb_enabled
-                        } else {
-                            event.checkId.titleRes
-                        }
-                        SecureXNavRow(
-                            if (usb) R.drawable.device_ic_usb else event.checkId.icon,
-                            stringResource(title),
-                            supporting = stringResource(
-                                R.string.gallery_review_day_time,
-                                deviceReviewTime(event.assessedAtMillis),
-                                stringResource(caption)
-                            ),
-                            tone = tone,
-                            compact = true,
-                            trailing = { DeviceReviewStatus(stringResource(badge), tone) }
-                        )
+                val days = state.events.groupBy { secureXDate(it.assessedAtMillis) }
+                days.values.forEach { events ->
+                    SecureXSectionTitle(
+                        deviceReviewDay(events.first().assessedAtMillis, includeTodayDate = true)
+                    )
+                    events.groupBy {
+                        it.assessedAtMillis to it.policyVersion
+                    }.forEach { (scan, changes) ->
+                        key(scan) { ChangeGroup(scan.first, scan.second, changes) }
                     }
                 }
             }
         }
-        SecureXScopeCaption(
-            SecureXIcons.Database,
-            stringResource(R.string.gallery_timeline_storage)
-        )
+        ResultFold(stringResource(R.string.result_history_info), SecureXIcons.History) {
+            ResultCaption(stringResource(R.string.timeline_limits))
+        }
     }
+}
+
+@Composable
+private fun ChangeGroup(time: Long, policy: String, changes: List<HealthTimelineEvent>) {
+    val colors = SecureXTheme.colors
+    Column(
+        Modifier.fillMaxWidth().background(
+            colors.paper,
+            SecureXShapes.card
+        ).padding(horizontal = 16.dp)
+    ) {
+        Row(
+            Modifier.padding(top = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(7.dp)
+        ) {
+            Icon(
+                painterResource(SecureXIcons.History),
+                null,
+                Modifier.size(18.dp),
+                tint = colors.blueText
+            )
+            Text(
+                deviceReviewTime(time),
+                style = MaterialTheme.typography.labelLarge,
+                color = colors.blueText
+            )
+        }
+        changes.forEachIndexed { index, event ->
+            val (caption, tone) = event.presentation()
+            SecureXObservation(
+                icon = event.checkId.resultIcon,
+                tone = tone,
+                first = index == 0,
+                last = index == changes.lastIndex
+            ) {
+                Text(
+                    stringResource(event.checkId.titleRes),
+                    style = MaterialTheme.typography.titleSmall
+                )
+                ResultCaption(stringResource(caption), tone.colors().accent)
+            }
+        }
+        if (policy != RunSecurityHealthRefresh.POLICY_VERSION) {
+            Column(Modifier.padding(bottom = 14.dp)) {
+                ResultCaption(stringResource(R.string.result_legacy, policy))
+            }
+        }
+    }
+}
+
+internal fun HealthTimelineEvent.presentation(): Pair<Int, Tone> = when {
+    checkId.domain == SecurityDomain.PRIVACY ||
+        checkId.domain == SecurityDomain.APPLICATION_TRUST ->
+        R.string.result_legacy_event to Tone.NEUTRAL
+
+    checkId.domain == SecurityDomain.NETWORK && change != HealthChange.FINDING_OPENED ->
+        HealthR.string.health_network_change to Tone.INFO
+
+    change == HealthChange.CHECK_CHANGED ->
+        R.string.gallery_timeline_changed_caption to
+            Tone.NEUTRAL
+
+    change == HealthChange.FINDING_CLEARED && checkId == HealthCheckId.SECURE_LOCK ->
+        R.string.gallery_timeline_verified_caption to Tone.POSITIVE
+
+    change == HealthChange.FINDING_CLEARED ->
+        R.string.gallery_timeline_changed_caption to
+            Tone.NEUTRAL
+
+    checkId == HealthCheckId.USB_DEBUGGING || checkId == HealthCheckId.DEVELOPER_OPTIONS ->
+        R.string.result_optional_event to Tone.INFO
+
+    checkId == HealthCheckId.CAPTIVE_PORTAL || checkId == HealthCheckId.VALIDATED_CONNECTIVITY ->
+        R.string.result_help_event to Tone.INFO
+
+    else -> R.string.gallery_timeline_finding_caption to Tone.CAUTION
 }

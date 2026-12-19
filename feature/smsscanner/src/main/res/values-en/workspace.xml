@@ -1,0 +1,6 @@
+<resources>
+    <string name="message_link_review">Review link separately</string>
+    <string name="message_link_scope">This review is local. Only this link goes into a separate draft. Nothing is sent until you start a check there.</string>
+    <string name="message_link_exact">Link as written</string>
+    <string name="message_link_number">Link %1$d · %2$s</string>
+</resources>

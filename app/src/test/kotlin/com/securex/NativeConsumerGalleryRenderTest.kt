@@ -112,17 +112,45 @@ class NativeConsumerGalleryRenderTest {
             }
         }
         val resources = RuntimeEnvironment.getApplication().resources
-        val output = outputDirectory("output/device-phase-3/native")
+        val output = outputDirectory("output/graduation-stage-4a/device")
         for (night in listOf(false, true)) {
-            for (case in listOf("device-root", "device-root-finding")) {
+            for (case in listOf(
+                "device-root",
+                "device-root-finding",
+                "device-root-error",
+                "device-guidance",
+                "device-safety-guide"
+            )) {
                 compose.runOnIdle {
                     dark.value = night
                     scenario.value = case
                 }
                 val theme = if (night) "dark" else "light"
                 val guide = resources.getString(com.securex.feature.analyze.R.string.device_guide)
-                compose.onNodeWithText(guide).assertExists()
+                if (case.startsWith("device-root")) compose.onNodeWithText(guide).assertExists()
                 saveCapture(File(output, "$locale-$theme-$case.png"))
+                if (case == "device-safety-guide") {
+                    val task = resources.getString(
+                        com.securex.feature.awareness.R.string.gallery_camera_title
+                    )
+                    compose.onNodeWithText(task).performScrollTo().performClick()
+                    val example = resources.getString(
+                        com.securex.feature.awareness.R.string.gallery_permission_request
+                    )
+                    compose.onNodeWithText(example).performScrollTo().assertIsDisplayed()
+                    saveCapture(File(output, "$locale-$theme-device-guide-example.png"))
+                }
+                if (case == "device-guidance") {
+                    val task = resources.getString(
+                        com.securex.feature.analyze.R.string.device_developer_title
+                    )
+                    compose.onNodeWithText(task).performScrollTo().performClick()
+                    val end = resources.getString(
+                        com.securex.feature.analyze.R.string.device_manual_scope
+                    )
+                    compose.onNodeWithText(end).performScrollTo()
+                    saveCapture(File(output, "$locale-$theme-device-steps.png"))
+                }
                 if (case == "device-root-finding") {
                     compose.onNodeWithText(guide).performScrollTo().assertIsDisplayed()
                     saveCapture(File(output, "$locale-$theme-device-root-tools.png"))
@@ -425,22 +453,31 @@ class NativeConsumerGalleryRenderTest {
                     ).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
                     val layout = layouts.single()
                     assertEquals(layout.size.width.toFloat(), layout.getLineRight(0), 1f)
+                } else if (fixture in setOf(
+                        "assessment-finding",
+                        "actions-usb-finding",
+                        "issue-usb",
+                        "timeline-sample"
+                    )
+                ) {
+                    // Standard-width result pages carry the same physical-left wordmark.
+                    wordmark.assertIsDisplayed()
+                    assertTrue(wordmark.getUnclippedBoundsInRoot().right < 195.dp)
                 } else {
                     wordmark.assertDoesNotExist()
                 }
                 if (fixture == "timeline-sample") {
-                    val caption = resources.getString(
-                        com.securex.feature.securityscore.R.string.gallery_timeline_finding_caption
-                    )
-                    val timeCaption = SemanticsMatcher("scan time and finding context") { node ->
-                        node.config.getOrNull(SemanticsProperties.Text)
-                            ?.any {
-                                caption in it.text &&
-                                    Regex("""\d{2}:\d{2}""").containsMatchIn(it.text)
-                            } ==
-                            true
+                    // Both changes in the first assessment share one timestamp.
+                    val time = SemanticsMatcher("observation time") { node ->
+                        node.config.getOrNull(SemanticsProperties.Text)?.any {
+                            Regex("""\d{1,2}:\d{2}""").containsMatchIn(it.text)
+                        } == true
                     }
-                    compose.onNode(timeCaption, useUnmergedTree = true).assertIsDisplayed()
+                    compose.onAllNodes(time, useUnmergedTree = true).assertCountEquals(2)
+                    val optional = resources.getString(
+                        com.securex.feature.securityscore.R.string.result_optional_event
+                    )
+                    compose.onNodeWithText(optional).performScrollTo().assertIsDisplayed()
                 }
                 saveCapture(
                     File(output, "$locale-${if (theme) "dark" else "light"}-$reference.png")

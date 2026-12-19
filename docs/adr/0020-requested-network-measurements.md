@@ -1,5 +1,17 @@
 # ADR-0020 — On-demand speed and egress measurements
 
+## 19 December 2026 · Graduation debug exception
+
+The owner approved Cloudflare for the graduation build and one Wi-Fi acceptance run of each tool. When no owner origin is configured, only debug uses the fixed HTTPS host `speed.cloudflare.com`. Release still requires the owner-operated service below. An explicitly supplied owner host takes priority. No automatic fallback to a third party.
+
+Each request sequence requires confirmation. Use the validated default Wi-Fi network without a default VPN. Cancel on departure, reject changed networks and keep results in memory. The operator sees the public address, normal connection metadata and a generic app user agent. No saved health, identifiers, content drafts or device addresses are included in request bodies.
+
+The IP tool reads only the numeric public IP and optional country from a bounded 4 KiB trace at `/cdn-cgi/trace`. The speed tool uses [Cloudflare’s measurement paths](https://github.com/cloudflare/speedtest) with up to five empty HTTPS timing requests, a 4 MiB GET at `/__down` and a 1 MiB generated POST at `/__up`. This estimates a single transfer to the selected endpoint. Timing includes HTTPS overhead. A completed fixed-length upload and an empty HTTP 200 indicate acceptance. Cloudflare provides no byte receipt. Preserve the original strict receipt check on the owner-operated protocol.
+
+Public API availability and limits may change. Reject redirects, unexpected responses, incomplete downloads and invalid addresses. Show partial or unavailable results without assigning a health verdict. Revisit provider terms, logging and hosting before distribution.
+
+## Owner-operated protocol
+
 26 November clarification. The Public IP screen can show local interface addresses
 from Android's LinkProperties without contacting the measurement host. The UI
 labels local addresses and internet egress separately. Retain local addresses in

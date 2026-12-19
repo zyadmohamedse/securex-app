@@ -20,5 +20,5 @@
     <string name="device_assessment_usb_enabled">تصحيح أخطاء USB مفعّل</string>
     <string name="device_assessment_usb_action">طريقة إيقاف تصحيح USB</string>
     <string name="device_access_review_short">نتائج الأذونات والوصول جاهزة للمراجعة</string>
-    <string name="device_permission_examples">الكاميرا والميكروفون والموقع</string>
+    <string name="device_permission_examples">الكاميرا والميكروفون</string>
 </resources>

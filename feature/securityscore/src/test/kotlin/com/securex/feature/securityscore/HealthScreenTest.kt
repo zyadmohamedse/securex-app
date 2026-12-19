@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.domain.health.CalculateSecurityHealth
 import com.securex.core.domain.health.DeviceProtectionFacts
 import com.securex.core.domain.health.DeviceProtectionPolicy
 import com.securex.core.model.Severity
@@ -14,7 +15,9 @@ import com.securex.core.model.health.HealthCheckId
 import com.securex.core.model.health.HealthSnapshot
 import com.securex.core.model.health.IssueStatus
 import com.securex.core.model.health.SecurityIssue
+import com.securex.core.testing.GraduationHealthFixture
 import com.securex.core.ui.health.HealthUiState
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -62,6 +65,36 @@ class HealthScreenTest {
         }
         compose.onNodeWithText("Limited scan result").assertExists()
         compose.onNodeWithText("No action needed").assertDoesNotExist()
+    }
+
+    @Test fun savedDeviceResultOffersDetailsAndExplicitRecheck() {
+        val snapshot = runBlocking { GraduationHealthFixture().scan(lock = false) }
+        var refreshes = 0
+        var opened: String? = null
+        compose.setContent {
+            SecureXTheme {
+                DeviceAssessmentCard(
+                    HealthUiState(snapshot, CalculateSecurityHealth()(snapshot), loading = false),
+                    onRefresh = { refreshes++ },
+                    onRetry = {},
+                    onDetails = {},
+                    onIssue = { opened = it }
+                )
+            }
+        }
+        compose.onNodeWithText("Review screen lock").performClick()
+        compose.runOnIdle {
+            assertEquals(
+                snapshot.issues.first {
+                    it.checkId == HealthCheckId.SECURE_LOCK
+                }.id,
+                opened
+            )
+        }
+        compose.onNodeWithText("Start device scan").assertDoesNotExist()
+        compose.runOnIdle { assertEquals(0, refreshes) }
+        compose.onNodeWithText("Check again").performClick()
+        compose.runOnIdle { assertEquals(1, refreshes) }
     }
 
     @Test fun deviceCardShowsScopeAndDispatchesExplicitRefresh() {
@@ -184,7 +217,7 @@ class HealthScreenTest {
     @Test fun missingIssueDoesNotExposeSettingsAction() {
         compose.setContent {
             SecureXTheme {
-                IssueDetailScreen("missing", HealthUiState(loading = false), {}, { true })
+                IssueDetailScreen("missing", HealthUiState(loading = false), {}, {})
             }
         }
         compose.onNodeWithText("Open system settings").assertDoesNotExist()

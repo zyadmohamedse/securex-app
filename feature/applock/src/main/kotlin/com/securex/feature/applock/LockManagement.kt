@@ -3,14 +3,17 @@ package com.securex.feature.applock
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -24,24 +27,34 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
+import com.securex.core.designsystem.R as Art
+import com.securex.core.designsystem.component.SecureXDevicePanel
 import com.securex.core.designsystem.component.SecureXDisclosure
 import com.securex.core.designsystem.component.SecureXGallerySwitch
 import com.securex.core.designsystem.component.SecureXListGroup
 import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXNote
+import com.securex.core.designsystem.component.SecureXPrimaryButton
 import com.securex.core.designsystem.component.SecureXScopeCaption
+import com.securex.core.designsystem.component.SecureXSecondaryButton
 import com.securex.core.designsystem.component.SecureXSegment
 import com.securex.core.designsystem.component.SecureXSegments
 import com.securex.core.designsystem.component.SecureXTextField
+import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.component.secureXNumber
 import com.securex.core.designsystem.icon.SecureXIcons
+import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.designsystem.theme.ToolTint
+import com.securex.core.designsystem.theme.illustrationColors
 import com.securex.core.domain.applock.LockMethod
 
 /** App choices stay transient; every selection is an authenticated repository write. */
@@ -64,70 +77,63 @@ internal fun LockManagement(
     var methodOpen by rememberSaveable { mutableStateOf(false) }
     val expanded = stringResource(R.string.lock_expanded)
     val collapsed = stringResource(R.string.lock_collapsed)
-    Column {
-        Row(
-            Modifier.fillMaxWidth().padding(vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            val status = if (serviceEnabled && !serviceLaunchBlocked) colors.green else colors.amber
-            Box(Modifier.size(8.dp).background(status, CircleShape))
-            Box(Modifier.weight(1f)) {
-                Text(
-                    stringResource(
-                        when {
-                            serviceLaunchBlocked -> R.string.lock_service_launch_blocked
-                            serviceEnabled -> R.string.lock_service_on
-                            serviceAccessGranted -> R.string.lock_service_reconnecting
-                            else -> R.string.lock_service_off
-                        }
-                    ),
-                    color = colors.ink,
-                    style = MaterialTheme.typography.titleSmall
-                )
-            }
-            Text(
-                pluralStringResource(
-                    R.plurals.lock_selected_count,
-                    state.configuration.selectedPackages.size,
-                    secureXNumber(state.configuration.selectedPackages.size)
-                ),
-                color = colors.muted,
-                style = MaterialTheme.typography.bodySmall
-            )
-            if (state.busy) {
-                CircularProgressIndicator(Modifier.size(24.dp), color = colors.blueText)
-            }
+    val status = when {
+        serviceLaunchBlocked -> R.string.lock_service_launch_blocked
+        !serviceAccessGranted -> R.string.lock_service_off
+        serviceEnabled -> R.string.lock_service_on
+        else -> R.string.lock_service_reconnecting
+    }
+    val connected = serviceAccessGranted && serviceEnabled && !serviceLaunchBlocked
+    val count = state.configuration.selectedPackages.size
+    SecureXDevicePanel(
+        stringResource(status),
+        badge = pluralStringResource(R.plurals.lock_selected_count, count, secureXNumber(count)),
+        badgeIcon = Art.drawable.sx_solar_apps,
+        artwork = if (connected) Art.drawable.sx_art_shield else null,
+        symbol = Art.drawable.sx_solar_unlock,
+        tint = when {
+            connected -> ToolTint.CONFIRMED
+            serviceLaunchBlocked -> ToolTint.CONCERN
+            else -> ToolTint.PACKAGE
         }
-        if (!serviceEnabled || serviceLaunchBlocked) {
-            TextButton(onClick = { onAction(LockAction.SERVICE) }, enabled = !state.busy) {
-                Text(
-                    stringResource(
-                        if (serviceAccessGranted) {
-                            R.string.lock_service_review
-                        } else {
-                            R.string.lock_enable_service
-                        }
-                    )
-                )
-            }
-            SecureXScopeCaption(
-                SecureXIcons.Info,
+    ) {
+        if (state.busy) {
+            CircularProgressIndicator(
+                Modifier.size(24.dp),
+                color = illustrationColors.supporting
+            )
+        }
+        if (!connected) {
+            Text(
+                stringResource(
+                    when {
+                        serviceLaunchBlocked -> R.string.lock_blocked_steps
+                        serviceAccessGranted -> R.string.lock_service_reconnect_steps
+                        else -> R.string.lock_service_steps
+                    }
+                ),
+                color = illustrationColors.supporting,
+                style = MaterialTheme.typography.bodyMedium
+            )
+            SecureXPrimaryButton(
                 stringResource(
                     if (serviceAccessGranted) {
-                        R.string.lock_service_reconnect_steps
+                        R.string.lock_service_review
                     } else {
-                        R.string.lock_service_steps
+                        R.string.lock_enable_service
                     }
-                )
+                ),
+                { onAction(LockAction.SERVICE) },
+                enabled = !state.busy,
+                containerColor = colors.gold,
+                contentColor = colors.onGold
             )
         }
     }
-    HorizontalDivider(color = colors.line)
     val pin = state.configuration.method == LockMethod.PIN
-    SecureXListGroup(framed = false) {
+    SecureXListGroup {
         SecureXNavRow(
-            SecureXIcons.Lock,
+            Art.drawable.sx_solar_lock,
             stringResource(R.string.lock_methods_heading),
             modifier = Modifier.semantics {
                 stateDescription =
@@ -135,20 +141,14 @@ internal fun LockManagement(
             },
             onClick = { methodOpen = !methodOpen },
             compact = true,
-            plainIcon = true,
+            tone = Tone.INFO,
             endIcon = if (methodOpen) SecureXIcons.ChevronDown else SecureXIcons.ChevronForward,
-            trailing = {
-                Text(
-                    stringResource(if (pin) R.string.lock_pin else R.string.lock_pattern),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = colors.ink
-                )
-            }
+            supporting = stringResource(if (pin) R.string.lock_pin else R.string.lock_pattern)
         )
         if (methodOpen) {
             HorizontalDivider(color = colors.line)
             SecureXNavRow(
-                if (pin) SecureXIcons.Apps else SecureXIcons.Lock,
+                if (pin) SecureXIcons.Apps else Art.drawable.sx_solar_lock,
                 stringResource(if (pin) R.string.lock_pattern else R.string.lock_pin),
                 supporting = stringResource(R.string.lock_method_change),
                 enabled = !state.busy,
@@ -165,7 +165,12 @@ internal fun LockManagement(
             }
         }
     }
-    HorizontalDivider(color = colors.line)
+    SecureXSecondaryButton(
+        stringResource(R.string.lock_refresh_apps),
+        { onAction(LockAction.REFRESH_APPS) },
+        enabled = !state.busy,
+        icon = Art.drawable.sx_solar_refresh
+    )
     val search = stringResource(R.string.lock_search)
     SecureXTextField(
         state.search,
@@ -176,13 +181,7 @@ internal fun LockManagement(
         enabled = !state.busy,
         showLabel = false
     )
-    SecureXSegments(
-        listOf(R.string.lock_filter_all, R.string.lock_filter_locked, R.string.lock_filter_unlocked)
-            .map { SecureXSegment(stringResource(it)) },
-        selected = filter,
-        onSelect = { filter = it },
-        galleryStyle = true
-    )
+    LockSelectionFilters(filter) { filter = it }
     if (state.appsIncomplete || state.appsFailed) {
         SecureXNote(
             SecureXIcons.Info,
@@ -250,10 +249,18 @@ internal fun LockManagement(
         expanded = optionsOpen,
         onToggle = { optionsOpen = !optionsOpen },
         stateLabel = if (optionsOpen) expanded else collapsed,
-        icon = SecureXIcons.Settings
+        icon = Art.drawable.sx_solar_tuning
     ) {
+        SecureXScopeCaption(Art.drawable.sx_solar_key, stringResource(R.string.lock_code_before))
+        if (state.configuration.recoveryReady) {
+            SecureXNote(
+                Art.drawable.sx_solar_warning,
+                stringResource(R.string.lock_code_replace),
+                tone = Tone.CAUTION
+            )
+        }
         SecureXNavRow(
-            SecureXIcons.Shield,
+            Art.drawable.sx_solar_key,
             stringResource(
                 if (state.configuration.recoveryReady) {
                     R.string.lock_replace_recovery
@@ -266,14 +273,56 @@ internal fun LockManagement(
             onClick = { onAction(LockAction.CREATE_RECOVERY) }
         )
         SecureXNavRow(
-            SecureXIcons.Lock,
+            Art.drawable.sx_solar_lock,
             stringResource(R.string.lock_reset),
             enabled = !state.busy,
             onClick = { onAction(LockAction.RESET_SCREEN) }
         )
-        SecureXScopeCaption(SecureXIcons.Info, stringResource(R.string.lock_limits))
+        SecureXScopeCaption(SecureXIcons.Info, stringResource(R.string.lock_gallery_limits))
     }
-    TextButton(onClick = { onAction(LockAction.REFRESH_APPS) }, enabled = !state.busy) {
-        Text(stringResource(R.string.lock_refresh_apps))
+}
+
+/** Let whole filters move to the next line before a label would break mid-word. */
+@Composable
+private fun LockSelectionFilters(selected: Int, onSelect: (Int) -> Unit) {
+    val labels = listOf(
+        R.string.lock_filter_all,
+        R.string.lock_selected,
+        R.string.lock_not_selected
+    )
+        .map { stringResource(it) }
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (maxWidth / LocalDensity.current.fontScale >= 316.dp) {
+            SecureXSegments(
+                labels.map { SecureXSegment(it) },
+                selected = selected,
+                onSelect = onSelect,
+                accentSelection = true
+            )
+        } else {
+            val colors = SecureXTheme.colors
+            FlowRow(
+                Modifier.fillMaxWidth().selectableGroup(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                labels.forEachIndexed { index, label ->
+                    val active = index == selected
+                    Box(
+                        Modifier.heightIn(min = 48.dp).clip(SecureXShapes.control)
+                            .background(if (active) colors.garnetSoft else colors.paper)
+                            .selectable(active, role = Role.Tab) { onSelect(index) }
+                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            label,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = if (active) colors.garnetText else colors.muted
+                        )
+                    }
+                }
+            }
+        }
     }
 }

@@ -1,0 +1,5 @@
+<resources>
+    <string name="lookup_local_only">Online checks are off for this version.</string>
+    <string name="lookup_withheld">This link was kept on your phone because the text before @ may contain sign-in details.</string>
+    <string name="lookup_available_again">Online checks are available again. This result still uses only the phone check.</string>
+</resources>

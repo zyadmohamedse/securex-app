@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -32,23 +33,23 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import com.securex.core.designsystem.component.Tone
+import com.securex.core.designsystem.component.colors
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.MinTouchTarget
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
-import com.securex.core.designsystem.theme.gallerySubtle
 
 @Composable
 internal fun SettingsSectionTitle(title: String, onOpen: (() -> Unit)? = null) {
     Row(
         Modifier.fillMaxWidth()
             .then(
-                if (onOpen ==
-                    null
-                ) {
+                if (onOpen == null) {
                     Modifier
                 } else {
-                    Modifier.clickable(role = Role.Button, onClick = onOpen)
+                    Modifier.heightIn(min = MinTouchTarget)
+                        .clickable(role = Role.Button, onClick = onOpen)
                 }
             )
             .padding(top = 5.dp, bottom = 1.dp),
@@ -71,7 +72,8 @@ internal fun SettingsRow(
     supporting: String? = null,
     modifier: Modifier = Modifier,
     titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(lineHeight = 1.5.em),
-    iconColor: Color = SecureXTheme.colors.ink,
+    tone: Tone = Tone.INFO,
+    inset: Boolean = false,
     enabled: Boolean = true,
     onClick: (() -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null
@@ -83,13 +85,17 @@ internal fun SettingsRow(
         Modifier
     }
     Row(
-        modifier.fillMaxWidth().heightIn(min = 53.dp).then(action)
-            .padding(horizontal = 2.dp, vertical = 9.dp),
+        modifier.fillMaxWidth().heightIn(min = 60.dp).then(action)
+            .padding(horizontal = if (inset) 12.dp else 0.dp, vertical = 9.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(33.dp), Alignment.Center) {
-            Icon(painterResource(icon), null, Modifier.size(23.dp), tint = iconColor)
+        val palette = tone.colors()
+        Box(
+            Modifier.size(42.dp).background(palette.container, SecureXShapes.control),
+            Alignment.Center
+        ) {
+            Icon(painterResource(icon), null, Modifier.size(23.dp), tint = palette.accent)
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(title, style = titleStyle, color = if (enabled) colors.ink else colors.muted)
@@ -112,6 +118,16 @@ internal fun SettingsRow(
 @Composable
 internal fun SettingsEndIcon(icon: Int) {
     Icon(painterResource(icon), null, Modifier.size(16.dp), tint = SecureXTheme.colors.muted)
+}
+
+@Composable
+internal fun SettingsExpansionIcon(expanded: Boolean) {
+    Icon(
+        painterResource(SecureXIcons.ChevronDown),
+        null,
+        Modifier.size(18.dp).rotate(if (expanded) 180f else 0f),
+        tint = SecureXTheme.colors.muted
+    )
 }
 
 @Composable
@@ -180,20 +196,33 @@ internal fun SettingsSegments(
         ) {
             Box(
                 Modifier.fillMaxWidth().heightIn(min = 40.dp)
-                    .background(if (active) colors.gold else Color.Transparent, SecureXShapes.small)
+                    .background(if (active) colors.line else Color.Transparent, SecureXShapes.small)
                     .padding(horizontal = 5.dp, vertical = 5.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    labels[index],
-                    style = MaterialTheme.typography.labelMedium.copy(lineHeight = 1.3.em),
-                    color = if (active) colors.onGold else colors.muted,
-                    textAlign = TextAlign.Center
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    if (active) {
+                        Icon(
+                            painterResource(SecureXIcons.Check),
+                            null,
+                            Modifier.size(16.dp),
+                            tint = colors.ink
+                        )
+                    }
+                    Text(
+                        labels[index],
+                        style = MaterialTheme.typography.labelLarge.copy(lineHeight = 1.3.em),
+                        color = if (active) colors.ink else colors.muted,
+                        textAlign = TextAlign.Center
+                    )
+                }
             }
         }
     }
-    val panel = Modifier.fillMaxWidth().background(colors.gallerySubtle, SecureXShapes.control)
+    val panel = Modifier.fillMaxWidth().background(colors.paper, SecureXShapes.control)
         .selectableGroup().padding(horizontal = 4.dp)
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         if (largeText || maxWidth < 264.dp) {

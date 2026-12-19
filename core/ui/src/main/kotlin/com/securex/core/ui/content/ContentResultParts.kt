@@ -1,7 +1,6 @@
 package com.securex.core.ui.content
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -30,11 +29,9 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
@@ -43,6 +40,7 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.securex.core.designsystem.component.SecureXDisclosure
 import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.component.colors
 import com.securex.core.designsystem.icon.SecureXIcons
@@ -284,29 +282,14 @@ fun ContentDisclosure(
     var expanded by remember { mutableStateOf(false) }
     val state =
         stringResource(if (expanded) R.string.redesign_expanded else R.string.redesign_collapsed)
-    Column(Modifier.fillMaxWidth()) {
-        ContentRow(
-            icon,
-            title,
-            supporting,
-            modifier = Modifier.semantics { stateDescription = state }
-                .clickable(role = Role.Button) { expanded = !expanded },
-            trailing = {
-                Icon(
-                    painterResource(SecureXIcons.ChevronDown),
-                    null,
-                    Modifier.size(16.dp).rotate(if (expanded) 180f else 0f),
-                    tint = SecureXTheme.colors.muted
-                )
-            }
-        )
-        if (expanded) {
-            ContentDivider()
-            Column(
-                Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                content = content
-            )
-        }
-    }
+    SecureXDisclosure(
+        title = title,
+        expanded = expanded,
+        onToggle = { expanded = !expanded },
+        stateLabel = state,
+        icon = icon,
+        supporting = supporting,
+        compact = true,
+        content = content
+    )
 }

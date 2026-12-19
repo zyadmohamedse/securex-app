@@ -1,0 +1,30 @@
+<resources>
+    <string name="home_start_title">فحص الهاتف</string>
+    <string name="home_lock_off">كان قفل الشاشة غير مفعّل</string>
+    <string name="home_lock_reason">كان بإمكان أي شخص فتح هاتفك.</string>
+    <string name="home_review_lock">مراجعة قفل الشاشة</string>
+    <string name="home_open_wifi">كانت شبكة Wi-Fi مفتوحة</string>
+    <string name="home_open_reason">لم يكن الاتصال بالشبكة مشفّرًا.</string>
+    <string name="home_wep">استخدمت الشبكة تشفير WEP</string>
+    <string name="home_wep_reason">تشفير قديم يسهل اختراقه.</string>
+    <string name="home_review_wifi">مراجعة Wi-Fi</string>
+    <string name="home_no_decision">تعذّر تقييم الفحوصات</string>
+    <string name="home_save_error">تعذّر حفظ الفحص</string>
+    <string name="home_read_error">تعذّر تحميل آخر فحص</string>
+    <string name="home_previous_check">الفحص السابق · %1$s</string>
+    <string name="home_unknown">تعذّر التحقق من %1$s</string>
+    <string name="home_all_tools">كل الأدوات</string>
+    <string name="home_tool_apk">ملف تطبيق</string>
+    <string name="home_changes">التغييرات بين الفحوصات</string>
+    <string name="home_changes_caption">راجع ما تغيّر على جهازك</string>
+    <string name="home_check_device">جارٍ فحص إعدادات الجهاز…</string>
+    <string name="home_check_network">جارٍ فحص الاتصال…</string>
+    <string name="home_check_apps">جارٍ مراجعة وصول التطبيقات…</string>
+    <string name="home_context_gap">بعض المعلومات الإضافية غير متاحة</string>
+    <string name="home_previous_result">عرض الفحص السابق</string>
+    <string name="home_last_check">آخر فحص · %1$s</string>
+    <string name="home_scope">إعدادات الهاتف والتطبيقات الظاهرة والاتصال الافتراضي</string>
+    <string name="home_wifi_guidance">الإصدار غير مؤكد. تحقّق من وجود WPA2 مع AES أو WPA3 في الراوتر.</string>
+    <string name="home_wifi_personal">شبكة Wi-Fi شخصية (PSK)</string>
+    <string name="home_wifi_enterprise">شبكة Wi-Fi مؤسسية (EAP)</string>
+</resources>

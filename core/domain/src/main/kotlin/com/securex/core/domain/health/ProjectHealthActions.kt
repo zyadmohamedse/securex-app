@@ -1,55 +1,76 @@
 package com.securex.core.domain.health
 
-import com.securex.core.model.health.CapabilityAvailability
 import com.securex.core.model.health.CheckOutcome
+import com.securex.core.model.health.HealthActionItem
+import com.securex.core.model.health.HealthActions
+import com.securex.core.model.health.HealthCheck
 import com.securex.core.model.health.HealthCheckId
+import com.securex.core.model.health.HealthObservation
 import com.securex.core.model.health.HealthSnapshot
 import com.securex.core.model.health.IssueStatus
 import com.securex.core.model.health.SecurityIssue
 import javax.inject.Inject
 
-data class HealthActionItem(val issue: SecurityIssue, val reconfirmed: Boolean)
+private val contextObservations = setOf(
+    HealthObservation.OBSERVED_COUNT,
+    HealthObservation.INFORMATION,
+    HealthObservation.ENABLED,
+    HealthObservation.DISABLED
+)
+private val priority = listOf(HealthCheckId.SECURE_LOCK, HealthCheckId.WIFI_SECURITY)
+private val assistance = listOf(HealthCheckId.CAPTIVE_PORTAL, HealthCheckId.VALIDATED_CONNECTIVITY)
+private val optional = listOf(HealthCheckId.USB_DEBUGGING, HealthCheckId.DEVELOPER_OPTIONS)
+private val decisions = priority + assistance + optional
 
-data class HealthActions(val findings: List<HealthActionItem>, val unassessed: List<HealthCheckId>)
-
-/** Read-only projection; no status store, invented risk weights or content verdict inputs. */
+/** A read-only interpretation of one committed snapshot. Never infer resolution on read. */
 class ProjectHealthActions @Inject constructor() {
     operator fun invoke(snapshot: HealthSnapshot): HealthActions {
-        val checks = snapshot.checks.map { it.normalizedForAssessment() }.associateBy { it.id }
-        val findings = snapshot.issues.filter {
-            it.status == IssueStatus.OPEN && it.checkId != null
-        }
-            .groupBy { it.id }
-            .map { (_, duplicates) ->
-                duplicates.maxWith(
-                    compareBy<SecurityIssue> { it.observedAtMillis }
-                        .thenBy { it.severity.ordinal }
-                )
-            }
-            .sortedWith(
-                compareByDescending<SecurityIssue> { it.severity.ordinal }
-                    .thenByDescending { it.observedAtMillis }.thenBy { it.id }
+        val evidence = snapshot.uniqueReadings().mapValues { it.value.asCurrentEvidence() }
+        val issues = snapshot.issues.filter {
+            it.status == IssueStatus.OPEN && it.checkId?.domain == it.domain
+        }.groupBy { requireNotNull(it.checkId) }.mapValues { (id, duplicates) ->
+            val issue = duplicates.maxWith(
+                compareBy<SecurityIssue> { it.observedAtMillis }
+                    .thenBy { it.severity.ordinal }
+                    .thenByDescending { it.id }
             )
-            .map { issue ->
-                HealthActionItem(issue = issue, reconfirmed = snapshot.isReconfirmed(issue))
-            }
-        val unassessed = HealthCheckId.entries.filter { id ->
-            val check = checks[id]
-            check == null || (
-                check.availability != CapabilityAvailability.AVAILABLE &&
-                    check.availability != CapabilityAvailability.LIMITED
-                ) || !check.outcome.isAssessed
+            HealthActionItem(
+                issue = issue,
+                reconfirmed = snapshot.confirms(issue, evidence[id])
+            )
         }
-        return HealthActions(findings = findings, unassessed = unassessed)
+        // A warning without its matching coded issue cannot support either a route or an all-clear.
+        val consistent = evidence.filter { (id, check) ->
+            (check.outcome != CheckOutcome.WARNING && check.outcome != CheckOutcome.FAIL) ||
+                issues[id]?.reconfirmed == true
+        }
+        val ids = HealthCheckId.entries
+        val concerns = priority.mapNotNull(issues::get)
+        val assessed = ids.filter { consistent[it]?.outcome?.isAssessed == true }
+        val informational = ids.filter { id ->
+            id !in decisions && evidence[id]?.observation in contextObservations
+        }
+        val unanswered = ids - assessed.toSet() - informational.toSet()
+        return HealthActions(
+            source = snapshot,
+            findings = concerns.filter { it.reconfirmed },
+            previous = concerns.filterNot { it.reconfirmed },
+            connectionHelp = assistance.mapNotNull(issues::get),
+            reviews = optional.mapNotNull(issues::get),
+            legacy = ids.filter { it.isAggregate }.mapNotNull(issues::get),
+            readings = ids.mapNotNull(consistent::get),
+            assessed = assessed,
+            informational = informational,
+            unanswered = unanswered,
+            decisionGaps = decisions.filter { it in unanswered }
+        )
     }
 }
 
-/** Presentation of recorded evidence only; does not resolve or mutate findings. */
-fun HealthSnapshot.isReconfirmed(issue: SecurityIssue): Boolean {
-    val check = checks.firstOrNull { it.id == issue.checkId }?.normalizedForAssessment()
-    val available = check?.availability == CapabilityAvailability.AVAILABLE ||
-        check?.availability == CapabilityAvailability.LIMITED
-    return issue.status == IssueStatus.OPEN && available &&
+private fun HealthSnapshot.confirms(issue: SecurityIssue, check: HealthCheck?): Boolean =
+    issue.status == IssueStatus.OPEN && issue.checkId?.domain == issue.domain &&
         (check?.outcome == CheckOutcome.FAIL || check?.outcome == CheckOutcome.WARNING) &&
         issue.observedAtMillis == checkedAtMillis
-}
+
+fun HealthSnapshot.isReconfirmed(issue: SecurityIssue): Boolean =
+    confirms(issue, uniqueReadings()[issue.checkId]?.asCurrentEvidence())

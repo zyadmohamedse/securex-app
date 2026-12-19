@@ -5,9 +5,12 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -24,7 +27,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -36,14 +38,15 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.securex.core.designsystem.component.SecureXGallerySwitch
 import com.securex.core.designsystem.component.SecureXLazyPage
 import com.securex.core.designsystem.component.SecureXNote
-import com.securex.core.designsystem.component.SecureXPrimaryButton
 import com.securex.core.designsystem.component.SecureXSecondaryButton
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.domain.network.FirewallApp
+import com.securex.core.domain.network.FirewallMode
 import com.securex.core.domain.network.FirewallState
 import com.securex.core.domain.network.FirewallStatus
 import com.securex.core.ui.InstalledAppIcon
@@ -60,14 +63,17 @@ internal fun InternetAccessScreen(
     onReload: () -> Unit,
     onSave: () -> Unit,
     onFilter: (InternetAppFilter) -> Unit = {},
-    onModeChange: () -> Unit = {}
+    onModeChange: () -> Unit = {},
+    onUndo: () -> Unit = {},
+    onStop: (() -> Unit)? = null
 ) {
     val c = SecureXTheme.colors
+    val draft = ui.hasDraft(firewall)
     val active =
         firewall.status == FirewallStatus.ACTIVE || firewall.status == FirewallStatus.UPDATING
     val busy =
         firewall.status == FirewallStatus.STARTING || firewall.status == FirewallStatus.STOPPING ||
-            firewall.status == FirewallStatus.UPDATING || ui.saving
+            firewall.status == FirewallStatus.UPDATING || ui.saving || ui.loading
     Column(Modifier.fillMaxSize().background(c.canvas)) {
         Box(Modifier.weight(1f)) {
             SecureXLazyPage(
@@ -81,39 +87,12 @@ internal fun InternetAccessScreen(
                         Modifier.padding(bottom = 10.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        val statusColor = if (active) c.greenText else c.muted
-                        Row(
-                            Modifier.fillMaxWidth().background(
-                                if (active) c.mint else c.line.copy(alpha = .38f),
-                                SecureXShapes.control
-                            )
-                                .border(
-                                    1.dp,
-                                    if (active) c.greenText.copy(alpha = .35f) else c.line,
-                                    SecureXShapes.control
-                                )
-                                .padding(horizontal = 12.dp, vertical = 10.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(painterResource(SecureXIcons.Shield), null, tint = statusColor)
-                            val label = when (firewall.status) {
-                                FirewallStatus.ACTIVE -> R.string.firewall_active
-
-                                FirewallStatus.STARTING -> R.string.firewall_starting
-
-                                FirewallStatus.UPDATING, FirewallStatus.STOPPING -> {
-                                    R.string.firewall_changing
-                                }
-
-                                FirewallStatus.OFF, FirewallStatus.FAILED -> {
-                                    R.string.firewall_inactive
-                                }
-                            }
+                        InternetAccessStatus(ui, firewall, onStop)
+                        if (ui.loaded && !active && !ui.failed) {
                             Text(
-                                stringResource(label),
-                                color = statusColor,
-                                style = MaterialTheme.typography.titleSmall
+                                stringResource(R.string.access_mode_reset),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = c.muted
                             )
                         }
                         Row(
@@ -162,6 +141,16 @@ internal fun InternetAccessScreen(
                                 }
                             }
                         }
+                        val hint = if (ui.blocksSelection) {
+                            R.string.access_block_switch
+                        } else {
+                            R.string.access_allow_switch
+                        }
+                        Text(
+                            stringResource(hint),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = c.ink
+                        )
                     }
                 }
                 item(key = "search") {
@@ -171,7 +160,7 @@ internal fun InternetAccessScreen(
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp),
                         shape = SecureXShapes.control,
-                        placeholder = { Text(stringResource(R.string.firewall_search)) },
+                        label = { Text(stringResource(R.string.firewall_search)) },
                         leadingIcon = { Icon(painterResource(R.drawable.network_ic_search), null) },
                         colors = OutlinedTextFieldDefaults.colors(
                             unfocusedContainerColor = c.paper,
@@ -180,54 +169,15 @@ internal fun InternetAccessScreen(
                     )
                 }
                 item(key = "filters") {
-                    InternetAccessFilters(ui.filter, ui.blocksSelection, onFilter)
+                    InternetAccessFilters(ui.filter, onFilter)
                 }
                 if (ui.loaded && !ui.failed) {
                     item(key = "count") {
-                        val allowed = ui.apps.count {
-                            (it.packageName in ui.selection) !=
-                                ui.blocksSelection
-                        }
-                        Box(
-                            Modifier.fillMaxWidth().padding(
-                                start = 4.dp,
-                                end = 4.dp,
-                                bottom = 9.dp
-                            ),
-                            Alignment.CenterStart
-                        ) {
-                            Text(
-                                stringResource(
-                                    R.string.firewall_rule_counts,
-                                    allowed.toString(),
-                                    (
-                                        ui.apps.size -
-                                            allowed
-                                        ).toString()
-                                ),
-                                color = c.muted,
-                                style = MaterialTheme.typography.labelMedium
-                            )
-                        }
+                        val allowed = ui.apps.count { ui.allows(it.packageName) }
+                        RuleDistribution(allowed, ui.apps.size - allowed)
                     }
                 }
-                if (busy) item(key = "busy") { CircularProgressIndicator() }
-                if (firewall.status == FirewallStatus.FAILED || firewall.configurationError ||
-                    ui.saveFailed
-                ) {
-                    item(key = "activation-error") {
-                        SecureXNote(
-                            SecureXIcons.Alert,
-                            stringResource(
-                                if (firewall.configurationError || ui.saveFailed) {
-                                    R.string.network_repair_change_failed
-                                } else {
-                                    R.string.firewall_failed
-                                }
-                            )
-                        )
-                    }
-                }
+                if (busy && !ui.loading) item(key = "busy") { CircularProgressIndicator() }
                 when {
                     ui.loading -> item { CircularProgressIndicator() }
 
@@ -249,9 +199,12 @@ internal fun InternetAccessScreen(
                             InternetAccessAppRow(
                                 app,
                                 app.packageName in ui.selection,
-                                active,
-                                !busy,
-                                blocksSelection = ui.blocksSelection,
+                                active = firewall.status == FirewallStatus.ACTIVE,
+                                savedAllowed = (app.packageName in firewall.selectedPackages) !=
+                                    (firewall.mode == FirewallMode.BLOCK_SELECTED),
+                                enabled = !busy,
+                                draft = draft,
+                                allowed = ui.allows(app.packageName),
                                 onChange = { onSelect(app.packageName, it) }
                             )
                         }
@@ -288,43 +241,24 @@ internal fun InternetAccessScreen(
                 }
             }
         }
-        Column(
-            Modifier.fillMaxWidth().background(
-                c.paper
-            ).padding(horizontal = 16.dp, vertical = 12.dp)
-        ) {
-            if (active && !ui.canStart) {
-                Text(stringResource(R.string.firewall_keep_one_blocked), color = c.muted)
-            }
-            SecureXPrimaryButton(
-                stringResource(R.string.firewall_save_rules),
-                onClick = onSave,
-                containerColor = c.gold,
-                contentColor = c.onGold,
-                enabled = ui.loaded && !ui.failed && !busy && (!active || ui.canStart) &&
-                    (ui.mode != firewall.mode || ui.selection != firewall.selectedPackages)
-            )
-        }
+        InternetAccessActions(ui, active, busy, draft, onUndo, onSave)
     }
 }
 
 @Composable
 private fun InternetAccessFilters(
     filter: InternetAppFilter,
-    blocksSelection: Boolean,
     onFilter: (InternetAppFilter) -> Unit
 ) {
     val c = SecureXTheme.colors
-    val allowed = if (blocksSelection) InternetAppFilter.BLOCKED else InternetAppFilter.ALLOWED
-    val blocked = if (blocksSelection) InternetAppFilter.ALLOWED else InternetAppFilter.BLOCKED
     Row(
         Modifier.fillMaxWidth().selectableGroup().padding(horizontal = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         for ((item, label) in listOf(
             InternetAppFilter.ALL to R.string.network_ref_all,
-            allowed to R.string.firewall_allowed,
-            blocked to R.string.network_ref_blocked
+            InternetAppFilter.ALLOWED to R.string.firewall_allowed,
+            InternetAppFilter.BLOCKED to R.string.network_ref_blocked
         )) {
             val selected = item == filter
             Box(
@@ -354,14 +288,17 @@ private fun InternetAccessAppRow(
     app: FirewallApp,
     selected: Boolean,
     active: Boolean,
+    savedAllowed: Boolean,
     enabled: Boolean,
-    blocksSelection: Boolean,
+    draft: Boolean,
+    allowed: Boolean,
     onChange: (Boolean) -> Unit
 ) {
     val c = SecureXTheme.colors
-    val allowed = selected != blocksSelection
     val status = stringResource(
         when {
+            draft && selected -> R.string.network_rule_selected
+            draft -> R.string.network_rule_unselected
             active && allowed -> R.string.firewall_allowed
             active -> R.string.firewall_blocked_now
             selected -> R.string.network_repair_in_list
@@ -377,35 +314,75 @@ private fun InternetAccessAppRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         InstalledAppIcon(app.packageName, Modifier.size(28.dp))
-        Text(
-            app.label,
-            Modifier.weight(1f),
-            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-            color = c.ink
-        )
-        val track = if (selected) {
-            c.gold
-        } else {
-            androidx.compose.ui.graphics.lerp(
-                c.line,
-                c.muted,
-                .30f
+        Column(Modifier.weight(1f)) {
+            Text(
+                app.label,
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                color = c.ink
             )
-        }
-        Box(
-            Modifier.size(width = 44.dp, height = 25.dp).background(track, CircleShape)
-                .border(
-                    1.dp,
-                    if (selected) c.gold else c.line,
-                    CircleShape
-                ).padding(horizontal = 3.dp),
-            contentAlignment = if (selected) {
-                AbsoluteAlignment.CenterRight
-            } else {
-                AbsoluteAlignment.CenterLeft
+            val changed = draft && (!active || allowed != savedAllowed)
+            val rule = when {
+                changed && allowed -> R.string.access_draft_allow
+                changed -> R.string.access_draft_block
+                active && allowed -> R.string.firewall_allowed
+                active -> R.string.firewall_blocked_now
+                allowed -> R.string.access_saved_allow
+                else -> R.string.access_saved_block
             }
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                if (changed && active) {
+                    val applied = if (savedAllowed) {
+                        R.string.firewall_allowed
+                    } else {
+                        R.string.firewall_blocked_now
+                    }
+                    Text(
+                        stringResource(R.string.access_now, stringResource(applied)),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = c.muted
+                    )
+                }
+                Text(
+                    stringResource(rule),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = when {
+                        changed -> c.goldText
+                        allowed -> c.blueText
+                        else -> c.amberText
+                    }
+                )
+            }
+        }
+        SecureXGallerySwitch(selected, enabled)
+    }
+}
+
+/** Preview is over the whole visible inventory, independent of the current search or filter. */
+@Composable
+private fun RuleDistribution(allowed: Int, blocked: Int) {
+    val colors = SecureXTheme.colors
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 9.dp),
+        verticalArrangement = Arrangement.spacedBy(7.dp)
+    ) {
+        Text(
+            stringResource(R.string.access_counts, allowed.toString(), blocked.toString()),
+            color = colors.ink,
+            style = MaterialTheme.typography.labelLarge
+        )
+        Row(
+            Modifier.fillMaxWidth().height(7.dp).clip(CircleShape),
+            horizontalArrangement = Arrangement.spacedBy(3.dp)
         ) {
-            Box(Modifier.size(19.dp).background(c.paper, CircleShape))
+            if (allowed > 0) {
+                Spacer(Modifier.weight(allowed.toFloat()).height(7.dp).background(colors.blueText))
+            }
+            if (blocked > 0) {
+                Spacer(Modifier.weight(blocked.toFloat()).height(7.dp).background(colors.amberText))
+            }
         }
     }
 }

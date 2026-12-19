@@ -1,0 +1,25 @@
+<resources>
+    <string name="tools_devices_intro">Visible devices on Wi-Fi</string>
+    <string name="tools_devices_scope">Only devices announcing supported services appear here.</string>
+    <string name="tools_devices_partial">The search was incomplete. Other devices may be connected.</string>
+    <string name="tools_devices_error">Search unavailable</string>
+    <string name="tools_devices_changed">Connection changed</string>
+    <string name="tools_devices_retry">Start a new search on the current Wi-Fi network.</string>
+    <string name="tools_speed_off">Speed test unavailable</string>
+    <string name="tools_ip_off">Public IP unavailable</string>
+    <string name="tools_speed_ready">Measure internet speed</string>
+    <string name="tools_ip_ready">Check your public IP</string>
+    <string name="tools_ip_scope">See which address the test server receives for this request.</string>
+    <string name="tools_link_scope">Phone to router only. Internet speed can differ.</string>
+    <string name="tools_local_scope">One phone can have several IP addresses.</string>
+    <string name="tools_dns_details">Lookup details</string>
+    <string name="tools_dns_scope">This test covers only Android’s default connection. Apps may use different DNS settings.</string>
+    <string name="tools_dns_answer">DNS returned an answer</string>
+    <string name="tools_dns_limit">Up to 16 answers are counted. Android may use a cached answer.</string>
+    <string name="tools_sign_in">Sign-in required</string>
+    <string name="tools_sign_in_scope">Android reports a sign-in page on the default connection. Open Wi-Fi settings to continue.</string>
+    <string name="tools_optional">Optional setup</string>
+    <string name="tools_guide_scope">These guides explain changes you can make yourself. They do not change your saved check.</string>
+    <string name="tools_dns_setup_scope">Private DNS helps encrypt lookups. These providers are examples. Save changes in Android.</string>
+    <string name="tools_dns_paste">Choose Private DNS provider hostname, paste the name you copied and tap Save.</string>
+</resources>

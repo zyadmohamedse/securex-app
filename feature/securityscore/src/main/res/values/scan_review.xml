@@ -1,0 +1,20 @@
+<resources>
+    <string name="review_wep">تشفير WEP ضعيف. استخدم بيانات الهاتف أو شبكة موثوقة بتشفير حديث.</string>
+    <string name="review_open">كانت شبكة الواي فاي بلا تشفير. استخدم بيانات الهاتف أو شبكة موثوقة ومشفّرة قبل تسجيل الدخول.</string>
+    <string name="review_portal">إذا ظهرت صفحة تسجيل دخول، تأكّد من الشبكة لدى مسؤول المكان قبل إدخال بياناتك.</string>
+    <string name="review_connection">إذا تعذّر الاتصال بالإنترنت، تحقّق من طلب تسجيل الدخول أو جرّب اتصالًا آخر.</string>
+    <string name="review_wifi_step">اختر شبكة موثوقة ومشفّرة أو استخدم بيانات الهاتف.</string>
+    <string name="review_reconnect">تحقّق من طلب تسجيل الدخول، ثم أعد الاتصال أو جرّب بيانات الهاتف.</string>
+    <string name="review_on">كان مفعّلًا في آخر فحص</string>
+    <string name="review_off">كان متوقفًا في آخر فحص</string>
+    <string name="review_updates">ابحث عن «تحديث البرامج» في الإعدادات للتحقّق من التحديثات المتاحة.</string>
+    <string name="review_proxy">إذا لم تتوقّع وجود خادم وكيل، راجع الإعدادات مع مسؤول الشبكة قبل تغييرها.</string>
+    <string name="review_installer">افتح «مراجعة حسب التطبيق» للاطّلاع على مصادر التثبيت المتاحة. تحقّق من المصادر غير المألوفة لدى الناشر.</string>
+    <string name="manual_title">إعدادات أخرى للهاتف</string>
+    <string name="manual_scope">مراجعة يدوية خارج نطاق الفحص</string>
+    <string name="manual_updates">تحديثات البرامج</string>
+    <string name="manual_display">مهلة إيقاف الشاشة</string>
+    <string name="manual_display_hint">حدّد مهلة إيقاف الشاشة في إعدادات العرض. راجع مهلة القفل بشكل منفصل.</string>
+    <string name="manual_clock">الوقت التلقائي</string>
+    <string name="manual_clock_hint">إذا كانت الساعة غير دقيقة، اختر وقت الشبكة في إعدادات التاريخ والوقت.</string>
+</resources>

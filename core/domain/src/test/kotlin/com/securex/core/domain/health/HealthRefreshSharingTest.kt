@@ -4,6 +4,7 @@ import com.securex.core.model.health.HealthCheckId
 import com.securex.core.testing.FakeHealthClock
 import com.securex.core.testing.FakeHealthProvider
 import com.securex.core.testing.FakeHealthRepository
+import com.securex.core.testing.GraduationHealthFixture
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
@@ -19,6 +20,37 @@ import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class HealthRefreshSharingTest {
+    @Test fun verificationCannotJoinSomeoneElsesScanOrReuseDeletedOrChangedEvidence() = runTest {
+        val fixture = GraduationHealthFixture()
+        val before = fixture.scan(lock = false)
+        val repository = fixture.repository
+        val provider = FakeHealthProvider(setOf(HealthCheckId.SECURE_LOCK)).apply {
+            delayMillis = 100
+        }
+        val runner = RunSecurityHealthRefresh(setOf(provider), repository, FakeHealthClock(1))
+        val owner = async { runner() }
+        runCurrent()
+        assertNull(runner.verify(before))
+        val changed = owner.await()
+        assertEquals(before.checkedAtMillis, changed.checkedAtMillis)
+        assertNull(runner.verify(before))
+        assertEquals(2, repository.writes)
+        runner.clearSavedResults()
+        assertNull(runner.verify(changed))
+        assertNull(repository.saved.value)
+        assertNull(runner.progress.value)
+    }
+
+    @Test fun verificationCommitsOnceEvenWhenTimeHasNotAdvanced() = runTest {
+        val fixture = GraduationHealthFixture()
+        val before = fixture.scan(lock = false)
+        val runner = RunSecurityHealthRefresh(emptySet(), fixture.repository, FakeHealthClock(1))
+        val result = runner.verify(before)
+        assertNotNull(result)
+        assertEquals(result, fixture.repository.saved.value)
+        assertEquals(2, fixture.repository.writes)
+    }
+
     @Test fun concurrentRequestsShareOneAssessmentAndOneCommittedSnapshot() = runTest {
         val repository = FakeHealthRepository()
         val provider = FakeHealthProvider(setOf(HealthCheckId.SECURE_LOCK)).apply {

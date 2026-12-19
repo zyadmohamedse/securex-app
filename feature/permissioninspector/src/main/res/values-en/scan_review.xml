@@ -1,0 +1,12 @@
+<resources>
+    <string name="scan_access_title">Review app access</string>
+    <string name="scan_access_scope">Latest app review this session · Visible apps only</string>
+    <string name="scan_access_partial">Partial app list from this session. Some apps could not be read.</string>
+    <string name="scan_access_count">Apps with access · %1$s</string>
+    <string name="scan_access_enabled">Active special access</string>
+    <string name="scan_access_all">Review by app</string>
+    <string name="scan_access_refresh">Check visible apps to see permissions and install sources.</string>
+    <string name="scan_access_reason">Check which apps still need access and review install sources.</string>
+    <string name="scan_more">Show all granted permissions</string>
+    <string name="scan_less">Show fewer permissions</string>
+</resources>
