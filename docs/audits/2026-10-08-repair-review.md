@@ -122,5 +122,5 @@ The reduced result density is a reasoned design choice, not an A/B-proven improv
 and masthead illustration fidelity still need visual review. Do not label the app release-ready or all
 phases fully validated on the strength of unit tests, a build, or a review score.
 
-See [implementation record](../engineering/audit-repairs.md), [prevention rules](../../AGENTS.md), and
+See [implementation record](../engineering/audit-repairs.md) and
 [study protocol](../testing/ab-study.md).

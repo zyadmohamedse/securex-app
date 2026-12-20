@@ -6,7 +6,7 @@
 
 The product is a privacy-first Android tool for ordinary users to inspect specific facts, control app internet access and perform deliberate diagnostics. The six features in [FEATURES.md](FEATURES.md) are useful even when observations are incomplete. A failed connection is not an attack; an unknown device is not an intruder; a local VPN is not an anonymity service.
 
-Read repository `AGENTS.md`, ADRs 0008–0011 and 0014–0016, `docs/ROADMAP.md`, the October 7/8 audits, and the existing Phase 9 network learning records before implementation. This specification proposes amendments where necessary; it does not retroactively expand an existing consent. The November 14 boards supersede older Network composition as directed by the owner. Domain policy, health storage, Arabic default, fixed-left gold-X identity and architectural edges remain binding.
+Read ADRs 0008–0011 and 0014–0016, `docs/ROADMAP.md`, the October 7/8 audits, and the existing Phase 9 network engineering records before implementation. This specification proposes amendments where necessary; it does not retroactively expand an existing consent. The November 14 boards supersede older Network composition as directed by the owner. Domain policy, health storage, Arabic default, fixed-left gold-X identity and architectural edges remain binding.
 
 Assumptions to expose in the implementation plan:
 

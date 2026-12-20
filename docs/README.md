@@ -19,7 +19,7 @@ Generated galleries, APKs, raw device captures and private research inputs stay 
 | [Roadmap](ROADMAP.md) | Delivery phases, dependencies, and remaining work |
 | [Phase 0 master plan](../Documentation/SecureX_Phase0_Master_Planning_Document.pdf) and [Phase 0.5 detection specification](../Documentation/SecureX_Phase0.5_Detection_Threat_Specification.pdf) | Original project planning and detection requirements |
 | [Architecture decisions](adr/) | Recorded decisions and their rationale, starting with [module boundaries](adr/0001-architecture-and-modules.md) |
-| [Development rules](../AGENTS.md) | Coding, privacy, localization, and verification requirements |
+| [Detector benchmarks](benchmarks/README.md) | URL app replay, device measurements and SMS research results |
 | [Engineering records](engineering/) | Phase-level implementation walkthroughs and work records |
 
 ## Feature guides

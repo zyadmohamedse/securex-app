@@ -1,4 +1,4 @@
-# SecureX — Build & Learning Roadmap
+# SecureX — Engineering roadmap
 
 **18 December · Phase 9 graduation Stage 4B** · [Home follow-ups and app access](engineering/phase-9-graduation-stage-4b.md). Existing decision rules and consent boundaries remain in effect. Stage 5 remains separate.
 
@@ -66,10 +66,7 @@ Device, accessibility, camera and App Lock acceptance remain explicit gaps.
 
 > Living document. First written 2026-10-01 after reading **Phase 0 (Master Planning)** and
 > **Phase 0.5 (Detection & Threat Specification)**. It turns those decisions into an ordered
-> build plan and pairs each build step with what you need to learn to defend it.
->
-> Status: **Phases 1–8 implemented with documented scope limits; real models, device validation and study review pending.** Phase 1 and Phase 2 exercises plus the nine-step
-> URL-flow teach-back are deferred to the Phase 3 study review, at the owner's request.
+> build plan. For current detector versions and measured results, see [benchmarks](benchmarks/README.md).
 > Palette updated to "Black Gold + Garnet" with accessible text shades.
 > Remaining-phase plan updated 2026-10-08: Device / Network / Content navigation and a unified
 > Action Center are implemented in Phase 8 (ADR-0011). Phase 9 host hardening is implemented and checked;
@@ -98,23 +95,10 @@ Device, accessibility, camera and App Lock acceptance remain explicit gaps.
 
 ---
 
-## 0. How we work
+## 0. Engineering process
 
-**Roles** (from Phase 0, §26): you are the product owner and the learner. Claude Code is the
-implementation engineer. Claude does not redesign the architecture or define security policy
-on its own. When a new instruction conflicts with Phase 0/0.5, Claude flags it and you decide.
+The product owner sets scope and approves architecture and security policy. AI-assisted development, including Claude Code, supported implementation. Each phase records decisions, verification and unresolved limitations. The architecture decisions and module boundaries govern changes.
 
-**The loop for every phase**
-
-1. **Propose:** Claude inspects the repo, shows the exact changes, and lists assumptions and conflicts.
-2. **Decide:** you approve or change the decisions.
-3. **Build:** Claude implements in small commits. Build, tests and lint must pass, and failures are reported, never hidden.
-4. **Learn:** the implementation engineer writes `docs/engineering/phase-N.md`, with a code tour,
-   concepts, defense Q&A and exercises for you to do yourself.
-5. **Teach-back:** you explain the main flow in your own words and the engineer corrects gaps.
-   At your request, the Phase 1 and 2 exercises and URL-flow teach-back are deferred to the
-   Phase 3 study review; the implementation work is still complete.
-6. **Close:** the next implementation phase starts only when you request it.
 
 ---
 
@@ -123,9 +107,8 @@ on its own. When a new instruction conflicts with Phase 0/0.5, Claude flags it a
 | Item | State |
 |---|---|
 | Phase 0 / 0.5 planning | Complete (the two PDFs). These are the source of truth. |
-| Repository | Phases 1–8: local URL/QR/SMS rules, opt-in redacted URL history, coverage-first health, scoped app inspection, five destinations, Actions, bounded coded health changes and offline awareness. Real models, physical-device review and participant studies remain pending. |
-| Machine | Android Studio, JDK and Gradle cache are available on E:. See Step 0 for setup details. |
-| ML models | You are building them in parallel. The app is built against interfaces, and the models plug in later (section 5). |
+| Repository | Android client, build and verification tooling, design references and engineering records |
+| Detector status | Cycle 19 URL detector integrated. SMS model research continues separately. See [evaluation results](benchmarks/README.md). |
 
 ---
 
@@ -187,22 +170,11 @@ app ──► feature:* ──► core:ui ──► core:designsystem
 ```
 
 Feature modules do **not** depend on `core:ml`. If a screen tries to `import` anything from the ML
-module, the build fails. That is the architecture enforcing itself, and it makes a strong point
-in the defense.
+module, the build fails.
 
-### 2.3 The ML slot (where your models will go)
+### 2.3 Detector integration
 
-```
-UrlScannerScreen ─► UrlScannerViewModel ─► AnalyzeUrlUseCase ─► UrlThreatDetector   (interface, core:domain)
-                                                                      ▲
-                                             core:ml binds exactly ONE implementation:
-                                               Phase 1:  FakeUrlThreatDetector   (clearly labeled DEVELOPMENT STUB)
-                                               Later:    LiteRtUrlThreatDetector (preprocessor + .tflite model)
-```
-
-Swapping the fake for the real model means adding one new class in `core:ml` and changing one
-line in `core:ml/.../di/DetectorModule.kt`. The screen, ViewModel and use case do not change.
-This is Phase 0's "swap test".
+The [binding module](../core/ml/src/main/kotlin/com/securex/core/ml/di/DetectorModule.kt) connects the domain interfaces to the current implementations. The URL scanner uses the on-device E8 detector. SMS analysis uses local phrase rules and extracted links while the SMS model binding remains unavailable.
 
 The detector returns a `ThreatSignal`, which is *evidence*. `RiskVerdictPolicy` in the domain
 turns that evidence into the user-facing `RiskVerdict`. This implements Phase 0.5 **U-05/M-13**:
@@ -213,7 +185,7 @@ tensors, tokenizers or model file names.
 
 ## 3. Decisions to confirm before Phase 1
 
-Your Phase 1 prompt and your Phase 0/0.5 documents disagree in a few places. The prompt also
+The Phase 1 proposal and Phase 0/0.5 documents disagree in a few places. The prompt also
 says *"do not silently make major architectural decisions"*, so each one is listed here with a
 recommendation.
 
@@ -233,44 +205,23 @@ recommendation.
 
 ## 4. The roadmap
 
-Each phase lists what gets built, which Phase 0/0.5 decisions it implements, what you learn, and when it is done.
+The following entries record the original scope and subsequent amendments. For current setup, see [Build and run](../README.md#build-and-run).
 
-### Step 0: Your machine and repository (you, roughly 1–2 hours)
-
-1. **Free disk space.** Get C: to at least 10 GB free. Windows itself needs this, and Android Studio
-   writes caches to `C:\Users\…\AppData` even when installed elsewhere. Get E: to at least 20 GB free.
-   Claude can run a read-only scan that shows which folders use the most space.
-2. **Install Android Studio** (latest stable, from developer.android.com/studio). In the setup
-   wizard, set the **SDK location to `E:\Android\Sdk`**.
-3. Set the Windows user environment variable **`GRADLE_USER_HOME = E:\Android\gradle-home`**. This
-   keeps the multi-GB Gradle cache off C:.
-4. **Use your Android phone instead of the emulator.** The emulator costs about 6–8 GB of disk and
-   3–4 GB of RAM, and you have 15 GB of RAM. To enable USB debugging, go to Settings → About phone →
-   tap *Build number* 7 times → Developer options → *USB debugging*. A real phone is needed later
-   anyway for Wi-Fi and permission testing.
-5. Create a **private GitHub repository** as a backup. With an almost-full C: drive, losing work is a real risk.
-6. Tell Claude "Step 0 done". Claude then verifies the toolchain from the terminal (JDK, SDK, and `adb` seeing your phone).
-
-### Phase 1: Application foundation (the current prompt)
+### Phase 1: Application foundation
 
 * **Build:**
   * Gradle multi-module setup with a version catalog and convention plugins.
   * Hilt, Navigation Compose (type-safe routes), and the 3-tab shell.
-  * A theme based on your brand colors.
+  * A theme based on the brand colors.
   * 7 placeholder screens plus the hub and Settings.
   * The core domain models, the detector ports with fakes, and the full URL demo flow.
   * Unit tests.
-  * `CLAUDE.md` (architecture rules that every future AI session must follow).
   * ADR-0001 (architecture and modules), ADR-0002 (minSdk), ADR-0003 (ML boundary).
   * `docs/adr/0001-architecture-and-modules.md`.
 * **Privacy from day one:** core analysis remains local; optional network tests use INTERNET only after explicit session consent (ADR-0014),
   backups are disabled, and debug logging is stripped from release builds.
 * **Implements:** D-10, D-11, D-15, U-05, C-01…C-15 (vocabulary), D-08/D-09 (navigation), D-02 (Arabic).
-* **You learn:** how to read Kotlin, Gradle modules and the version catalog, Compose basics
-  (composables, state, recomposition), ViewModel + StateFlow + UiState, coroutines (`suspend`,
-  `viewModelScope`), dependency injection with Hilt, navigation, and the dependency rule.
-* **Implementation complete:** `assembleDebug`, unit tests and `lintDebug` pass. The URL-flow
-  teach-back and exercises are intentionally deferred to the Phase 3 study review.
+* **Implementation complete:** `assembleDebug`, unit tests and `lintDebug` passed for this phase.
 
 ### Phase 2: Platform foundation (design, language, settings) ✅ done 2026-10-02
 
@@ -287,9 +238,8 @@ Each phase lists what gets built, which Phase 0/0.5 decisions it implements, wha
   * `core:security` (redaction and the logging policy) is deferred to Phase 3.
   * Android lint and a GitHub Actions build; ktlint/detekt are deferred to Phase 9.
 * **Implements:** D-02, Phase 0 §10 (visual direction), §23 (privacy).
-* **You learn:** design tokens, localization and RTL, DataStore + Flow, Android resources, and privacy engineering basics.
 
-### Phase 3: URL + QR analyzer (complete except the model)
+### Phase 3: URL + QR analyzer
 
 > **Implementation added 2026-10-05:** offline URI/IDN parsing, evidence rules, conservative
 > policy v1, layered results, explicit clipboard paste, share intake through the launcher,
@@ -322,8 +272,6 @@ Each phase lists what gets built, which Phase 0/0.5 decisions it implements, wha
   * Optional redacted history in Room that respects U-12 (no raw query strings or tokens).
   * `core:security` (redaction, logging policy), moved here from Phase 2.
   * History, Data controls and "Clear history" (with confirmation) become real.
-* **You learn:** URL anatomy and phishing techniques, homoglyph attacks, intents and exported
-  components, CameraX, Room basics, and testing a policy.
 
 ### Phase 4: SMS analyzer (complete except the model)
 
@@ -345,8 +293,6 @@ Each phase lists what gets built, which Phase 0/0.5 decisions it implements, wha
   * An abstain/UNCERTAIN result (S-14).
   * The result screen (concept 15).
   * Message text is never persisted (S-17, S-18).
-* **You learn:** social-engineering tactics, Arabic text in Unicode (diacritics and normalization
-  pitfalls), Play's SMS policy, and the trade-off between rules and ML.
 
 ### Phase 5: Security Health engine + Device Protection + Dashboard
 
@@ -363,8 +309,6 @@ Each phase lists what gets built, which Phase 0/0.5 decisions it implements, wha
   * `CalculateSecurityHealth`: deterministic and versioned, **no score before assessment** (D-13), with coverage visible.
   * The `RunSecurityHealthRefresh` orchestrator (D-15, concept 03).
   * The real Dashboard (concepts 01/18), the issue detail screen (concept 14), and the "Security score" breakdown.
-* **You learn:** Android system APIs, orchestration with partial failure, Room relations and
-  migrations, and scenario tests for scoring policy.
 
 ### Phase 6: Network / Wi-Fi posture
 
@@ -388,8 +332,6 @@ Each phase lists what gets built, which Phase 0/0.5 decisions it implements, wha
     * VPN and private-DNS state, where Android exposes them
   * **No Evil-Twin or MITM claims** (N-07, N-08).
   * The screen from concept 12.
-* **You learn:** runtime permissions, `ConnectivityManager`, the Wi-Fi security protocols
-  (Open/WEP/WPA2/WPA3), and how to word security uncertainty honestly.
 
 ### Phase 7: Permission Inspector / Application Trust
 
@@ -411,8 +353,6 @@ lint with zero errors. Device/OEM, TalkBack and participant-study checks remain 
   * New-app detection, using WorkManager only if it is justified.
   * Findings in the Privacy and App Trust domains (concepts 11, 13).
   * The app never says "malware detected" (A-17).
-* **You learn:** the Android permission model, PackageManager, special app access, background
-  limits and WorkManager.
 
 ### Phase 8: Security navigation, Action Center, timeline and awareness
 
@@ -459,17 +399,11 @@ No new online analysis, traffic inspection, discovery, background app monitoring
   release shrinking, migration/deletion checks where timeline storage changes, and the protocol's
   applicable bilingual/accessibility/device checks. Carry unavailable device/participant evidence
   explicitly into Phase 9; do not call the design user-validated or invent a winner/rating.
-* **You learn:** information architecture versus module architecture, projections, navigation state
-  and privacy, event modeling, migrations, retention and comprehension testing. Record implementation details
-  after implementation with test results and pending evidence. Complete steps
-  within Phase 8 sequentially; Phase 9 still starts only on the owner's request.
 
-### ML track (in parallel; you lead, Claude integrates)
+### ML integration track
 
-For each model (URL first, then SMS):
-
-1. You deliver a **model package** (section 5).
-2. Claude builds the adapter in `core:ml`: a Kotlin preprocessor, a LiteRT runner, and the mapping from model output to `ThreatSignal`.
+1. Record the model package and its input contract (section 5).
+2. Implement the adapter in `core:ml` and map the output to `ThreatSignal`. See the [current URL integration](engineering/phase-url-e8-integration.md).
 3. **Parity test:** the same golden inputs must give the same preprocessed tensors and outputs in Python and in Kotlin.
 4. **On-device benchmark:** latency p50/p95, peak memory, model load time and APK size.
 5. Swap the Hilt binding. The UI does not change.
@@ -490,7 +424,7 @@ remain required. This does not begin the graduation package in Phase 10.
 12 October follow-up: seven final real-app tests, external camera denial/recovery, URL/SMS real
 process death and twenty synthetic UI-capture runs passed. The UI audit records broad usability
 findings and Arabic large-text tab crowding for the owner's later manual redesign. Read the
-follow-up learning guide. The owner separately completed TalkBack
+follow-up engineering record. The owner separately completed TalkBack
 and reports it works in SecureX. Captures do not replace spoken feedback; broader accessibility,
 participant/OEM/delivered-release gates remain open, and Phase 10 remains unstarted.
 
@@ -526,11 +460,10 @@ alongside existing result, health and app-inspection protocols. Keep numerical s
 
 ### Phase 10: Graduation package
 
-* Report chapters mapped to the ADRs and learning docs.
+* Report chapters mapped to the ADRs and engineering records.
 * Architecture diagrams.
 * ML experiment logs and metrics.
 * A demo script with prepared inputs.
-* Defense rehearsal using the question bank (section 7).
 * Explain the three UI categories versus the four internal health domains, app-wired navigation,
   shared finding projections and separate content verdicts. Document ADR-0011's alternatives/trade-offs.
 * Include actual navigation/comprehension/accessibility/performance evidence and unresolved gaps;
@@ -538,15 +471,11 @@ alongside existing result, health and app-inspection protocols. Keep numerical s
 * Update screenshots/route maps to match the implemented shell; identify legacy illustrative prototype
   assets. Write `docs/engineering/phase-10.md` and a repeatable demo including unknown/error/expired states.
 
-> **Deadline:** if your defense date is close, the cut order is: Phase 8 timeline/awareness extras → Phase 7 scope
-> (reduce to permission clusters) → Wi-Fi extras. URL, SMS, Health and the ML integration are the
-> academic core (D-03: quality over feature count).
-
 ---
 
-## 5. ML handoff contract (what your model work must produce)
+## 5. Original ML handoff proposal
 
-This is what lets your models "just attach" later. Every item can be prepared now, while you train.
+The initial proposal below predates the custom Android URL scorer. See the [packaged manifest](../core/ml/src/main/assets/e8/manifest.json) for the implemented format.
 
 | Deliverable | Content |
 |---|---|
@@ -557,71 +486,7 @@ This is what lets your models "just attach" later. Every item can be prepared no
 | `golden_vectors.json` | 50–200 examples, each with the raw input, the expected preprocessed tensor and the expected output from Python. These drive the Android parity test. |
 | `model_card.md` | Task, classes, datasets and their licenses, and a split strategy that avoids leakage (URL: split by domain; SMS: remove near-duplicates). Test metrics: precision, recall, F1, PR-AUC and FPR at the chosen threshold. **Separate Arabic, English and mixed slices for SMS** (S-08, S-10). Known failure cases. |
 
-**Practical advice while you train** (this does not choose your model):
-
-1. **Export early.** In week 1, export a tiny untrained version of your architecture to `.tflite`
-   and run it on a phone. Unsupported ops are the most common late surprise.
-2. **Preprocessing must be portable.** For URLs, character-level encoding or hand-written lexical
-   features are easy to reproduce in Kotlin. For SMS, the **tokenizer is the biggest integration
-   risk**. Choose a model whose tokenizer is either embedded in the model's metadata (supported by
-   on-device text-classifier tooling) or simple enough to port and verify with golden vectors.
-   Avoid ops that need the heavy "Select TF ops" runtime unless you accept the size cost.
-3. **The model gives evidence and does not decide.** Deliver scores and thresholds. The app's
-   policy combines them with rule-based evidence (U-05).
-4. **Report honestly** (Phase 0 §02). Measured numbers, including weak ones, plus an improvement plan.
-
----
-
-## 6. Learning kit
-
-### 6.1 Kotlin reading kit
-
-These are the constructs you will see in Phase 1:
-
-`val` / `var` · `fun` · `class` · `data class` · `enum class` · `sealed interface` · `object` / `data object` ·
-`interface` · nullable types `String?` with `?.` and `?:` · `when` · lambdas `{ x -> … }` ·
-extension functions · `suspend fun` · annotations (`@Inject`, `@HiltViewModel`, `@Composable`) ·
-generics `List<Evidence>` · `StateFlow<T>`.
-
-Each one is explained with examples taken from *our* code in `docs/engineering/phase-1.md`.
-
-### 6.2 Recommended resources (pick units just-in-time, not the whole course)
-
-- **Android Basics with Compose** (official, free): developer.android.com/courses/android-basics-compose
-- **Now in Android** (Google's reference app). SecureX's module structure follows the same ideas: github.com/android/nowinandroid
-- **Kotlin tour**: kotlinlang.org/docs/kotlin-tour-welcome.html
-
-### 6.3 Exercises (Phase 1 examples)
-
-1. Change the brand primary color token once and watch every screen update. This teaches what a design system is for.
-2. Add a new `EvidenceType`, make the fake detector return it, and show it in English and Arabic. This teaches the path from model to UI and how translation works.
-3. Add a new trigger to the fake detector and write a unit test for it. This teaches use-case testing.
-4. **Break the rule on purpose:** import something from `core:ml` inside `feature:urlscanner` and read the compile error. This teaches how module boundaries enforce the architecture.
-
----
-
-## 7. Defense question bank (seed; grows every phase)
-
-1. Why native Kotlin + Compose and not Flutter or React Native?
-2. Explain MVVM using your URL screen.
-3. What is Clean Architecture, and how does your project *enforce* it rather than just follow it?
-4. What is dependency injection? Why Hilt? How do you swap the fake detector for the real model?
-5. Walk us through everything that happens after the user taps **Analyze**.
-6. Where is the ML model? What happens if it fails or is unsure?
-7. Why doesn't the model decide the verdict directly?
-8. How do you guarantee privacy? *(Show bounded network scope, explicit consent and absence of content uploads; ADR-0014.)*
-9. Why don't you read the SMS inbox automatically?
-10. Why can't SecureX scan all files like an antivirus?
-11. Why does SecureX show assessed/pass/review/unassessed coverage, and why is an overall score deferred?
-12. How did you evaluate your models? Why do false positives matter so much in security?
-13. How does Arabic support work technically, in the UI and in the model evaluation?
-14. How do you test the app?
-
-Each learning doc adds answers written in plain language.
-
----
-
-## 8. Release path
+## 6. Release path
 
 **Google Play (after graduation, or before if time allows):**
 
@@ -650,16 +515,16 @@ public launch, check trademark and store-name conflicts, and consider a distinct
 
 ---
 
-## 9. Top risks
+## 7. Top risks
 
 | Risk | Mitigation |
 |---|---|
 | Machine cannot build (disk, toolchain) | Step 0 before any code. |
-| ML timeline slips | Production reports unavailable models and limited local-rule coverage; no simulated ML. The defense still needs real model metrics, so start owner-led export tests early. |
+| SMS integration delays | Keep local-rule limits visible. Evaluate the candidate on independent data and a target phone before deployment. |
 | SMS tokenizer parity (Python vs Kotlin) | Golden-vector parity tests. Choose a tokenizer strategy early. |
 | Play policy (package visibility, SMS) | Already designed around it (share/paste, release gates). Revalidate before release. |
 | Scope creep near the deadline | Cut order in section 4. D-03. |
-| AI-generated code drifting from the architecture | `CLAUDE.md` rules, ADRs, and module boundaries that the compiler enforces. |
+| AI-generated code drifting from the architecture | Development rules, ADRs, and module boundaries that the compiler enforces. |
 
 23 October installed-device repair: see [Phase 9 feedback repair](engineering/phase-9-device-feedback-repair.md). Source and device evidence are separate; pending acceptance checks are listed there.
 

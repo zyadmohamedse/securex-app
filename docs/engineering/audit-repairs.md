@@ -45,7 +45,7 @@ consent and needs a separately explained, authorized decision.
 
 ## Verification
 
-Use the normal build/test/lint commands in `AGENTS.md`. On this machine, Windows virtual-memory
+Use the normal build/test/lint commands in [the README](../../README.md#verify-changes). On this machine, Windows virtual-memory
 exhaustion required one worker, an in-process Kotlin compiler and reduced JVM heaps; this is a
 verification environment constraint, not a change to production behavior.
 

@@ -14,7 +14,7 @@ The existing app was inspected before this specification was written. Its firewa
 4. [UI-REFERENCE-CONTRACT.md](UI-REFERENCE-CONTRACT.md): the four accepted boards, corrected headers, root navigation and screen/state requirements.
 5. [DEPENDENCY-READINESS.md](DEPENDENCY-READINESS.md): forwarding-engine and endpoint due diligence; candidate does not mean selected or approved.
 6. [DELIVERY-ACCEPTANCE.md](DELIVERY-ACCEPTANCE.md): sequential implementation slices, regression checks, device/performance gates and release evidence.
-7. [IMPLEMENTATION-HANDOFF.md](IMPLEMENTATION-HANDOFF.md) contains the prompts for the Sol Medium code pass and the Astra High visual pass.
+
 8. [IMPLEMENTER-REVIEW.md](IMPLEMENTER-REVIEW.md) records implementation dependencies and verification findings.
 9. [EVIDENCE.md](EVIDENCE.md) records SDK checks, model participation and the four reference image hashes.
 

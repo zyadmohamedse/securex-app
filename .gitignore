@@ -44,6 +44,12 @@ secrets.properties
 /docs/testing/private/
 
 # Local learning materials and presentation rehearsal
+/.agents/
+/AGENTS.md
+/CLAUDE.md
+/CLOUD.md
+/PRODUCT.md
+/docs/specifications/network-suite-2026-11-14/IMPLEMENTATION-HANDOFF.md
 /SecureX-Offline*.html
 /docs/learning/
 /docs/CODEBASE.md

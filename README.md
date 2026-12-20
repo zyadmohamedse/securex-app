@@ -4,6 +4,10 @@ SecureX is an Android graduation project that helps people review phone security
 
 **Start here** · [Build the app](#build-and-run) · [Architecture](docs/adr/0001-architecture-and-modules.md) · [Inspect scan results](docs/testing/2026-12-19-scan-output-review.md) · [Review release criteria](docs/release/phase-9-gates.md)
 
+## Benchmarks
+
+[Detector results and evaluation scope](docs/benchmarks/README.md) cover the Android URL detector, optional reputation lookup and offline SMS experiments. [Android performance tests](benchmark/README.md) measure startup and navigation separately.
+
 ## A five-minute walkthrough
 
 1. Open **Home** and run a phone check. Open **All results** to see six security questions and eight supporting observations. A partial reading stays visible when Android exposes only part of the evidence.
@@ -89,7 +93,6 @@ See the [documentation index](docs/README.md) for architecture, implementation r
 | [`new designs/`](new%20designs/README.md) | Active design references and brand assets |
 
 Gradle enforces the dependency boundaries between app, feature, and core modules. See the
-[architecture decision](docs/adr/0001-architecture-and-modules.md) and
-[development rules](AGENTS.md) before changing module ownership. The
+[architecture decision](docs/adr/0001-architecture-and-modules.md) before changing module ownership. The
 [documentation index](docs/README.md) links the roadmap, original planning documents, and
 historical design material.
