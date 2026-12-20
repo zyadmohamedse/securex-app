@@ -6,9 +6,9 @@
 
 12 October 2026. Design proposal only; no application code changes or release validation claimed.
 
-Read [the rationale, palette and complete interaction specification](../../docs/learning/ui-ux-design-spec-v2-2026-10-12.md).
+Read [the rationale, palette and complete interaction specification](../../docs/engineering/ui-ux-design-spec-v2-2026-10-12.md).
 It reviews each major v1 element, explains v2 changes and specifies feature journeys, state/recovery,
-motion, accessibility and policy limits. The earlier [research plan](../../docs/learning/ui-ux-redesign-plan-2026-10-12.md)
+motion, accessibility and policy limits. The earlier [research plan](../../docs/engineering/ui-ux-redesign-plan-2026-10-12.md)
 provides implementation order and regression gates.
 
 | Board | Screens / states |

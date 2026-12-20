@@ -1,10 +1,10 @@
 # Stage 4B scan output review · 19 December 2026
 
-[Two-phone verification](2026-12-19-stage-4b-phones.md) · [How a reading becomes an action](../learning/phase-9-graduation-stage-4b.md)
+[Two-phone verification](2026-12-19-stage-4b-phones.md) · [How a reading becomes an action](../engineering/phase-9-graduation-stage-4b.md)
 
 ## Installed build · 19 December
 
-The Samsung SM-A155F received an in-place update. The expected signing certificate and installed APK digest matched the local build. The [Cycle 19 package](../learning/phase-url-e8-integration.md) matched all five asset digests.
+The Samsung SM-A155F received an in-place update. The expected signing certificate and installed APK digest matched the local build. The [Cycle 19 package](../engineering/phase-url-e8-integration.md) matched all five asset digests.
 
 A fresh Home scan advanced the saved timestamp. All 14 checks returned observations. Five supported decisions and eight were informational. Android identified personal Wi-Fi (PSK) without confirming its strength. All results showed the Partial category and PSK before expansion. Tapping the row revealed the guidance. Back returned to Home. No additional external measurements ran.
 

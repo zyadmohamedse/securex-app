@@ -6,7 +6,7 @@
 > Device groups existing device/privacy/app-trust pages; Network retains passive scope; Content reuses
 > URL/QR/SMS; Actions projects existing findings. Overall scoring remains deferred. Existing PNGs,
 > `screens.json` and clickable prototype are unchanged historical proposals, not updated app behavior.
-> See [the Phase 8 guide](../docs/learning/phase-8.md) for the current route/code tour and evidence gaps.
+> See [ADR-0011](../docs/adr/0011-security-navigation-and-action-center.md) for the current route/code tour and evidence gaps.
 > Device/participant acceptance is pending; no user-tested improvement is claimed.
 
 All 36 screens can be reached from the welcome screen through the hotspot links in the [clickable prototype](prototype/index.html). Every screen has an exit route. The bottom three tabs give persistent top-level movement once setup is complete.

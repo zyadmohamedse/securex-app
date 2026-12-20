@@ -39,7 +39,7 @@ def build():
     review = BASE / 'review'
     review.mkdir(exist_ok=True)
     for source, filename in {
-        'docs/learning/phase-9-app-lock-extension.md': 'app-lock-implementation.md',
+        'docs/engineering/phase-9-app-lock-extension.md': 'app-lock-implementation.md',
         'docs/adr/0013-app-lock-capability-proposal.md': 'app-lock-proposal.md',
         'docs/audits/2026-10-21-scan-functionality-and-ui-readiness.md': 'scan-audit.md',
     }.items():

@@ -2,24 +2,24 @@
 
 7 December engineering and handset checks. The standard debug build ran on a Galaxy A16.
 The current source, test coverage and remaining checks are in the
-[engineering and handset test record](../learning/phase-9-engineering-cleanup-2026-12-07.md).
+[engineering and handset test record](../engineering/phase-9-engineering-cleanup-2026-12-07.md).
 
 7 December URL pilot privacy repair. Diagnostic logging lives in the debug source set and the
 release variant supplies an empty implementation. The static privacy check and its 10 regression
-tests passed. [Implementation note](../learning/phase-url-combined-scan.md#pilot-diagnostic-logging)
+tests passed. [Implementation note](../engineering/phase-url-combined-scan.md#pilot-diagnostic-logging)
 
 4 December cross-tab visual polish. The current debug APK signature, 176 focused
 Android host tests, full-app debug lint and the unsigned R8 APK build verified.
 The privacy check had flagged the URL pilot's debug logging in the main source set.
 Current-build handset acceptance and Play signing and declarations
-remain open. [Visual review and verification](../learning/phase-3-gallery-device.md)
+remain open. [Visual review and verification](../engineering/phase-3-gallery-device.md)
 
-3 November Network field repair: [field observations and current receipts](../learning/phase-9-network-repair-2026-11-03.md).
+3 November Network field repair: [field observations and current receipts](../engineering/phase-9-network-repair-2026-11-03.md).
 The Samsung API 34 stop/live-edit/search observations supersede the earlier no-device
 evidence statement for those narrow cases only. Normal reboot restoration, complete
 IPv4/IPv6/DNS/app enforcement, OEM/TalkBack and store review remain open.
 
-2 November Network/VPN extension: [current implementation and remaining acceptance](../learning/phase-9-network-firewall.md). Earlier device passes do not validate this service. Real IPv4/IPv6/app enforcement, lifecycle, permissions, TalkBack/OEM behavior and Play declarations remain release gates; the owner deferred phone tests.
+2 November Network/VPN extension: [current implementation and remaining acceptance](../engineering/phase-9-network-firewall.md). Earlier device passes do not validate this service. Real IPv4/IPv6/app enforcement, lifecycle, permissions, TalkBack/OEM behavior and Play declarations remain release gates; the owner deferred phone tests.
 
 The extension's scoped host tests, debug build, formatting, debug lint, unsigned release
 build/R8 and static privacy gate passed. Final release receipt:
@@ -63,7 +63,7 @@ measured evidence and remaining gaps. Packaging does not establish a delivered p
 Do not publish with unresolved safety, privacy, accessibility or store-policy blockers. Missing device
 and participant evidence is recorded as missing; no rating or fabricated metric closes it.
 
-Runbooks: [learning guide](../learning/phase-9.md), [signing/tracks](signing-and-tracks.md),
+Runbooks: [implementation record](../engineering/phase-9.md), [signing/tracks](signing-and-tracks.md),
 [Data Safety draft](data-safety-draft.md), [MASVS review](../audits/2026-10-10-phase-9-masvs-review.md),
 [study protocol](../testing/navigation-action-center-study.md).
 

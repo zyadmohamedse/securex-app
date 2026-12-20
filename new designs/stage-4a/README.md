@@ -2,7 +2,7 @@
 
 15 December 2026 · [Work order](../../docs/graduation/stage-4a.md) · [Assessment](../../docs/audits/2026-12-15-stage-4-design-assessment.md)
 
-**Recommendation.** Give the user one dated observation, its consequence and one useful action. Put remaining actions, named decision gaps and All results together before shortcuts. When saving fails, the failure owns the first line. The earlier result gets its own date and no green success treatment. See the [approved B2 artwork and nested-screen criteria](art-direction/README.md) and the [first native increment](../../docs/learning/phase-9-graduation-stage-4a.md).
+**Recommendation.** Give the user one dated observation, its consequence and one useful action. Put remaining actions, named decision gaps and All results together before shortcuts. When saving fails, the failure owns the first line. The earlier result gets its own date and no green success treatment. See the [approved B2 artwork and nested-screen criteria](art-direction/README.md) and the [first native increment](../../docs/engineering/phase-9-graduation-stage-4a.md).
 
 ## Start here
 

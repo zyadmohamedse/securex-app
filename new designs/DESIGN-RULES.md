@@ -98,7 +98,7 @@ This supersedes numerical-first scan output and the older dashboard-card detail 
 reference only. Preserve the freestanding hero, physical-left wordmark, palettes, fonts, 17/11dp
 card/control corners, shared theme geometry and five destinations. No health/verdict/storage or
 permission policy changes. Native evidence and pending physical acceptance are scoped in
-`docs/learning/phase-9-visual-scan-feedback.md` and `output/visual-scan-feedback/`.
+`docs/engineering/phase-9-visual-scan-feedback.md` and `output/visual-scan-feedback/`.
 
 ## Consumer design implementation amendment — 21 October 2026
 
@@ -116,7 +116,7 @@ equality. Normal consumer content starts 5dp below the 76dp header, with 14dp ga
 local grouped layouts own their smaller gaps. Do not add automatic heading margins,
 restore oversized utility rows, hide Device refresh inside a fold, or substitute
 generic method chips for the App Lock method cards. The correction evidence is in
-`docs/learning/phase-9-consumer-fidelity-correction.md` and `output/consumer-fidelity/`.
+`docs/engineering/phase-9-consumer-fidelity-correction.md` and `output/consumer-fidelity/`.
 
 The owner's request to apply the achieved design authorizes the reproducible
 `consumer-journey-full-2026-10-20/src/` reference through revision `icon-lock-7` for
@@ -134,9 +134,9 @@ All domain/privacy rules and pending device-validation requirements still apply.
 
 12 October 2026. Requested by the owner after reviewing v1/v2 concepts.
 This is the implementation-reference contract. Native Phase 9 implementation was authorized
-14 October and continued 15 October 2026; see the [implementation guide](../docs/learning/phase-9-ui-redesign.md).
+14 October and continued 15 October 2026; see the implementation guide.
 Browser-reference evidence and Android/device evidence remain separate.
-Read this with ADRs 0008–0011 and [the v2 interaction specification](../docs/learning/ui-ux-design-spec-v2-2026-10-12.md).
+Read this with ADRs 0008–0011 and [the v2 interaction specification](../docs/engineering/ui-ux-design-spec-v2-2026-10-12.md).
 
 ## Source hierarchy
 

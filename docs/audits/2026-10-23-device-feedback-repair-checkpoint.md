@@ -4,7 +4,7 @@ The owner no longer has the phone and explicitly requested pausing until it is a
 
 ## Preserved work
 - Repair plan/audit: `2026-10-23-device-feedback-repair.md`.
-- Learning guide: `../learning/phase-9-device-feedback-repair.md`.
+- Implementation record: `../engineering/phase-9-device-feedback-repair.md`.
 - Native shared layout, compact observations/results, provider progress, contextual security actions, process-only inspection continuity and App Lock input/challenge fixes are implemented in the dirty checkout. Do not reset unrelated existing work.
 - A repair APK and its instrumentation APK were successfully built and installed with `adb install -r`, preserving app data. Evidence: `output/device-feedback-repair/device-build/Focused.json` and `device-startup-kdf.txt`.
 - Samsung SM-A155F / Android 14: startup and manifest/privacy device checks passed; synthetic KDF test passed (3 total device tests). No real PIN or biometric was read or changed.
@@ -30,5 +30,5 @@ The owner reconnected the phone and explicitly authorized resuming on 23 October
 
 The owner reconnected the phone and confirmed biometric unlock and automatic PIN/pattern submission.
 The remaining 3–4 second PIN/pattern delay, management redesign and biometric/code-only recovery are
-tracked in [the follow-up guide](../learning/phase-9-app-lock-latency-recovery.md). The earlier pause
+tracked in [the follow-up guide](../engineering/phase-9-app-lock-latency-recovery.md). The earlier pause
 is over. The earlier combined release gate failed; it is not passing evidence.

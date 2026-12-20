@@ -2,7 +2,7 @@
 
 15 December 2026 · [Stage 4 work order](README.md) · [Full design assessment](../audits/2026-12-15-stage-4-design-assessment.md) · [Decision rules](decision-rules.md)
 
-**4A.1–10 implemented and reviewed on host.** [Integrated evidence and device gaps](../learning/phase-9-graduation-stage-4a.md#final-review) · No-install gallery (`output/graduation-stage-4a/final/SecureX-4A.html`). [Device and app protection review](../learning/phase-9-graduation-stage-4a.md#device). [Results, recheck and timeline evidence](../learning/phase-9-graduation-stage-4a.md#results). The owner approved the [revised B2 stills](../../new%20designs/stage-4a/art-direction/README.md) on condition that the same craft carries through every inner page and section. [4A.4 native Home evidence](../learning/phase-9-graduation-stage-4a.md) distinguishes implementation, host checks and remaining device work. [4A.1–2 baseline](../../new%20designs/stage-4a/README.md). Stage 5 remains paused within roadmap Phase 9. No release or model work.
+**4A.1–10 implemented and reviewed on host.** [Integrated evidence and device gaps](../engineering/phase-9-graduation-stage-4a.md#final-review) · No-install gallery (`output/graduation-stage-4a/final/SecureX-4A.html`). [Device and app protection review](../engineering/phase-9-graduation-stage-4a.md#device). [Results, recheck and timeline evidence](../engineering/phase-9-graduation-stage-4a.md#results). The owner approved the [revised B2 stills](../../new%20designs/stage-4a/art-direction/README.md) on condition that the same craft carries through every inner page and section. [4A.4 native Home evidence](../engineering/phase-9-graduation-stage-4a.md) distinguishes implementation, host checks and remaining device work. [4A.1–2 baseline](../../new%20designs/stage-4a/README.md). Stage 5 remains paused within roadmap Phase 9. No release or model work.
 
 **Success means a person can tell what happened, what remains uncertain and what to do next by reading the first screen.** After changing a setting, they can tell whether SecureX actually verified it. They can also find a tool, understand a permission and leave without submitting anything accidentally.
 
@@ -32,7 +32,7 @@ Complete one increment at a time in order. Each depends on the previous review. 
 
 Keep the five tabs, established brand, shared assessment, policy versions, severity, stable IDs, eligibility, consent, storage, timestamps, external entry and Back ownership. No extra score, permission, service, network request, database, monitoring, detector work or new destination by default. Preserve current URL and SMS interfaces. No production simulations or detector assessment.
 
-The [design rules](../../new%20designs/DESIGN-RULES.md), [ADR-0011](../adr/0011-security-navigation-and-action-center.md) and [decision rules](decision-rules.md) govern implementation. Record any proposed exception and resolve it explicitly before coding the affected route. Use the original [Stage 4 guide](../learning/phase-9-graduation-stage-4.md) for baseline limitations.
+The [design rules](../../new%20designs/DESIGN-RULES.md), [ADR-0011](../adr/0011-security-navigation-and-action-center.md) and [decision rules](decision-rules.md) govern implementation. Record any proposed exception and resolve it explicitly before coding the affected route. Use the original [Stage 4 guide](../engineering/phase-9-graduation-stage-4.md) for baseline limitations.
 
 **Shortening must preserve meaning.** Unknown decision checks stay named and visible with the result. Put their longer reasons, informational counts, unavailable context and policy history in accessible details. Show the lead and its action before the list. Test the full list on a standard phone. At large scale reflow and scroll without clipping, auto-hiding or shrinking. If a first-screen requirement proves incompatible with accessible sizing, record the example and seek an explicit decision before changing it. Date saved evidence and avoid wording that implies a live observation.
 
@@ -101,7 +101,7 @@ Numbers 01–49 follow the assessment’s page rows in source order. The work is
 <a id="a4"></a>
 ### 4A.4 · Shared controls, Home and the scan
 
-[Host evidence, test and capture index, and pending handset checks](../learning/phase-9-graduation-stage-4a.md). Checkmarks here refer to host evidence only.
+[Host evidence, test and capture index, and pending handset checks](../engineering/phase-9-graduation-stage-4a.md). Checkmarks here refer to host evidence only.
 
 **Owners** — core:designsystem, core:ui, feature:home, app and the two modules sharing the Device string. Reuse HealthStateController and existing projections. Put state selection outside composables. Do not change stored outcomes.
 
@@ -139,7 +139,7 @@ Numbers 01–49 follow the assessment’s page rows in source order. The work is
 - [x] **09 · Recheck / Next / Back** — On return require a fresh explicit tap. Show old and new values, saved time and remaining limits. Match this run and ID. Handle unchanged, unavailable, changed baseline, unrelated scan, process death and deletion. Next excludes the current item and keeps scope. Back returns to the opener.
 - [x] **10 · Device changes / timeline** — Lead with subject and observed change. Group older-policy explanations once per assessment. Retain original times and neutral legacy events. Never infer exact change time or a router fix.
 
-[Host checks and native gallery for 05–10](../learning/phase-9-graduation-stage-4a.md#results). Handset and participant acceptance remain open.
+[Host checks and native gallery for 05–10](../engineering/phase-9-graduation-stage-4a.md#results). Handset and participant acceptance remain open.
 
 **Exit** — all 14 IDs reconcile once in coverage. Verify 6 assessed / 8 informational / 0 unanswered and 5 / 8 / 1 with PERSONAL. Exercise lock off → unknown → enabled and open Wi-Fi → PERSONAL → WPA3. Old access warnings generate no synthetic improvement. A failed or cancelled save cannot advance proof.
 
@@ -160,7 +160,7 @@ Numbers 01–49 follow the assessment’s page rows in source order. The work is
 - [x] **20 · Recovery code / reset / biometrics** — Separate unlock, fallback and destructive reset. Explain one-time recovery display and loss consequences before confirmation. Use synthetic evidence only.
 - [x] **21 · Manage apps / challenge / disable** — Label selected apps separately from service connection. Preserve search, filters and refresh. Show the challenged app and fallback. Explain removal scope and authentication before disable.
 
-[Implementation and host evidence for 11–21](../learning/phase-9-graduation-stage-4a.md#device). Hardware enforcement, accessibility and participant review remain open.
+[Implementation and host evidence for 11–21](../engineering/phase-9-graduation-stage-4a.md#device). Hardware enforcement, accessibility and participant review remain open.
 
 **Exit** — find a camera grant without a warning, reach the same detail by app and group, and distinguish a chosen app from a challenged app. Check denial, interruption, rotation, recovery and disable. Record real challenge behavior as pending until observed on hardware.
 
@@ -264,8 +264,8 @@ Planning coverage is distinct from completion. The audit’s six highest-priorit
 | Device action receives the guide sentence | 4A.4, 4A.6 | Both merged locales and native captures |
 | Long text displaces actions or conceals disclosure | 4A.2–3, 4A.8–9 | Narrow Home, QR and Arabic deletion captures plus scroll tests |
 
-The [Home evidence log](../learning/phase-9-graduation-stage-4a.md) covers the initial native increment. The [integrated evidence](../learning/phase-9-graduation-stage-4a.md#final-review) covers the remaining workspaces. Checked boxes refer to implementation and internal review. Hardware and participant acceptance remain open. The assessment is the source for the numbered page labels. The existing decision contract takes precedence over illustrative copy and layout suggestions.
+The [Home evidence log](../engineering/phase-9-graduation-stage-4a.md) covers the initial native increment. The [integrated evidence](../engineering/phase-9-graduation-stage-4a.md#final-review) covers the remaining workspaces. Checked boxes refer to implementation and internal review. Hardware and participant acceptance remain open. The assessment is the source for the numbered page labels. The existing decision contract takes precedence over illustrative copy and layout suggestions.
 
 ### Stage 4A refinement · 16 December 2026
 
-The [49-task review](../audits/2026-12-16-stage-4a-refinement.md) and [verification record](../learning/phase-9-graduation-stage-4a.md#refinement-review--16-december-2026) cover the design and output refinements within 4A. Device and participant checks remain open.
+The [49-task review](../audits/2026-12-16-stage-4a-refinement.md) and [verification record](../engineering/phase-9-graduation-stage-4a.md#refinement-review--16-december-2026) cover the design and output refinements within 4A. Device and participant checks remain open.

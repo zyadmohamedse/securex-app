@@ -6,7 +6,7 @@ The owner’s 863 × 1822 portrait reference was resized to 390 pixels for compa
 
 Saved results keep real observation text and localized time. A row with a finding offers its review action and area details. A saved row without a finding links its details to the existing assessment coverage. Opening Network takes the user to the Network screen, where a check can be started explicitly. First use, progress, earlier findings, errors and large-text layouts derive from the real UI state.
 
-The measured edges of eight text regions were within 5 pixels of the supplied reference at the 390-pixel comparison width. Compose renders its own fonts and shadows. Forward chevrons follow the reading direction, and the network row describes whether a reading was assessed. The review action follows the saved finding, with USB debugging supplied only as a fixture. [Arabic light](../../output/home-gallery/reference-match/ar-light-usb.png) · [Arabic dark](../../output/home-gallery/reference-match/ar-dark-usb.png) · [Root navigation](../../output/home-gallery/reference-match/ar-light-home-app-shell.png)
+The measured edges of eight text regions were within 5 pixels of the supplied reference at the 390-pixel comparison width. Compose renders its own fonts and shadows. Forward chevrons follow the reading direction, and the network row describes whether a reading was assessed. The review action follows the saved finding, with USB debugging supplied only as a fixture. Arabic light (`../../output/home-gallery/reference-match/ar-light-usb.png`) · Arabic dark (`../../output/home-gallery/reference-match/ar-dark-usb.png`) · Root navigation (`../../output/home-gallery/reference-match/ar-light-home-app-shell.png`)
 
 The debug APK built and 25 focused tests passed, including 22 Home tests and three app integration and navigation tests. Home and app Android lint both completed with zero errors. The Home report has two warnings on existing plural candidates. The app report has 23 warnings on dependency versions and resources outside this change. Host renders cover Arabic and English, light and dark, narrow 160% text and Arabic landscape. The tests verify reading columns, the 48 dp action target and navigation to saved coverage. No handset was connected for TalkBack, rotation or live-check validation.
 
@@ -18,7 +18,7 @@ The two rows project the same saved assessment and show the highest-priority fin
 
 The footer groups the last saved time and Check again. Quick checks stay in one group with separators between the shortcuts. The guide, App access and Assessment details have individual panels with short descriptions. Colors and type come from the shared SecureX theme. Settings remains in the root navigation. [ADR-0011](../adr/0011-security-navigation-and-action-center.md)
 
-The debug APK built, 21 Home tests and three selected app tests passed, and scoped Kotlin style checks passed. Home and app Android lint reported zero errors and two warnings each. Compose host captures verify Arabic and English, light and dark, 320 dp at 160% text, and Arabic landscape. They use fixture data. A handset was unavailable for TalkBack, rotation and live-check validation. [Arabic light](../../output/home-gallery/security-summary/ar-light-usb.png) · [Arabic dark](../../output/home-gallery/security-summary/ar-dark-usb.png)
+The debug APK built, 21 Home tests and three selected app tests passed, and scoped Kotlin style checks passed. Home and app Android lint reported zero errors and two warnings each. Compose host captures verify Arabic and English, light and dark, 320 dp at 160% text, and Arabic landscape. They use fixture data. A handset was unavailable for TalkBack, rotation and live-check validation. Arabic light (`../../output/home-gallery/security-summary/ar-light-usb.png`) · Arabic dark (`../../output/home-gallery/security-summary/ar-dark-usb.png`)
 
 ## Earlier gallery implementation
 
@@ -47,13 +47,13 @@ Home uses a 30 sp bold assessment headline, a 24 sp bold page title, 14 sp regul
 
 The 30 November debug APK and 130 tests passed. This includes 20 Home tests, the shared design-system contrast test, 97 domain tests and 12 app navigation and scan integration tests. Android lint reported zero errors with two existing warnings in Home, one in the design system and two in the app. The unsigned release APK also passed R8, resource shrinking and vital lint. Scoped Kotlin style checks passed for Home and the shared quick-actions component. The navigation host has older style findings outside the Home callback.
 
-The tests cover USB followed by a different finding, then a saved result with no finding. They also cover retained findings, unavailable reads, retry, busy actions and the shortcut callbacks. The 18 Compose host captures use synthetic state across Arabic and English, light and dark, 320 dp at 160% text and Arabic landscape. The portrait checks compare action geometry across themes and confirm contrast using the rendered text and surfaces. [Home review sheet](../../output/home-gallery/home-review.png)
+The tests cover USB followed by a different finding, then a saved result with no finding. They also cover retained findings, unavailable reads, retry, busy actions and the shortcut callbacks. The 18 Compose host captures use synthetic state across Arabic and English, light and dark, 320 dp at 160% text and Arabic landscape. The portrait checks compare action geometry across themes and confirm contrast using the rendered text and surfaces. Home review sheet (`../../output/home-gallery/home-review.png`)
 
-The spacing follow-up rebuilt the debug APK, passed 31 targeted tests and Android lint, and compiled the handset navigation tests. Its first-use capture uses the production Home composable and navigation shell with fixture data. The render test checks the Quick checks gap and verifies a single visible Settings destination. Android system bars and live assessment data depend on the handset. [Arabic Home with navigation](../../output/home-gallery/ar-light-home-app-shell.png)
+The spacing follow-up rebuilt the debug APK, passed 31 targeted tests and Android lint, and compiled the handset navigation tests. Its first-use capture uses the production Home composable and navigation shell with fixture data. The render test checks the Quick checks gap and verifies a single visible Settings destination. Android system bars and live assessment data depend on the handset. Arabic Home with navigation (`../../output/home-gallery/ar-light-home-app-shell.png`)
 
-The typography and panel follow-up rebuilt the debug APK and passed 31 targeted tests and Android lint. The Home render test checks visible foreground and panel contrast in both themes and verifies that all three links remain reachable at 320 dp and 160% text. The interaction test exercises each link. [Updated Home review sheet](../../output/home-gallery/home-review.png)
+The typography and panel follow-up rebuilt the debug APK and passed 31 targeted tests and Android lint. The Home render test checks visible foreground and panel contrast in both themes and verifies that all three links remain reachable at 320 dp and 160% text. The interaction test exercises each link. Updated Home review sheet (`../../output/home-gallery/home-review.png`)
 
-The Quick checks polish rebuilt the debug APK and passed 31 targeted tests and Home and design-system lint. The portrait render test checks the QR label against the group’s rendered surface. The Arabic light and dark captures show three separate supporting panels with uninterrupted 8 dp gaps. [Light capture](../../output/home-gallery/ar-light-usb.png) · [Dark capture](../../output/home-gallery/ar-dark-usb.png)
+The Quick checks polish rebuilt the debug APK and passed 31 targeted tests and Home and design-system lint. The portrait render test checks the QR label against the group’s rendered surface. The Arabic light and dark captures show three separate supporting panels with uninterrupted 8 dp gaps. Light capture (`../../output/home-gallery/ar-light-usb.png`) · Dark capture (`../../output/home-gallery/ar-dark-usb.png`)
 
 ADB listed zero connected devices. Physical-handset acceptance includes Arabic and English, both themes, narrow and landscape, large text, TalkBack, rotation, process recreation and Back from the finding, Settings and quick checks. Verify the developer settings handoff and a real rescan after turning off USB debugging.
 
@@ -80,8 +80,8 @@ trace at the first measured value. Both charts share a drawing routine for their
 measured traces. The other operating states and data sources are documented in
 [ADR-0019](../adr/0019-local-network-traffic-totals.md).
 
-[First-run and Home captures](../../output/final-polish/first-run.html) ·
-[Network chart comparisons](../../output/final-polish/network-charts.html)
+First-run and Home captures (`../../output/final-polish/first-run.html`) ·
+Network chart comparisons (`../../output/final-polish/network-charts.html`)
 
 The rebuilt debug APK passed signature verification. Three app capture tests,
 eleven onboarding tests, seven Home interaction tests and two Network render tests
@@ -89,11 +89,11 @@ passed. The Network tests covered portrait Arabic and narrow large-text English.
 Full-app and focused Network lint both reported zero errors. The first-run gallery
 shows Arabic and English in both themes. No handset was connected to verify the
 Android permission dialogs or service handoffs.
-[Verification log](../../output/first-run-polish/status.txt)
+Verification log (`../../output/first-run-polish/status.txt`)
 
 ## Earlier Home concept review
 
-The [interactive comparison](../../output/home-gallery/home-useful-directions.html) uses five sample states. Coverage lets the user inspect Device, Connection and Apps before and after a check. The check session shows provider reads and saving, then opens the saved result. Recent changes compares saved observations, gives an earlier finding its own timestamp, and keeps outstanding findings visible. The first saved check is the baseline for later comparisons.
+The interactive comparison (`../../output/home-gallery/home-useful-directions.html`) uses five sample states. Coverage lets the user inspect Device, Connection and Apps before and after a check. The check session shows provider reads and saving, then opens the saved result. Recent changes compares saved observations, gives an earlier finding its own timestamp, and keeps outstanding findings visible. The first saved check is the baseline for later comparisons.
 
 Recorded device and connection facts can be informational. The coverage view counts only outcomes that the existing policy assesses. The session calls a provider read complete independently of its findings, and the history shows when a change was observed. This browser comparison uses simulated checks and predates the reference-based Android summary.
 

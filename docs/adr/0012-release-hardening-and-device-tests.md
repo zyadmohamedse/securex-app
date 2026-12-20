@@ -61,7 +61,7 @@ gate continues to reject the exported receiver. No global lint suppression is in
 Collection-target timing is not delivered-build
 performance. Startup and navigation profiles are collected separately; navigation is not startup layout.
 
-See [Phase 9 guide](../learning/phase-9.md) and [release gates](../release/phase-9-gates.md).
+See [Phase 9 guide](../engineering/phase-9.md) and [release gates](../release/phase-9-gates.md).
 An emulator-only result would not satisfy OEM, camera, TalkBack or physical-device performance gates.
 Leaving style unchecked allows regressions; formatting every historical file now obscures the hardening
 review. The baseline is disclosed debt, not a cleanliness claim. Do not grow it automatically.
@@ -82,4 +82,4 @@ notifications, with visible bounds recorded locally. Actual storage tests use is
 not owner databases. The external permission test restores the original camera grant in finally.
 Bundle language splitting is disabled so both supported languages remain available to the offline
 in-app picker; no language-download library or INTERNET permission is introduced. Packaging and
-the full delivered-build validation remain distinct. See the Phase 9 UI-audit learning guide.
+the full delivered-build validation remain distinct.

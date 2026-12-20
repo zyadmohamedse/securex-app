@@ -2,7 +2,7 @@
 
 SecureX is an Android graduation project that helps people review phone security, understand their connection and check suspicious content. It shows what Android observed, which findings need attention and how to verify a change. The interface supports Arabic and English, right-to-left layouts, and light and dark themes.
 
-**Start here** · [Build the app](#build-and-run) · [Trace a feature](docs/CODEBASE.md) · [Inspect scan results](docs/testing/2026-12-19-scan-output-review.md) · [Review release criteria](docs/release/phase-9-gates.md)
+**Start here** · [Build the app](#build-and-run) · [Architecture](docs/adr/0001-architecture-and-modules.md) · [Inspect scan results](docs/testing/2026-12-19-scan-output-review.md) · [Review release criteria](docs/release/phase-9-gates.md)
 
 ## A five-minute walkthrough
 
@@ -26,9 +26,9 @@ The [decision rules](docs/graduation/decision-rules.md) explain each assessment.
 
 ## Privacy and scope
 
-- Link analysis runs on the phone using [E8 Cycle 19](docs/learning/phase-url-e8-integration.md) (`url-local-4`). The [model assets](core/ml/src/main/assets/e8/) ship in this repository. Local checks need no training data or API keys. An enrolled debug pilot can request
+- Link analysis runs on the phone using [E8 Cycle 19](docs/engineering/phase-url-e8-integration.md) (`url-local-4`). The [model assets](core/ml/src/main/assets/e8/) ship in this repository. Local checks need no training data or API keys. An enrolled debug pilot can request
   an online reputation check after the user sees the disclosure and chooses **Check link**.
-  [URL pilot guide](docs/learning/phase-url-combined-scan.md) · [ADR-0016](docs/adr/0016-server-backed-url-phishing-detection.md)
+  [URL pilot guide](docs/engineering/phase-url-combined-scan.md) · [ADR-0016](docs/adr/0016-server-backed-url-phishing-detection.md)
 - SMS review uses local rules and link extraction. The SMS model is still under development. APK inspection reports catalog matches and publisher evidence within the supported scope.
 - URL history starts disabled. Opting in saves a redacted record. SMS text is processed for the
   current check. Data Controls manages history and saved device assessments.
@@ -75,7 +75,7 @@ and release evidence.
 
 ## Repository map
 
-Follow the [codebase guide](docs/CODEBASE.md) from a screen to its policy and storage, or locate a file in the [Kotlin index](docs/KOTLIN-INDEX.md). The [offline field guide](SecureX-Offline.html) is self-contained. Download it and open it locally to browse the diagrams.
+See the [documentation index](docs/README.md) for architecture, implementation records and verification results.
 
 | Path | Responsibility |
 | --- | --- |
@@ -85,7 +85,7 @@ Follow the [codebase guide](docs/CODEBASE.md) from a screen to its policy and st
 | [`benchmark/`](benchmark/) | External Android benchmark and baseline-profile harness |
 | [`build-logic/`](build-logic/) and [`gradle/`](gradle/) | Build conventions, module dependency rules, version catalog, and dependency verification |
 | [`tools/`](tools/) | Build verification and supporting development scripts |
-| [`docs/`](docs/README.md) | Roadmap, architecture decisions, learning guides, and test evidence |
+| [`docs/`](docs/README.md) | Roadmap, architecture decisions, implementation records, and test evidence |
 | [`new designs/`](new%20designs/README.md) | Active design references and brand assets |
 
 Gradle enforces the dependency boundaries between app, feature, and core modules. See the

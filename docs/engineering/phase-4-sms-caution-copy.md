@@ -13,4 +13,4 @@ From the app root, run the scanner tasks with a cached Android SDK and Gradle en
     .\gradlew.bat --offline :feature:smsscanner:assembleDebug :feature:smsscanner:testDebugUnitTest
     .\gradlew.bat --offline :feature:smsscanner:lintDebug
 
-Device share, large-text and TalkBack walkthroughs remain part of the phone verification. See the [desktop replay guide](../../SecureX-ML/SecureX%20ML%20SMS/docs/learning/phase-sms-manual-caution-desktop.md) for English false-warning and narrow alert-lab results.
+Device share, large-text and TalkBack walkthroughs remain part of the phone verification. See the desktop replay guide in the separate ML workspace for English false-warning and narrow alert-lab results.

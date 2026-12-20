@@ -3,7 +3,7 @@
 12 October 2026. These references replace v1/v2 generated images for geometry and localization.
 Final refinement: 14 October 2026. The app's shared masthead now uses the approved gold-X wordmark;
 Native Phase 9 redesign is now implemented from the shared reference direction; see
-[the implementation guide](../../docs/learning/phase-9-ui-redesign.md) for code and validation limits.
+the implementation guide for code and validation limits.
 These reference observations, names and counts remain synthetic, not Android test evidence.
 
 Open [reference.html](reference.html) to inspect all 50 screen/state definitions, scroll, expand details,

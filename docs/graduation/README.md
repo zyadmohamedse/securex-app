@@ -1,14 +1,14 @@
 # SecureX graduation implementation plan
 
-[Stage 4B](../learning/phase-9-graduation-stage-4b.md) adds direct Home follow-ups and filtered entry into existing app inspection. Include these in the handset walkthrough before a candidate freeze.
+[Stage 4B](../engineering/phase-9-graduation-stage-4b.md) adds direct Home follow-ups and filtered entry into existing app inspection. Include these in the handset walkthrough before a candidate freeze.
 
-14 December 2026 · Phase 9 consolidation · [Stage 1 evidence](../learning/phase-9-graduation-stage-1.md)
+14 December 2026 · Phase 9 consolidation · [Stage 1 evidence](../engineering/phase-9-graduation-stage-1.md)
 
 **Make one improvement a person can verify.** In three minutes a viewer should see why a setting matters, watch the user change it, understand what SecureX confirmed, and see the limits of that confirmation.
 
 [Decision rules and bilingual copy](decision-rules.md) · [Open the offline concept](preview.html) · [Source assessment](../audits/2026-12-14-product-assessment.md) · [Earlier experiments](../audits/2026-12-14-health-exercise.md)
 
-This replaces the [Device-only plan](../learning/phase-3-device-review-plan.md) as the work order. The two Device galleries remain exploratory. [Stage 2](../learning/phase-9-graduation-stage-2.md) implements the shared v5 interpretation. Older records keep their original policy and time. [Stage 3](../learning/phase-9-graduation-stage-3.md) adds explicit rechecks and saved comparisons. [Stage 4](../learning/phase-9-graduation-stage-4.md) connects the five workspaces. The handset walkthrough remains open. Phase 10 and release readiness remain separate. Assume the URL and SMS detectors are integrated at their existing boundaries for planning. Model work, integration and evaluation are excluded. Existing disclosure, consent, offline and failure behavior remain product obligations.
+This replaces the [Device-only plan](../engineering/phase-3-device-review-plan.md) as the work order. The two Device galleries remain exploratory. [Stage 2](../engineering/phase-9-graduation-stage-2.md) implements the shared v5 interpretation. Older records keep their original policy and time. [Stage 3](../engineering/phase-9-graduation-stage-3.md) adds explicit rechecks and saved comparisons. [Stage 4](../engineering/phase-9-graduation-stage-4.md) connects the five workspaces. The handset walkthrough remains open. Phase 10 and release readiness remain separate. Assume the URL and SMS detectors are integrated at their existing boundaries for planning. Model work, integration and evaluation are excluded. Existing disclosure, consent, offline and failure behavior remain product obligations.
 
 ## What to build and what to cut
 
@@ -47,7 +47,7 @@ Each stage is a reviewable increment inside Phase 9. Finish and validate one bef
 
 ### 3 · Ship one complete vertical journey
 
-[Stage 3 host evidence and handset checklist](../learning/phase-9-graduation-stage-3.md) · 15 December. The implementation is in place. Device validation remains open.
+[Stage 3 host evidence and handset checklist](../engineering/phase-9-graduation-stage-3.md) · 15 December. The implementation is in place. Device validation remains open.
 
 - [x] HomeAssessment, SecurityScoreScreen, DeviceAssessmentGallery, ActionCenterScreen, IssueDetailScreen, HealthTimelineScreen and NetworkHubScreen consume the same sections. Count after filtering. Preserve original observation time, latest scan time and explicit limits. Resolve links by stable code, never a list index.
 - [x] In SecureXNavHost wire Home → finding → Android → return → Check again → evidence → Next or results. Preserve originating filter and scroll. Back unwinds to the opener. No feature-to-feature calls. If a setting cannot open, show a manual path and retain recheck.
@@ -59,7 +59,7 @@ Each stage is a reviewable increment inside Phase 9. Finish and validate one bef
 
 ### 4 · Finish the five workspaces
 
-[Stage 4 implementation and host evidence](../learning/phase-9-graduation-stage-4.md) · 15 December. Checkmarks cover implementation and host checks. The exit gate still needs physical navigation, layout and TalkBack checks.
+[Stage 4 implementation and host evidence](../engineering/phase-9-graduation-stage-4.md) · 15 December. Checkmarks cover implementation and host checks. The exit gate still needs physical navigation, layout and TalkBack checks.
 
 | Surface | First screen and routes | Required counterexample |
 |---|---|---|
@@ -81,7 +81,7 @@ Each stage is a reviewable increment inside Phase 9. Finish and validate one bef
 
 [Detailed phased checklist](stage-4a.md) · [Stage 4 design assessment](../audits/2026-12-15-stage-4-design-assessment.md)
 
-**Stage 4 extension.** The [task map and bilingual component specifications](../../new%20designs/stage-4a/README.md) underpin the [approved revised B2 artwork](../../new%20designs/stage-4a/art-direction/README.md). [4A.4](../learning/phase-9-graduation-stage-4a.md) covers shared controls and Home. [4A.5](../learning/phase-9-graduation-stage-4a.md#results) covers results and rechecks. [4A.6](../learning/phase-9-graduation-stage-4a.md#device) covers Device, access and App Lock. [4A.7–10](../learning/phase-9-graduation-stage-4a.md#final-review) cover Network, Content, first use, Settings and integrated host review. Offline Android gallery (`output/graduation-stage-4a/final/SecureX-4A.html`). Hardware and participant evidence remain open. Stage 5 remains paused.
+**Stage 4 extension.** The [task map and bilingual component specifications](../../new%20designs/stage-4a/README.md) underpin the [approved revised B2 artwork](../../new%20designs/stage-4a/art-direction/README.md). [4A.4](../engineering/phase-9-graduation-stage-4a.md) covers shared controls and Home. [4A.5](../engineering/phase-9-graduation-stage-4a.md#results) covers results and rechecks. [4A.6](../engineering/phase-9-graduation-stage-4a.md#device) covers Device, access and App Lock. [4A.7–10](../engineering/phase-9-graduation-stage-4a.md#final-review) cover Network, Content, first use, Settings and integrated host review. Offline Android gallery (`output/graduation-stage-4a/final/SecureX-4A.html`). Hardware and participant evidence remain open. Stage 5 remains paused.
 
 **Exit** — complete the Stage 4A evidence review, record outstanding device checks and stop before Stage 5.
 

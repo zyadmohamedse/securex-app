@@ -2,7 +2,7 @@
 
 17 October 2026; validation resumed 18 October. Repairs were authorized for all nine findings in the
 [16 October assessment](2026-10-16-engineering-audit-cycle-3.md), within existing phases.
-The [learning guide](../learning/engineering-repairs-cycle-3.md) explains the implementation,
+The learning guide explains the implementation,
 tradeoffs, failed attempts and reproduction commands. No new scan capability or risk policy was added.
 
 ## Finding disposition

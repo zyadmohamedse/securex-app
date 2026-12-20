@@ -30,7 +30,7 @@ This Phase 9 extension assesses only the selected file and leaves device health
 separate. Coverage is limited to exact entries. The app ships fingerprints and
 their license with application updates. The user's file and its digest stay on
 device, with the existing temporary copy and cleanup policy. See the
-[catalog and validation guide](../learning/phase-9-apk-malware.md).
+[catalog and validation guide](../engineering/phase-9-apk-malware.md).
 
 The second catalog snapshot expands the same local lookup. The evaluation
 uses separately sourced fingerprints and reports results from the catalog

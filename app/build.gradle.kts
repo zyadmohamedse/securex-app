@@ -33,7 +33,7 @@ android {
         val privateAssets = rootProject.layout.projectDirectory
             .dir("output/tmp/apk-catalog-private/assets")
         check(privateAssets.file("apk_malware/catalog.bin").asFile.isFile) {
-            "Generate the private APK catalog before building. See docs/learning/phase-9-apk-malware.md."
+            "Generate the private APK catalog before building. See docs/engineering/phase-9-apk-malware.md."
         }
         sourceSets.getByName("debug").assets.directories.add(privateAssets.asFile.absolutePath)
         buildTypes.getByName("debug").applicationIdSuffix = ".privatecatalog"

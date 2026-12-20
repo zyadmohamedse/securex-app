@@ -13,7 +13,7 @@ Positive service evidence prompts review and a direct Wi-Fi-controls action. Clo
 VPN/DNS flags and connectivity never inflate confirmed security results. HTTPS validation
 failure is not labelled malicious; ordinary timeouts cannot distinguish filtering, endpoint
 outage, device clock/trust issues and a network attack. Tests and remaining device gaps are
-recorded in [the current learning guide](../learning/phase-9-network-actions.md).
+recorded in [the current learning guide](../engineering/phase-9-network-actions.md).
 
 Sources additionally reviewed: [Android local-network protection](https://developer.android.com/privacy-and-security/local-network-permission),
 [Android HTTPS verification](https://developer.android.com/reference/javax/net/ssl/HttpsURLConnection),

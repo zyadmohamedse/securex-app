@@ -31,4 +31,4 @@ Activity displays the exact received and sent byte deltas for the latest valid s
 counter-source changes and unavailable readings require a fresh comparable pair. Android usage
 summaries still supply the independent period and per-app totals. Their labels preserve the exact
 byte counts that Android returned. Android may report them with a delay and approximate a selected
-window. See the [Phase 9 learning guide](../learning/phase-9-permission-traffic-2026-12-09.md).
+window. See the [Phase 9 engineering record](../engineering/phase-9-permission-traffic-2026-12-09.md).

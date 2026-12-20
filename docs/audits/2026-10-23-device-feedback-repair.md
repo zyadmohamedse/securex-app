@@ -26,4 +26,4 @@ This is repair within Phase 9, not a new detection phase. Passive Android observ
 ## Implementation status
 Shared layout, compact check rows, real provider progress, contextual Device findings, transient inspector continuity and App Lock challenge/input repairs implemented. Final validation is in progress; no completed device biometric claim yet.
 
-See `../learning/phase-9-device-feedback-repair.md` for the per-feature functional audit, actual scope, Samsung settings restriction and pending acceptance matrix.
+See `../engineering/phase-9-device-feedback-repair.md` for the per-feature functional audit, actual scope, Samsung settings restriction and pending acceptance matrix.

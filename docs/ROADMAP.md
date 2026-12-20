@@ -1,68 +1,68 @@
 # SecureX — Build & Learning Roadmap
 
-**18 December · Phase 9 graduation Stage 4B** · [Home follow-ups and app access](learning/phase-9-graduation-stage-4b.md). Existing decision rules and consent boundaries remain in effect. Stage 5 remains separate.
+**18 December · Phase 9 graduation Stage 4B** · [Home follow-ups and app access](engineering/phase-9-graduation-stage-4b.md). Existing decision rules and consent boundaries remain in effect. Stage 5 remains separate.
 
-**16 December · Phase 9 graduation Stage 4A design review** — [Phone design and usability checklist](graduation/stage-4a.md). [4A.1 and 4A.2 evidence](../new%20designs/stage-4a/README.md) is ready. The owner approved [revised B2](../new%20designs/stage-4a/art-direction/README.md) with the same standard for nested pages. [4A.4](learning/phase-9-graduation-stage-4a.md) covers Home and the shared controls. [4A.5](learning/phase-9-graduation-stage-4a.md#results) covers results, scoped findings, Android handoff, explicit recheck and dated changes. [4A.6](learning/phase-9-graduation-stage-4a.md#device) covers Device, app permissions, manual guidance and App Lock through recovery and disable. [4A.7–10](learning/phase-9-graduation-stage-4a.md#final-review) cover Network, Content, first use, Settings and integrated host review. Offline Android gallery (`output/graduation-stage-4a/final/SecureX-4A.html`). Hardware and participant evidence remain open. Stage 5 remains paused.
+**16 December · Phase 9 graduation Stage 4A design review** — [Phone design and usability checklist](graduation/stage-4a.md). [4A.1 and 4A.2 evidence](../new%20designs/stage-4a/README.md) is ready. The owner approved [revised B2](../new%20designs/stage-4a/art-direction/README.md) with the same standard for nested pages. [4A.4](engineering/phase-9-graduation-stage-4a.md) covers Home and the shared controls. [4A.5](engineering/phase-9-graduation-stage-4a.md#results) covers results, scoped findings, Android handoff, explicit recheck and dated changes. [4A.6](engineering/phase-9-graduation-stage-4a.md#device) covers Device, app permissions, manual guidance and App Lock through recovery and disable. [4A.7–10](engineering/phase-9-graduation-stage-4a.md#final-review) cover Network, Content, first use, Settings and integrated host review. Offline Android gallery (`output/graduation-stage-4a/final/SecureX-4A.html`). Hardware and participant evidence remain open. Stage 5 remains paused.
 
-**15 December · Phase 9 graduation Stage 4** — [Five workspaces and host checks](learning/phase-9-graduation-stage-4.md). Physical verification and the candidate freeze remain open.
+**15 December · Phase 9 graduation Stage 4** — [Five workspaces and host checks](engineering/phase-9-graduation-stage-4.md). Physical verification and the candidate freeze remain open.
 
-**15 December · Phase 9 graduation Stage 3** — [Explicit recheck and saved evidence](learning/phase-9-graduation-stage-3.md). [Checklist](graduation/README.md). The physical walkthrough remains open.
+**15 December · Phase 9 graduation Stage 3** — [Explicit recheck and saved evidence](engineering/phase-9-graduation-stage-3.md). [Checklist](graduation/README.md). The physical walkthrough remains open.
 
-**14 December · Phase 9 graduation Stage 2** — [Checklist and decision rules](graduation/README.md) · [Shared assessment and verification](learning/phase-9-graduation-stage-2.md). New checks use health-coverage-5. The Android Settings and recheck journey remains in Stage 3.
+**14 December · Phase 9 graduation Stage 2** — [Checklist and decision rules](graduation/README.md) · [Shared assessment and verification](engineering/phase-9-graduation-stage-2.md). New checks use health-coverage-5. The Android Settings and recheck journey remains in Stage 3.
 
-**9 December Phase 9 navigation polish** · [Navigation motion](learning/phase-9-navigation-motion-2026-12-09.md) adds short transitions for workspace switches, focused pages, and nested content flows.
+**9 December Phase 9 navigation polish** · [Navigation motion](engineering/phase-9-navigation-motion-2026-12-09.md) adds short transitions for workspace switches, focused pages, and nested content flows.
 
-**9 December Phase 9 maintenance:** The [Device Permissions and Network traffic repair](learning/phase-9-permission-traffic-2026-12-09.md) replaces the app review count with reported enabled special access and shows small measured traffic values on Overview and Activity.
+**9 December Phase 9 maintenance:** The [Device Permissions and Network traffic repair](engineering/phase-9-permission-traffic-2026-12-09.md) replaces the app review count with reported enabled special access and shows small measured traffic values on Overview and Activity.
 
-**7 December Phase 9 maintenance:** See the [engineering and handset test record](learning/phase-9-engineering-cleanup-2026-12-07.md) for the URL fallback repair, device test updates and remaining verification.
+**7 December Phase 9 maintenance:** See the [engineering and handset test record](engineering/phase-9-engineering-cleanup-2026-12-07.md) for the URL fallback repair, device test updates and remaining verification.
 
 **APK malware catalog version 3 (Phase 9)** supports up to 200,000 records.
 The standard catalog combines 85 ESET fingerprints with 124,685 Droidware
 v2 malware-labeled fingerprints. The private debug build can also use
 916 Zimperium indicators. The bulk catalog with verified 2026 sample dates
 awaits a qualifying data source.
-[Catalog and feed assessment](learning/phase-9-apk-malware.md).
+[Catalog and feed assessment](engineering/phase-9-apk-malware.md).
 
 **APK malware catalog version 2 (Phase 9)** shipped 67 verified fingerprints and
 documents an independent coverage benchmark and a harmless demo fixture.
-[Catalog and benchmark](learning/phase-9-apk-malware.md).
+[Catalog and benchmark](engineering/phase-9-apk-malware.md).
 
 **20 November APK malware check (Phase 9):** Content compares the selected APK
 with a bundled catalog of documented malicious Android files. See the
-[catalog and validation guide](learning/phase-9-apk-malware.md).
+[catalog and validation guide](engineering/phase-9-apk-malware.md).
 
 **15 November APK inspection (Phase 9):** Content adds an on-demand check for
 one Android installer. It compares a supported publisher signature and explains
 declared accessibility and SMS access. See [ADR-0018](adr/0018-pre-install-apk-inspection.md)
-and the [implementation and validation guide](learning/phase-9-apk-inspection.md).
+and the [implementation and validation guide](engineering/phase-9-apk-inspection.md).
 
-**19 December Network follow-up (Phase 9)** — [Stage 4B](learning/phase-9-graduation-stage-4b.md) covers the revised result summaries, advertised devices, and consented graduation-build speed and public IP checks. The [earlier suite guide](learning/phase-9-network-suite.md) records the November scope.
+**19 December Network follow-up (Phase 9)** — [Stage 4B](engineering/phase-9-graduation-stage-4b.md) covers the revised result summaries, advertised devices, and consented graduation-build speed and public IP checks. The [earlier suite guide](engineering/phase-9-network-suite.md) records the November scope.
 
-**9 November Network experience follow-up (Phase 9):** the [implementation and usage guide](learning/phase-9-network-simplified-2026-11-09.md) describes the basic result, optional diagnostics, selected-app blocking and scope of firewall activity. Suspicious-activity detection remains a separately reviewed capability.
+**9 November Network experience follow-up (Phase 9):** the [implementation and usage guide](engineering/phase-9-network-simplified-2026-11-09.md) describes the basic result, optional diagnostics, selected-app blocking and scope of firewall activity. Suspicious-activity detection remains a separately reviewed capability.
 
-**9 November Network-only Phase 9 closeout:** The [checkup inventory and validation record](learning/phase-9-network-closeout-2026-11-09.md) separates implemented scans, deferred research and remaining physical tests. Returning from the scan panel now cancels active work.
+**9 November Network-only Phase 9 closeout:** The [checkup inventory and validation record](engineering/phase-9-network-closeout-2026-11-09.md) separates implemented scans, deferred research and remaining physical tests. Returning from the scan panel now cancels active work.
 
 **7 November URL phishing scope amendment:** [ADR-0016](adr/0016-server-backed-url-phishing-detection.md) allows an explicit server-backed link scan. Backend capture and a measured detection benchmark precede Android integration.
 
-**3 November Network-only Phase 9 repair:** [field-test repair guide](learning/phase-9-network-repair-2026-11-03.md)
+**3 November Network-only Phase 9 repair:** [field-test repair guide](engineering/phase-9-network-repair-2026-11-03.md)
 and amended [ADR-0015](adr/0015-local-app-internet-firewall.md) cover explicit TUN stop,
 live rule edits, minimal private saved configuration and normal-boot restoration, plus
 the owner-selected top scan layout and inactive-draft distinction. Scoped Samsung API 34
 observations exist; reboot, full enforcement, OEM/TalkBack and store gates remain open.
 This does not start Phase 10 or extend packet inspection/monitoring capabilities.
 
-**29 October Network-only Phase 9 amendment:** [ADR-0014](adr/0014-explicit-network-security-test.md) supersedes the older no-INTERNET/passive-only assumption for explicit, optional gateway and fixed-endpoint HTTPS tests. No score or background monitoring. See [the repair guide](learning/phase-9-network-actions.md). Other page work and Phase 10 remain unstarted.
+**29 October Network-only Phase 9 amendment:** [ADR-0014](adr/0014-explicit-network-security-test.md) supersedes the older no-INTERNET/passive-only assumption for explicit, optional gateway and fixed-endpoint HTTPS tests. No score or background monitoring. See [the repair guide](engineering/phase-9-network-actions.md). Other page work and Phase 10 remain unstarted.
 
 **22 October fidelity recheck:** correcting presentation gaps in the first port remains
-in Phase 9. See [the correction and comparison guide](learning/phase-9-consumer-fidelity-correction.md).
+in Phase 9. See [the correction and comparison guide](engineering/phase-9-consumer-fidelity-correction.md).
 Host evidence does not establish universal pixel equality or physical-device acceptance.
 
 **21 October consumer UI port:** owner-authorized application of the achieved consumer design
 remains in Phase 9. Settings replaces the Actions tab; findings/data/appearance are composed
-inline without changing policies. See [the implementation guide](learning/phase-9-consumer-native-port.md).
+inline without changing policies. See [the implementation guide](engineering/phase-9-consumer-native-port.md).
 Device, accessibility, camera and App Lock acceptance remain explicit gaps.
 
-**Owner-requested extension, 21 October 2026:** implement App Lock under Device (explicit native implementation authorization), alongside icon/polish fixes. This bounded extension does not start another roadmap phase automatically. See [ADR-0013](adr/0013-app-lock-capability-proposal.md) and the [learning/acceptance guide](learning/phase-9-app-lock-extension.md). Device enforcement, biometric/OEM behavior and Play release acceptance remain separate gates; no claim of OS-level confidentiality or model evaluation is added.
+**Owner-requested extension, 21 October 2026:** implement App Lock under Device (explicit native implementation authorization), alongside icon/polish fixes. This bounded extension does not start another roadmap phase automatically. See [ADR-0013](adr/0013-app-lock-capability-proposal.md) and the [learning/acceptance guide](engineering/phase-9-app-lock-extension.md). Device enforcement, biometric/OEM behavior and Play release acceptance remain separate gates; no claim of OS-level confidentiality or model evaluation is added.
 
 > Living document. First written 2026-10-01 after reading **Phase 0 (Master Planning)** and
 > **Phase 0.5 (Detection & Threat Specification)**. It turns those decisions into an ordered
@@ -74,20 +74,20 @@ Device, accessibility, camera and App Lock acceptance remain explicit gaps.
 > Remaining-phase plan updated 2026-10-08: Device / Network / Content navigation and a unified
 > Action Center are implemented in Phase 8 (ADR-0011). Phase 9 host hardening is implemented and checked;
 > physical-device checks resumed on 2026-10-11 and release acceptance remains open;
-> see `docs/learning/phase-9.md` and `docs/release/phase-9-gates.md`. Phase 10 has not started.
-> Overall health scores/grades are deferred beyond this plan by owner decision. See `docs/learning/phase-8.md` for verification and evidence gaps.
-> Phases 1–4 audit repairs (2026-10-08): see `docs/learning/audit-repairs.md` and
+> see `docs/engineering/phase-9.md` and `docs/release/phase-9-gates.md`. Phase 10 has not started.
+> Overall health scores/grades are deferred beyond this plan by owner decision. See `docs/adr/0011-security-navigation-and-action-center.md` for verification and evidence gaps.
+> Phases 1–4 audit repairs (2026-10-08): see `docs/engineering/audit-repairs.md` and
 > `docs/audits/2026-10-08-repair-review.md`. Device and participant validation remain explicit gates.
 > Device/permission/network repair follow-up (2026-10-16): see the
-> [audit walkthrough](learning/platform-scan-audit-and-repairs.md) and
+> audit walkthrough and
 > [finding register](audits/2026-10-16-platform-scan-audit.md). Repairs stay in existing Phases 5–9;
 > no new scan capability, permission, health score or model integration. Device acceptance remains open.
-> The [deeper second-cycle guide](learning/platform-scan-audit-cycle-2.md) records five additional
+> The deeper second-cycle guide records five additional
 > repairs in those same phases, regression evidence and the latest host/device validation limits.
 > [Cycle 3](audits/2026-10-16-engineering-audit-cycle-3.md) assesses software engineering quality
-> and provides a [repair plan](learning/engineering-audit-cycle-3.md). The subsequent
+> and provides a repair plan. The subsequent
 > [repair review](audits/2026-10-17-engineering-repair-review.md) and
-> [implementation guide](learning/engineering-repairs-cycle-3.md) record all nine findings,
+> implementation guide record all nine findings,
 > host evidence and the revised 8.4/10 judgment. Device/runtime evidence stays pending; no new phase starts.
 > Decisions D1–D7 approved. The brand kit in `new designs/` makes Arabic the default language and
 > defines no dark palette yet, so Phase 1 is light-only (dark theme moves to Phase 2).
@@ -109,7 +109,7 @@ on its own. When a new instruction conflicts with Phase 0/0.5, Claude flags it a
 1. **Propose:** Claude inspects the repo, shows the exact changes, and lists assumptions and conflicts.
 2. **Decide:** you approve or change the decisions.
 3. **Build:** Claude implements in small commits. Build, tests and lint must pass, and failures are reported, never hidden.
-4. **Learn:** the implementation engineer writes `docs/learning/phase-N.md`, with a code tour,
+4. **Learn:** the implementation engineer writes `docs/engineering/phase-N.md`, with a code tour,
    concepts, defense Q&A and exercises for you to do yourself.
 5. **Teach-back:** you explain the main flow in your own words and the engineer corrects gaps.
    At your request, the Phase 1 and 2 exercises and URL-flow teach-back are deferred to the
@@ -262,7 +262,7 @@ Each phase lists what gets built, which Phase 0/0.5 decisions it implements, wha
   * Unit tests.
   * `CLAUDE.md` (architecture rules that every future AI session must follow).
   * ADR-0001 (architecture and modules), ADR-0002 (minSdk), ADR-0003 (ML boundary).
-  * `docs/learning/phase-1-foundation.md`.
+  * `docs/adr/0001-architecture-and-modules.md`.
 * **Privacy from day one:** core analysis remains local; optional network tests use INTERNET only after explicit session consent (ADR-0014),
   backups are disabled, and debug logging is stripped from release builds.
 * **Implements:** D-10, D-11, D-15, U-05, C-01…C-15 (vocabulary), D-08/D-09 (navigation), D-02 (Arabic).
@@ -294,8 +294,8 @@ Each phase lists what gets built, which Phase 0/0.5 decisions it implements, wha
 > **Implementation added 2026-10-05:** offline URI/IDN parsing, evidence rules, conservative
 > policy v1, layered results, explicit clipboard paste, share intake through the launcher,
 > CameraX + ZXing QR scanning, core:security host-only redaction, and opt-in Room history
-> (latest 100 summaries) with consent and confirmed deletion. See ADR-0005 and
-> [the detailed learning guide](learning/phase-3.md). Build and all 36 unit tests pass;
+> (latest 100 summaries) with consent and confirmed deletion. See
+> [ADR-0005](adr/0005-url-qr-and-history.md). Build and all 36 unit tests pass;
 > lint passes with zero errors and three CameraX dependency-version notifications.
 > live-camera, permission, share-lifecycle and RTL checks require a connected phone.
 > The URL detector explicitly reports an unavailable model; current results use local rules.
@@ -332,7 +332,7 @@ Each phase lists what gets built, which Phase 0/0.5 decisions it implements, wha
 > up to five distinct reused URL checks with omitted/failed coverage, layered results and clear/edit.
 > No inbox permission, raw-text persistence, SMS link history or simulated inference.
 > SMS uses an explicit unavailable detector and policy 1.1; rules alone abstain or request review.
-> See ADR-0006 and [the file-by-file learning guide](learning/phase-4.md), with a matching PDF.
+> See [ADR-0006](adr/0006-sms-analysis-without-model.md).
 > Build and all 52 unit tests pass. Lint has zero errors; SMS has no issues. Remaining warnings:
 > three CameraX version notifications and one existing URL-module KTX style suggestion.
 > Device share/clipboard/lifecycle, RTL, large-text and TalkBack validation plus study remain pending.
@@ -353,8 +353,8 @@ Each phase lists what gets built, which Phase 0/0.5 decisions it implements, wha
 > **Implementation added 2026-10-08:** bounded Room health snapshots, device observations,
 > coverage counts, refresh/retry, dashboard, issue details and confirmed health-only deletion.
 > Coverage-first policy explicitly approved by the owner; numeric grade deferred beyond the remaining plan (ADR-0011).
-> Debug build, 98 unit tests and lint passed before Phase 6 began. See ADR-0008 and
-> [Phase 5 learning guide](learning/phase-5.md). Physical-device checks remain pending.
+> Debug build, 98 unit tests and lint passed before Phase 6 began. See
+> [ADR-0008](adr/0008-health-coverage-and-storage.md). Physical-device checks remain pending.
 
 * **Build:**
   * `CapabilityAvailability` kept separate from `CheckOutcome` (C-12, C-13).
@@ -372,7 +372,7 @@ Each phase lists what gets built, which Phase 0/0.5 decisions it implements, wha
 > health engine, network coverage, issue actions and a capability matrix. ADR-0009 records the
 > least-permission adjustment: the chosen APIs need normal ACCESS_NETWORK_STATE, so no unnecessary
 > location/NEARBY_WIFI_DEVICES runtime prompts are introduced. Such a flow remains deferred until
-> a justified capability requires it. See [Phase 6 learning guide](learning/phase-6.md).
+> a justified capability requires it. See [ADR-0009](adr/0009-passive-network-posture.md).
 > Device/OEM/network scenario checks and participant studies remain pending.
 > Debug build, all 119 unit tests and lint passed with zero errors (four dependency freshness notices).
 > Full release build and R8 also passed after generated-file cleanup resolved a disk-space failure.
@@ -399,7 +399,7 @@ and manual Settings review of all five special-access categories;
 API 30+ reported installer and first-install timestamp; session-only newly-visible comparison.
 Comprehensive enabled-access detection and durable/background new-install monitoring are deferred.
 No QUERY_ALL_PACKAGES, stored inventory or WorkManager. Aggregate Privacy/App Trust findings join
-health-coverage-3; zero observations never pass. See `docs/learning/phase-7.md` for validation.
+health-coverage-3; zero observations never pass. See `docs/adr/0010-scoped-application-inspection.md` for validation.
 Local gates passed: 144 regression tests, debug assembly, release R8/resource verification and
 lint with zero errors. Device/OEM, TalkBack and participant-study checks remain pending.
 
@@ -417,11 +417,11 @@ lint with zero errors. Device/OEM, TalkBack and participant-study checks remain 
 ### Phase 8: Security navigation, Action Center, timeline and awareness
 
 **Implemented 2026-10-10; device/participant acceptance pending.** Read the
-[Phase 8 code and learning guide](learning/phase-8.md) for changes, verification and gaps.
+[ADR-0011](adr/0011-security-navigation-and-action-center.md) for changes, verification and gaps.
 Owner-authorized planning update, 2026-10-08. Read
 [ADR-0011](adr/0011-security-navigation-and-action-center.md), the
 [validation protocol](testing/navigation-action-center-study.md) and the
-[planning learning guide](learning/remaining-phase-design-plan.md).
+[ADR-0011](adr/0011-security-navigation-and-action-center.md).
 This explicitly replaces the former score-presentation task; overall scores/grades remain deferred.
 No new online analysis, traffic inspection, discovery, background app monitoring or permissions.
 
@@ -460,8 +460,8 @@ No new online analysis, traffic inspection, discovery, background app monitoring
   applicable bilingual/accessibility/device checks. Carry unavailable device/participant evidence
   explicitly into Phase 9; do not call the design user-validated or invent a winner/rating.
 * **You learn:** information architecture versus module architecture, projections, navigation state
-  and privacy, event modeling, migrations, retention and comprehension testing. Write `learning/phase-8.md`
-  after implementation with a code tour, exercises, test results and pending evidence. Complete steps
+  and privacy, event modeling, migrations, retention and comprehension testing. Record implementation details
+  after implementation with test results and pending evidence. Complete steps
   within Phase 8 sequentially; Phase 9 still starts only on the owner's request.
 
 ### ML track (in parallel; you lead, Claude integrates)
@@ -484,17 +484,17 @@ fixed-left gold-X wordmark, focused/adaptive navigation, Settings utility, conci
 cards, transient app review/search/details and connected QR/URL/SMS flows. This supersedes the
 earlier Phase 8 toolbar placement through the explicit ADR-0011 amendment. Keep all domain/privacy
 policies and existing phases. Record code explanations and host/device gaps in
-[the UI implementation guide](learning/phase-9-ui-redesign.md); real-device and novice UX acceptance
+the UI implementation guide; real-device and novice UX acceptance
 remain required. This does not begin the graduation package in Phase 10.
 
 12 October follow-up: seven final real-app tests, external camera denial/recovery, URL/SMS real
 process death and twenty synthetic UI-capture runs passed. The UI audit records broad usability
 findings and Arabic large-text tab crowding for the owner's later manual redesign. Read the
-[follow-up learning guide](learning/phase-9-ui-audit.md). The owner separately completed TalkBack
+follow-up learning guide. The owner separately completed TalkBack
 and reports it works in SecureX. Captures do not replace spoken feedback; broader accessibility,
 participant/OEM/delivered-release gates remain open, and Phase 10 remains unstarted.
 
-Implementation/evidence: [Phase 9 guide](learning/phase-9.md), [ADR-0012](adr/0012-release-hardening-and-device-tests.md),
+Implementation/evidence: [Phase 9 guide](engineering/phase-9.md), [ADR-0012](adr/0012-release-hardening-and-device-tests.md),
 [release gate ledger](release/phase-9-gates.md). Hardening implementation does not close unobserved
 physical/OEM/accessibility/participant or owner-controlled signing/hosting/Play gates.
 
@@ -522,7 +522,7 @@ alongside existing result, health and app-inspection protocols. Keep numerical s
 * The Play **Data Safety** answers.
 * App signing.
 * Internal and then closed testing tracks.
-* Write `docs/learning/phase-9.md` with evidence, regression coverage and remaining release gates.
+* Write `docs/engineering/phase-9.md` with evidence, regression coverage and remaining release gates.
 
 ### Phase 10: Graduation package
 
@@ -536,7 +536,7 @@ alongside existing result, health and app-inspection protocols. Keep numerical s
 * Include actual navigation/comprehension/accessibility/performance evidence and unresolved gaps;
   no invented A/B winner, overall score, model metric or whole-device protection claim.
 * Update screenshots/route maps to match the implemented shell; identify legacy illustrative prototype
-  assets. Write `docs/learning/phase-10.md` and a repeatable demo including unknown/error/expired states.
+  assets. Write `docs/engineering/phase-10.md` and a repeatable demo including unknown/error/expired states.
 
 > **Deadline:** if your defense date is close, the cut order is: Phase 8 timeline/awareness extras → Phase 7 scope
 > (reduce to permission clusters) → Wi-Fi extras. URL, SMS, Health and the ML integration are the
@@ -583,7 +583,7 @@ These are the constructs you will see in Phase 1:
 extension functions · `suspend fun` · annotations (`@Inject`, `@HiltViewModel`, `@Composable`) ·
 generics `List<Evidence>` · `StateFlow<T>`.
 
-Each one is explained with examples taken from *our* code in `docs/learning/phase-1.md`.
+Each one is explained with examples taken from *our* code in `docs/engineering/phase-1.md`.
 
 ### 6.2 Recommended resources (pick units just-in-time, not the whole course)
 
@@ -661,29 +661,29 @@ public launch, check trademark and store-name conflicts, and consider a distinct
 | Scope creep near the deadline | Cut order in section 4. D-03. |
 | AI-generated code drifting from the architecture | `CLAUDE.md` rules, ADRs, and module boundaries that the compiler enforces. |
 
-23 October installed-device repair: see [Phase 9 feedback repair](learning/phase-9-device-feedback-repair.md). Source and device evidence are separate; pending acceptance checks are listed there.
+23 October installed-device repair: see [Phase 9 feedback repair](engineering/phase-9-device-feedback-repair.md). Source and device evidence are separate; pending acceptance checks are listed there.
 
 
-23 October Phase 9 App Lock repair: device-bound verifier migration, compact app selection/search and strong-biometric/independent-code recovery replace phone-PIN reset. See [follow-up evidence](learning/phase-9-app-lock-latency-recovery.md); device/release acceptance remains explicitly scoped there.
+23 October Phase 9 App Lock repair: device-bound verifier migration, compact app selection/search and strong-biometric/independent-code recovery replace phone-PIN reset. See [follow-up evidence](engineering/phase-9-app-lock-latency-recovery.md); device/release acceptance remains explicitly scoped there.
 
-Phase 9 lock-input polish remains in the existing repair scope: see [pattern and rejection feedback](learning/phase-9-lock-input-feedback.md). No credential/storage/permission change; physical acceptance awaits the owner’s phone.
+Phase 9 lock-input polish remains in the existing repair scope: see [pattern and rejection feedback](engineering/phase-9-lock-input-feedback.md). No credential/storage/permission change; physical acceptance awaits the owner’s phone.
 
-24 October Phase 9 App Lock service/entry repair: [lifecycle and automatic-entry guide](learning/phase-9-lock-service-entry.md). Current verification and physical acceptance are scoped there.
+24 October Phase 9 App Lock service/entry repair: [lifecycle and automatic-entry guide](engineering/phase-9-lock-service-entry.md). Current verification and physical acceptance are scoped there.
 
-24 October Phase 9 rotation continuity repair: [lock rotation guide](learning/phase-9-lock-rotation.md). No new biometric scanning mode; physical-sensor-after-cancel is explicitly unimplemented.
+24 October Phase 9 rotation continuity repair: [lock rotation guide](engineering/phase-9-lock-rotation.md). No new biometric scanning mode; physical-sensor-after-cancel is explicitly unimplemented.
 
-24 October existing Phase 9 shared default icon contrast repair: [guide and evidence](learning/phase-9-default-icon-contrast.md). Includes pending-phone rotation repair; does not start another phase.
+24 October existing Phase 9 shared default icon contrast repair: [guide and evidence](engineering/phase-9-default-icon-contrast.md). Includes pending-phone rotation repair; does not start another phase.
 
-24–25 October existing Phase 9 scan/result usability audit: [scan and dashboard guide](learning/phase-9-scan-usability-audit.md).
+24–25 October existing Phase 9 scan/result usability audit: [scan and dashboard guide](engineering/phase-9-scan-usability-audit.md).
 Shared progress/failure, retained findings, app-domain projection, explicit saved-overview update and
 content cancellation remain within current policy/storage boundaries. Host evidence and pending
 physical/participant/model checks are recorded separately; Phase 10 remains unstarted.
 
-25 October owner-requested visual follow-up: [visual scan feedback](learning/phase-9-visual-scan-feedback.md)
+25 October owner-requested visual follow-up: [visual scan feedback](engineering/phase-9-visual-scan-feedback.md)
 replaces numerical-first output with actual read stages and concise domain states. It preserves the
 functional-audit policy and storage contract; phone and human usability evidence remain pending.
 
-28 October owner-requested Network usability repair: [implementation and evidence](learning/phase-9-network-usability.md).
+28 October owner-requested Network usability repair: [implementation and evidence](engineering/phase-9-network-usability.md).
 The page leads with a circular scan control, concise protection state and visible actions. Technical
 facts are optional; app display numbers use 0–9. Owner-steered security additions include an
 informational default-link proxy observation (coverage policy 4) and six manual router-hardening
@@ -696,12 +696,12 @@ Verified current APK installed with data preserved; two postponed rotation/repos
 Final same-APK replacement left the own service enabled/bound, not crashed, without grant toggling.
 Owner-selected-app biometric/rotation and scan-to-dashboard acceptance still await human feedback.
 
-2 November owner-requested Phase 9 Network protection extension: [ADR-0015](adr/0015-local-app-internet-firewall.md) and [implementation guide](learning/phase-9-network-firewall.md). Live UI, explicit local app firewall and two bounded gateway service checks; no malware-monitoring or release-readiness claim. Phase 10 remains unstarted.
+2 November owner-requested Phase 9 Network protection extension: [ADR-0015](adr/0015-local-app-internet-firewall.md) and [implementation guide](engineering/phase-9-network-firewall.md). Live UI, explicit local app firewall and two bounded gateway service checks; no malware-monitoring or release-readiness claim. Phase 10 remains unstarted.
 
-10 November Phase 9 Network polish adds a [guided Private DNS setup](learning/phase-9-network-release-polish.md) with Android Settings handoff. Suspicious-activity monitoring remains a separate prototype.
+10 November Phase 9 Network polish adds a [guided Private DNS setup](engineering/phase-9-network-release-polish.md) with Android Settings handoff. Suspicious-activity monitoring remains a separate prototype.
 
-The five-workspace gallery redesign starts with Network. The owner authorized Home in gallery phase 2 on 29 November. Home illustrates the saved assessment and provides direct review of the featured recorded finding. The release roadmap phase numbering and security policies continue to apply. [Gallery plan](learning/gallery-redesign-plan.md) · [Home redesign](learning/phase-2-gallery-home.md)
+The five-workspace gallery redesign starts with Network. The owner authorized Home in gallery phase 2 on 29 November. Home illustrates the saved assessment and provides direct review of the featured recorded finding. The release roadmap phase numbering and security policies continue to apply. [Gallery plan](engineering/gallery-redesign-plan.md) · [Home redesign](engineering/phase-2-gallery-home.md)
 
-Gallery phase 3 brings the Device workspace into the approved boards 03–09, including the focused scan and saved result, findings, permissions, safety guidance and App Lock. Physical-device acceptance is tracked in the [Device redesign guide](learning/phase-3-gallery-device.md).
+Gallery phase 3 brings the Device workspace into the approved boards 03–09, including the focused scan and saved result, findings, permissions, safety guidance and App Lock. Physical-device acceptance is tracked in the [Device redesign guide](engineering/phase-3-gallery-device.md).
 
-Gallery phase 4 ports the Content landing page and the focused Link, QR, Message and APK states. The [Content redesign guide](learning/phase-4-gallery-content.md) records the source-board comparisons and remaining device acceptance.
+Gallery phase 4 ports the Content landing page and the focused Link, QR, Message and APK states. The [Content redesign guide](engineering/phase-4-gallery-content.md) records the source-board comparisons and remaining device acceptance.

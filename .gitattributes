@@ -8,3 +8,8 @@ gradlew text eol=lf
 
 # The detector manifest hashes the exact packaged bytes, including line endings.
 core/ml/src/main/assets/e8/* -text whitespace=cr-at-eol
+
+# Design references and project documentation are separate from application code.
+"new designs/**" linguist-documentation
+"old designs/**" linguist-documentation
+docs/** linguist-documentation

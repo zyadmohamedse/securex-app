@@ -2,7 +2,7 @@
 
 ## Graduation Stage 2 · 14 December 2026
 
-Readable app aggregates are limited observations, including zero. Earlier warnings remain dated evidence only. Reclassification never creates a resolution or an action. Visibility and storage boundaries are unchanged. See the [implementation guide](../learning/phase-9-graduation-stage-2.md).
+Readable app aggregates are limited observations, including zero. Earlier warnings remain dated evidence only. Reclassification never creates a resolution or an action. Visibility and storage boundaries are unchanged. See the [implementation guide](../engineering/phase-9-graduation-stage-2.md).
 
 ## Graduation Stage 1 · 14 December 2026
 
@@ -123,7 +123,7 @@ The public framework `NotificationManager.isNotificationListenerAccessGranted` i
 and must not be used to certify another app's state. No reflection, another-app Context, extra
 permission, broader visibility or background observation is introduced. Manual notification
 Settings review remains available. Real OEM/profile behavior still needs device validation.
-See the second-cycle learning guide and regression `SecondCyclePlatformFaultTest`.
+See regression `SecondCyclePlatformFaultTest`.
 
 Public API constraint:
 [NotificationManager](https://developer.android.com/reference/android/app/NotificationManager#isNotificationListenerAccessGranted(android.content.ComponentName)).
@@ -143,4 +143,4 @@ and Android Settings links cover access the inspector cannot observe. Deciding w
 appropriate requires knowing the app and which features the person uses.
 
 The saved Device assessment continues to use the aggregate policy in this ADR. This repair concerns
-the transient per-app list. See the [Phase 9 learning guide](../learning/phase-9-permission-traffic-2026-12-09.md).
+the transient per-app list. See the [Phase 9 engineering record](../engineering/phase-9-permission-traffic-2026-12-09.md).

@@ -23,8 +23,35 @@ replay_pid*.log
 *.keystore
 keystore.properties
 signing.properties
-/.env
+.env
+.env.*
+!.env.example
+!.env.template
+*.p12
+*.pfx
+*.key
+*.pem
+key.properties
+secrets.properties
+*credentials*.json
+*service-account*.json
+*serviceAccount*.json
+*API_KEY*.txt
+*api_key*.txt
+*api-key*.txt
+*.hprof
+*.dmp
 /docs/testing/private/
+
+# Local learning materials and presentation rehearsal
+/SecureX-Offline*.html
+/docs/learning/
+/docs/CODEBASE.md
+/docs/KOTLIN-INDEX.md
+/tools/build_ui_redesign_guide.py
+/tools/export_learning_pdf.py
+**/*[Rr]ehearsal*.md
+**/*[Ss]tudy-[Gg]uide.*
 
 # Python helpers in design/
 __pycache__/

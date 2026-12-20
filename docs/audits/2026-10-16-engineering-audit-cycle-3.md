@@ -1,7 +1,7 @@
 # Third-cycle engineering assessment
 
 Follow-up: [authorized repairs and revised ratings](../audits/2026-10-17-engineering-repair-review.md)
-and [implementation learning guide](../learning/engineering-repairs-cycle-3.md).
+and implementation learning guide.
 The assessment below remains the historical pre-repair record.
 
 16 October 2026. Current working tree, following the two platform-scan repair cycles.
@@ -18,7 +18,7 @@ These are reviewer judgments for the implemented scope, not measured quality per
 scores, security-detection accuracy or release approval. Real model integration remains intentionally
 deferred and is not penalized as a missing implementation in this rating.
 
-Read the [owner's learning guide and ordered repair plan](../learning/engineering-audit-cycle-3.md).
+
 The [evidence summary](../testing/2026-10-16-engineering-audit-cycle-3.json) records measurements and limits.
 
 ## Ratings and rubric

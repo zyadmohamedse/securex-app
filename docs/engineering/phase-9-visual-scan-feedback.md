@@ -48,7 +48,7 @@ They include AR/EN light/dark and selected Arabic 160% text at 320dp width. Thos
 not a live-camera, touch-performance or animation-smoothness measurement on the phone.
 
 Final host, focused wording/render, release/R8 and static privacy gates passed. Execution records,
-54 captures and APK hashes are in the [visual review](../../output/visual-scan-feedback/index.html)
+54 captures and APK hashes are in the visual review (`../../output/visual-scan-feedback/index.html`)
 and `output/visual-scan-feedback/summary.json`. The debug candidate SHA-256 is
 `544ed5b8747da1a1bb2d59b78819419871c1ff2fadaf9a6cd2b5a73f70d2a996`; it was not installed at
 the 25 October host checkpoint. It was installed and its device checksum verified on 27 October;

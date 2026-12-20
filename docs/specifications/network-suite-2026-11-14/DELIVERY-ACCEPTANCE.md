@@ -87,6 +87,6 @@ If a target fails, record the cause, user consequence and corrective action or e
 
 ## 7. Learning and final handoff evidence
 
-Update `docs/learning/phase-9.md` with a concise entry and, if needed, link a focused companion `docs/learning/phase-9-network-suite.md` containing the port/adapter flow, state machines, data lifetimes, exact source files, why no model/scoring was added, tests and pending device gates. Check actual existing Phase9 guide naming before adding links. Keep README, roadmap and ADRs accurate about implemented vs planned/unavailable features.
+Update `docs/engineering/phase-9.md` with a concise entry and, if needed, link a focused companion `docs/engineering/phase-9-network-suite.md` containing the port/adapter flow, state machines, data lifetimes, exact source files, why no model/scoring was added, tests and pending device gates. Check actual existing Phase9 guide naming before adding links. Keep README, roadmap and ADRs accurate about implemented vs planned/unavailable features.
 
 Final implementation report names delivered slices, actual enabled capabilities, code changes, commands/results, physical tests and remaining blockers. Include dependency/provider decision record and a visual comparison gallery when available. No 8/10 rating is invented to satisfy the repository quality target; justify qualitative readiness with evidence and list gaps. Do not call six capabilities production-complete when the engine, endpoint, signed-release or device matrix is still pending.

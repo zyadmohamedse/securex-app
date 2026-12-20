@@ -7,7 +7,7 @@ remain historical evidence. This cycle started from matching hashes for every co
 file recorded by that cycle, then passed its focused baseline with all 262 tasks up-to-date.
 The owner explicitly requested the same workflow with a deeper investigation.
 
-Read the [second-cycle walkthrough](../learning/platform-scan-audit-cycle-2.md) for the
+Read the second-cycle walkthrough for the
 code tour, explanations, commands and acceptance gaps.
 
 ## Scope and method

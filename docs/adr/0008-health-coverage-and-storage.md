@@ -2,7 +2,7 @@
 
 ## Graduation Stage 2 · 14 December 2026
 
-New explicit refreshes record health-coverage-5. Keep the original policy and raw coverage of older assessments. The shared interpretation assigns each ID to assessed, informational or unanswered. Room stays at schema v2. See the [implementation guide](../learning/phase-9-graduation-stage-2.md).
+New explicit refreshes record health-coverage-5. Keep the original policy and raw coverage of older assessments. The shared interpretation assigns each ID to assessed, informational or unanswered. Room stays at schema v2. See the [implementation guide](../engineering/phase-9-graduation-stage-2.md).
 
 ## Graduation Stage 1 · 14 December 2026
 
@@ -72,7 +72,7 @@ The latest snapshot remains the health source of truth. Room schema v2 now adds 
 change events under [ADR-0011](0011-security-navigation-and-action-center.md). A tested v1-to-v2
 migration preserves old facts; snapshot/events/retention are committed together. Health deletion
 clears both under the existing refresh mutex and preserves URL history and consent. No health-policy
-threshold or coverage version changed. See [the Phase 8 guide](../learning/phase-8.md) for the field
+threshold or coverage version changed. See [ADR-0011](0011-security-navigation-and-action-center.md) for the field
 allowlist, baseline/unknown rules, migration/rollback tests and pending physical-device evidence.
 
 ## Evidence consistency repair (2026-10-16, second audit cycle)
@@ -82,7 +82,7 @@ Unreadable availability or UNKNOWN/READ_ERROR/NO_CONNECTION observations cannot 
 PASS/FAIL; INFORMATION remains informational. Recognized contradictory stored tuples are read
 conservatively without rewriting rows, timestamps or policy versions. Unknown enum strings still
 fail visibly without resetting the database. Valid policy outputs, thresholds, schema and coverage
-version are unchanged. See the [second-cycle guide](../learning/platform-scan-audit-cycle-2.md).
+version are unchanged. See the second-cycle guide.
 
 ## Engineering repair follow-up (2026-10-16)
 
@@ -91,4 +91,4 @@ raw stored tuples remain tolerant and normalized on read. A fixed compatibility 
 stored enum strings; no schema/code migration or policy change is introduced. Home/health/Network
 share a feature-scoped presentation controller with independent read/write errors, supplied through
 functions and model types, preserving allowed module edges and the repository as truth. See the
-[engineering repair guide](../learning/engineering-repairs-cycle-3.md) for regression evidence and limits.
+engineering repair guide for regression evidence and limits.

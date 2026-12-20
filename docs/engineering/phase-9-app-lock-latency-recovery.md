@@ -89,7 +89,7 @@ Sources: [Android Keystore](https://developer.android.com/privacy-and-security/k
 - Release build including R8: **PASS** (`output/app-lock-followup/final-release/Release.json`).
   Static release privacy/permission/schema/backup/logging/R8 invariants: **PASS**
   (`output/device-feedback-repair/release-privacy.txt`). This is not runtime security certification.
-- [Native review](../../output/device-feedback-repair/index.html) packages 68 explicitly labeled host
+- Native review (`../../output/device-feedback-repair/index.html`) packages 68 explicitly labeled host
   and phone fixture images plus the exact tested debug APK. Fixture code/examples are synthetic.
 
 

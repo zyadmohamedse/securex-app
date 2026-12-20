@@ -74,8 +74,8 @@ below after completion; earlier failed attempts remain in the evidence folder.
   (`output/app-lock-feedback/render-verification/Focused.json`).
 - Earlier failed logs remain historical failures; they are not included as passing evidence.
 
-Review: [native gallery](../../output/device-feedback-repair/index.html).
-Installable artifact: [feedback debug APK](../../output/device-feedback-repair/SecureX-lock-feedback-2026-10-23-debug.apk).
+Review: native gallery (`../../output/device-feedback-repair/index.html`).
+Installable artifact: feedback debug APK (`../../output/device-feedback-repair/SecureX-lock-feedback-2026-10-23-debug.apk`).
 At that checkpoint this APK was not installed. See the 24 October update below for the resumed tests.
 
 

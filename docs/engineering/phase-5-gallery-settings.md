@@ -22,13 +22,13 @@ The shared gold indicator measures 64 × 32 dp with a 16 dp radius. A 24 dp icon
 
 The debug APK, 28 Settings tests, six app navigation and render tests, and Settings and design-system lint passed. The 390 dp render test checks the positions of all five selected glyphs to within one pixel of the indicator center in both themes and reading directions. The Settings host review also covered English, landscape, and 320 dp Arabic at 200% text. Handset validation remains pending.
 
-[Settings in the Android navigation shell, light](../../output/settings-gallery/native/ar-light-settings-app-shell.png) · [Dark](../../output/settings-gallery/native/ar-dark-settings-app-shell.png)
+Settings in the Android navigation shell, light (`../../output/settings-gallery/native/ar-light-settings-app-shell.png`) · Dark (`../../output/settings-gallery/native/ar-dark-settings-app-shell.png`)
 
 ## Initial reference review
 
 Arabic Compose host captures at 390 dp were compared with all four boards in both themes. The first pass showed undersized headings and cooler preview swatches. The second pass applied the reference typography through the shared masthead and used the board’s swatch colors. The app includes its labeled navigation, complete privacy disclosure, real loading and error copy, and touch targets that can grow. These affect positions and wrapping compared with the boards.
 
-[Settings and preferences](../../output/settings-gallery/14-settings-light-compare.png) · [Local data](../../output/settings-gallery/15-local-data-light-compare.png) · [Transparency](../../output/settings-gallery/16-transparency-dark-compare.png) · [Recovery and access](../../output/settings-gallery/18-controls-dark-compare.png)
+Settings and preferences (`../../output/settings-gallery/14-settings-light-compare.png`) · Local data (`../../output/settings-gallery/15-local-data-light-compare.png`) · Transparency (`../../output/settings-gallery/16-transparency-dark-compare.png`) · Recovery and access (`../../output/settings-gallery/18-controls-dark-compare.png`)
 
 Host captures also cover English, 320 dp Arabic at 200% text and English landscape. Pixel samples in both themes verified the applied selected label, privacy secondary text, destructive action and information note. The measured ratios ranged from 5.69:1 to 10.07:1.
 

@@ -2,7 +2,7 @@
 
 Phase 9 implementation contract · 14 December 2026 · [Delivery checklist](README.md)
 
-The December 14 amendments to ADRs 0008–0011 adopt this target. [Stage 2](../learning/phase-9-graduation-stage-2.md) implements the shared v5 assessment. [Stage 3](../learning/phase-9-graduation-stage-3.md) implements the guided recheck. [Stage 4](../learning/phase-9-graduation-stage-4.md) applies these distinctions across the five tabs. The [handset review](../testing/2026-12-19-scan-output-review.md) records tested paths and remaining gaps. Evidence comes from the [product audit](../audits/2026-12-14-product-assessment.md), [11 policy examples](../audits/2026-12-14-health-exercise.md) and source at 72ba007f. See [Stage 1 tests](../learning/phase-9-graduation-stage-1.md) for the pre-change baseline.
+The December 14 amendments to ADRs 0008–0011 adopt this target. [Stage 2](../engineering/phase-9-graduation-stage-2.md) implements the shared v5 assessment. [Stage 3](../engineering/phase-9-graduation-stage-3.md) implements the guided recheck. [Stage 4](../engineering/phase-9-graduation-stage-4.md) applies these distinctions across the five tabs. The [handset review](../testing/2026-12-19-scan-output-review.md) records tested paths and remaining gaps. Evidence comes from the [product audit](../audits/2026-12-14-product-assessment.md), [11 policy examples](../audits/2026-12-14-health-exercise.md) and source at 72ba007f. See [Stage 1 tests](../engineering/phase-9-graduation-stage-1.md) for the pre-change baseline.
 
 ## Give three different questions three different answers
 

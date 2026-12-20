@@ -12,7 +12,7 @@ PIN/pattern/biometric lock views take over the phone display, with brand identit
 
 The owner explicitly authorized Android implementation too. `feature:applock`, the domain repository port, encrypted data adapter, private AppLockActivity and user-enabled Accessibility service now exist in Android source. PIN/pattern, optional supported system biometrics, accessible nodes, search/bounded app choices, persistent throttle, failed-write recovery, disable and device-credential reset are implemented. No model, risk-policy or network-scanning capability is added.
 
-See the [native guide](../../docs/learning/phase-9-app-lock-extension.md) and [ADR-0013](../../docs/adr/0013-app-lock-capability-proposal.md) for exact boundaries and current gate evidence. The guide includes the manual setup flow and device acceptance checklist. Release approval is not implied by source implementation.
+See the [native guide](../../docs/engineering/phase-9-app-lock-extension.md) and [ADR-0013](../../docs/adr/0013-app-lock-capability-proposal.md) for exact boundaries and current gate evidence. The guide includes the manual setup flow and device acceptance checklist. Release approval is not implied by source implementation.
 
 ## Browser evidence
 

@@ -52,7 +52,7 @@ were captured in all ten configurations. Matrix records:
 Local viewer: `docs/testing/private/ui-audit/2026-10-12/final/gallery.html`.
 Each capture's JSON stores visible element rectangles, text/descriptions and interaction states.
 Images remain ignored/local. No app inventory, notifications or camera frames were exported.
-Read [the implementation guide](../learning/phase-9-ui-audit.md) to reproduce and interpret them.
+Read the implementation guide to reproduce and interpret them.
 
 ## Screen-family review and redesign backlog
 

@@ -2,7 +2,7 @@
 
 12 October 2026. Proposal only; production UI is unchanged.
 
-Read the [research and implementation plan](../../docs/learning/ui-ux-redesign-plan-2026-10-12.md)
+Read the [research and implementation plan](../../docs/engineering/ui-ux-redesign-plan-2026-10-12.md)
 for source findings, platform limits, all-screen specifications, phase order and validation gates.
 
 | Board | Screens | Main change |

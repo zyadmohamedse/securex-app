@@ -17,9 +17,9 @@ remain outside this repair.
 See the [Network suite implementation guide](phase-9-network-suite.md) for the
 14 November work on device discovery, Wi-Fi and DNS diagnostics, and navigation.
 
-Deeper follow-up, 16 October 2026: [second-cycle investigation, repairs and validation](platform-scan-audit-cycle-2.md).
+Deeper follow-up, 16 October 2026: second-cycle investigation, repairs and validation.
 
-16 October 2026 scan repair follow-up: [walkthrough and verification](platform-scan-audit-and-repairs.md),
+16 October 2026 scan repair follow-up: walkthrough and verification,
 [finding register](../audits/2026-10-16-platform-scan-audit.md). No device was connected for this
 follow-up; earlier device/TalkBack reports below do not establish acceptance of the repaired build.
 
@@ -31,7 +31,7 @@ Latest follow-up: **12 October 2026**. Seven final real-app regressions and the 
 denial/recovery test passed. URL/SMS real process death passed. Twenty layout-capture runs passed;
 the local gallery has 760 synthetic PNG/semantics pairs with explicit matrix scope. The OFF-switch
 illustration and history explanation were repaired. Read the
-[follow-up code tour](phase-9-ui-audit.md) and [UI findings](../audits/2026-10-12-ui-ux-audit.md).
+follow-up code tour and [UI findings](../audits/2026-10-12-ui-ux-audit.md).
 The owner subsequently completed TalkBack and reports it works in the app. Broader accessibility
 matrix, other OEM/API/work-profile, participant and delivered-release gates remain open.
 
@@ -403,29 +403,6 @@ Play Console declarations and internal/closed track results remain owner/externa
 Phase 9 can have implemented hardening with explicit release blockers; it must not be called fully
 validated or release-ready while these remain. Phase 10 requires a separate owner request.
 
-## 10. Learning exercises and defense questions
-
-1. Explain why an instrumentation APK is different from a Robolectric test. Name one assertion each
-   can establish, and one physical accessibility fact neither establishes automatically.
-2. Trace Privacy row → callback → typed Settings route → stateless screen → localized resource.
-   Explain why the screen never needs a repository or ViewModel.
-3. Inject a synthetic rawSms column into a copied schema and run the helper. Why is an exact column
-   allowlist stronger than checking for one particular forbidden field name?
-4. Remove the style baseline in a temporary copy. Why must CI fail instead of silently rebuilding it?
-   Explain how an ever-growing baseline could hide newly introduced debt.
-5. Distinguish upload key, Play app signing key and debug benchmark key. Why is a unsigned engineering
-   build not a uploadable release, and why should a requested signed build never silently fall back?
-6. Trace the benchmark module's dependency rule. Why would app -> benchmark be wrong even though
-   benchmark talks to the app's package at runtime?
-7. Compare CompilationMode.None with profile-based compilation. Why does generating a method list
-   not establish startup improvement? What conditions would a matched comparison need?
-8. Explain why no INTERNET permission is helpful but insufficient for every Play Data Safety answer.
-   Identify the validated package-name transfer and external keyboard/host boundaries.
-9. Explain why host-only stored history can still be sensitive, why local Room encryption is not
-   claimed and how independent deletion/consent controls reduce retention risk.
-10. Give an honest defense statement: “The reviewed release has selected automated privacy invariants
-    and regression tests; these are not a security certification or whole-device protection promise.”
-
 ## Sources checked for Phase 9
 
 - [Android Test releases](https://developer.android.com/jetpack/androidx/releases/test).
@@ -545,8 +522,8 @@ The separate release build/shrinking gate also passed (4m 36s). Its log is
 The owner authorized implementation after approving the final reference. This remains Phase 9.
 ADR-0011 was amended before coding to replace the toolbar with a root Settings utility and focused/
 adaptive navigation. The complete code/concept learning record is
-[the UI redesign guide](phase-9-ui-redesign.md), also available as
-[an offline illustrated HTML guide](phase-9-ui-redesign.html). It covers the shared geometry, native
+the UI redesign guide, also available as
+an offline illustrated HTML guide. It covers the shared geometry, native
 shell, transient permission search/details, QR confirmation, result/coverage hierarchy, safe actions,
 regression tests and the remaining device/participant evidence. The earlier wordmark-only build and
 old synthetic UI gallery do not validate this newer implementation.
@@ -562,7 +539,7 @@ device, TalkBack, camera/OEM Settings and novice-comprehension checklist in the 
 
 ## Engineering repair follow-up — 17 October 2026
 
-The [third-cycle repair guide](engineering-repairs-cycle-3.md) explains shared health state,
+The third-cycle repair guide explains shared health state,
 checked policy construction, stored-code contracts, cancellation/scale tests, architecture guards,
 style cleanup and dependency/build integrity. See the [repair review and revised ratings](../audits/2026-10-17-engineering-repair-review.md)
 for current evidence and pending device acceptance. Earlier results in this guide retain their dates.

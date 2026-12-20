@@ -31,7 +31,7 @@ Inventory: **96 production Kotlin files + 7 convention-plugin Kotlin files**, **
 
 The Phase 0/0.5 master planning PDFs were not found among the available app-repository planning files. Compliance with them was assessed through their recorded requirements in AGENTS.md, the roadmap and ADRs; independent PDF-to-code traceability remains unverified.
 
-Supporting inventory: [CSV](../../output/audit-source-inventory.csv). Small reproduction program: [AuditProbe.java](../../output/AuditProbe.java). It invokes existing compiled domain code; it does not change production behavior.
+Supporting inventory: CSV (`../../output/audit-source-inventory.csv`). Small reproduction program: AuditProbe.java (`../../output/AuditProbe.java`). It invokes existing compiled domain code; it does not change production behavior.
 
 ## Verification
 
@@ -52,7 +52,7 @@ The first attempt hit Windows native memory/pagefile exhaustion. Retrying with t
 - Direct domain probes reproduced SMS extraction losses below.
 - Direct contrast calculation reproduced the dark brand-tone failure below.
 
-Logs: [initial failure](../../output/audit-gradle.log), [successful verification](../../output/audit-gradle-low-memory.log). Lint report: [app report](../../app/build/reports/lint-results-debug.html).
+Logs: initial failure (`../../output/audit-gradle.log`), successful verification (`../../output/audit-gradle-low-memory.log`). Lint report: [app report](../../app/build/reports/lint-results-debug.html).
 
 No physical-device, live-camera, TalkBack, process-death, screenshot, performance benchmark or release-build verification was completed. The local ADB server failed to start, so no device status was established. Passing unit tests does not establish detection accuracy. No branch coverage percentage can be stated: no coverage report was generated.
 

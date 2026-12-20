@@ -1,4 +1,4 @@
-# Phase 9 — learning from the installed-app review (23 October 2026)
+# Phase 9 — installed-app review (23 October 2026)
 
 ## What the phone screenshots exposed
 
@@ -70,7 +70,7 @@ Paused at the owner’s request because the phone is unavailable. See `../audits
 
 The owner reconnected the phone and confirmed biometric unlock and automatic PIN/pattern submission.
 The remaining 3–4 second PIN/pattern delay, management redesign and biometric/code-only recovery are
-tracked in [the follow-up guide](../learning/phase-9-app-lock-latency-recovery.md). The earlier pause
+tracked in [the follow-up guide](../engineering/phase-9-app-lock-latency-recovery.md). The earlier pause
 is over. The earlier combined release gate failed; it is not passing evidence.
 
 
@@ -79,5 +79,5 @@ is over. The earlier combined release gate failed; it is not passing evidence.
 The complete debug/unit/UI/architecture/lint/style gate passed: 300 tests, 81 suites, no
 failures/errors/skips. Release build/R8 and static privacy invariants passed separately. The exact
 APK was installed preserving data and its hash verified. See [current acceptance and performance
-evidence](phase-9-app-lock-latency-recovery.md) and [native review](../../output/device-feedback-repair/index.html).
+evidence](phase-9-app-lock-latency-recovery.md) and native review (`../../output/device-feedback-repair/index.html`).
 This does not close TalkBack, full font/orientation/lifecycle/OEM coverage or real-camera gaps.

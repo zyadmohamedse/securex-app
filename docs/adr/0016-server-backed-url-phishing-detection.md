@@ -1,6 +1,6 @@
 # ADR-0016 — Server-backed URL phishing detection
 
-7 November 2026. Accepted product direction. The [optional debug pilot](../learning/phase-url-combined-scan.md) supplements the [bundled local detector](../learning/phase-url-e8-integration.md). Production rollout remains pending.
+7 November 2026. Accepted product direction. The [optional debug pilot](../engineering/phase-url-combined-scan.md) supplements the [bundled local detector](../engineering/phase-url-e8-integration.md). Production rollout remains pending.
 
 ## Message links · 15 December 2026
 

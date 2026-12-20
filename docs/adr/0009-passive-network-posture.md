@@ -2,7 +2,7 @@
 
 ## Graduation Stage 2 · 14 December 2026
 
-The saved assessment separates connection help from priority actions. Personal and enterprise identify the observed Wi-Fi type only. Strength remains unanswered. Changes describe the connection observed at each check without assuming a common router. See the [implementation guide](../learning/phase-9-graduation-stage-2.md).
+The saved assessment separates connection help from priority actions. Personal and enterprise identify the observed Wi-Fi type only. Strength remains unanswered. Changes describe the connection observed at each check without assuming a common router. See the [implementation guide](../engineering/phase-9-graduation-stage-2.md).
 
 ## Graduation Stage 1 · 14 December 2026
 
@@ -111,5 +111,5 @@ The capability matrix and deterministic unit doubles are not network-attack dete
 
 An unsupported private-DNS getter now leaves that fact unknown while preserving independently
 readable default-network flags. No extra permission, active probe or broader DNS claim is added.
-The [second-cycle guide](../learning/platform-scan-audit-cycle-2.md) records the injected failure
+The second-cycle guide records the injected failure
 and remaining device evidence; the test does not establish the frequency of OEM failures.

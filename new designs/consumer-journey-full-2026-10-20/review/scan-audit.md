@@ -1,6 +1,6 @@
 # Scan functionality and consumer UI readiness
 
-**Later 21 October revision:** the owner subsequently authorized native App Lock implementation. The proposed-only status and “no Android changes” statements below describe the earlier scan-audit revision. Current App Lock implementation, privacy exceptions and evidence are recorded in [the extension guide](../learning/phase-9-app-lock-extension.md) and [ADR-0013](../adr/0013-app-lock-capability-proposal.md). Device/Network/content scan policy findings below remain applicable.
+**Later 21 October revision:** the owner subsequently authorized native App Lock implementation. The proposed-only status and “no Android changes” statements below describe the earlier scan-audit revision. Current App Lock implementation, privacy exceptions and evidence are recorded in [the extension guide](app-lock-implementation.md) and [ADR-0013](../../../docs/adr/0013-app-lock-capability-proposal.md). Device/Network/content scan policy findings below remain applicable.
 
 21 October 2026. Scope: current working tree, existing Android scanners, final consumer **browser proposal**. No Android production source, permission, security policy or stored data changed in this revision.
 
@@ -37,7 +37,7 @@ The first Gradle invocation was up-to-date; a second run explicitly reran all ni
 
 - **181 tests, zero failures/errors/skips** across domain (71), data (49), ML boundary (3), shared UI (4), device health (15), network (6), permission inspection (14), URL/QR (13), SMS (6).
 - Gradle: **BUILD SUCCESSFUL**, 832 actionable tasks: 26 executed, 6 from cache, 800 up-to-date. Some compilation/build/lint work was up-to-date; test tasks were explicitly rerun. No release build was run in this revision.
-- Exact log: [`output/scan-audit-verified-2026-10-21.log`](../../output/scan-audit-verified-2026-10-21.log). Counts: [`output/scan-audit-test-counts-2026-10-21.json`](../../output/scan-audit-test-counts-2026-10-21.json).
+- Exact log: `output/scan-audit-verified-2026-10-21.log` (`../../output/scan-audit-verified-2026-10-21.log`). Counts: `output/scan-audit-test-counts-2026-10-21.json` (`../../output/scan-audit-test-counts-2026-10-21.json`).
 - Gradle reports deprecation and native-access warnings. Success does not mean those warnings were repaired.
 - Browser render, interaction and layout results live in the prototype's `verification.json`. They are separate from Compose/device evidence.
 - A sandboxed ADB inventory attempt could not start its daemon. No connected-device tests, personal app inspection, camera session, scan latency benchmark or TalkBack session were performed for this audit. Earlier device evidence, if present elsewhere, is not relabeled as fresh evidence here.
@@ -65,4 +65,4 @@ Lock artwork has a restrained breathing outline and a traced pattern. Motion pau
 - [App inspector](../../core/data/src/main/kotlin/com/securex/core/data/health/AndroidAppInspector.kt), [refresh coordinator](../../core/domain/src/main/kotlin/com/securex/core/domain/health/RunSecurityHealthRefresh.kt), [health presentation controller](../../core/ui/src/main/kotlin/com/securex/core/ui/health/HealthStateController.kt).
 - [Production detector bindings](../../core/ml/src/main/kotlin/com/securex/core/ml/di/DetectorModule.kt), [URL use case](../../core/domain/src/main/kotlin/com/securex/core/domain/url/AnalyzeUrlUseCase.kt), [SMS use case](../../core/domain/src/main/kotlin/com/securex/core/domain/sms/AnalyzeSmsUseCase.kt).
 - [Camera analyzer](../../feature/urlscanner/src/main/kotlin/com/securex/feature/urlscanner/QrScannerScreen.kt), [QR decoder](../../feature/urlscanner/src/main/kotlin/com/securex/feature/urlscanner/QrFrameDecoder.kt).
-- [App Lock capability proposal](../adr/0013-app-lock-capability-proposal.md), [updated browser walkthrough](../../new%20designs/consumer-journey-full-2026-10-20/index.html).
+- [App Lock capability proposal](../../../docs/adr/0013-app-lock-capability-proposal.md), [updated browser walkthrough](../../new%20designs/consumer-journey-full-2026-10-20/index.html).

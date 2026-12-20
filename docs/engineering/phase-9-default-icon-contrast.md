@@ -78,8 +78,8 @@ capture semantics are not real-phone expanded-flow acceptance.
 Pending device workflow: [next acceptance checkpoint](../audits/2026-10-24-next-device-check.md).
 
 
-Review: [before/after and verified expanded states](../../output/shared-theme-polish/index.html).
-Candidate: [combined debug APK](../../output/shared-theme-polish/SecureX-rotation-theme-2026-10-24-debug.apk).
+Review: before/after and verified expanded states (`../../output/shared-theme-polish/index.html`).
+Candidate: combined debug APK (`../../output/shared-theme-polish/SecureX-rotation-theme-2026-10-24-debug.apk`).
 The gallery has 12 same-state before/after pairs and 8 current expanded-state images; the baseline
 expanded-state mismatch is disclosed rather than presented as a new production layout change.
 `summary.json` records APK/image hashes and postponed-device scope. No later phase started.

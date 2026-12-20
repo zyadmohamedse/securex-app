@@ -4,7 +4,7 @@
 
 The owner requested a scan that makes existing reviews easier to act on. Home can open connection help and optional reviews by the existing issue ID, preserving original times for unconfirmed observations. Explicit Back to results opens the complete report, reusing its entry when immediately below detail. System Back still returns to the opener.
 
-All results and the All and Device filters in Findings can open the existing app inspector at a permission group or its reported-enabled filter. The alternate entry carries only a permission category or the enabled filter. No new tab or user-facing screen. Back unwinds the app detail and group to the report. The latest in-memory inspection has its own label and lifetime. It cannot establish who appeared in an older snapshot or turn a capability into a finding. ADR-0010 and health-coverage-5 still apply. See the [review guide](../learning/phase-9-graduation-stage-4b.md).
+All results and the All and Device filters in Findings can open the existing app inspector at a permission group or its reported-enabled filter. The alternate entry carries only a permission category or the enabled filter. No new tab or user-facing screen. Back unwinds the app detail and group to the report. The latest in-memory inspection has its own label and lifetime. It cannot establish who appeared in an older snapshot or turn a capability into a finding. ADR-0010 and health-coverage-5 still apply. See the [review guide](../engineering/phase-9-graduation-stage-4b.md).
 
 ## Stage 4A · approved B2 presentation · 15 December 2026
 
@@ -18,15 +18,15 @@ saved assessment and domain rules remain unchanged.
 
 ## Graduation Stage 4 · 15 December 2026
 
-Settings links to existing camera, app access, network and App Lock tools through app callbacks. Home and Device read the same saved check. Live connection facts and editable internet rules stay separate from that check. A message result can open a link draft on request. Its contents travel in memory outside navigation arguments and saved state. See the [workspace guide](../learning/phase-9-graduation-stage-4.md).
+Settings links to existing camera, app access, network and App Lock tools through app callbacks. Home and Device read the same saved check. Live connection facts and editable internet rules stay separate from that check. A message result can open a link draft on request. Its contents travel in memory outside navigation arguments and saved state. See the [workspace guide](../engineering/phase-9-graduation-stage-4.md).
 
 ## Graduation Stage 3 · 15 December 2026
 
-A finding route carries only its stable ID and optional category. Next replaces the current detail and preserves the opening entry. A verification request must own a fresh scan, match its baseline under the existing save lock and receive the committed result. The comparison lives only in the detail ViewModel. Opening Settings, returning or restoring a route cannot prove resolution. See the [implementation and device checklist](../learning/phase-9-graduation-stage-3.md).
+A finding route carries only its stable ID and optional category. Next replaces the current detail and preserves the opening entry. A verification request must own a fresh scan, match its baseline under the existing save lock and receive the committed result. The comparison lives only in the detail ViewModel. Opening Settings, returning or restoring a route cannot prove resolution. See the [implementation and device checklist](../engineering/phase-9-graduation-stage-3.md).
 
 ## Graduation Stage 2 · 14 December 2026
 
-The shared assessment filters by scope before choosing the lead and next action. Current actions, previous concerns, connection help and optional reviews stay separate. The return from Settings and run-specific verification flow remain Stage 3 work. See the [implementation guide](../learning/phase-9-graduation-stage-2.md).
+The shared assessment filters by scope before choosing the lead and next action. Current actions, previous concerns, connection help and optional reviews stay separate. The return from Settings and run-specific verification flow remain Stage 3 work. See the [implementation guide](../engineering/phase-9-graduation-stage-2.md).
 
 ## Graduation Stage 1 · 14 December 2026
 
@@ -58,7 +58,7 @@ Switching workspaces uses a short fade-through. Opening a detail page moves it i
 reading end of the layout. Back reverses that movement, including in Arabic. Pages presented
 inside a route share the same motion. The bottom bar and expandable sections animate their
 height over a short interval. These transitions follow Android's animation duration setting.
-See the [Phase 9 motion guide](../learning/phase-9-navigation-motion-2026-12-09.md).
+See the [Phase 9 motion guide](../engineering/phase-9-navigation-motion-2026-12-09.md).
 
 ## Shared root header and first-use sequence — 7 December 2026
 
@@ -172,7 +172,7 @@ and participant validation are still acceptance gaps.
 Date: 2026-10-08. Status: accepted for remaining-phase planning by the owner's request.
 Owner-approved UI implementation amendment: 2026-10-14 (Phase 9).
 Phase 8 implementation added 2026-10-10. Device and participant validation remain pending;
-see [the learning guide](../learning/phase-8.md) for code choices and verification evidence.
+see the implementation record for code choices and verification evidence.
 
 ## Context and authority
 

@@ -71,7 +71,7 @@ verdict, semantics and theme tests remain part of the full host gate.
 
 Final stable-source host verification passed: 331 tests across 91 suites, zero failures/errors/skips;
 debug and instrumentation builds, lint and ktlint passed. Release/R8 and the selected static privacy
-invariants passed. [Evidence package](../../output/scan-usability-audit/index.html) contains 20 native
+invariants passed. Evidence package (`../../output/scan-usability-audit/index.html`) contains 20 native
 AR/EN light/dark renders, final gate records and APK hashes. Captured baseline images are copied to
 `captured/` so subsequent visual refinement cannot silently change this evidence.
 

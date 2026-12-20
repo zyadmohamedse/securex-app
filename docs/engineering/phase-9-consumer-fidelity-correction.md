@@ -16,7 +16,7 @@ boards: **61 states × two languages × two themes = 244 reference captures**.
 `tools/audit_consumer_native_fidelity.mjs` records their component rectangles and
 screen inventory in `output/consumer-fidelity/reference-audit.json`.
 
-## Corrections and where to learn them
+## Corrections and implementation details
 
 | Area | Mismatch found | Correction |
 |---|---|---|

@@ -69,6 +69,6 @@ The debug Home, results, network and file examples use synthetic evidence. A str
 
 ## Evidence
 
-The combined register (`output/graduation-stage-4a/daylight/results.txt`) counts **659 passing host tests in 145 suites**, including the isolated reruns. No cases were skipped. The [learning guide](../learning/phase-9-graduation-stage-4a.md#resource-recovery) records the resource interruption and verification batches. Debug assembly, Android test compilation, lint and baseline ktlint passed. Lint still reports 23 warnings and two hints.
+The combined register (`output/graduation-stage-4a/daylight/results.txt`) counts **659 passing host tests in 145 suites**, including the isolated reruns. No cases were skipped. The [implementation record](../engineering/phase-9-graduation-stage-4a.md#resource-recovery) records the resource interruption and verification batches. Debug assembly, Android test compilation, lint and baseline ktlint passed. Lint still reports 23 warnings and two hints.
 
 Compare the light screens (`output/graduation-stage-4a/daylight/review.html`) or inspect the capture counts (`output/graduation-stage-4a/daylight/matrix.txt`). All 545 dark files match their previous hashes. Of the 545 light files, 424 changed. The gallery contains 178 screen states and 14 journeys. Review sampled both languages, including large text. No participant comparison was run.

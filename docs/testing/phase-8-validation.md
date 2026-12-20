@@ -1,6 +1,6 @@
 # Phase 8 acceptance record
 
-Date: 2026-10-10. Engineering implementation is in [the learning guide](../learning/phase-8.md).
+Date: 2026-10-10. Engineering implementation is in [ADR-0011](../adr/0011-security-navigation-and-action-center.md).
 This record does not claim physical-device or participant validation. Phase 9 has not started.
 
 | Gate | Evidence / remaining work |

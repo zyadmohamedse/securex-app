@@ -137,7 +137,7 @@ expanded details and modal roots. Bounds/text/roles/state are layout evidence, n
 Actual Arabic large-text tab crowding remains a finding even though capture completed.
 See [UI audit](../audits/2026-10-12-ui-ux-audit.md),
 [base matrix](phase-9-ui-capture-matrix.json), [supplement](phase-9-ui-capture-supplement.json),
-[process death](phase-9-process-death.json) and [code tour](../learning/phase-9-ui-audit.md).
+[process death](phase-9-process-death.json) and code tour.
 
 Production changes: passive OFF-switch visibility using theme tokens, clearer AR/EN history scope,
 and offline bilingual bundle packaging. No security policy, stored consent or permission request

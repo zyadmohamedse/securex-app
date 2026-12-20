@@ -1,10 +1,10 @@
 # Device, permission and passive-network audit — 16 October 2026
 
-Deeper follow-up, 16 October 2026: [second-cycle investigation, repairs and validation](../learning/platform-scan-audit-cycle-2.md).
+Deeper follow-up, 16 October 2026: second-cycle investigation, repairs and validation.
 
 This is an audit and repair of existing functionality in Phases 5–8 and its Phase 9 gates.
 It does not start Phase 10. The owner's walkthrough is
-[the investigation and repair guide](../learning/platform-scan-audit-and-repairs.md).
+the investigation and repair guide.
 
 ## Scope and authority
 

@@ -87,8 +87,8 @@ Release/R8 **PASS** (`output/app-lock-service-entry/release/Release.json`); stat
 certification. The native fixture shows no authentication Continue/hint in both languages/themes.
 The review contains 92 representative images, including 12 current phone lock-state fixtures.
 
-[Review gallery](../../output/device-feedback-repair/index.html) ·
-[Installed debug artifact](../../output/device-feedback-repair/SecureX-lock-service-entry-2026-10-24-debug.apk).
+Review gallery (`../../output/device-feedback-repair/index.html`) ·
+Installed debug artifact (`../../output/device-feedback-repair/SecureX-lock-service-entry-2026-10-24-debug.apk`).
 
 Pending owner acceptance on current build: management status and interception without permission
 toggle, removed authentication controls, native biometric cancellation followed by partial input

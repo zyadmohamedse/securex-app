@@ -25,7 +25,7 @@ Home / Device / Network / Content / Settings, with Actions merged into Settings.
 The Action Center still projects the same health repository. No schema, ML runtime,
 network permission, package-visibility permission or detector behavior was added.
 
-## What changed and where to learn it
+## Implementation changes
 
 | Area | Native implementation | Source |
 |---|---|---|

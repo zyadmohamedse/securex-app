@@ -87,4 +87,4 @@ These were temporary Robolectric tests in an isolated source copy, run separatel
 | Ignore a plain-text share when the launch comes from task history | Synthetic URL and synthetic message | Both returned text to the caller. The check exercises intake, without showing that a particular OEM displayed the screen. |
 | Start a fresh attempt window after cooldown | PIN and pattern using a controlled test clock | Both blocked the correct credential during the first cooldown as expected. After 30,001 ms and one new mistake, the next correct credential returned THROTTLED instead of ACCEPTED. |
 
-The [reproduction guide](../learning/phase-9-security-assessment-2026-12-12.md) explains the data matrices and manual evidence still required.
+The reproduction guide explains the data matrices and manual evidence still required.

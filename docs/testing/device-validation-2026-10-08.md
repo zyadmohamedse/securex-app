@@ -8,7 +8,7 @@ Phases 5–6 retain their previously recorded 119 passing JVM tests and successf
 gates. The subsequent Phase 7 regression totals are 144 tests across 43 suites with no failures,
 errors or skips; debug assembly, release R8/library verification and root lint passed. Lint has
 zero errors and seven dependency-update notices. These local gates do not complete the device or
-participant checks below. Full evidence is in `docs/learning/phase-7.md`.
+participant checks below. Full evidence is in `docs/adr/0010-scoped-application-inspection.md`.
 
 | Check | Status and reason |
 |---|---|

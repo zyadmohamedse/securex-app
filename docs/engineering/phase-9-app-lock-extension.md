@@ -73,11 +73,3 @@ The final session regression covers authentication completing after a session ha
 Validate API 26/28/29/30/current and target OEMs: actual system authentication success/cancel/lockout/enrollment changes, encrypted-file/key failure, rotation/process death, Home/Recents/notifications/deep links, split screen/PiP, screen-off/unlock, service revoke/reconnect/force-stop, restart, app removal, repeated opens and small/large test inventories. Record AR/EN, both themes, narrow/landscape, large fonts and TalkBack. Measure KDF and interception time and UI responsiveness without logging identities or usage history.
 
 Interception is bypassable by Android controls, service disable, force-stop, uninstall, safe mode and some lifecycle paths. It does not protect notifications/recents or prevent the pre-interception frame. It is additional privacy, not OS encryption or device-owner enforcement. Accessibility declaration/disclosure and Google Play release review are required; a successful local build is not Play approval.
-
-## Explain it at the defense
-
-- Why an exported service? Android must bind it; a signature-level bind permission protects the exact service. Exporting authentication would be different and is forbidden.
-- Why a separate activity? It creates a private full-screen gate above a selected app while ordinary navigation remains in MainActivity.
-- Why not save the PIN? A slow salted verifier checks input; Keystore-backed authenticated encryption also protects the configuration file. Low-entropy PINs and a compromised OS still have limits.
-- Why no security questions? Android's existing device credential is the explicit recovery authority; it avoids a weaker hidden bypass and makes reset consequences visible.
-- What have the tests proven? Defined code/policy/state and static release invariants. They do not prove OEM interception, biometric hardware behavior or universal app confidentiality.

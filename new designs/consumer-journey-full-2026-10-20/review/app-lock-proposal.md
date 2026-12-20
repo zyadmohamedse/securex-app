@@ -17,7 +17,7 @@
 - Recovery explicitly confirms the phone screen-lock credential with Android, then clears the SecureX credential and selected choices. Protection is inactive until setup is repeated. Anyone knowing the phone credential can reset this lock; there is no security question or master PIN. Unreadable storage is preserved until explicit successful recovery, never silently reset. Failed save/delete never publishes success.
 - Cross-app interception is not OS encryption. Force-stop, uninstall, safe mode, revoked service, process death, notifications/recents and pre-interception frames remain limits. OEM/API lifecycle and battery behavior need physical-device tests. UI and documentation must not claim universal confidentiality or Play approval.
 
-The owner's explicit native authorization covers these bounded architecture/privacy changes, not unrelated monitoring or later roadmap phases. [Learning/acceptance evidence](../learning/phase-9-app-lock-extension.md) separates source implementation from device/release acceptance.
+The owner's explicit native authorization covers these bounded architecture/privacy changes, not unrelated monitoring or later roadmap phases. [Implementation and acceptance evidence](app-lock-implementation.md) separates source implementation from device/release acceptance.
 
 Authentication grants use a synchronized session generation/target stamp. Ending a session invalidates in-flight credential work even if its atomic write has already completed; a stale completion cannot recreate a runtime grant or management authorization. Reopening incomplete setup returns to disclosure, while persisted setup requires authentication. Focused regression tests cover these transitions.
 

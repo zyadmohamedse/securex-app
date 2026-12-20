@@ -101,7 +101,7 @@ and animation feel on the owner's phone. No participant study, usability rating,
 or A/B winner is claimed. Wider vulnerability assessment and a calibrated score are not delivered
 by this presentation repair.
 
-## Learning notes
+## Implementation notes
 
 A read finishing differs from a security check passing. Android can reveal an observation without
 enough information for the policy to assess protection. The UI should make the useful conclusion

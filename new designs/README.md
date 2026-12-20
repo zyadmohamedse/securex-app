@@ -8,7 +8,7 @@
 > Remaining-phase navigation plan: ADR-0011 and the updated [navigation notes](NAVIGATION.md)
 > supersede this proposal's three-tab shell. Screens/prototype remain illustrative legacy assets;
 > Phase 8 navigation and Actions are implemented in Android. See the
-> [Phase 8 learning guide](../docs/learning/phase-8.md); device/participant acceptance is pending.
+> [ADR-0011](../docs/adr/0011-security-navigation-and-action-center.md); device/participant acceptance is pending.
 
 This is the complete design proposal based on the accepted Arabic home composition in `../old designs/review-v2-ar/01-home-ar.png`. The approved **Black Gold + Garnet** palette now runs through **36 connected screens**, the logo, and the brand assets.
 

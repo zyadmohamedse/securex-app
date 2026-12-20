@@ -43,4 +43,4 @@ The original Phase 0/0.5 PDFs and independent external assessment remain unavail
 
 Reference: [OWASP MASVS control groups](https://mas.owasp.org/MASVS/) and its linked MASTG/MASWE,
 reviewed 2026-10-10. Results/remaining release gates live in
-[the Phase 9 guide](../learning/phase-9.md) and [gate ledger](../release/phase-9-gates.md).
+[the Phase 9 guide](../engineering/phase-9.md) and [gate ledger](../release/phase-9-gates.md).
