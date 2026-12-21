@@ -6,7 +6,7 @@ Updated 21 December 2026. These are recorded evaluations from the separate resea
 | --- | --- | --- |
 | URL analysis | Cycle 19, `url-local-4`, verified on a debug handset | [App replay and phone performance](url.md) |
 | Online URL reputation | Optional enrolled debug pilot | [Archived responses and live timing](url.md) |
-| SMS text classification | Debug integrates scorer 124 in stage 125. Release retains the manual fallback. | [Scorer replay and field tests](sms.md) |
+| SMS text classification | Stage 127 separates debug manual review from the stage 125 alert path. Release retains the manual fallback. | [Scorer replay and field tests](sms.md) |
 
 See the [URL binding](../../core/ml/src/main/kotlin/com/securex/core/ml/di/DetectorModule.kt), [debug SMS binding](../../core/ml/src/debug/kotlin/com/securex/core/ml/di/SmsDetectorModule.kt) and [release fallback](../../core/ml/src/release/kotlin/com/securex/core/ml/di/SmsDetectorModule.kt).
 

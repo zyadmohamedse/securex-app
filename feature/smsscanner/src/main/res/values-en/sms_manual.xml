@@ -1,0 +1,5 @@
+<resources>
+    <string name="sms_manual_unavailable">The text model is unavailable. Only limited checks ran.</string>
+    <string name="sms_manual_review">The message looks suspicious. Verify the request independently before acting.</string>
+    <string name="sms_manual_high">Strong signs of phishing. Do not follow the request or share private information.</string>
+</resources>

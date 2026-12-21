@@ -1,0 +1,5 @@
+<resources>
+    <string name="sms_manual_unavailable">نموذج تحليل النص غير متاح. أُجريت فحوص محدودة فقط.</string>
+    <string name="sms_manual_review">تبدو الرسالة مريبة. تحقق من الطلب عبر وسيلة مستقلة قبل الاستجابة.</string>
+    <string name="sms_manual_high">توجد مؤشرات قوية على التصيد. لا تنفذ الطلب ولا تشارك معلوماتك الخاصة.</string>
+</resources>

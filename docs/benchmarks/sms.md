@@ -2,9 +2,23 @@
 
 21 December 2026 · [Detector](../../core/ml/src/debug/kotlin/com/securex/core/ml/sms/Detector124.kt) · [Privacy and build scope](../adr/0006-sms-analysis-without-model.md) · [Research evidence](https://github.com/zyadmohamedse/SecureX-ML/tree/main/research)
 
-Stage 125 integrates the stage 124 text scorer without changing weights or thresholds. The four quantized assets come from experiments 119 and 121. The Android debug implementation loads English or Modern Standard Arabic weights based on script. Mixed-script behavior needs more validation. Release uses the unavailable model binding and retains rules and link checks.
+## Stage 127 · Separate manual and automatic decisions
 
-## Text scorer replay
+The debug scanner calls Local124.manual when a user submits a message. The opt-in receiver uses SmsAlertPolicy.shouldNotify and the original Local124.run high threshold. Both share the stage 125 integration and unchanged weights. A high manual result can therefore occur without a notification.
+
+| Reused main panel | Manual high | Phishing among high | Phishing caught by review or high | Inconclusive |
+|---|---:|---:|---:|---:|
+| English | 184 | 176 | 810 / 985 | 2,081 |
+| Modern Standard Arabic | 24 | 23 | 273 / 293 | 193 |
+| Total | 208 | 199 | 1,083 / 1,278 | 2,274 |
+
+Manual high risk identified 30 more phishing cases and four more false warnings than the automatic threshold. These additional catches were already review cases. Review-or-high recall remained 84.74%. All 14 main-panel low-risk decisions were genuine. The separate challenge caught only 40/500 English and 143/460 Arabic phishing examples at review or high, with one English phishing example assigned low risk. These panels informed selection. They do not establish generalization or live notification performance.
+
+## Earlier integration and alert baseline
+
+Stage 125 integrated the stage 124 text scorer without changing weights or thresholds. The four quantized assets come from experiments 119 and 121. The Android debug implementation loads English or Modern Standard Arabic weights based on script. Mixed-script behavior needs more validation. Release uses the unavailable model binding and retains rules and link checks.
+
+### Stage 124 text scorer replay
 
 | Decision | Cases | TP | FP | FN | TN | Precision | Recall | F1 | Binary accuracy |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -15,7 +29,7 @@ The review threshold caught 810/985 English and 273/293 Arabic phishing cases. I
 
 These are scorer decisions on a reused development panel, excluding 85 missing texts. They do not measure the complete manual UI, sender authenticity, independent inbox accuracy or probability of notification delivery. The manual path also considers rules and URL evidence. In a separate previously screened English archive, 402/562 phishing cases were caught. Most labels there were weak.
 
-## Android field checks
+## Stage 125 Android field checks
 
 The SM-A155F Android 14 debug session reported warm p95 over 240 calls per language of 5.127 ms English and 4.387 ms Arabic. Peak sampled process memory including instrumentation was 135,426 KiB. Synthetic multipart warning latency was 77 ms English and 69 ms Arabic. Opt-out, repeated messages during cooldown and individual permission revocations suppressed alerts. The five-minute cooldown is process-local.
 

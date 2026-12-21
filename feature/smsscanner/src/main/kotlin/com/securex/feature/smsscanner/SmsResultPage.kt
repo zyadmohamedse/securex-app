@@ -19,6 +19,7 @@ import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.model.EngineKind
 import com.securex.core.model.EvidenceType
 import com.securex.core.model.SmsLinkCheck
 import com.securex.core.model.SmsLinkStatus
@@ -81,7 +82,9 @@ internal fun SmsResultPage(
                 Verdict.NO_SIGNIFICANT_RISK ->
                     stringResource(UiR.string.ui_verdict_no_significant_risk_body)
 
-                else -> null
+                Verdict.SUSPICIOUS -> stringResource(R.string.sms_manual_review)
+
+                Verdict.PHISHING -> stringResource(R.string.sms_manual_high)
             },
             senderNotice = stringResource(R.string.content_message_sender)
         )
@@ -90,6 +93,13 @@ internal fun SmsResultPage(
         }.ifEmpty { verdict.evidence.take(1) }
         visibleReasons.forEach { ContentEvidenceRow(it, Tone.CAUTION) }
         ContentVerdictAdvice(verdict, message = true)
+        if (!result.detectorFailed && verdict.engine.kind == EngineKind.LOCAL_RULES) {
+            ContentNote(
+                SecureXIcons.Alert,
+                stringResource(R.string.sms_manual_unavailable),
+                Tone.CAUTION
+            )
+        }
         if (result.detectorFailed) {
             ContentNote(
                 SecureXIcons.Alert,

@@ -11,8 +11,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.SystemClock
 import android.provider.Telephony
-import com.securex.core.domain.detector.SmsThreatDetector
-import com.securex.core.model.Verdict
+import com.securex.core.domain.detector.SmsAlertPolicy
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
@@ -24,7 +23,7 @@ import kotlinx.coroutines.withTimeout
 
 @AndroidEntryPoint
 class SmsWatch : BroadcastReceiver() {
-    @Inject lateinit var detector: SmsThreatDetector
+    @Inject lateinit var alertPolicy: SmsAlertPolicy
 
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != Telephony.Sms.Intents.SMS_RECEIVED_ACTION || !enabled(context)) return
@@ -41,7 +40,7 @@ class SmsWatch : BroadcastReceiver() {
         CoroutineScope(Dispatchers.Default).launch {
             try {
                 withTimeout(6500) {
-                    if (detector.analyze(text).verdict == Verdict.PHISHING && enabled(context)) {
+                    if (alertPolicy.shouldNotify(text) && enabled(context)) {
                         deliver(context)
                     }
                 }

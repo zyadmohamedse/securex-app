@@ -4,7 +4,7 @@
 
 The [debug manifest](../../app/src/debug/AndroidManifest.xml) extends the previous manual-only design for a controlled demonstration. It declares RECEIVE_SMS and POST_NOTIFICATIONS. The exported [SmsWatch](../../app/src/debug/kotlin/com/securex/SmsWatch.kt) receiver requires the system BROADCAST_SMS permission. This is a debug exception to the launcher-only rule. It checks opt-in and permission state, bounds incoming messages, performs local inference and limits generic notifications to high-risk decisions. It does not read the inbox, send text to the reputation service or block messages.
 
-Manual review also considers local evidence and extracted links. See [evaluation scope](../benchmarks/sms.md). Release keeps the manual fallback and omits the receiver. Distribution requires separate permissions, privacy and release review. Earlier records follow.
+Stage 127 separates the manual text decision from automatic alert eligibility. The receiver uses [SmsAlertPolicy](../../core/domain/src/main/kotlin/com/securex/core/domain/detector/SmsAlertPolicy.kt). Manual review also considers local evidence and extracted links. See [evaluation scope](../benchmarks/sms.md). Release keeps the manual fallback and omits the receiver. Distribution requires separate permissions, privacy and release review. Earlier records follow.
 
 ## Message review rules, version 2 · 20 December 2026
 

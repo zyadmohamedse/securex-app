@@ -2,7 +2,7 @@
 
 **Graduation review · 21 December 2026** · [Model research and Web Risk service](https://github.com/zyadmohamedse/SecureX-ML) · [URL results](docs/benchmarks/url.md) · [SMS results](docs/benchmarks/sms.md)
 
-Use the **debug** variant for the bilingual SMS demonstration. The manual scanner works without SMS delivery permissions. The optional incoming-message experiment requires explicit opt-in and permissions. The release variant omits that receiver and uses local rules and extracted links for SMS.
+Use the **debug** variant for the bilingual SMS demonstration. Stage 127 separates manual review from automatic warnings. The manual scanner works without SMS delivery permissions. The optional incoming-message experiment requires explicit opt-in and permissions. The release variant omits that receiver and uses local rules and extracted links for SMS.
 
 The Network report explains Android Private DNS and proxy observations and distinguishes unexpected replies in the optional HTTPS test. [Message review](docs/adr/0006-sms-analysis-without-model.md) flags requests for remote control, transfers to a supposed safe account, and verification codes in Arabic and English.
 

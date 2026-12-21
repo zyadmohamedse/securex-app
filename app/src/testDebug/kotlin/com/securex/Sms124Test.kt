@@ -31,6 +31,62 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33], application = Application::class)
 class Sms124Test {
+    @Test fun manualAndIncomingPoliciesAreIndependent() = runBlocking {
+        val ctx = RuntimeEnvironment.getApplication()
+        val detector = Detector124(ctx)
+        val policy = RiskVerdictPolicy()
+        val normalizer = SmsTextNormalizer()
+        val scan = AnalyzeSmsUseCase(
+            detector,
+            AnalyzeUrlUseCase(E8UrlThreatDetector(ctx), policy),
+            policy,
+            normalizer,
+            SmsEvidenceRules(normalizer),
+            SmsUrlExtractor()
+        )
+        val prefs = ctx.getSharedPreferences("sms_watch", 0)
+        val cases = listOf(
+            "Hey, login here, because I want to steal your money.",
+            "سجل الدخول هنا لأسرق أموالك"
+        )
+        for (enabled in listOf(false, true)) {
+            prefs.edit().putBoolean("on", enabled).commit()
+            for (body in cases) {
+                val result = (scan(body) as SmsAnalysisOutcome.Success).result
+                assertFalse(result.detectorFailed)
+                assertEquals(EngineKind.ON_DEVICE_MODEL, result.verdict.engine.kind)
+                assertEquals(Verdict.PHISHING, result.verdict.verdict)
+                assertFalse(detector.shouldNotify(body))
+            }
+        }
+        assertNotEquals(
+            Verdict.PHISHING,
+            detector.analyze("Never login here to let someone steal your money").verdict
+        )
+        assertNotEquals(
+            Verdict.PHISHING,
+            detector.analyze("تحذير من محاولات سرقة حسابك عند تسجيل الدخول").verdict
+        )
+        assertNotEquals(
+            Verdict.NO_SIGNIFICANT_RISK,
+            detector.analyze("Payment completed. Login at https://example.invalid/").verdict
+        )
+        assertFalse(detector.shouldNotify("The library closes at six today"))
+        assertEquals(
+            Verdict.NO_SIGNIFICANT_RISK,
+            detector.analyze("The library closes at six today").verdict
+        )
+        assertNotEquals(
+            Verdict.NO_SIGNIFICANT_RISK,
+            detector.analyze("Your appointment is tomorrow. Send your password").verdict
+        )
+        assertTrue(
+            detector.shouldNotify(
+                "Your account has been suspended. Verify your account now at https://example.invalid/"
+            )
+        )
+    }
+
     @Test fun channelBlocked() {
         val ctx = RuntimeEnvironment.getApplication()
         val manager = ctx.getSystemService(NotificationManager::class.java)!!
