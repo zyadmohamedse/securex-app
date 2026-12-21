@@ -5,8 +5,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.securex.core.designsystem.R as Art
 import com.securex.core.designsystem.component.SecureXCard
-import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXGuideSteps
+import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXNote
 import com.securex.core.designsystem.component.SecureXPage
 import com.securex.core.designsystem.component.SecureXPrimaryButton

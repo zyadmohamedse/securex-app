@@ -88,7 +88,13 @@ internal fun InternetAccessScreen(
         footer = {
             if (ready) {
                 InternetAccessActions(
-                    ui, firewall, busy, onUndo, onSave, onOverview, showApps
+                    ui,
+                    firewall,
+                    busy,
+                    onUndo,
+                    onSave,
+                    onOverview,
+                    showApps
                 )
             }
         }

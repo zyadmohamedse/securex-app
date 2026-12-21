@@ -203,6 +203,7 @@ class ConsumerDashboardRenderTest {
                 "first", "running" -> assertEquals(Art.drawable.sx_art_neutral, lead.art)
 
                 "previous" -> assertEquals(Art.drawable.sx_art_neutral, lead.art)
+
                 "unassessed" -> assertEquals(Art.drawable.sx_art_unknown, lead.art)
             }
             compose.runOnIdle {

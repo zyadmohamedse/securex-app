@@ -165,7 +165,13 @@ internal fun LinkResultPage(
             } else {
                 null
             },
-            shownEvidenceCount = if (lead != null && lead == verdict.evidence.firstOrNull()) 1 else 0
+            shownEvidenceCount = if (lead != null &&
+                lead == verdict.evidence.firstOrNull()
+            ) {
+                1
+            } else {
+                0
+            }
         )
     }
 }

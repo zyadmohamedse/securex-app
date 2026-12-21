@@ -293,7 +293,13 @@ internal fun FindingLead(item: HealthActionItem, onIssue: (String) -> Unit, scan
             ) {
                 Icon(
                     painterResource(
-                        if (lock || storage) SecureXIcons.Unlock else Art.drawable.sx_solar_network_selected
+                        if (lock ||
+                            storage
+                        ) {
+                            SecureXIcons.Unlock
+                        } else {
+                            Art.drawable.sx_solar_network_selected
+                        }
                     ),
                     null,
                     Modifier.size(32.dp),
@@ -321,7 +327,11 @@ internal fun FindingLead(item: HealthActionItem, onIssue: (String) -> Unit, scan
                     ),
                     style = MaterialTheme.typography.bodySmall
                 )
-                if (!lock && !storage) ResultCaption(stringResource(R.string.result_wifi_saved), colors.ink)
+                if (!lock &&
+                    !storage
+                ) {
+                    ResultCaption(stringResource(R.string.result_wifi_saved), colors.ink)
+                }
             }
         }
         SecureXPrimaryButton(

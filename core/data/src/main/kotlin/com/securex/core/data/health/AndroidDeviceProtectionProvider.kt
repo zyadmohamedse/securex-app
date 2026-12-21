@@ -79,7 +79,9 @@ class AndroidDeviceProtectionProvider @Inject constructor(
 internal fun encryptionActive(status: Int?): Boolean? = when (status) {
     DevicePolicyManager.ENCRYPTION_STATUS_ACTIVE,
     DevicePolicyManager.ENCRYPTION_STATUS_ACTIVE_PER_USER -> true
+
     DevicePolicyManager.ENCRYPTION_STATUS_INACTIVE -> false
+
     else -> null
 }
 

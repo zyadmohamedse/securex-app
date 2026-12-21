@@ -97,11 +97,13 @@ internal fun SavedResults(
                     ResultReadings(actions, includeContext = false)
                     if (!state.failed) HealthScanScope()
                 }
+
                 1 -> {
                     ResultDate(actions.source.checkedAtMillis)
                     ResultContext(actions, dated = device)
                     ScanEvidence(actions, summary, device)
                 }
+
                 else -> {
                     if (!device) {
                         reviewTools()

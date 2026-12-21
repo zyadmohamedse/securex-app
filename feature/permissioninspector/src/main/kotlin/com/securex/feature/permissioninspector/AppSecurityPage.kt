@@ -90,7 +90,11 @@ internal fun AppSecurityPage(
                     SecureXNote(
                         SecureXIcons.Alert,
                         stringResource(
-                            if (state.failed) R.string.inspector_failed else UiR.string.health_settings_failed
+                            if (state.failed) {
+                                R.string.inspector_failed
+                            } else {
+                                UiR.string.health_settings_failed
+                            }
                         )
                     )
                 }
@@ -103,7 +107,10 @@ internal fun AppSecurityPage(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Text(
-                                stringResource(R.string.security_checked, secureXNumber(report.apps.size)),
+                                stringResource(
+                                    R.string.security_checked,
+                                    secureXNumber(report.apps.size)
+                                ),
                                 style = MaterialTheme.typography.labelLarge
                             )
                             if (time != null) {
@@ -117,7 +124,10 @@ internal fun AppSecurityPage(
                         RefreshAppList(!state.busy, onRefresh)
                     }
                     if (report.incomplete) {
-                        SecureXScopeCaption(SecureXIcons.Info, stringResource(R.string.scan_access_partial))
+                        SecureXScopeCaption(
+                            SecureXIcons.Info,
+                            stringResource(R.string.scan_access_partial)
+                        )
                     }
                 }
                 if (reviews.isNotEmpty() || report == null) {
@@ -125,7 +135,9 @@ internal fun AppSecurityPage(
                 }
                 if (report == null) {
                     SecureXSecondaryButton(
-                        stringResource(R.string.inspector_refresh), onRefresh, enabled = !state.busy
+                        stringResource(R.string.inspector_refresh),
+                        onRefresh,
+                        enabled = !state.busy
                     )
                 } else if (reviews.isEmpty() && !state.busy && !state.failed) {
                     Text(stringResource(R.string.security_no_matches))
@@ -159,32 +171,49 @@ private fun ReviewActions(
                     style = MaterialTheme.typography.titleMedium
                 )
                 if (app.displayName != null) {
-                    Text(app.packageName, style = MaterialTheme.typography.bodySmall, color = SecureXTheme.colors.muted)
+                    Text(
+                        app.packageName,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = SecureXTheme.colors.muted
+                    )
                 }
             }
         }
         SecureXListGroup {
             review.access.forEachIndexed { index, access ->
                 val (icon, advice) = when (access) {
-                    SpecialAccess.ACCESSIBILITY -> Art.drawable.sx_solar_eye to R.string.security_accessibility
-                    SpecialAccess.NOTIFICATION_LISTENER -> Art.drawable.sx_solar_bell to R.string.security_listener
-                    SpecialAccess.DEVICE_ADMIN -> Art.drawable.sx_solar_profile to R.string.security_admin
+                    SpecialAccess.ACCESSIBILITY ->
+                        Art.drawable.sx_solar_eye to
+                            R.string.security_accessibility
+
+                    SpecialAccess.NOTIFICATION_LISTENER ->
+                        Art.drawable.sx_solar_bell to
+                            R.string.security_listener
+
+                    SpecialAccess.DEVICE_ADMIN ->
+                        Art.drawable.sx_solar_profile to
+                            R.string.security_admin
+
                     else -> return@forEachIndexed
                 }
                 if (index > 0) SecureXListDivider()
                 SecureXNavRow(
-                    icon, stringResource(access.titleRes),
+                    icon,
+                    stringResource(access.titleRes),
                     supporting = stringResource(advice),
-                    enabled = enabled, endIcon = SecureXIcons.External,
+                    enabled = enabled,
+                    endIcon = SecureXIcons.External,
                     onClick = { onAccess(access) }
                 )
             }
             if (app.reportedDebuggableBuild) {
                 if (review.access.isNotEmpty()) SecureXListDivider()
                 SecureXNavRow(
-                    Art.drawable.sx_solar_tuning, stringResource(R.string.security_debug),
+                    Art.drawable.sx_solar_tuning,
+                    stringResource(R.string.security_debug),
                     supporting = stringResource(R.string.security_debug_advice),
-                    enabled = enabled, endIcon = SecureXIcons.External,
+                    enabled = enabled,
+                    endIcon = SecureXIcons.External,
                     onClick = { onApp(app.packageName) }
                 )
             }

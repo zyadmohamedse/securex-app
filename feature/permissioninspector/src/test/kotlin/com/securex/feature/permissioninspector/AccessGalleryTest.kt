@@ -69,7 +69,8 @@ class AccessGalleryTest {
             grantedClusters = emptySet(),
             declaredSpecialAccess = emptySet(),
             reportedEnabledSpecialAccess = setOf(
-                SpecialAccess.ACCESSIBILITY, SpecialAccess.NOTIFICATION_LISTENER
+                SpecialAccess.ACCESSIBILITY,
+                SpecialAccess.NOTIFICATION_LISTENER
             ),
             installSource = InstallSourceStatus.UNKNOWN
         )
@@ -228,7 +229,11 @@ class AccessGalleryTest {
         val app = InspectedApp(
             packageName = "example.notes",
             displayName = if (rtl) "دفتر الصور" else "Photo notes",
-            grantedClusters = setOf(PermissionCluster.CAMERA, PermissionCluster.PHOTOS, PermissionCluster.NOTIFICATIONS),
+            grantedClusters = setOf(
+                PermissionCluster.CAMERA,
+                PermissionCluster.PHOTOS,
+                PermissionCluster.NOTIFICATIONS
+            ),
             requestedClusters = setOf(PermissionCluster.MICROPHONE),
             unknownGrantClusters = setOf(PermissionCluster.LOCATION),
             declaredSpecialAccess = setOf(SpecialAccess.OVERLAY),

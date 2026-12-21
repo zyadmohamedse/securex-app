@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.securex.core.designsystem.R as Art
 import com.securex.core.designsystem.component.SecureXDevicePanel
 import com.securex.core.designsystem.component.SecureXGallerySwitch
 import com.securex.core.designsystem.component.SecureXListDivider
@@ -43,7 +44,6 @@ import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.ToolTint
 import com.securex.core.domain.applock.LockMethod
-import com.securex.core.designsystem.R as Art
 
 /** Stateless full-screen surface. Platform authentication and persistence live outside it. */
 @Composable

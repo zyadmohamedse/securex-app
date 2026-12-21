@@ -258,7 +258,11 @@ class ResultJourneyTest {
         compose.setContent {
             SecureXTheme {
                 SecurityScoreScreen(
-                    saved.ui(), {}, {}, {}, {},
+                    saved.ui(),
+                    {},
+                    {},
+                    {},
+                    {},
                     onManualCheck = { true },
                     appReview = { at -> androidx.compose.material3.Text("Session $at") }
                 )

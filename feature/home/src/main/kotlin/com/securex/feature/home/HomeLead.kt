@@ -174,12 +174,18 @@ internal fun HomeLead(
 private fun ResultActions(onRefresh: () -> Unit, onResults: () -> Unit) {
     val scan: @Composable (Modifier) -> Unit = { modifier ->
         SecureXLeadAction(
-            stringResource(R.string.home_gallery_check_again), onRefresh, modifier, primary = false
+            stringResource(R.string.home_gallery_check_again),
+            onRefresh,
+            modifier,
+            primary = false
         )
     }
     val report: @Composable (Modifier) -> Unit = { modifier ->
         SecureXLeadAction(
-            stringResource(UiR.string.health_breakdown), onResults, modifier, Art.drawable.sx_solar_checklist
+            stringResource(UiR.string.health_breakdown),
+            onResults,
+            modifier,
+            Art.drawable.sx_solar_checklist
         )
     }
     BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 10.dp)) {
@@ -200,7 +206,8 @@ private fun ResultActions(onRefresh: () -> Unit, onResults: () -> Unit) {
 @Composable
 internal fun homeDate(millis: Long): String = "\u2066${secureXDateTime(millis, short = true)}\u2069"
 
-private fun HealthUiState.hasMeasuredProgress() = progress?.let { !it.saving && it.total > 0 } == true
+private fun HealthUiState.hasMeasuredProgress() =
+    progress?.let { !it.saving && it.total > 0 } == true
 
 /** Number processed includes unavailable observations. It never means passed. */
 @Composable

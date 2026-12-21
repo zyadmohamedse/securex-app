@@ -67,5 +67,9 @@ __pycache__/
 Thumbs.db
 # The ML workspace is a separate git repository with its own history
 /SecureX-ML/
-/docs/graduation/*[Dd]efense*
-/docs/graduation/*[Dd]efence*
+# Keep new rehearsal scripts and personal demo notes local by default.
+/docs/graduation/*
+!/docs/graduation/README.md
+!/docs/graduation/decision-rules.md
+!/docs/graduation/preview.html
+!/docs/graduation/stage-4a.md

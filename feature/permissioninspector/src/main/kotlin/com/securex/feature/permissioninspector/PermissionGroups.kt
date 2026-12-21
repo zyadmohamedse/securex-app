@@ -34,11 +34,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.R as Art
-import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXLazyPage
+import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXNote
-import com.securex.core.designsystem.component.SecureXScopeCaption
 import com.securex.core.designsystem.component.SecureXPrimaryButton
+import com.securex.core.designsystem.component.SecureXScopeCaption
 import com.securex.core.designsystem.component.SecureXTextField
 import com.securex.core.designsystem.component.SecureXWorkIndicator
 import com.securex.core.designsystem.component.Tone
@@ -147,7 +147,9 @@ private fun PermissionSelector(
         if (open) UiR.string.redesign_expanded else UiR.string.redesign_collapsed
     )
     val description = if (grantCount == null) {
-        stringResource(UiR.string.health_not_assessed) + stringResource(R.string.inspector_separator) + status
+        stringResource(UiR.string.health_not_assessed) +
+            stringResource(R.string.inspector_separator) +
+            status
     } else {
         status
     }
@@ -158,9 +160,12 @@ private fun PermissionSelector(
             modifier = Modifier.semantics { stateDescription = description },
             supporting = when {
                 grantCount == null -> stringResource(R.string.access_no_report)
+
                 group == PermissionCluster.NOTIFICATIONS && Build.VERSION.SDK_INT < 33 ->
                     stringResource(R.string.post_unsupported)
+
                 grantCount == 0 -> stringResource(R.string.access_no_grants)
+
                 else -> stringResource(R.string.access_granted_count, secureXNumber(grantCount))
             },
             compact = true,
@@ -198,7 +203,12 @@ private fun PermissionSelector(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(painterResource(cluster.galleryIcon), null, Modifier.size(20.dp), tint = ink)
+                    Icon(
+                        painterResource(cluster.galleryIcon),
+                        null,
+                        Modifier.size(20.dp),
+                        tint = ink
+                    )
                     Text(
                         stringResource(cluster.titleRes),
                         Modifier.weight(1f),
@@ -206,10 +216,19 @@ private fun PermissionSelector(
                         color = ink
                     )
                     counts?.get(cluster)?.let { count ->
-                        Text(secureXNumber(count), style = MaterialTheme.typography.labelLarge, color = ink)
+                        Text(
+                            secureXNumber(count),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = ink
+                        )
                     }
                     if (active) {
-                        Icon(painterResource(SecureXIcons.Check), null, Modifier.size(20.dp), tint = ink)
+                        Icon(
+                            painterResource(SecureXIcons.Check),
+                            null,
+                            Modifier.size(20.dp),
+                            tint = ink
+                        )
                     }
                 }
             }

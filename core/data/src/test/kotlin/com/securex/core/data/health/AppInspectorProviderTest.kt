@@ -32,7 +32,13 @@ class AppInspectorProviderTest {
         assertFalse(reportedDebuggableBuild("other", "self", null))
         assertFalse(reportedDebuggableBuild("other", "self", 0))
         assertFalse(reportedDebuggableBuild("other", "self", debug or ApplicationInfo.FLAG_SYSTEM))
-        assertFalse(reportedDebuggableBuild("other", "self", debug or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP))
+        assertFalse(
+            reportedDebuggableBuild(
+                "other",
+                "self",
+                debug or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP
+            )
+        )
         assertTrue(reportedDebuggableBuild("other", "self", debug))
     }
 

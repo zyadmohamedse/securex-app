@@ -1,6 +1,7 @@
 package com.securex.core.ui.health
 
 import com.securex.core.domain.health.CalculateSecurityHealth
+import com.securex.core.model.health.HealthCheckId
 import com.securex.core.model.health.SecurityDomain
 import com.securex.core.model.health.WifiSecurityType
 import com.securex.core.testing.GraduationHealthFixture
@@ -21,6 +22,16 @@ class HealthReviewProjectionTest {
         assertEquals(1, state.retainedReviewCount(SecurityDomain.NETWORK))
         assertEquals(0, state.retainedReviewCount(SecurityDomain.PRIVACY))
         assertEquals(NetworkCheckup.INCOMPLETE, state.networkCheckup())
-        assertEquals(5, state.assessment?.assessed?.size)
+        // PERSONAL alone cannot confirm Wi-Fi strength. Connection help is separate.
+        assertEquals(
+            setOf(
+                HealthCheckId.SECURE_LOCK,
+                HealthCheckId.STORAGE_ENCRYPTION,
+                HealthCheckId.USB_DEBUGGING,
+                HealthCheckId.DEVELOPER_OPTIONS
+            ),
+            state.assessment?.assessed?.toSet()
+        )
+        assertEquals(listOf(HealthCheckId.WIFI_SECURITY), state.assessment?.decisionGaps)
     }
 }

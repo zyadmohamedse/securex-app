@@ -22,7 +22,10 @@ class DeviceProtectionProviderTest {
         assertEquals(true, encryptionActive(DevicePolicyManager.ENCRYPTION_STATUS_ACTIVE_PER_USER))
         assertEquals(false, encryptionActive(DevicePolicyManager.ENCRYPTION_STATUS_INACTIVE))
         assertEquals(null, encryptionActive(DevicePolicyManager.ENCRYPTION_STATUS_ACTIVATING))
-        assertEquals(null, encryptionActive(DevicePolicyManager.ENCRYPTION_STATUS_ACTIVE_DEFAULT_KEY))
+        assertEquals(
+            null,
+            encryptionActive(DevicePolicyManager.ENCRYPTION_STATUS_ACTIVE_DEFAULT_KEY)
+        )
         assertEquals(null, encryptionActive(null))
     }
 

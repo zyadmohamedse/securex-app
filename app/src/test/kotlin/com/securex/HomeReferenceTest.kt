@@ -97,7 +97,13 @@ class HomeReferenceTest {
         val output = File(root, "output/graduation-stage-4a/native").apply { mkdirs() }
         for (night in listOf(true, false)) {
             compose.runOnIdle { dark.value = night }
-            for (text in listOf("مراجعة قفل الشاشة", "كل النتائج", "ملف تطبيق", "الإعدادات")) {
+            val expected = listOf(
+                "توجد نتائج تحتاج إلى مراجعة.",
+                "كل النتائج",
+                "ملف تطبيق",
+                "الإعدادات"
+            )
+            for (text in expected) {
                 compose.onNodeWithText(text).assertIsDisplayed()
             }
             val image = compose.onRoot().captureToImage().asAndroidBitmap()

@@ -62,8 +62,13 @@ class PermissionInspectorScreenTest {
             SecureXTheme {
                 if (opened.value) {
                     AppSecurityPage(
-                        InspectorUiState(report = report.value), settingsFailed.value, {}, { refreshes++ },
-                        { packages += it }, { access += it }
+                        InspectorUiState(report = report.value),
+                        settingsFailed.value,
+                        {
+                        },
+                        { refreshes++ },
+                        { packages += it },
+                        { access += it }
                     )
                 } else {
                     AppSecurityLink(report.value, 6L) { opened.value = true }
@@ -500,7 +505,11 @@ class PermissionInspectorScreenTest {
             SecureXTheme {
                 PermissionInspectorScreen(
                     InspectorUiState(report = AppInspection(listOf(camera, voice), false)),
-                    false, {}, {}, {}, {},
+                    false,
+                    {},
+                    {},
+                    {},
+                    {},
                     initialCluster = PermissionCluster.CAMERA,
                     onOpenGrant = { _, group -> opened = group }
                 )
@@ -548,7 +557,12 @@ class PermissionInspectorScreenTest {
                         report = AppInspection(listOf(app), false),
                         selectedPackage = app.packageName
                     ),
-                    false, {}, {}, {}, {}, onCluster = { selected = it }
+                    false,
+                    {},
+                    {},
+                    {},
+                    {},
+                    onCluster = { selected = it }
                 )
             }
         }
@@ -580,7 +594,12 @@ class PermissionInspectorScreenTest {
             SecureXTheme {
                 PermissionInspectorScreen(
                     InspectorUiState(report = AppInspection(listOf(poster, listener), false)),
-                    false, {}, {}, {}, {}, initialCluster = PermissionCluster.CAMERA
+                    false,
+                    {},
+                    {},
+                    {},
+                    {},
+                    initialCluster = PermissionCluster.CAMERA
                 )
             }
         }

@@ -77,22 +77,35 @@ class PermissionClassificationTest {
         val current = applicablePermissions(names, sdk = 34, target = 34)
         assertEquals(
             setOf(
-                PermissionCluster.NOTIFICATIONS, PermissionCluster.NEARBY,
-                PermissionCluster.CALL_LOG, PermissionCluster.AUDIO, PermissionCluster.PHOTOS,
-                PermissionCluster.ACTIVITY, PermissionCluster.SENSORS
+                PermissionCluster.NOTIFICATIONS,
+                PermissionCluster.NEARBY,
+                PermissionCluster.CALL_LOG,
+                PermissionCluster.AUDIO,
+                PermissionCluster.PHOTOS,
+                PermissionCluster.ACTIVITY,
+                PermissionCluster.SENSORS
             ),
             grantedClusters(current, flags)
         )
         val older = applicablePermissions(names, sdk = 32, target = 32)
         assertEquals(
-            setOf(PermissionCluster.MEDIA, PermissionCluster.NEARBY, PermissionCluster.CALL_LOG,
-                PermissionCluster.ACTIVITY, PermissionCluster.SENSORS),
+            setOf(
+                PermissionCluster.MEDIA,
+                PermissionCluster.NEARBY,
+                PermissionCluster.CALL_LOG,
+                PermissionCluster.ACTIVITY,
+                PermissionCluster.SENSORS
+            ),
             grantedClusters(older, flags)
         )
         flags[1] = 0
         assertTrue(PermissionCluster.NOTIFICATIONS !in grantedClusters(current, flags))
-        assertEquals(setOf(PermissionCluster.NOTIFICATIONS), grantedClusters(
-            arrayOf("android.permission.POST_NOTIFICATIONS"), intArrayOf(2)
-        ))
+        assertEquals(
+            setOf(PermissionCluster.NOTIFICATIONS),
+            grantedClusters(
+                arrayOf("android.permission.POST_NOTIFICATIONS"),
+                intArrayOf(2)
+            )
+        )
     }
 }

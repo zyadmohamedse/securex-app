@@ -116,10 +116,13 @@ internal fun wifiUnavailableReason(checks: List<HealthCheck>): Int {
     val wifi = checks.firstOrNull { it.id == HealthCheckId.WIFI_SECURITY }
     return when {
         wifi?.observation == HealthObservation.NO_CONNECTION -> R.string.network_scan_offline_body
+
         checks.any {
             it.id == HealthCheckId.VPN_STATE && it.observation == HealthObservation.ENABLED
         } -> R.string.network_checkup_vpn_scope
+
         wifi?.availability == CapabilityAvailability.UNSUPPORTED -> R.string.network_wifi_legacy
+
         else -> R.string.network_wifi_unreported
     }
 }

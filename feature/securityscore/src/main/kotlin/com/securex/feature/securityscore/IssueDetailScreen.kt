@@ -103,8 +103,10 @@ internal fun IssueDetailScreen(
         it.id.name == id && it.matches(state.snapshot) && !state.failed && !state.busy &&
             !state.loading && actions?.let { section ->
                 it.id in section.assessed || it.id in section.decisionGaps ||
-                    (it.id.isConnectionHelp &&
-                        (it.id in section.informational || it.id in section.unanswered))
+                    (
+                        it.id.isConnectionHelp &&
+                            (it.id in section.informational || it.id in section.unanswered)
+                        )
             } == true
     }
     if (proof != null && actions != null) {

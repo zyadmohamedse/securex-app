@@ -28,11 +28,20 @@ class AppInspectionPolicyTest {
         val reviews = report.securityReviews()
         assertEquals(listOf(active, debug), reviews.map { it.app })
         assertEquals(
-            listOf(SpecialAccess.ACCESSIBILITY, SpecialAccess.NOTIFICATION_LISTENER, SpecialAccess.DEVICE_ADMIN),
+            listOf(
+                SpecialAccess.ACCESSIBILITY,
+                SpecialAccess.NOTIFICATION_LISTENER,
+                SpecialAccess.DEVICE_ADMIN
+            ),
             reviews.first().access
         )
         assertTrue(reviews.last().access.isEmpty())
-        assertTrue(AppInspectionPolicy().evaluate(report).all { it.outcome == CheckOutcome.NOT_ASSESSED })
+        assertTrue(
+            AppInspectionPolicy().evaluate(report).all {
+                it.outcome ==
+                    CheckOutcome.NOT_ASSESSED
+            }
+        )
         assertTrue(AppInspection(listOf(declared), false).securityReviews().isEmpty())
     }
 

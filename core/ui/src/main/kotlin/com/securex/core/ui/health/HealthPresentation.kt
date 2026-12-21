@@ -108,12 +108,18 @@ fun checkStatus(check: HealthCheck): String {
             }
         )
     }
-    if (check.id == HealthCheckId.CAPTIVE_PORTAL || check.id == HealthCheckId.VALIDATED_CONNECTIVITY) {
+    if (check.id == HealthCheckId.CAPTIVE_PORTAL ||
+        check.id == HealthCheckId.VALIDATED_CONNECTIVITY
+    ) {
         val signIn = check.id == HealthCheckId.CAPTIVE_PORTAL
         return stringResource(
             when (check.observation) {
-                HealthObservation.ENABLED -> if (signIn) R.string.sign_in_needed else R.string.internet_verified
-                HealthObservation.DISABLED -> if (signIn) R.string.sign_in_clear else R.string.internet_unconfirmed
+                HealthObservation.ENABLED ->
+                    if (signIn) R.string.sign_in_needed else R.string.internet_verified
+
+                HealthObservation.DISABLED ->
+                    if (signIn) R.string.sign_in_clear else R.string.internet_unconfirmed
+
                 else -> R.string.health_not_assessed
             }
         )

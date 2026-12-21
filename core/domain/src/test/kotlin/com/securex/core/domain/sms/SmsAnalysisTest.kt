@@ -94,9 +94,13 @@ class SmsAnalysisTest {
     @Test fun warningsAndPlainMentionsDoNotEstablishARequest() {
         val rules = SmsEvidenceRules(SmsTextNormalizer())
         listOf(
-            "Never share your verification code.", "Do not install AnyDesk",
-            "لا تشارك رمز التحقق", "Your login code is ready", "TeamViewer update available",
-            "Send the report. Your OTP will arrive later.", "Move the meeting to a safe location"
+            "Never share your verification code.",
+            "Do not install AnyDesk",
+            "لا تشارك رمز التحقق",
+            "Your login code is ready",
+            "TeamViewer update available",
+            "Send the report. Your OTP will arrive later.",
+            "Move the meeting to a safe location"
         ).forEach { assertTrue(rules.evaluate(it).isEmpty()) }
         assertEquals(
             EvidenceType.SMS_OTP_REQUEST,

@@ -62,7 +62,9 @@ class UrlScannerScreenTest {
         }
         compose.onNodeWithText("Checking the address on your phone…")
             .assert(indeterminate)
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
+            .assert(
+                SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite)
+            )
         compose.onNodeWithText("example.com").assertExists()
     }
 

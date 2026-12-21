@@ -38,6 +38,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
+import com.securex.core.designsystem.R as Art
 import com.securex.core.designsystem.component.SecureXDisclosure
 import com.securex.core.designsystem.component.SecureXGallerySwitch
 import com.securex.core.designsystem.component.SecureXListGroup
@@ -55,7 +56,6 @@ import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.domain.applock.LockMethod
-import com.securex.core.designsystem.R as Art
 
 /** The app inventory stays transient; every selection is an authenticated repository write. */
 @Composable
@@ -89,7 +89,11 @@ internal fun LockManagement(
         SecureXNavRow(
             if (connected) Art.drawable.sx_solar_lock else Art.drawable.sx_solar_unlock,
             stringResource(status),
-            supporting = pluralStringResource(R.plurals.lock_selected_count, count, secureXNumber(count)),
+            supporting = pluralStringResource(
+                R.plurals.lock_selected_count,
+                count,
+                secureXNumber(count)
+            ),
             compact = true,
             tone = when {
                 connected -> Tone.POSITIVE
@@ -120,8 +124,11 @@ internal fun LockManagement(
                 )
                 SecureXPrimaryButton(
                     stringResource(
-                        if (serviceAccessGranted) R.string.lock_service_review
-                        else R.string.lock_enable_service
+                        if (serviceAccessGranted) {
+                            R.string.lock_service_review
+                        } else {
+                            R.string.lock_enable_service
+                        }
                     ),
                     { onAction(LockAction.SERVICE) },
                     enabled = !state.busy,
@@ -205,8 +212,10 @@ internal fun LockManagement(
     val shown = state.apps.filter {
         val selected = it.packageName in state.configuration.selectedPackages
         it.packageName !in excludedPackages && (filter == 0 || selected == (filter == 1)) &&
-            (state.search.isBlank() || it.displayName.orEmpty().contains(state.search, true) ||
-                it.packageName.contains(state.search, true))
+            (
+                state.search.isBlank() || it.displayName.orEmpty().contains(state.search, true) ||
+                    it.packageName.contains(state.search, true)
+                )
     }
         .sortedWith(
             compareByDescending<com.securex.core.model.InspectedApp> {

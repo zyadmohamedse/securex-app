@@ -91,17 +91,11 @@ internal fun networkTestRows(
             },
             when (wifi?.observation) {
                 HealthObservation.WIFI_OPEN -> R.string.network_action_open
-
                 HealthObservation.WIFI_WEP -> R.string.network_action_wep
-
                 HealthObservation.WIFI_WPA3 -> R.string.network_action_wpa3
-
                 HealthObservation.WIFI_ENHANCED_OPEN -> R.string.network_action_owe
-
                 HealthObservation.WIFI_PERSONAL -> R.string.network_observed_psk
-
                 HealthObservation.WIFI_ENTERPRISE -> R.string.network_observed_eap
-
                 else -> wifiUnavailableReason(checks)
             }
         ),
@@ -267,7 +261,9 @@ internal fun NetworkTestDetails(
         when (row.title) {
             R.string.network_scan_encryption ->
                 row.status != TestStatus.UNKNOWN && !(row == headline && wifiActionVisible)
+
             R.string.network_action_https -> row.status != TestStatus.REVIEW
+
             else -> false
         }
     }
@@ -281,7 +277,13 @@ internal fun NetworkTestDetails(
     }
     // Radio strength may already describe a different network than the saved assessment.
     val offline = state.networkChecks().any { it.observation == HealthObservation.NO_CONNECTION }
-    val signal = if (offline) null else rememberNetworkLinkDetails(signalOnly = true).value.signalDbm
+    val signal = if (offline) {
+        null
+    } else {
+        rememberNetworkLinkDetails(
+            signalOnly = true
+        ).value.signalDbm
+    }
     signal?.let {
         Text(
             stringResource(R.string.network_signal_now, it.toString()),

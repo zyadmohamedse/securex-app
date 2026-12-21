@@ -7,7 +7,11 @@ import com.securex.core.model.health.HealthObservation
 
 /** Guidance for one snapshot. These signals cannot prove interception or app-level DNS use. */
 enum class NetworkPrivacyAdvice {
-    REVIEW_PROXY, EXPOSED_WIFI_DNS, PRIVATE_DNS_INACTIVE, VPN_DNS_LIMIT, PRIVATE_DNS_ACTIVE
+    REVIEW_PROXY,
+    EXPOSED_WIFI_DNS,
+    PRIVATE_DNS_INACTIVE,
+    VPN_DNS_LIMIT,
+    PRIVATE_DNS_ACTIVE
 }
 
 fun networkPrivacyReview(readings: List<HealthCheck>): List<NetworkPrivacyAdvice> {

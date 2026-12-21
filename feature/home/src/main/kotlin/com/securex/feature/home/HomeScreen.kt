@@ -36,7 +36,7 @@ fun NavGraphBuilder.homeScreen(
     onOpenSmsScanner: () -> Unit,
     onOpenDevice: () -> Unit,
     onOpenContent: () -> Unit,
-    onOpenApk: () -> Unit,
+    onOpenApk: () -> Unit
 ) {
     composable<HomeDestination> {
         val viewModel: HomeViewModel = hiltViewModel()
@@ -54,7 +54,7 @@ fun NavGraphBuilder.homeScreen(
             onOpenSmsScanner = onOpenSmsScanner,
             onOpenDevice = onOpenDevice,
             onOpenContent = onOpenContent,
-            onOpenApk = onOpenApk,
+            onOpenApk = onOpenApk
         )
     }
 }
@@ -74,7 +74,7 @@ internal fun HomeScreen(
     onOpenSmsScanner: () -> Unit = {},
     onOpenDevice: () -> Unit = {},
     onOpenContent: () -> Unit = {},
-    onOpenApk: () -> Unit = {},
+    onOpenApk: () -> Unit = {}
 ) {
     val assessment = state.homeAssessment()
     val scroll = rememberScrollState()

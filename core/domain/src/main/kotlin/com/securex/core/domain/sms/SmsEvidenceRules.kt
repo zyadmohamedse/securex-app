@@ -17,8 +17,16 @@ class SmsEvidenceRules @Inject constructor(private val normalizer: SmsTextNormal
         val payment = urgency && paymentPattern.containsMatchIn(text)
         val impersonation = impersonationPattern.containsMatchIn(text)
         return buildList {
-            if (remoteAccess) add(Evidence(EvidenceType.SMS_REMOTE_ACCESS, EvidenceSource.HEURISTIC))
-            if (redirect) add(Evidence(EvidenceType.SMS_MONEY_REDIRECTION, EvidenceSource.HEURISTIC))
+            if (remoteAccess) {
+                add(
+                    Evidence(EvidenceType.SMS_REMOTE_ACCESS, EvidenceSource.HEURISTIC)
+                )
+            }
+            if (redirect) {
+                add(
+                    Evidence(EvidenceType.SMS_MONEY_REDIRECTION, EvidenceSource.HEURISTIC)
+                )
+            }
             if (otp) add(Evidence(EvidenceType.SMS_OTP_REQUEST, EvidenceSource.HEURISTIC))
             if (credentials) {
                 add(
@@ -39,6 +47,7 @@ class SmsEvidenceRules @Inject constructor(private val normalizer: SmsTextNormal
         wordPattern(
             "urgent|immediately|within \\d+ (?:minutes|hours)|act now|عاجل|فورا|خلال \\d+ (?:دقائق|ساعات)"
         )
+
     // Suppress direct warnings only. Keep checking for later, independent requests.
     private fun Regex.requestedIn(text: String): Boolean = findAll(text).any { match ->
         val start = match.range.first
@@ -51,7 +60,8 @@ class SmsEvidenceRules @Inject constructor(private val normalizer: SmsTextNormal
     private val gap = """(?![\p{L}\p{N}])[^.!?؟،;؛]{0,40}?(?<![\p{L}\p{N}])"""
     private val otpPattern = wordPattern(
         """(?:send|share|provide|reply with|forward|tell me|read out|read back|give me)$gap""" +
-            """(?:otp|verification code|security code|login code|one[- ]time (?:password|code|passcode)|code we sent)|""" +
+            """(?:otp|verification code|security code|login code""" +
+            """|one[- ]time (?:password|code|passcode)|code we sent)|""" +
             """(?:ارسل|أرسل|شارك|زودنا|ابعت|إبعت|ابعتلي|ابعث|هات|قوللي|قولي|اقرأ|اديني)$gap""" +
             """(?:رمز التحقق|رمز التأكيد|كود التحقق|كود التأكيد|الكود اللي (?:وصلك|جالك)|رمز الدخول|otp)"""
     )
@@ -62,9 +72,11 @@ class SmsEvidenceRules @Inject constructor(private val normalizer: SmsTextNormal
             """(?:كلمة المرور|رقم البطاقة|الرقم السري|الباسورد|رقم الكارت|cvv|cvc)"""
     )
     private val remotePattern = wordPattern(
-        """(?:install|download|open|run)$gap(?:anydesk|teamviewer|quicksupport|rustdesk|remote desktop)|""" +
+        """(?:install|download|open|run)$gap""" +
+            """(?:anydesk|teamviewer|quicksupport|rustdesk|remote desktop)|""" +
             """(?:allow|grant|enable|give me)$gap(?:remote access|remote control)|""" +
-            """(?:نزل|حمل|ثبت|افتح|سطب)$gap(?:anydesk|teamviewer|quicksupport|rustdesk|اني ديسك|أني ديسك|تيم فيور)|""" +
+            """(?:نزل|حمل|ثبت|افتح|سطب)$gap""" +
+            """(?:anydesk|teamviewer|quicksupport|rustdesk|اني ديسك|أني ديسك|تيم فيور)|""" +
             """(?:اسمح|فعل|امنح)$gap(?:بالتحكم عن بعد|التحكم عن بعد|الوصول عن بعد)"""
     )
     private val redirectPattern = wordPattern(

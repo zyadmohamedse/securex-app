@@ -113,7 +113,9 @@ class AndroidAppInspector @Inject constructor(
                     InspectedApp(
                         packageName = name,
                         reportedDebuggableBuild = reportedDebuggableBuild(
-                            name, context.packageName, info.applicationInfo?.flags
+                            name,
+                            context.packageName,
+                            info.applicationInfo?.flags
                         ),
                         grantedClusters = grantedClusters(
                             supported,

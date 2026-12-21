@@ -44,15 +44,20 @@ class SmsScannerScreenTest {
         val message = "Urgent. Install AnyDesk and send the verification code"
         val verdict = RiskVerdictPolicy().toSmsVerdict(
             signal = ThreatSignal(
-                Verdict.UNCERTAIN, Confidence.LOW, emptyList(),
+                Verdict.UNCERTAIN,
+                Confidence.LOW,
+                emptyList(),
                 EngineInfo(EngineKind.UNAVAILABLE, "unavailable")
             ),
             rules = SmsEvidenceRules(SmsTextNormalizer()).evaluate(message),
             incompleteLinks = false
         )
         val result = SmsAnalysisResult(
-            message = message, verdict = verdict, links = emptyList(),
-            omittedLinkCount = 0, detectorFailed = false
+            message = message,
+            verdict = verdict,
+            links = emptyList(),
+            omittedLinkCount = 0,
+            detectorFailed = false
         )
         compose.setContent {
             SecureXTheme {

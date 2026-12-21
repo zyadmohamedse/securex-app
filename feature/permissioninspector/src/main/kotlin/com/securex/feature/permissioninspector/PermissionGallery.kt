@@ -216,7 +216,10 @@ internal fun PermissionAppListRow(
             }
             if (group != null) {
                 Text(
-                    stringResource(R.string.gallery_permission_title, stringResource(group.titleRes)),
+                    stringResource(
+                        R.string.gallery_permission_title,
+                        stringResource(group.titleRes)
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.muted
                 )
@@ -225,7 +228,9 @@ internal fun PermissionAppListRow(
                 val summary = grants.take(2).map { stringResource(it.titleRes) }.joinToString(" · ")
                 val label = when {
                     grants.isEmpty() -> stringResource(R.string.grants_empty)
+
                     grants.size <= 2 -> stringResource(R.string.grants_summary, summary)
+
                     else -> stringResource(
                         R.string.grants_more,
                         stringResource(R.string.grants_summary, summary),

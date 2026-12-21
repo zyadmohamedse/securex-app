@@ -44,7 +44,9 @@ internal fun NetworkConnectionPanel(
             link.encryption?.let { stringResource(it) }
                 ?: stringResource(R.string.network_missing_encryption)
         ).joinToString("  ·  ") { "\u2068$it\u2069" }
-        val signal = link.signalDbm?.let { stringResource(R.string.network_live_signal, it.toString()) }
+        val signal = link.signalDbm?.let {
+            stringResource(R.string.network_live_signal, it.toString())
+        }
         listOfNotNull(security, signal).joinToString("\n")
     } else {
         null
@@ -52,8 +54,10 @@ internal fun NetworkConnectionPanel(
     SecureXDevicePanel(
         title = when {
             link.vpn -> stringResource(R.string.network_live_vpn)
+
             hasWifi -> link.name?.let { "\u2068$it\u2069" }
                 ?: stringResource(R.string.network_live_wifi)
+
             else -> stringResource(R.string.network_no_live_details)
         },
         badge = stringResource(

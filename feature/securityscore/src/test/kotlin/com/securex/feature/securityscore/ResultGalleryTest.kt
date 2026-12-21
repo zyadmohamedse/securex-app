@@ -138,7 +138,9 @@ class ResultGalleryTest {
                     capture("$name-evidence")
                     if (prefix in listOf("ar", "en")) {
                         val label = if (rtl) "السجل التقني" else "Technical record"
-                        compose.onNodeWithText(label).performScrollTo().assertIsDisplayed().performClick()
+                        compose.onNodeWithText(
+                            label
+                        ).performScrollTo().assertIsDisplayed().performClick()
                         compose.onNodeWithText(refresh).performScrollTo().assertIsDisplayed()
                         capture("$name-rules")
                     }
@@ -177,7 +179,8 @@ class ResultGalleryTest {
 
             "unchanged" -> Comparison(lock, sample, sample.dated(time + 120_000))
 
-            "results", "context" -> SecurityScoreScreen(state, {}, {}, {}, {}, onManualCheck = { true })
+            "results", "context" -> SecurityScoreScreen(state, {
+            }, {}, {}, {}, onManualCheck = { true })
 
             "failed" -> SecurityScoreScreen(state.copy(writeFailed = true), {}, {}, {}, {})
 

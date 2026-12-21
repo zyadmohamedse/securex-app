@@ -76,9 +76,13 @@ internal fun applicablePermissions(names: Array<String>?, sdk: Int, target: Int)
             "android.permission.READ_MEDIA_VIDEO",
             "android.permission.READ_MEDIA_AUDIO",
             "android.permission.NEARBY_WIFI_DEVICES" -> sdk >= 33
+
             "android.permission.READ_MEDIA_VISUAL_USER_SELECTED" -> sdk >= 34
+
             "android.permission.WRITE_EXTERNAL_STORAGE" -> sdk < 30 || target < 30
+
             "android.permission.READ_EXTERNAL_STORAGE" -> sdk < 33 || target < 33
+
             else -> true
         }
         if (supported) name else ""

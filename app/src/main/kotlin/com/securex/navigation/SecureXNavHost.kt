@@ -160,7 +160,7 @@ fun SecureXNavHost(
             onOpenApk = {
                 navController.navigateToTopLevel(TopLevelDestination.CONTENT)
                 navController.navigate(ApkCheckDestination) { launchSingleTop = true }
-            },
+            }
         )
         deviceScreen(
             refreshContent = {

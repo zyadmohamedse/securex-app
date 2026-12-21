@@ -6,13 +6,21 @@ import android.app.Notification
 import android.app.NotificationManager
 import android.content.Context
 import com.securex.core.domain.policy.RiskVerdictPolicy
-import com.securex.core.domain.sms.*
+import com.securex.core.domain.sms.AnalyzeSmsUseCase
+import com.securex.core.domain.sms.SmsAnalysisOutcome
+import com.securex.core.domain.sms.SmsEvidenceRules
+import com.securex.core.domain.sms.SmsTextNormalizer
+import com.securex.core.domain.sms.SmsUrlExtractor
 import com.securex.core.domain.url.AnalyzeUrlUseCase
 import com.securex.core.ml.e8.E8UrlThreatDetector
 import com.securex.core.ml.sms.Detector124
-import com.securex.core.model.*
+import com.securex.core.model.EngineKind
+import com.securex.core.model.Verdict
 import kotlinx.coroutines.runBlocking
-import org.junit.Assert.*
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -26,21 +34,38 @@ class Sms124Test {
     @Test fun channelBlocked() {
         val ctx = RuntimeEnvironment.getApplication()
         val manager = ctx.getSystemService(NotificationManager::class.java)!!
-        ctx.getSharedPreferences("sms_watch",0).edit().putBoolean("on",true).commit()
-        shadowOf(ctx).grantPermissions(Manifest.permission.RECEIVE_SMS, Manifest.permission.POST_NOTIFICATIONS)
-        manager.createNotificationChannel(android.app.NotificationChannel(
-            "sms_security", "fixture", NotificationManager.IMPORTANCE_NONE))
-        assertEquals(NotificationManager.IMPORTANCE_NONE, manager.getNotificationChannel("sms_security").importance)
+        ctx.getSharedPreferences("sms_watch", 0).edit().putBoolean("on", true).commit()
+        shadowOf(
+            ctx
+        ).grantPermissions(Manifest.permission.RECEIVE_SMS, Manifest.permission.POST_NOTIFICATIONS)
+        manager.createNotificationChannel(
+            android.app.NotificationChannel(
+                "sms_security",
+                "fixture",
+                NotificationManager.IMPORTANCE_NONE
+            )
+        )
+        assertEquals(
+            NotificationManager.IMPORTANCE_NONE,
+            manager.getNotificationChannel("sms_security").importance
+        )
         SmsWatch.deliver(ctx)
         assertTrue(manager.activeNotifications.isEmpty())
     }
+
     @Test fun manualScanner() = runBlocking {
         val ctx = RuntimeEnvironment.getApplication()
         val detector = Detector124(ctx)
         val policy = RiskVerdictPolicy()
         val normalizer = SmsTextNormalizer()
-        val app = AnalyzeSmsUseCase(detector, AnalyzeUrlUseCase(E8UrlThreatDetector(ctx), policy),
-            policy, normalizer, SmsEvidenceRules(normalizer), SmsUrlExtractor())
+        val app = AnalyzeSmsUseCase(
+            detector,
+            AnalyzeUrlUseCase(E8UrlThreatDetector(ctx), policy),
+            policy,
+            normalizer,
+            SmsEvidenceRules(normalizer),
+            SmsUrlExtractor()
+        )
         assertTrue(app("") is SmsAnalysisOutcome.InvalidInput)
         assertTrue(app("a".repeat(6001)) is SmsAnalysisOutcome.InvalidInput)
         for (body in listOf("Please send the verification code", "أرسل رمز التحقق")) {
@@ -60,17 +85,24 @@ class Sms124Test {
         val ctx = RuntimeEnvironment.getApplication()
         val manager = ctx.getSystemService(NotificationManager::class.java)!!
         val prefs = ctx.getSharedPreferences("sms_watch", Context.MODE_PRIVATE)
-        shadowOf(ctx).denyPermissions(Manifest.permission.RECEIVE_SMS, Manifest.permission.POST_NOTIFICATIONS)
+        shadowOf(
+            ctx
+        ).denyPermissions(Manifest.permission.RECEIVE_SMS, Manifest.permission.POST_NOTIFICATIONS)
         SmsWatch.deliver(ctx)
         assertEquals(0, manager.activeNotifications.size)
         prefs.edit().putBoolean("on", true).apply()
         SmsWatch.deliver(ctx)
         assertEquals(0, manager.activeNotifications.size)
-        shadowOf(ctx).grantPermissions(Manifest.permission.RECEIVE_SMS, Manifest.permission.POST_NOTIFICATIONS)
+        shadowOf(
+            ctx
+        ).grantPermissions(Manifest.permission.RECEIVE_SMS, Manifest.permission.POST_NOTIFICATIONS)
         SmsWatch.deliver(ctx)
         val notification = manager.activeNotifications.single().notification
         assertEquals(Notification.VISIBILITY_SECRET, notification.visibility)
-        assertEquals(ctx.getString(R.string.watch_body), notification.extras.getCharSequence(Notification.EXTRA_TEXT).toString())
+        assertEquals(
+            ctx.getString(R.string.watch_body),
+            notification.extras.getCharSequence(Notification.EXTRA_TEXT).toString()
+        )
         manager.cancelAll()
         SmsWatch.deliver(ctx)
         assertEquals(0, manager.activeNotifications.size)

@@ -36,6 +36,7 @@ internal val HealthCheckId.isConnectionHelp: Boolean
 internal fun ManualSettingsPath(id: HealthCheckId) {
     val path = when (id) {
         HealthCheckId.STORAGE_ENCRYPTION -> HealthR.string.health_encryption_path
+
         HealthCheckId.SECURE_LOCK -> HealthR.string.verify_lock_path
 
         HealthCheckId.USB_DEBUGGING, HealthCheckId.DEVELOPER_OPTIONS ->
@@ -75,6 +76,7 @@ internal fun VerificationResult(
     val latest = actions.readings.firstOrNull { it.id == id }
     val heading = when {
         id.isConnectionHelp && id in actions.informational -> HealthR.string.verify_observed
+
         id !in actions.assessed -> HealthR.string.verify_unknown
 
         id == HealthCheckId.DEVELOPER_OPTIONS || id == HealthCheckId.USB_DEBUGGING ->

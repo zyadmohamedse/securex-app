@@ -87,7 +87,11 @@ internal fun HealthActions.decisionGroups(): List<DecisionGroup> {
 }
 
 @Composable
-internal fun DecisionOverview(actions: HealthActions, onIssue: (String) -> Unit, scan: Boolean = false) {
+internal fun DecisionOverview(
+    actions: HealthActions,
+    onIssue: (String) -> Unit,
+    scan: Boolean = false
+) {
     val prioritiesFirst = LocalDensity.current.fontScale >= 1.4f
     ResultDate(actions.source.checkedAtMillis)
     if (!prioritiesFirst) DecisionSummary(actions)
@@ -156,12 +160,18 @@ internal fun DecisionSummary(actions: HealthActions) {
 private fun DecisionCell(group: DecisionGroup, modifier: Modifier) {
     val pair = group.tone.colors()
     val (symbol, label) = when (group.label) {
-        R.string.result_action_count -> Art.drawable.sx_solar_warning to
-            if (group.ids.size == 1) R.string.summary_action else R.string.summary_actions
+        R.string.result_action_count ->
+            Art.drawable.sx_solar_warning to
+                if (group.ids.size == 1) R.string.summary_action else R.string.summary_actions
+
         R.string.result_partial_count -> Art.drawable.sx_solar_network to R.string.summary_partial
+
         R.string.result_gap_count -> Art.drawable.sx_solar_question to R.string.summary_gap
+
         R.string.result_help_count -> Art.drawable.sx_solar_network to R.string.summary_help
+
         R.string.result_optional_count -> Art.drawable.sx_solar_eye to R.string.summary_optional
+
         else -> Art.drawable.sx_solar_done to R.string.summary_done
     }
     val count = secureXNumber(group.ids.size)
@@ -223,7 +233,12 @@ internal fun FindingLine(
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(stringResource(id.titleRes), style = MaterialTheme.typography.titleSmall)
                 ResultCaption(
-                    if (previous) stringResource(R.string.actions_previous) else observation ?: stringResource(label),
+                    if (previous) {
+                        stringResource(R.string.actions_previous)
+                    } else {
+                        observation
+                            ?: stringResource(label)
+                    },
                     tone.colors().accent
                 )
                 ResultCaption(deviceReviewWhen(issue.observedAtMillis))
@@ -267,8 +282,15 @@ internal fun ResultPriorities(
     actions.lead?.let { FindingLead(it, onIssue, scan) }
     Column {
         actions.findings.drop(1).forEach {
-            val observation = if (it.issue.checkId == HealthCheckId.WIFI_SECURITY && it.reconfirmed) {
-                readingLabel(actions.readings.firstOrNull { check -> check.id == HealthCheckId.WIFI_SECURITY })
+            val observation = if (it.issue.checkId == HealthCheckId.WIFI_SECURITY &&
+                it.reconfirmed
+            ) {
+                readingLabel(
+                    actions.readings.firstOrNull { check ->
+                        check.id ==
+                            HealthCheckId.WIFI_SECURITY
+                    }
+                )
             } else {
                 null
             }

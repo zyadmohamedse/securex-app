@@ -306,10 +306,7 @@ private fun NetworkBlockingNote(status: FirewallStatus, label: Int, onStop: () -
 }
 
 @Composable
-internal fun NetworkActionFindings(
-    state: HealthUiState,
-    onIssue: (String) -> Unit
-) {
+internal fun NetworkActionFindings(state: HealthUiState, onIssue: (String) -> Unit) {
     val network = state.assessmentFor(SecurityDomain.NETWORK)
     network?.visible?.forEach { item ->
         val help = item in network.connectionHelp
