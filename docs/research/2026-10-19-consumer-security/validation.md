@@ -22,8 +22,8 @@ The checker identified enlarged-text overflow in long dossier words and repair-s
 From the repository root, with the bundled runtimes:
 
 ```powershell
-& 'C:\Users\zyadm\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' tools/build_consumer_security_report.py
-& 'C:\Users\zyadm\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe' tools/verify_consumer_security_report.mjs
+& "$env:USERPROFILE\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" tools/build_consumer_security_report.py
+& "$env:USERPROFILE\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe" tools/verify_consumer_security_report.mjs
 ```
 
 First-time generation on a checkout without `output/research/reference-images/` needs `--fetch-images`; it downloads only the eight listed public reference images. The final HTML is a single portable file and does not require those neighboring image files to display.

@@ -3,7 +3,7 @@ import path from 'node:path';
 import {createRequire} from 'node:module';
 import {pathToFileURL} from 'node:url';
 const require=createRequire(import.meta.url);
-const {chromium}=require('C:/Users/zyadm/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const {chromium}=require(require('node:os').homedir()+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 const base=path.resolve('new designs/consumer-journey-full-2026-10-20');
 // Only our previous numbered PNG exports are replaced; references/assets are never removed.
 for(const area of ['screens','boards']){

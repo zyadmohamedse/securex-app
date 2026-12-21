@@ -3,7 +3,7 @@ import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
-const bundle='C:/Users/zyadm/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules';
+const bundle=require('node:os').homedir()+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules';
 const {chromium}=require(path.join(bundle,'playwright'));
 const base=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const work=path.resolve(base,'../../output/design-reference-browser');

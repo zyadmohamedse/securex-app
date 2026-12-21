@@ -3,7 +3,7 @@ import path from 'node:path';
 import {createRequire} from 'node:module';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 const require=createRequire(import.meta.url);
-const {chromium}=require('C:/Users/zyadm/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const {chromium}=require(require('node:os').homedir()+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 const base=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const repo=path.resolve(base,'../..');
 const masters=path.join(repo,'new designs/assets/logo');

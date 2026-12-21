@@ -3,67 +3,67 @@
   "boards": [
     {
       "name": "01-home-settings",
-      "source": "C:\\Users\\zyadm\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-cfd4e585-3fdb-4e0e-9f0c-d9a0e2ef413a.png",
+      "source": "%USERPROFILE%\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-cfd4e585-3fdb-4e0e-9f0c-d9a0e2ef413a.png",
       "destination": "E:/Projects/SecureX/new designs/redesign-v2-2026-10-12/01-home-settings.png",
       "corrected": false
     },
     {
       "name": "02-permissions",
-      "source": "C:\\Users\\zyadm\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-22c6ed13-1ef4-4424-9f5a-68590449848c.png",
+      "source": "%USERPROFILE%\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-22c6ed13-1ef4-4424-9f5a-68590449848c.png",
       "destination": "E:/Projects/SecureX/new designs/redesign-v2-2026-10-12/02-permissions.png",
       "corrected": true
     },
     {
       "name": "03-network-actions",
-      "source": "C:\\Users\\zyadm\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-247a6c21-f2b7-4bb9-9e7f-98d82ef443e9.png",
+      "source": "%USERPROFILE%\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-247a6c21-f2b7-4bb9-9e7f-98d82ef443e9.png",
       "destination": "E:/Projects/SecureX/new designs/redesign-v2-2026-10-12/03-network-actions.png",
       "corrected": true
     },
     {
       "name": "04-content-result",
-      "source": "C:\\Users\\zyadm\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-1297044c-f71c-4525-b23f-27bd4b2aee1f.png",
+      "source": "%USERPROFILE%\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-1297044c-f71c-4525-b23f-27bd4b2aee1f.png",
       "destination": "E:/Projects/SecureX/new designs/redesign-v2-2026-10-12/04-content-result.png",
       "corrected": true
     },
     {
       "name": "05-qr-flow",
-      "source": "C:\\Users\\zyadm\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-e43e94c3-612f-4efe-be3c-79805d05684f.png",
+      "source": "%USERPROFILE%\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-e43e94c3-612f-4efe-be3c-79805d05684f.png",
       "destination": "E:/Projects/SecureX/new designs/redesign-v2-2026-10-12/05-qr-flow.png",
       "corrected": true
     },
     {
       "name": "06-url-flow",
-      "source": "C:\\Users\\zyadm\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-3842ad12-2d8d-4e21-b142-f77b70bc0fcd.png",
+      "source": "%USERPROFILE%\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-3842ad12-2d8d-4e21-b142-f77b70bc0fcd.png",
       "destination": "E:/Projects/SecureX/new designs/redesign-v2-2026-10-12/06-url-flow.png",
       "corrected": true
     },
     {
       "name": "07-message-flow",
-      "source": "C:\\Users\\zyadm\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-e6c36eec-d40c-4675-af75-04de99465bc2.png",
+      "source": "%USERPROFILE%\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-e6c36eec-d40c-4675-af75-04de99465bc2.png",
       "destination": "E:/Projects/SecureX/new designs/redesign-v2-2026-10-12/07-message-flow.png",
       "corrected": true
     },
     {
       "name": "08-device-check-flow",
-      "source": "C:\\Users\\zyadm\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-50eb6ef3-f9a5-4722-8025-d2d77686a592.png",
+      "source": "%USERPROFILE%\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-50eb6ef3-f9a5-4722-8025-d2d77686a592.png",
       "destination": "E:/Projects/SecureX/new designs/redesign-v2-2026-10-12/08-device-check-flow.png",
       "corrected": false
     },
     {
       "name": "09-network-detail-recovery",
-      "source": "C:\\Users\\zyadm\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-564d2f59-5b3e-4f7d-9457-88a29a90e88a.png",
+      "source": "%USERPROFILE%\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-564d2f59-5b3e-4f7d-9457-88a29a90e88a.png",
       "destination": "E:/Projects/SecureX/new designs/redesign-v2-2026-10-12/09-network-detail-recovery.png",
       "corrected": true
     },
     {
       "name": "10-dark-adaptive",
-      "source": "C:\\Users\\zyadm\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-a2eafb72-9f4a-4873-8c92-d78e7d38dbaf.png",
+      "source": "%USERPROFILE%\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-a2eafb72-9f4a-4873-8c92-d78e7d38dbaf.png",
       "destination": "E:/Projects/SecureX/new designs/redesign-v2-2026-10-12/10-dark-adaptive.png",
       "corrected": true
     },
     {
       "name": "11-recovery-states",
-      "source": "C:\\Users\\zyadm\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-4fdfdced-18f3-4c09-bf30-6a020db322a3.png",
+      "source": "%USERPROFILE%\\.codex\\generated_images\\01a12d20-513d-7542-97e4-e9b3eb5c13bb\\exec-4fdfdced-18f3-4c09-bf30-6a020db322a3.png",
       "destination": "E:/Projects/SecureX/new designs/redesign-v2-2026-10-12/11-recovery-states.png",
       "corrected": true
     }

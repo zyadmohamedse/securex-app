@@ -3,7 +3,7 @@ import path from 'node:path';
 import {createRequire} from 'node:module';
 import {pathToFileURL} from 'node:url';
 const require=createRequire(import.meta.url);
-const {chromium}=require('C:/Users/zyadm/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const {chromium}=require(require('node:os').homedir()+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 const base=path.resolve('new designs/consumer-journey-full-2026-10-20');
 const context=await chromium.launchPersistentContext(path.resolve('output/full-motion-browser'),{headless:true,executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',viewport:{width:500,height:1000},deviceScaleFactor:1});
 const page=await context.newPage();await page.route(/^https?:/,r=>r.abort());

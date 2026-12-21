@@ -3,7 +3,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createRequire} from 'node:module';
 const require = createRequire(import.meta.url);
-const {chromium} = require('C:/Users/zyadm/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const {chromium} = require(require('node:os').homedir()+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 const root = path.resolve('.');
 const output = path.join(root, 'output/consumer-fidelity');
 fs.mkdirSync(path.join(output, 'reference'), {recursive: true});
