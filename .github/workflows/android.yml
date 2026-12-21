@@ -101,6 +101,8 @@ jobs:
         with:
           api-level: ${{ matrix.api }}
           arch: x86_64
+          # Leave room for Gradle on hosted runners with limited free space.
+          disk-size: 4096M
           disable-animations: true
           script: ./gradlew "-Dorg.gradle.jvmargs=$SECUREX_CI_GRADLE_JVM_ARGS" --dependency-verification strict :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.securex.DeviceStartupTest,com.securex.ReleaseNavigationDeviceTest,com.securex.StorageBoundaryDeviceTest,com.securex.AppLockRepositoryDeviceTest --no-parallel --max-workers=2
       - name: Upload smoke reports
