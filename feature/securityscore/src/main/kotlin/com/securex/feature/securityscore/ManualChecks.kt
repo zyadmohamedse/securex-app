@@ -1,5 +1,6 @@
 package com.securex.feature.securityscore
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -9,6 +10,7 @@ import androidx.compose.ui.res.stringResource
 import com.securex.core.designsystem.R as Art
 import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXNote
+import com.securex.core.designsystem.component.SecureXSectionTitle
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.ui.R as HealthR
 
@@ -17,11 +19,9 @@ enum class ManualCheck { UPDATES, DISPLAY, CLOCK }
 
 @Composable
 internal fun ManualChecks(open: (ManualCheck) -> Boolean) {
-    ResultFold(
-        stringResource(R.string.manual_title),
-        Art.drawable.sx_solar_tuning,
-        stringResource(R.string.manual_scope)
-    ) {
+    SecureXSectionTitle(stringResource(R.string.manual_title))
+    ResultCaption(stringResource(R.string.manual_scope))
+    Column {
         var failed by rememberSaveable { mutableStateOf<ManualCheck?>(null) }
         for (item in ManualCheck.entries) {
             val (title, hint, icon) = when (item) {

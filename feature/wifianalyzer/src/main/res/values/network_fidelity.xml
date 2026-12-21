@@ -43,7 +43,6 @@
     <string name="network_scan_short_https">للوجهة المختبرة</string>
     <string name="network_scan_short_router">خدمات الراوتر</string>
     <string name="network_scan_wpa3">WPA3</string>
-    <string name="network_scan_no_signin">لا يلزم تسجيل الدخول</string>
     <string name="firewall_mode_allow">السماح للمحدد فقط</string>
     <string name="firewall_mode_block">حظر المحدد</string>
     <string name="firewall_rule_counts">%1$s مسموح · %2$s محظور</string>

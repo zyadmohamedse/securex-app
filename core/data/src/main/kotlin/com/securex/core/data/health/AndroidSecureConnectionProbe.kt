@@ -104,12 +104,10 @@ class AndroidSecureConnectionProbe @Inject constructor(
     }
 }
 
-internal fun classifySecureResponse(status: Int): SecureConnectionResult = if (status ==
-    204
-) {
-    SecureConnectionResult.VERIFIED
-} else {
-    SecureConnectionResult.UNEXPECTED_RESPONSE
+internal fun classifySecureResponse(status: Int): SecureConnectionResult = when (status) {
+    204 -> SecureConnectionResult.VERIFIED
+    301, 302, 303, 307, 308 -> SecureConnectionResult.REDIRECT_RESPONSE
+    else -> SecureConnectionResult.UNEXPECTED_RESPONSE
 }
 
 internal fun classifyHandshakeFailure(error: SSLHandshakeException): SecureConnectionResult =

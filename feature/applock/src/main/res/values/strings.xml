@@ -56,7 +56,9 @@
     <string name="lock_search">ابحث عن تطبيق</string>
     <string name="lock_more_apps">عرض 20 تطبيقًا إضافيًا</string>
     <string name="lock_theme_error">تعذّر تحميل المظهر. نستخدم مظهر الجهاز مؤقتًا؛ يمكنك إعادة المحاولة دون تغيير البيانات.</string>
-    <string name="lock_service_steps">يبدأ قفل التطبيقات المختارة بعد تفعيل SecureX في إعدادات إمكانية الوصول في Android واتصال الخدمة.</string>
+    <string name="lock_service_steps">فعّل SecureX في تسهيل الاستخدام. يبدأ القفل عند اتصال الخدمة.</string>
+    <string name="lock_clear_filters">مسح البحث والفلاتر</string>
+    <string name="lock_choose_apps">اختيار التطبيقات</string>
     <string name="lock_verifying">جارٍ التحقق من الرمز…</string>
     <string name="lock_expanded">موسّع</string>
     <string name="lock_collapsed">مطوي</string>

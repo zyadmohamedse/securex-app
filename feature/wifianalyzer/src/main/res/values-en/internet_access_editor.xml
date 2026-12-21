@@ -1,0 +1,13 @@
+<resources>
+    <string name="access_start_link">Open Overview to start blocking</string>
+    <string name="access_apply_now">Saving applies changes now.</string>
+    <string name="access_save_off">Blocking stays off after saving.</string>
+    <string name="access_saved_off">Saved · blocking off</string>
+    <string name="access_stop_first">Stop blocking before saving this change.</string>
+    <string name="access_review">View selected (%1$s)</string>
+    <string name="access_show_all">Show all apps</string>
+    <string name="access_clear">Clear</string>
+    <string name="access_reset_search">Clear search and filters</string>
+    <string name="access_matches">Matches · %1$s</string>
+    <string name="access_unlisted">Selected apps outside this list · %1$s</string>
+</resources>

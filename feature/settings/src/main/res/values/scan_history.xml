@@ -1,0 +1,5 @@
+<resources>
+    <string name="scan_history">سجل الفحوص</string>
+    <string name="scan_history_latest">آخر تقرير أمان</string>
+    <string name="scan_history_scope">الهاتف والتطبيقات والشبكة</string>
+</resources>

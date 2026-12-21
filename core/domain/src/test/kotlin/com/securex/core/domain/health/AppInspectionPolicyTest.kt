@@ -12,6 +12,30 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AppInspectionPolicyTest {
+    @Test fun sessionReviewsGroupOnlyPositiveEvidenceAndNeverChangeSavedDecisions() {
+        val declared = InspectedApp(
+            packageName = "example.reader",
+            grantedClusters = setOf(PermissionCluster.NOTIFICATIONS),
+            declaredSpecialAccess = SpecialAccess.entries.toSet(),
+            installSource = InstallSourceStatus.UNKNOWN
+        )
+        val active = declared.copy(
+            packageName = "example.helper",
+            reportedEnabledSpecialAccess = SpecialAccess.entries.toSet()
+        )
+        val debug = declared.copy(packageName = "example.demo", reportedDebuggableBuild = true)
+        val report = AppInspection(listOf(declared, debug, active), incomplete = true)
+        val reviews = report.securityReviews()
+        assertEquals(listOf(active, debug), reviews.map { it.app })
+        assertEquals(
+            listOf(SpecialAccess.ACCESSIBILITY, SpecialAccess.NOTIFICATION_LISTENER, SpecialAccess.DEVICE_ADMIN),
+            reviews.first().access
+        )
+        assertTrue(reviews.last().access.isEmpty())
+        assertTrue(AppInspectionPolicy().evaluate(report).all { it.outcome == CheckOutcome.NOT_ASSESSED })
+        assertTrue(AppInspection(listOf(declared), false).securityReviews().isEmpty())
+    }
+
     @Test fun emptyOrPartialVisibilityNeverPasses() {
         listOf(false, true).forEach { partial ->
             assertTrue(

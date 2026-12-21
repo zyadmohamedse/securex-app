@@ -1,5 +1,13 @@
 # SecureX — Engineering roadmap
 
+**21 December · Graduation debug integration** · [SMS variants](adr/0006-sms-analysis-without-model.md), [benchmarks](benchmarks/sms.md) and [device and network checks](engineering/phase-9-privacy-and-scams.md). Earlier entries describe their respective revisions.
+
+**20 December · Phase 9 network and message repair** · [Network privacy guidance](adr/0009-passive-network-posture.md), [opt-in HTTPS outcomes](adr/0014-explicit-network-security-test.md) and [bilingual message rules](adr/0006-sms-analysis-without-model.md). No new permissions, endpoint or stored history.
+
+**20 December · Phase 9 assessment repair** · [App security review](adr/0010-scoped-application-inspection.md) groups Android-reported access and debuggable builds by visible app for the current session. The five saved decisions stay unchanged. Physical validation remains open.
+
+**20 December · Phase 9 field repair** · [Scan feedback, reports and access](engineering/phase-9-field-repair.md). Health coverage 6 adds internal storage encryption and separates connection help from security decisions. The [compact report and grant review](engineering/phase-9-compact-review.md) groups history in Settings and separates OS grants from app declarations. Handset verification of this revision is pending.
+
 **18 December · Phase 9 graduation Stage 4B** · [Home follow-ups and app access](engineering/phase-9-graduation-stage-4b.md). Existing decision rules and consent boundaries remain in effect. Stage 5 remains separate.
 
 **16 December · Phase 9 graduation Stage 4A design review** — [Phone design and usability checklist](graduation/stage-4a.md). [4A.1 and 4A.2 evidence](../new%20designs/stage-4a/README.md) is ready. The owner approved [revised B2](../new%20designs/stage-4a/art-direction/README.md) with the same standard for nested pages. [4A.4](engineering/phase-9-graduation-stage-4a.md) covers Home and the shared controls. [4A.5](engineering/phase-9-graduation-stage-4a.md#results) covers results, scoped findings, Android handoff, explicit recheck and dated changes. [4A.6](engineering/phase-9-graduation-stage-4a.md#device) covers Device, app permissions, manual guidance and App Lock through recovery and disable. [4A.7–10](engineering/phase-9-graduation-stage-4a.md#final-review) cover Network, Content, first use, Settings and integrated host review. Offline Android gallery (`output/graduation-stage-4a/final/SecureX-4A.html`). Hardware and participant evidence remain open. Stage 5 remains paused.
@@ -108,7 +116,7 @@ The product owner sets scope and approves architecture and security policy. AI-a
 |---|---|
 | Phase 0 / 0.5 planning | Complete (the two PDFs). These are the source of truth. |
 | Repository | Android client, build and verification tooling, design references and engineering records |
-| Detector status | Cycle 19 URL detector integrated. SMS model research continues separately. See [evaluation results](benchmarks/README.md). |
+| Detector status | Cycle 19 URL detector integrated. SMS model is integrated in debug only. See [evaluation results](benchmarks/README.md). |
 
 ---
 

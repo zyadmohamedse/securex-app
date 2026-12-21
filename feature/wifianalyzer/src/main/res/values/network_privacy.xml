@@ -1,0 +1,12 @@
+<resources>
+    <string name="privacy_proxy">وكيل شبكة مُعدّ</string>
+    <string name="privacy_vpn">اكتُشف اتصال VPN</string>
+    <string name="privacy_vpn_help">قد يتولى تطبيق VPN طلبات أسماء المواقع. راجع حماية DNS في التطبيق.</string>
+    <string name="privacy_dns_active">خدمة DNS الخاص نشطة</string>
+    <string name="privacy_dns_scope">أبلغ أندرويد عن تشفير طلبات أسماء المواقع للنظام. قد تستخدم التطبيقات خدمات أخرى.</string>
+    <string name="privacy_dns_inactive">خدمة DNS الخاص غير نشطة</string>
+    <string name="privacy_dns_help">قد تكشف طلبات النظام أسماء المواقع. تعرّف على طريقة تفعيل DNS الخاص.</string>
+    <string name="privacy_weak_wifi">قد تظهر أسماء المواقع على الشبكات المفتوحة أو التي تستخدم WEP. غيّر الشبكة أولًا ثم راجع DNS الخاص.</string>
+    <string name="privacy_tls_redirect">طلب الخادم إعادة التوجيه ولم يتبعها SecureX. تأكد مما إذا كانت الشبكة تتطلب تسجيل الدخول ثم أعد الفحص.</string>
+    <string name="privacy_tls_unexpected">ردّ خادم الاختبار بشكل غير متوقع. لم يكتمل التحقق. أعد الفحص على اتصال آخر.</string>
+</resources>

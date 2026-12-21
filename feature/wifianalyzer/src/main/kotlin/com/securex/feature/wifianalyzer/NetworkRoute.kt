@@ -45,7 +45,8 @@ fun NavGraphBuilder.wifiAnalyzerScreen(
     onSettings: () -> Boolean,
     onFocusChanged: (Boolean) -> Unit = {},
     onNetworkSettings: () -> Boolean = onSettings,
-    route: KClass<out Any> = WifiAnalyzerDestination::class
+    route: KClass<out Any> = WifiAnalyzerDestination::class,
+    openBlockingSetup: Boolean = false
 ) {
     composable(route) {
         val viewModel: NetworkPostureViewModel = hiltViewModel()
@@ -58,7 +59,9 @@ fun NavGraphBuilder.wifiAnalyzerScreen(
         val access by internet.ui.collectAsStateWithLifecycle()
         LaunchedEffect(internet) { internet.restore() }
         val context = LocalContext.current
-        var panel by rememberSaveable { mutableStateOf(NetworkPanel.HUB) }
+        var panel by rememberSaveable {
+            mutableStateOf(if (openBlockingSetup) NetworkPanel.APPS else NetworkPanel.HUB)
+        }
         var rootPanel by rememberSaveable { mutableStateOf(NetworkPanel.HUB) }
         var activityApp by remember { mutableStateOf<FirewallApp?>(null) }
         var appsParent by rememberSaveable { mutableStateOf(NetworkPanel.HUB) }
@@ -122,7 +125,13 @@ fun NavGraphBuilder.wifiAnalyzerScreen(
                 trafficModel.stop()
             }
         }
-        val back = {
+        val back: () -> Unit = back@{
+            if (openBlockingSetup && panel == NetworkPanel.APPS &&
+                appsParent == NetworkPanel.HUB && onBack != null
+            ) {
+                onBack()
+                return@back
+            }
             if (panel == NetworkPanel.SCANS) {
                 requestScan = false
                 viewModel.stopActiveTests()

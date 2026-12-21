@@ -1,0 +1,5 @@
+<resources>
+    <string name="scan_history">Scan history</string>
+    <string name="scan_history_latest">Latest security report</string>
+    <string name="scan_history_scope">Phone, apps and network</string>
+</resources>

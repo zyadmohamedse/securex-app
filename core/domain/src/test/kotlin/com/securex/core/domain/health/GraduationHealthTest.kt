@@ -24,21 +24,21 @@ class GraduationHealthTest {
 
     private fun coverage(snapshot: HealthSnapshot, assessed: Int, passed: Int) {
         val summary = requireNotNull(CalculateSecurityHealth()(snapshot))
-        assertEquals(14, summary.total)
+        assertEquals(15, summary.total)
         assertEquals(assessed, summary.assessed)
         assertEquals(passed, summary.passed)
         assertEquals(assessed - passed, summary.review)
-        assertEquals(14 - assessed, project(snapshot).unassessed.size)
+        assertEquals(15 - assessed, summary.unassessed)
     }
 
     @Test fun baselineAndPersonalFreshKeepUnknownStrengthOutOfPasses() = runTest {
         assertNull(CalculateSecurityHealth()(store.saved.value))
         val baseline = fixture.scan()
-        coverage(baseline, 6, 6)
+        coverage(baseline, 7, 7)
         assertTrue(project(baseline).findings.isEmpty())
         for (type in listOf(WifiSecurityType.PERSONAL, WifiSecurityType.ENTERPRISE)) {
             val limited = fixture.scan(wifi = type)
-            coverage(limited, 5, 5)
+            coverage(limited, 6, 6)
             assertTrue(wifi in project(limited).unassessed)
             assertTrue(project(limited).findings.isEmpty())
         }
@@ -49,14 +49,14 @@ class GraduationHealthTest {
         fixture.scan()
         val allowed = fixture.scan(apps = listOf(fixture.camera))
         val removed = fixture.scan(apps = listOf(fixture.camera.copy(grantedClusters = emptySet())))
-        coverage(removed, 6, 6)
+        coverage(removed, 7, 7)
         assertTrue(store.events.value.none { it.change == HealthChange.FINDING_CLEARED })
         assertEquals(1L, allowed.checks.single { it.id == grant }.number)
         assertEquals(0L, removed.checks.single { it.id == grant }.number)
         assertTrue(project(allowed).findings.isEmpty())
         assertTrue(project(removed).findings.isEmpty())
         assertTrue(store.events.value.isEmpty())
-        coverage(allowed, 6, 6)
+        coverage(allowed, 7, 7)
     }
 
     @Test fun partialV2ReadCannotBackfillApplicationOrProxyEvidence() = runTest {
@@ -76,7 +76,7 @@ class GraduationHealthTest {
         assertEquals(RunSecurityHealthRefresh.POLICY_VERSION, summary.policyVersion)
         assertEquals(sample.checkedAtMillis, legacy.checkedAtMillis)
         assertTrue(project(legacy).unassessed.containsAll(absent))
-        coverage(legacy, 6, 6)
+        coverage(legacy, 7, 7)
     }
 
     @Test fun declaredOverlayIsOnlyAnAggregateObservation() = runTest {
@@ -107,7 +107,7 @@ class GraduationHealthTest {
         assertEquals(lock, project(off).findings.single().issue.checkId)
         assertTrue(store.events.value.isEmpty())
         val enabled = fixture.scan()
-        coverage(enabled, 6, 6)
+        coverage(enabled, 7, 7)
         assertTrue(project(enabled).findings.isEmpty())
         assertEquals(HealthChange.FINDING_CLEARED, store.events.value.single().change)
         val open = fixture.scan(wifi = WifiSecurityType.OPEN)
@@ -151,7 +151,7 @@ class GraduationHealthTest {
         }
     }
 
-    @Test fun lockAndWifiAreTheOnlyPriorityActionsAcrossBothScopes() = runTest {
+    @Test fun lockAndWifiRemainPrioritiesAcrossBothScopes() = runTest {
         val snapshot = fixture.scan(
             lock = false,
             wifi = WifiSecurityType.OPEN,
@@ -170,7 +170,7 @@ class GraduationHealthTest {
 
     @Test fun relatedSettingsAndConnectionHelpKeepTheirFourIndividualReadings() = runTest {
         val snapshot = fixture.scan(usb = true, developer = true, portal = true, validated = false)
-        coverage(snapshot, 6, 2)
+        coverage(snapshot, 7, 3)
         assertEquals(0, project(snapshot).findings.size)
     }
 }

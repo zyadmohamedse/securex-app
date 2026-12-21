@@ -1,0 +1,6 @@
+<resources>
+    <string name="ui_evidence_remote_title">Remote access request</string>
+    <string name="ui_evidence_remote_body">A remote support tool can let someone see or control your phone. Do not grant access to an unexpected caller. Contact support yourself.</string>
+    <string name="ui_evidence_redirect_title">Request to move money</string>
+    <string name="ui_evidence_redirect_body">A “safe account” request can be a bank impersonation scam. Stop the transfer and call the number on your card.</string>
+</resources>

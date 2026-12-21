@@ -41,33 +41,47 @@ class AndroidNetworkPostureProvider @Inject constructor(
     }
 
     // Android can publish a new default network before its capabilities or link are ready.
-    // Retry only missing objects and never carry an observation across a default-route change.
+    // Retry incomplete objects once. Keep independently readable flags if the retry is denied.
     private suspend fun <T> ConnectivityManager.readOnceMoreIfMissing(
         network: Network,
-        read: (Network) -> T?
-    ): T? = try {
-        read(network) ?: run {
-            delay(120)
-            if (activeNetwork == network) read(network) else null
+        read: (Network) -> T?,
+        incomplete: (T) -> Boolean = { false }
+    ): T? {
+        fun readOptional() = try {
+            read(network)
+        } catch (_: UnsupportedOperationException) {
+            null
+        } catch (_: SecurityException) {
+            null
         }
-    } catch (_: UnsupportedOperationException) {
-        null
-    } catch (_: SecurityException) {
-        null
+        val first = readOptional()
+        if (first != null && !incomplete(first)) return first
+        delay(120)
+        if (activeNetwork != network) return null
+        return readOptional() ?: first
     }
 
     private suspend fun readSnapshot(): List<HealthCheck> {
         val manager =
             context.getSystemService(ConnectivityManager::class.java) ?: return unavailable()
-        val network = manager.activeNetwork
+        // During a handover Android may briefly have no default route. Start the
+        // snapshot only after this retry, never combine readings across routes.
+        val network = manager.activeNetwork ?: run {
+            delay(250)
+            manager.activeNetwork
+        }
         val caps = network?.let {
-            manager.readOnceMoreIfMissing(it, manager::getNetworkCapabilities)
+            // Wi-Fi details can arrive after the initial non-null capabilities object.
+            manager.readOnceMoreIfMissing(it, manager::getNetworkCapabilities) { initial ->
+                Build.VERSION.SDK_INT >= 31 && initial.isDirectWifi() &&
+                    wifiSecurity(initial) == WifiSecurityType.UNKNOWN
+            }
         }
         val link = network?.let {
             manager.readOnceMoreIfMissing(it, manager::getLinkProperties)
         }
         val vpn = caps?.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
-        val wifi = caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true && vpn != true
+        val wifi = caps?.isDirectWifi() == true
         val security = if (wifi &&
             Build.VERSION.SDK_INT >= 31
         ) {
@@ -128,6 +142,10 @@ class AndroidNetworkPostureProvider @Inject constructor(
             )
         )
     }
+
+    private fun NetworkCapabilities.isDirectWifi() =
+        hasTransport(NetworkCapabilities.TRANSPORT_WIFI) &&
+            !hasTransport(NetworkCapabilities.TRANSPORT_VPN)
 
     @RequiresApi(31)
     private fun wifiSecurity(caps: NetworkCapabilities?): WifiSecurityType {

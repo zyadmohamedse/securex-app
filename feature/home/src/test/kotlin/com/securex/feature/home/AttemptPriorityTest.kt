@@ -75,7 +75,7 @@ class AttemptPriorityTest {
             SecureXTheme { HomeScreen(state, onOpenSecurityScore = { opened = true }) }
         }
         compose.onNodeWithText("Screen lock was off").assertDoesNotExist()
-        compose.onNodeWithText("Earlier alert · ", substring = true).assertExists()
+        compose.onNodeWithText("Previous check", substring = true).assertExists()
         compose.onNodeWithText("View previous check").performClick()
         compose.runOnIdle { assertEquals(true, opened) }
     }
@@ -115,7 +115,7 @@ class AttemptPriorityTest {
         compose.setContent { SecureXTheme { HomeScreen(state) } }
         assertFirstHeading("Saving assessment…")
         compose.onNodeWithText("Saving assessment…").assertIsDisplayed()
-        compose.onNodeWithText("Previous check", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Previous check", substring = true).assertDoesNotExist()
         compose.onNodeWithText("No findings in completed checks").assertDoesNotExist()
         compose.onNodeWithText("Check again").assertDoesNotExist()
     }

@@ -1,7 +1,6 @@
 <resources>
     <string name="network_connected_now">Connected now</string>
     <string name="network_no_live_details">Wi-Fi details unavailable</string>
-    <string name="network_missing_band">Band unavailable</string>
     <string name="network_missing_encryption">Encryption unavailable</string>
     <string name="network_selected_both">Basic + router + HTTPS</string>
     <string name="network_selected_https">Basic + HTTPS</string>
@@ -14,7 +13,15 @@
     <string name="network_consent_timing">No request is sent until you start a scan.</string>
     <string name="network_keep_disabled">Leave off</string>
     <string name="network_help_title">Connection help</string>
-    <string name="network_strength_advice">Version unconfirmed. Check the router for WPA2 (AES) or WPA3.</string>
+    <string name="network_strength_advice">Check the router for WPA2 with AES or WPA3.</string>
+    <string name="network_live_wifi">Wi-Fi</string>
+    <string name="network_live_vpn">VPN is the default connection</string>
+    <string name="network_live_signal">Signal · \u2066%1$s dBm\u2069</string>
+    <string name="network_signal_now">Wi-Fi signal now · \u2066%1$s dBm\u2069 · Closer to zero is stronger.</string>
+    <string name="network_observed_psk">PSK means a shared password. Android did not report the cipher.</string>
+    <string name="network_observed_eap">Enterprise (EAP) · Android reported the sign-in method only.</string>
+    <string name="network_wifi_legacy">Reading the Wi-Fi security type requires Android 12 or later.</string>
+    <string name="network_wifi_unreported">No supported Wi-Fi security type was reported. Check the connection in Android’s Wi-Fi settings.</string>
     <string name="network_checking_router">Checking router services…</string>
     <string name="network_checking_https">Checking the HTTPS connection…</string>
     <string name="network_basic_complete">No issue found in the basic checks for the connection used at that time.</string>

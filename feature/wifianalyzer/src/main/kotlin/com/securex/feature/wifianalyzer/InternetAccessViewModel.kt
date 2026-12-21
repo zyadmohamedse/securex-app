@@ -37,17 +37,35 @@ internal data class InternetAccessState(
 
     val blocksSelection: Boolean get() = mode == FirewallMode.BLOCK_SELECTED
     val canStart: Boolean get() = !blocksSelection || selection.isNotEmpty()
-    fun allows(packageName: String): Boolean = (packageName in selection) != blocksSelection
+    val selectedFilter: InternetAppFilter
+        get() = if (blocksSelection) InternetAppFilter.BLOCKED else InternetAppFilter.ALLOWED
 
-    val matching: List<FirewallApp> get() = apps.filter {
-        (listOf(it.label, it.packageName) + it.searchLabels).any { name ->
-            name.contains(query.trim(), ignoreCase = true)
-        } && when (filter) {
-            InternetAppFilter.ALL -> true
-            InternetAppFilter.ALLOWED -> allows(it.packageName)
-            InternetAppFilter.BLOCKED -> !allows(it.packageName)
+    fun canSave(saved: FirewallState): Boolean {
+        if (!hasDraft(saved) || loading || saving || failed) return false
+        return when (saved.status) {
+            FirewallStatus.OFF, FirewallStatus.FAILED -> true
+            FirewallStatus.ACTIVE -> mode == saved.mode && canStart
+            else -> false
         }
     }
+
+    fun allows(packageName: String): Boolean = (packageName in selection) != blocksSelection
+
+    val matching: List<FirewallApp>
+        get() {
+            val term = query.trim()
+            return apps.filter { app ->
+                val included = when (filter) {
+                    InternetAppFilter.ALL -> true
+                    InternetAppFilter.ALLOWED -> allows(app.packageName)
+                    InternetAppFilter.BLOCKED -> !allows(app.packageName)
+                }
+                if (!included) return@filter false
+                term.isEmpty() || app.label.contains(term, ignoreCase = true) ||
+                    app.packageName.contains(term, ignoreCase = true) ||
+                    app.searchLabels.any { it.contains(term, ignoreCase = true) }
+            }
+        }
 }
 
 @HiltViewModel
@@ -98,7 +116,8 @@ class InternetAccessViewModel @Inject constructor(private val firewall: Internet
     }
 
     internal fun select(packageName: String, allow: Boolean) {
-        if (ui.value.saving || firewallState.value.status == FirewallStatus.STARTING ||
+        if (!ui.value.loaded || ui.value.loading || ui.value.failed || ui.value.saving ||
+            firewallState.value.status == FirewallStatus.STARTING ||
             firewallState.value.status == FirewallStatus.UPDATING ||
             firewallState.value.status == FirewallStatus.STOPPING ||
             ui.value.apps.none { it.packageName == packageName }
@@ -128,7 +147,7 @@ class InternetAccessViewModel @Inject constructor(private val firewall: Internet
     }
 
     internal fun changeMode() {
-        if (!ui.value.loaded || ui.value.saving ||
+        if (!ui.value.loaded || ui.value.loading || ui.value.failed || ui.value.saving ||
             firewallState.value.status !in setOf(FirewallStatus.OFF, FirewallStatus.FAILED)
         ) {
             return
@@ -139,8 +158,13 @@ class InternetAccessViewModel @Inject constructor(private val firewall: Internet
         } else {
             FirewallMode.BLOCK_SELECTED
         }
-        mutableUi.value =
-            current.copy(mode = mode, selection = emptySet(), filter = InternetAppFilter.ALL)
+        mutableUi.value = current.copy(
+            mode = mode,
+            selection = emptySet(),
+            filter = InternetAppFilter.ALL,
+            limit = 20,
+            saveFailed = false
+        )
     }
 
     internal fun search(query: String) {
@@ -172,7 +196,7 @@ class InternetAccessViewModel @Inject constructor(private val firewall: Internet
 
     internal fun save() {
         val draft = ui.value
-        if (draft.saving || draft.loading || !draft.loaded || draft.failed) return
+        if (!draft.canSave(firewallState.value)) return
         mutableUi.value = draft.copy(saving = true, saveFailed = false)
         viewModelScope.launch {
             try {

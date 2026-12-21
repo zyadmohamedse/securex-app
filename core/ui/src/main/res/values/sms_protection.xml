@@ -1,0 +1,6 @@
+<resources>
+    <string name="ui_evidence_remote_title">طلب التحكم عن بُعد</string>
+    <string name="ui_evidence_remote_body">قد تتيح أدوات الدعم لشخص آخر رؤية شاشتك أو التحكم في هاتفك. لا تمنح الوصول لمتصل غير متوقع. تواصل مع الدعم بنفسك.</string>
+    <string name="ui_evidence_redirect_title">طلب تحويل الأموال</string>
+    <string name="ui_evidence_redirect_body">قد يكون طلب التحويل إلى «حساب آمن» محاولة لانتحال صفة البنك. أوقف التحويل واتصل بالرقم المطبوع على بطاقتك.</string>
+</resources>

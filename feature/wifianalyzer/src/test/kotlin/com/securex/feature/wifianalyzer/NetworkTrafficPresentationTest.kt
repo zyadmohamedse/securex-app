@@ -27,7 +27,7 @@ class NetworkTrafficPresentationTest {
 
     @Test fun ratesScaleByByteUnitsWithoutRoundingPositiveTrafficToZero() {
         assertEquals("0 B/s", liveTrafficRateLabel(0.0))
-        assertEquals("<0.001 B/s", liveTrafficRateLabel(.0000000008))
+        assertEquals("<0.01 B/s", liveTrafficRateLabel(.0000000008))
         assertEquals("0.5 B/s", liveTrafficRateLabel(.000004))
         assertEquals("200 B/s", liveTrafficRateLabel(.0016))
         assertEquals("1 KB/s", liveTrafficRateLabel(.008))
@@ -35,12 +35,20 @@ class NetworkTrafficPresentationTest {
         assertEquals("1 GB/s", liveTrafficRateLabel(8_000.0))
     }
 
-    @Test fun adaptiveTotalLabelsPreserveEachByte() {
+    @Test fun roundOnlyTheDisplayedAmountAndCarryAcrossUnitBoundaries() {
         assertEquals("0 B", trafficBytesLabel(0))
         assertEquals("999 B", trafficBytesLabel(999))
-        assertEquals("1.001 KB", trafficBytesLabel(1_001))
-        assertEquals("1.000001 MB", trafficBytesLabel(1_000_001))
-        assertEquals("1.000000001 GB", trafficBytesLabel(1_000_000_001))
+        assertEquals("181 KB/s", liveTrafficRateLabel(1.451272))
+        assertEquals("88 KB/s", liveTrafficRateLabel(0.700248))
+        assertEquals("999 KB", trafficBytesLabel(999_499))
+        assertEquals("1 MB", trafficBytesLabel(999_500))
+        assertEquals("1.5 GB", trafficBytesLabel(1_527_000_000))
+        assertEquals("1 TB", trafficBytesLabel(999_999_999_999))
+        assertEquals("\u206620 Mbps\u2069", trafficRateLabel(20.0))
+        assertEquals("\u20660.13 Mbps\u2069", trafficRateLabel(.126))
+        assertEquals("1 KB", trafficBytesLabel(1_001))
+        assertEquals("1 MB", trafficBytesLabel(1_000_001))
+        assertEquals("1 GB", trafficBytesLabel(1_000_000_001))
     }
 
     @Test fun overviewAndActivityShowTheSameSmallLiveReadingWithoutUsageAccess() {
@@ -76,10 +84,10 @@ class NetworkTrafficPresentationTest {
                 }
             }
         }
-        compose.onNode(hasText("200.5 B/s")).performScrollTo().assertIsDisplayed()
+        compose.onNode(hasText("201 B/s")).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("0.5 B/s").assertIsDisplayed()
         compose.onNodeWithText("Live device traffic").performClick()
-        compose.onNodeWithText("200.5 B/s").assertIsDisplayed()
+        compose.onNodeWithText("201 B/s").assertIsDisplayed()
         compose.onNodeWithText("0.5 B/s").assertIsDisplayed()
         compose.onNodeWithText("\u2066401 B\u2069 since the last sample").assertExists()
         compose.onNodeWithText("\u20661 B\u2069 since the last sample").assertExists()

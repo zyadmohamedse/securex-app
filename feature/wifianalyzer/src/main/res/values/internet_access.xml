@@ -11,7 +11,7 @@
     <string name="network_link_open">مفتوحة</string>
     <string name="network_link_owe">مفتوحة محسّنة (OWE)</string>
     <string name="network_link_wep">WEP</string>
-    <string name="network_link_personal">شخصي (PSK)</string>
+    <string name="network_link_personal">كلمة مرور مشتركة (PSK)</string>
     <string name="network_link_enterprise">مؤسسي (EAP)</string>
     <string name="network_link_wpa3">WPA3</string>
     <string name="firewall_blocked_now">محجوب الآن</string>

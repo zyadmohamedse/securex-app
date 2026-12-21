@@ -46,10 +46,11 @@
     <string name="result_empty_title">No changes yet</string>
     <string name="result_empty_note">Changes appear when a new scan differs from the previous one.</string>
     <string name="result_policy">Assessment rules</string>
-    <string name="result_unrated_note">Unassessed includes informational items, such as the Android version, as well as checks without an answer.</string>
+    <string name="result_unrated_note">Raw totals include background readings. Only security checks appear in the summary.</string>
     <string name="result_assessed">Assessed · %1$s</string>
     <string name="result_information">Information · %1$s</string>
     <string name="result_wifi_steps">Look for WPA2 with AES or WPA3 in router settings, or ask the network owner.</string>
+    <string name="summary_actions">Actions</string>
     <string name="summary_action">Action</string>
     <string name="summary_help">Connection help</string>
     <string name="summary_optional">Optional</string>
@@ -66,4 +67,7 @@
     <string name="missing_permissions">Open Permission manager in Settings to review grants.</string>
     <string name="missing_special">Review special access in Android Settings. Missing data cannot rule out access.</string>
     <string name="missing_source">Check the app’s store page and publisher before trusting it.</string>
+    <string name="report_security">Security</string>
+    <string name="report_facts">Details</string>
+    <string name="report_tools">Tools</string>
 </resources>

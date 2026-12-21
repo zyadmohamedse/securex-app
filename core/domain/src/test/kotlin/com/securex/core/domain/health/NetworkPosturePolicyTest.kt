@@ -25,6 +25,31 @@ class NetworkPosturePolicyTest {
             it.outcome
     }
 
+    @Test fun privacyAdviceCombinesOnlyReportedSignalsFromOneReading() {
+        fun advice(input: NetworkPostureFacts) = networkPrivacyReview(policy.evaluate(input))
+        assertEquals(
+            listOf(NetworkPrivacyAdvice.REVIEW_PROXY, NetworkPrivacyAdvice.EXPOSED_WIFI_DNS),
+            advice(facts().copy(proxyConfigured = true))
+        )
+        assertEquals(
+            listOf(NetworkPrivacyAdvice.PRIVATE_DNS_INACTIVE),
+            advice(facts(WifiSecurityType.PERSONAL))
+        )
+        assertEquals(
+            listOf(NetworkPrivacyAdvice.PRIVATE_DNS_ACTIVE),
+            advice(facts().copy(privateDns = true))
+        )
+        assertEquals(
+            listOf(NetworkPrivacyAdvice.VPN_DNS_LIMIT),
+            advice(facts().copy(vpn = true))
+        )
+        assertTrue(advice(facts().copy(vpn = null)).isEmpty())
+        assertTrue(advice(facts().copy(privateDns = null)).isEmpty())
+        assertTrue(advice(facts().copy(connected = false, proxyConfigured = true)).isEmpty())
+        val checks = policy.evaluate(facts())
+        assertTrue(networkPrivacyReview(checks + checks).isEmpty())
+    }
+
     @Test fun openAndWepNeedReviewWhileUnknownAndPskDoNotPass() {
         listOf(WifiSecurityType.OPEN, WifiSecurityType.WEP).forEach {
             assertEquals(CheckOutcome.WARNING, outcomes(facts(it))[HealthCheckId.WIFI_SECURITY])
@@ -97,7 +122,7 @@ class NetworkPosturePolicyTest {
         assertEquals(6, network.total)
         assertEquals(3, network.assessed)
         assertEquals("health-coverage-3", snapshot.policyVersion)
-        assertEquals("health-coverage-5", summary.policyVersion)
+        assertEquals("health-coverage-6", summary.policyVersion)
     }
 
     @Test fun portalAndValidationWarningsDoNotChangeOtherFacts() {

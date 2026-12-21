@@ -53,6 +53,13 @@ internal val PermissionCluster.titleRes: Int get() = when (this) {
     PermissionCluster.MESSAGES -> R.string.inspector_messages
     PermissionCluster.PHONE -> R.string.inspector_phone
     PermissionCluster.MEDIA -> R.string.inspector_media
+    PermissionCluster.NOTIFICATIONS -> R.string.inspector_notifications
+    PermissionCluster.NEARBY -> R.string.inspector_nearby
+    PermissionCluster.CALL_LOG -> R.string.inspector_call_log
+    PermissionCluster.ACTIVITY -> R.string.inspector_activity
+    PermissionCluster.SENSORS -> R.string.inspector_sensors
+    PermissionCluster.PHOTOS -> R.string.inspector_photos
+    PermissionCluster.AUDIO -> R.string.inspector_audio
 }
 
 @Composable

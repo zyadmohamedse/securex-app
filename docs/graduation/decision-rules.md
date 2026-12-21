@@ -1,5 +1,7 @@
 # What earns a warning in SecureX?
 
+**20 December update.** The historical table below describes coverage 5. [ADR-0008](../adr/0008-health-coverage-and-storage.md) now includes storage encryption immediately after screen lock. Only an explicit inactive reading raises a finding. The two connection help items are supporting observations. Coverage 6 therefore has 15 IDs, five security decisions and ten supporting observations. With personal Wi-Fi and every other reading available, the report shows four assessed, ten informational and one unanswered. [ADR-0011](../adr/0011-security-navigation-and-action-center.md) places the full timestamped report behind All results and groups history in Settings.
+
 Phase 9 implementation contract · 14 December 2026 · [Delivery checklist](README.md)
 
 The December 14 amendments to ADRs 0008–0011 adopt this target. [Stage 2](../engineering/phase-9-graduation-stage-2.md) implements the shared v5 assessment. [Stage 3](../engineering/phase-9-graduation-stage-3.md) implements the guided recheck. [Stage 4](../engineering/phase-9-graduation-stage-4.md) applies these distinctions across the five tabs. The [handset review](../testing/2026-12-19-scan-output-review.md) records tested paths and remaining gaps. Evidence comes from the [product audit](../audits/2026-12-14-product-assessment.md), [11 policy examples](../audits/2026-12-14-health-exercise.md) and source at 72ba007f. See [Stage 1 tests](../engineering/phase-9-graduation-stage-1.md) for the pre-change baseline.

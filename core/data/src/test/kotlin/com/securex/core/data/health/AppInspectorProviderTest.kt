@@ -3,6 +3,7 @@ package com.securex.core.data.health
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.ResolveInfo
 import android.content.pm.ServiceInfo
@@ -25,6 +26,16 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28])
 class AppInspectorProviderTest {
+    @Test fun debugObservationExcludesOwnAndSystemPackagesAndMissingMetadata() {
+        val debug = ApplicationInfo.FLAG_DEBUGGABLE
+        assertFalse(reportedDebuggableBuild("self", "self", debug))
+        assertFalse(reportedDebuggableBuild("other", "self", null))
+        assertFalse(reportedDebuggableBuild("other", "self", 0))
+        assertFalse(reportedDebuggableBuild("other", "self", debug or ApplicationInfo.FLAG_SYSTEM))
+        assertFalse(reportedDebuggableBuild("other", "self", debug or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP))
+        assertTrue(reportedDebuggableBuild("other", "self", debug))
+    }
+
     @Test fun launcherMetadataSeparatesDeclaredFromEnabledAccess() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val manager = shadowOf(context.packageManager)
@@ -38,6 +49,10 @@ class AppInspectorProviderTest {
                     "android.permission.SYSTEM_ALERT_WINDOW"
                 )
             requestedPermissionsFlags = intArrayOf(2, 0, 0)
+            applicationInfo = ApplicationInfo().apply {
+                packageName = name
+                flags = ApplicationInfo.FLAG_DEBUGGABLE
+            }
             firstInstallTime = 1234
             services = arrayOf(
                 ServiceInfo().apply {
@@ -64,6 +79,8 @@ class AppInspectorProviderTest {
             app.declaredSpecialAccess
         )
         assertEquals(InstallSourceStatus.UNSUPPORTED, app.installSource)
+        assertTrue(app.reportedDebuggableBuild)
+        assertTrue(requireNotNull(report.observedAtMillis) > 0)
         assertEquals(1234L, app.firstInstallTimeMillis)
     }
 

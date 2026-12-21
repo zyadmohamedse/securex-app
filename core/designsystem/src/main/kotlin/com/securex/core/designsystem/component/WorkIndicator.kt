@@ -7,8 +7,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -27,9 +27,8 @@ import com.securex.core.designsystem.theme.SecureXTheme
 @Composable
 fun SecureXWorkIndicator(label: String, icon: Int = SecureXIcons.Scan) {
     Row(
-        Modifier.fillMaxWidth().padding(vertical = 12.dp).semantics {
-            liveRegion =
-                LiveRegionMode.Polite
+        Modifier.fillMaxWidth().padding(vertical = 12.dp).progressSemantics().semantics {
+            liveRegion = LiveRegionMode.Polite
         },
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -46,11 +45,7 @@ fun SecureXWorkIndicator(label: String, icon: Int = SecureXIcons.Scan) {
                     tint = SecureXTheme.colors.blueText
                 )
             }
-            CircularProgressIndicator(
-                Modifier.size(46.dp),
-                color = SecureXTheme.colors.blueText,
-                strokeWidth = 2.dp
-            )
+            SecureXScanSweep(Modifier.size(46.dp), SecureXTheme.colors.blueText)
         }
         Text(label, style = MaterialTheme.typography.bodyMedium, color = SecureXTheme.colors.ink)
     }

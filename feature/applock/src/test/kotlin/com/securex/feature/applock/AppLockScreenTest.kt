@@ -272,6 +272,29 @@ class AppLockScreenTest {
         compose.onNodeWithText("Pattern").assertIsNotEnabled()
     }
 
+    @Test fun connectedGuideReturnsToSelectionWithoutReopeningSettings() {
+        var settings = 0
+        var returns = 0
+        compose.setContent {
+            SecureXTheme {
+                LockServiceGuide(
+                    connected = true,
+                    accessGranted = true,
+                    launchBlocked = false,
+                    launchFailed = false,
+                    onOpenSettings = { settings++ },
+                    onBack = { returns++ }
+                )
+            }
+        }
+        compose.onNodeWithText("Review service connection").assertDoesNotExist()
+        compose.onNodeWithText("Choose apps").performScrollTo().performClick()
+        compose.runOnIdle {
+            assertEquals(1, returns)
+            assertEquals(0, settings)
+        }
+    }
+
     @Test fun managementSearchIsIntegratedAndOptionsStartCollapsed() {
         var query = ""
         var action: LockAction? = null

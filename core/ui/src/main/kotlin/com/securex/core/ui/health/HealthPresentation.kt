@@ -29,6 +29,7 @@ data class HealthUiState(
 
 val HealthCheckId.titleRes: Int get() = when (this) {
     HealthCheckId.SECURE_LOCK -> R.string.health_lock
+    HealthCheckId.STORAGE_ENCRYPTION -> R.string.health_storage_encryption
     HealthCheckId.ANDROID_VERSION -> R.string.health_android
     HealthCheckId.PATCH_AGE -> R.string.health_patch
     HealthCheckId.DEVELOPER_OPTIONS -> R.string.health_developer
@@ -46,6 +47,7 @@ val HealthCheckId.titleRes: Int get() = when (this) {
 
 val HealthCheckId.bodyRes: Int get() = when (this) {
     HealthCheckId.SECURE_LOCK -> R.string.health_lock_body
+    HealthCheckId.STORAGE_ENCRYPTION -> R.string.health_encryption_body
     HealthCheckId.ANDROID_VERSION -> R.string.health_android_body
     HealthCheckId.PATCH_AGE -> R.string.health_patch_body
     HealthCheckId.DEVELOPER_OPTIONS -> R.string.health_developer_body
@@ -102,6 +104,16 @@ fun checkStatus(check: HealthCheck): String {
             when (check.observation) {
                 HealthObservation.ENABLED -> R.string.health_proxy_present
                 HealthObservation.DISABLED -> R.string.health_proxy_absent
+                else -> R.string.health_not_assessed
+            }
+        )
+    }
+    if (check.id == HealthCheckId.CAPTIVE_PORTAL || check.id == HealthCheckId.VALIDATED_CONNECTIVITY) {
+        val signIn = check.id == HealthCheckId.CAPTIVE_PORTAL
+        return stringResource(
+            when (check.observation) {
+                HealthObservation.ENABLED -> if (signIn) R.string.sign_in_needed else R.string.internet_verified
+                HealthObservation.DISABLED -> if (signIn) R.string.sign_in_clear else R.string.internet_unconfirmed
                 else -> R.string.health_not_assessed
             }
         )

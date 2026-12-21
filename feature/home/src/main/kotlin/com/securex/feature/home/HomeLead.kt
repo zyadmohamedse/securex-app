@@ -7,15 +7,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
+import androidx.compose.foundation.progressSemantics
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
@@ -32,7 +30,6 @@ import com.securex.core.designsystem.component.secureXNumber
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.illustrationColors
 import com.securex.core.designsystem.theme.secureXDateTime
-import com.securex.core.model.health.HealthCheckId
 import com.securex.core.ui.R as UiR
 import com.securex.core.ui.health.HealthUiState
 
@@ -62,27 +59,10 @@ internal fun HomeAssessment.content(state: HealthUiState): LeadContent = when (s
         R.string.home_save_recovery.takeIf { state.writeFailed && !state.readFailed }
     )
 
-    HomeAssessmentStatus.REVIEW -> when {
-        finding?.issue?.checkId == HealthCheckId.SECURE_LOCK -> LeadContent(
-            R.string.home_lock_off,
-            Art.drawable.sx_art_shield,
-            R.string.home_lock_reason
-        )
-
-        finding?.issue?.checkId == HealthCheckId.WIFI_SECURITY && wep -> LeadContent(
-            R.string.home_wep,
-            Art.drawable.sx_art_router,
-            R.string.home_wep_reason
-        )
-
-        finding?.issue?.checkId == HealthCheckId.WIFI_SECURITY -> LeadContent(
-            R.string.home_open_wifi,
-            Art.drawable.sx_art_router,
-            R.string.home_open_reason
-        )
-
-        else -> LeadContent(R.string.home_summary_needs_review, Art.drawable.sx_art_error)
-    }
+    HomeAssessmentStatus.REVIEW -> LeadContent(
+        R.string.home_summary_needs_review,
+        Art.drawable.sx_art_shield
+    )
 
     HomeAssessmentStatus.UNASSESSED -> LeadContent(
         R.string.home_no_decision,
@@ -93,13 +73,10 @@ internal fun HomeAssessment.content(state: HealthUiState): LeadContent = when (s
     HomeAssessmentStatus.INCOMPLETE -> LeadContent(
         when {
             state.assessment?.previous?.isNotEmpty() == true -> UiR.string.health_previous
-            wifiTypeTitle != null -> wifiTypeTitle
             gaps.isNotEmpty() -> UiR.string.health_incomplete
-            state.assessment?.connectionHelp?.isNotEmpty() == true -> UiR.string.health_help
-            else -> UiR.string.health_optional
+            else -> R.string.home_start_title
         },
-        if (showWifiStrength) Art.drawable.sx_art_router else Art.drawable.sx_art_unknown,
-        R.string.home_scope
+        Art.drawable.sx_art_neutral
     )
 
     HomeAssessmentStatus.NO_FINDINGS -> LeadContent(
@@ -119,7 +96,6 @@ internal fun HomeLead(
     assessment: HomeAssessment,
     onRefresh: () -> Unit,
     onRetry: () -> Unit,
-    onOpenFinding: (String) -> Unit,
     onResults: () -> Unit
 ) {
     val lead = assessment.content(state)
@@ -127,14 +103,18 @@ internal fun HomeLead(
     SecureXIllustratedLead(
         title = stringResource(R.string.home_tab),
         artwork = lead.art,
-        prioritizeOutcome = working || state.failed
+        prioritizeOutcome = working || state.failed,
+        scanning = working,
+        compactArtwork = state.snapshot != null && !working
     ) {
-        if (!working && !state.failed) {
-            state.snapshot?.let { LastCheck(it.checkedAtMillis) }
+        val activity = if (working && !state.hasMeasuredProgress()) {
+            Modifier.progressSemantics()
+        } else {
+            Modifier
         }
         Text(
             stringResource(lead.headline),
-            Modifier.semantics {
+            activity.semantics {
                 heading()
                 liveRegion = LiveRegionMode.Polite
             },
@@ -146,7 +126,7 @@ internal fun HomeLead(
             color = illustrationColors.title,
             textAlign = TextAlign.Center
         )
-        lead.explanation?.let {
+        lead.explanation?.takeIf { state.snapshot == null || state.failed }?.let {
             Text(
                 stringResource(it),
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
@@ -171,104 +151,63 @@ internal fun HomeLead(
                 SecureXIcons.Scan
             )
 
-            else -> ResultActions(assessment, onOpenFinding, onRefresh, onResults)
+            else -> ResultActions(onRefresh, onResults)
+        }
+        val previous = state.snapshot
+        if (state.failed && !working && !state.readFailed && previous != null) {
+            Text(
+                stringResource(R.string.home_previous_check, homeDate(previous.checkedAtMillis)),
+                style = MaterialTheme.typography.bodySmall,
+                color = illustrationColors.metadata
+            )
+            SecureXLeadAction(
+                stringResource(R.string.home_previous_result),
+                onResults,
+                Modifier.fillMaxWidth(),
+                primary = false
+            )
         }
     }
 }
 
 @Composable
-private fun ResultActions(
-    assessment: HomeAssessment,
-    onOpenFinding: (String) -> Unit,
-    onRefresh: () -> Unit,
-    onResults: () -> Unit
-) {
-    val issue = assessment.finding?.issue
-    val lock = issue?.checkId == HealthCheckId.SECURE_LOCK
-    val resultsFirst = assessment.showWifiStrength
-    val action: @Composable (Modifier) -> Unit = { modifier ->
+private fun ResultActions(onRefresh: () -> Unit, onResults: () -> Unit) {
+    val scan: @Composable (Modifier) -> Unit = { modifier ->
         SecureXLeadAction(
-            text = stringResource(
-                when {
-                    issue == null -> R.string.home_gallery_check_again
-                    lock -> R.string.home_review_lock
-                    issue.checkId == HealthCheckId.WIFI_SECURITY -> R.string.home_review_wifi
-                    else -> R.string.home_gallery_review
-                }
-            ),
-            icon = when {
-                issue == null -> SecureXIcons.Retry
-                lock -> SecureXIcons.Unlock
-                issue.checkId == HealthCheckId.WIFI_SECURITY -> Art.drawable.sx_solar_network
-                else -> SecureXIcons.Alert
-            },
-            onClick = { if (issue == null) onRefresh() else onOpenFinding(issue.id) },
-            modifier = modifier,
-            primary = !resultsFirst
+            stringResource(R.string.home_gallery_check_again), onRefresh, modifier, primary = false
         )
     }
-    val results: @Composable (Modifier) -> Unit = { modifier ->
+    val report: @Composable (Modifier) -> Unit = { modifier ->
         SecureXLeadAction(
-            stringResource(UiR.string.health_breakdown),
-            onResults,
-            modifier,
-            primary = resultsFirst
+            stringResource(UiR.string.health_breakdown), onResults, modifier, Art.drawable.sx_solar_checklist
         )
     }
-    val primary = if (resultsFirst) results else action
-    val secondary = if (resultsFirst) action else results
-    BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 12.dp)) {
-        val narrow = maxWidth < 350.dp
-        if (maxWidth < 320.dp || LocalDensity.current.fontScale > 1.1f) {
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 10.dp)) {
+        if (maxWidth < 300.dp || LocalDensity.current.fontScale > 1.15f) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                primary(Modifier.fillMaxWidth())
-                secondary(Modifier.fillMaxWidth())
+                report(Modifier.fillMaxWidth())
+                scan(Modifier.fillMaxWidth())
             }
         } else {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                primary(Modifier.weight(if (narrow) 1.85f else 1.62f))
-                secondary(Modifier.weight(if (resultsFirst) 1.45f else 1f))
+                report(Modifier.weight(1.15f))
+                scan(Modifier.weight(1f))
             }
         }
-    }
-}
-
-@Composable
-private fun LastCheck(time: Long) {
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            painterResource(SecureXIcons.Clock),
-            null,
-            Modifier.size(16.dp),
-            tint = illustrationColors.metadata
-        )
-        Text(
-            stringResource(R.string.home_last_check, homeDate(time)),
-            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
-            color = illustrationColors.metadata,
-            textAlign = TextAlign.Center
-        )
     }
 }
 
 @Composable
 internal fun homeDate(millis: Long): String = "\u2066${secureXDateTime(millis, short = true)}\u2069"
 
+private fun HealthUiState.hasMeasuredProgress() = progress?.let { !it.saving && it.total > 0 } == true
+
 /** Number processed includes unavailable observations. It never means passed. */
 @Composable
 private fun ScanProgress(state: HealthUiState) {
     val phase = state.progress
     val rail = Modifier.padding(horizontal = 16.dp, vertical = 14.dp).fillMaxWidth()
-    if (phase == null || phase.saving || phase.total <= 0) {
-        LinearProgressIndicator(
-            modifier = rail,
-            color = illustrationColors.highlight,
-            trackColor = illustrationColors.outline
-        )
-    } else {
+    if (phase != null && state.hasMeasuredProgress()) {
         val processed = phase.completed.size.coerceAtMost(phase.total)
         LinearProgressIndicator(
             progress = { processed.toFloat() / phase.total },

@@ -1,0 +1,4 @@
+<resources>
+<string name="watch_title">SMS security warning</string>
+<string name="watch_body">Possible phishing in a recent text. Verify the request independently before acting.</string>
+</resources>

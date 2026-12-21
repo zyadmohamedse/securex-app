@@ -1,0 +1,24 @@
+<resources>
+    <string name="grants_only">الأذونات الممنوحة</string>
+    <string name="grants_empty">لم يظهر أي إذن ممنوح ضمن الفئات المدعومة</string>
+    <string name="grants_unknown">تعذّر التحقق من · %1$s</string>
+    <string name="grants_more">%1$s · +%2$s</string>
+    <string name="post_scope">من أندرويد 13. هذا الإذن لإرسال الإشعارات فقط ولا يتيح قراءتها.</string>
+    <string name="grants_summary">ممنوح · %1$s</string>
+    <string name="inspector_notifications">الإشعارات</string>
+    <string name="inspector_purpose_notifications">يمكنه إرسال إشعارات. قد يكتم أندرويد قنوات محددة.</string>
+    <string name="inspector_nearby">الأجهزة القريبة</string>
+    <string name="inspector_purpose_nearby">قد يحتاج الاتصال عبر بلوتوث أو Wi-Fi إلى هذا الإذن.</string>
+    <string name="inspector_call_log">سجل المكالمات</string>
+    <string name="inspector_purpose_call_log">قد يحتاجه تطبيق الهاتف لعرض المكالمات الأخيرة.</string>
+    <string name="inspector_activity">النشاط البدني</string>
+    <string name="inspector_purpose_activity">قد يستخدمه تطبيق اللياقة لعدّ الخطوات.</string>
+    <string name="inspector_sensors">أجهزة استشعار الجسم</string>
+    <string name="inspector_purpose_sensors">قد يستخدمه تطبيق صحي لقياس نبض القلب.</string>
+    <string name="inspector_photos">الصور والفيديوهات</string>
+    <string name="inspector_purpose_photos">قد يقتصر الوصول على صور وفيديوهات محدّدة.</string>
+    <string name="inspector_audio">الموسيقى والصوت</string>
+    <string name="inspector_purpose_audio">قد يحتاجه مشغّل الصوت لقراءة الملفات الصوتية. هذا الإذن لا يتيح التسجيل بالميكروفون.</string>
+    <string name="post_settings">اختر الإشعارات وراجع إعدادات التطبيق وقنواته.</string>
+    <string name="post_unsupported">متاح بدءًا من أندرويد 13</string>
+</resources>

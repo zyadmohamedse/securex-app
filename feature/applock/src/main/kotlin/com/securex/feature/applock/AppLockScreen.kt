@@ -7,8 +7,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -26,7 +27,6 @@ import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.securex.core.designsystem.R as Art
 import com.securex.core.designsystem.component.SecureXDevicePanel
 import com.securex.core.designsystem.component.SecureXGallerySwitch
 import com.securex.core.designsystem.component.SecureXListDivider
@@ -35,6 +35,7 @@ import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXNote
 import com.securex.core.designsystem.component.SecureXPage
 import com.securex.core.designsystem.component.SecureXPrimaryButton
+import com.securex.core.designsystem.component.SecureXScanSweep
 import com.securex.core.designsystem.component.SecureXSecondaryButton
 import com.securex.core.designsystem.component.SecureXStepPair
 import com.securex.core.designsystem.component.Tone
@@ -42,6 +43,7 @@ import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.ToolTint
 import com.securex.core.domain.applock.LockMethod
+import com.securex.core.designsystem.R as Art
 
 /** Stateless full-screen surface. Platform authentication and persistence live outside it. */
 @Composable
@@ -161,7 +163,7 @@ fun AppLockScreen(
         if (themeLoading || (state.busy && state.stage != LockStage.MANAGE && !credentialStage) ||
             state.configuration.loading
         ) {
-            CircularProgressIndicator(color = colors.goldText)
+            SecureXScanSweep(Modifier.size(42.dp).progressSemantics(), colors.goldText)
         }
         val errorResource = messageResource(state.message, state.method)
         if (themeReadFailed) {

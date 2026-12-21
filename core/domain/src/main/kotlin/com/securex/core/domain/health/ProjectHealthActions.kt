@@ -17,10 +17,14 @@ private val contextObservations = setOf(
     HealthObservation.ENABLED,
     HealthObservation.DISABLED
 )
-private val priority = listOf(HealthCheckId.SECURE_LOCK, HealthCheckId.WIFI_SECURITY)
+private val priority = listOf(
+    HealthCheckId.SECURE_LOCK,
+    HealthCheckId.STORAGE_ENCRYPTION,
+    HealthCheckId.WIFI_SECURITY
+)
 private val assistance = listOf(HealthCheckId.CAPTIVE_PORTAL, HealthCheckId.VALIDATED_CONNECTIVITY)
 private val optional = listOf(HealthCheckId.USB_DEBUGGING, HealthCheckId.DEVELOPER_OPTIONS)
-private val decisions = priority + assistance + optional
+private val decisions = priority + optional
 
 /** A read-only interpretation of one committed snapshot. Never infer resolution on read. */
 class ProjectHealthActions @Inject constructor() {
@@ -46,7 +50,8 @@ class ProjectHealthActions @Inject constructor() {
         }
         val ids = HealthCheckId.entries
         val concerns = priority.mapNotNull(issues::get)
-        val assessed = ids.filter { consistent[it]?.outcome?.isAssessed == true }
+        // Keep raw connection outcomes for help and history, outside security decisions.
+        val assessed = decisions.filter { consistent[it]?.outcome?.isAssessed == true }
         val informational = ids.filter { id ->
             id !in decisions && evidence[id]?.observation in contextObservations
         }

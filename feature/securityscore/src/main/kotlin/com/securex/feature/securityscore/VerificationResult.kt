@@ -29,9 +29,13 @@ import com.securex.core.ui.R as HealthR
 import com.securex.core.ui.health.HealthVerification
 import com.securex.core.ui.health.titleRes
 
+internal val HealthCheckId.isConnectionHelp: Boolean
+    get() = this == HealthCheckId.CAPTIVE_PORTAL || this == HealthCheckId.VALIDATED_CONNECTIVITY
+
 @Composable
 internal fun ManualSettingsPath(id: HealthCheckId) {
     val path = when (id) {
+        HealthCheckId.STORAGE_ENCRYPTION -> HealthR.string.health_encryption_path
         HealthCheckId.SECURE_LOCK -> HealthR.string.verify_lock_path
 
         HealthCheckId.USB_DEBUGGING, HealthCheckId.DEVELOPER_OPTIONS ->
@@ -40,6 +44,7 @@ internal fun ManualSettingsPath(id: HealthCheckId) {
         else -> HealthR.string.verify_net_path
     }
     val step = when (id) {
+        HealthCheckId.STORAGE_ENCRYPTION -> HealthR.string.health_encryption_step
         HealthCheckId.SECURE_LOCK -> R.string.result_set_lock
         HealthCheckId.USB_DEBUGGING -> R.string.device_usb_disable
         HealthCheckId.DEVELOPER_OPTIONS -> R.string.result_dev_step
@@ -69,6 +74,7 @@ internal fun VerificationResult(
     val id = proof.id
     val latest = actions.readings.firstOrNull { it.id == id }
     val heading = when {
+        id.isConnectionHelp && id in actions.informational -> HealthR.string.verify_observed
         id !in actions.assessed -> HealthR.string.verify_unknown
 
         id == HealthCheckId.DEVELOPER_OPTIONS || id == HealthCheckId.USB_DEBUGGING ->

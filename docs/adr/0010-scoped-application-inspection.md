@@ -1,5 +1,36 @@
 # ADR-0010 — Scoped application inspection without a stored inventory
 
+## App security review · 20 December 2026
+
+For each visible launcher package, use the [debuggable flag](https://developer.android.com/reference/android/content/pm/ApplicationInfo#FLAG_DEBUGGABLE)
+from the same bounded package read. Exclude SecureX, system packages and updated
+system packages from this flag check. A missing ApplicationInfo is incomplete
+evidence. The flag allows debugging under suitable conditions. It cannot establish
+a connected debugger, an exploit or a malicious app.
+
+Group this observation with positive reports of enabled Accessibility services,
+notification listeners and active device administrators by visible package.
+An installed service declaration, permission to post notifications, installer
+name or an ordinary runtime grant cannot trigger the review. The user decides
+whether the capability fits the app. Android controls any changes.
+
+Keep the last successful read time and the app observations in process memory.
+The existing explicit refresh, inspection limit and storage policy are unchanged.
+The optional session view contributes no findings, resolutions or passes to
+health-coverage-6. No new package query, permission, probe or background work.
+
+## Android grant groups · December 2026
+
+The app page and category list use the same Android grant flags. Manifest
+requests never count as access. Missing flags stay unknown. Returning from
+an explicit app settings handoff refreshes the transient report only. Include
+notification posting from Android 13, nearby devices, call logs, physical
+activity, body sensors, photos and video, and audio. Separate notification
+listener access from posting. Groups express at least one observed grant,
+not actual use, notification delivery or full access to all files.
+Expanded group coverage can change the aggregate after a new check.
+Earlier snapshots stay untouched.
+
 ## Graduation Stage 2 · 14 December 2026
 
 Readable app aggregates are limited observations, including zero. Earlier warnings remain dated evidence only. Reclassification never creates a resolution or an action. Visibility and storage boundaries are unchanged. See the [implementation guide](../engineering/phase-9-graduation-stage-2.md).

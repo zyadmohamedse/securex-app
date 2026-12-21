@@ -33,8 +33,6 @@ import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.illustrationColors
 import com.securex.core.designsystem.theme.secureXDateTime
 import com.securex.core.domain.network.FirewallStatus
-import com.securex.core.model.health.HealthCheckId
-import com.securex.core.model.health.HealthObservation
 import com.securex.core.model.health.SecurityDomain
 import com.securex.core.ui.R as HealthR
 import com.securex.core.ui.health.HealthScanScope
@@ -144,18 +142,6 @@ internal fun WifiAnalyzerScreen(
                 }
             )
         ) {
-            if (onPrivateDnsGuide != null && state.networkChecks().any {
-                    it.id == HealthCheckId.PRIVATE_DNS &&
-                        it.observation == HealthObservation.DISABLED
-                }
-            ) {
-                SecureXNavRow(
-                    icon = SecureXIcons.Lock,
-                    title = stringResource(R.string.network_dns_setup),
-                    supporting = stringResource(R.string.network_dns_steps),
-                    onClick = onPrivateDnsGuide
-                )
-            }
             choices()
         }
     }
@@ -261,10 +247,10 @@ internal fun WifiAnalyzerScreen(
         if (!working && networkBlocking) {
             NetworkBlockingNote(firewallStatus, firewallActionLabel, onStopFirewall)
         }
-        NetworkActionFindings(state, working, onIssue)
         if (!working) {
+            NetworkActionFindings(state, onIssue)
             if (state.snapshot != null && !state.failed) {
-                NetworkTestDetails(state, session)
+                NetworkTestDetails(state, session, onSettings, onPrivateDnsGuide)
                 HealthScanScope()
                 if (onBack == null) NetworkRescanButton(beginScan)
             }
@@ -322,14 +308,13 @@ private fun NetworkBlockingNote(status: FirewallStatus, label: Int, onStop: () -
 @Composable
 internal fun NetworkActionFindings(
     state: HealthUiState,
-    working: Boolean,
     onIssue: (String) -> Unit
 ) {
     val network = state.assessmentFor(SecurityDomain.NETWORK)
     network?.visible?.forEach { item ->
         val help = item in network.connectionHelp
         val issue = item.issue
-        val historical = state.failed || working || !item.reconfirmed
+        val historical = state.failed || !item.reconfirmed
         if (issue.checkId != null) {
             SecureXNavRow(
                 if (help) Art.drawable.sx_solar_globe else SecureXIcons.Alert,

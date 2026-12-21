@@ -3,9 +3,7 @@ package com.securex.feature.smsscanner
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -19,9 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.error
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -36,7 +32,6 @@ import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.ToolTint
-import com.securex.core.designsystem.theme.illustrationColors
 import com.securex.core.domain.sms.InvalidSmsReason
 import com.securex.core.domain.sms.SmsAnalysisStage
 import com.securex.core.domain.sms.SmsTextNormalizer
@@ -248,6 +243,7 @@ private fun SmsInputPage(
                 ContentButtonStyle.OUTLINE
             )
         }
+        WatchPanel()
         if (clipboardEmpty) {
             ContentNote(
                 SecureXIcons.Info,
@@ -276,24 +272,16 @@ private fun SmsProgressPage(
         } else {
             R.string.content_message_check_links_body
         }
-        Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
-            SecureXDevicePanel(
-                title = stringResource(label),
-                description = stringResource(body),
-                artwork = Art.drawable.sx_art_message,
-                tint = ToolTint.MESSAGE,
-                badge = stringResource(R.string.content_message_on_phone),
-                badgeIcon = Art.drawable.sx_solar_lock
-            ) {
-                if (animate) {
-                    LinearProgressIndicator(
-                        modifier = Modifier.fillMaxWidth(),
-                        color = illustrationColors.highlight,
-                        trackColor = illustrationColors.outline
-                    )
-                }
-            }
-        }
+        SecureXDevicePanel(
+            title = stringResource(label),
+            description = stringResource(body),
+            artwork = Art.drawable.sx_art_message,
+            tint = ToolTint.MESSAGE,
+            badge = stringResource(R.string.content_message_on_phone),
+            badgeIcon = Art.drawable.sx_solar_lock,
+            scanning = true,
+            animateScan = animate
+        )
     }
 }
 

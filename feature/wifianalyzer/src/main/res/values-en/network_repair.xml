@@ -9,7 +9,6 @@
     <string name="network_repair_change_failed">Could not save or apply the last change. The displayed state reflects applied rules; retry before restarting the phone.</string>
     <string name="network_repair_live_hint">Change an app here; its rule applies while protection stays on.</string>
     <string name="network_repair_no_allowed">No apps allowed internet access</string>
-    <string name="network_repair_encrypted_link">Android reports link encryption; exact strength is not verified.</string>
     <string name="network_repair_port_refused">The router rejected this port connection at scan time.</string>
     <string name="network_repair_not_completed">No security check completed</string>
 </resources>

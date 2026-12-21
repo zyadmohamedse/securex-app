@@ -2,6 +2,7 @@ package com.securex.feature.wifianalyzer
 
 import com.securex.core.designsystem.component.Tone
 import com.securex.core.domain.health.normalizedForAssessment
+import com.securex.core.model.health.CapabilityAvailability
 import com.securex.core.model.health.HealthCheck
 import com.securex.core.model.health.HealthCheckId
 import com.securex.core.model.health.HealthObservation
@@ -99,14 +100,26 @@ internal val HealthCheck.networkAdvice: Int get() = when (id) {
 
 internal fun incompleteReason(state: HealthUiState): Int {
     val section = state.assessmentFor(SecurityDomain.NETWORK)
-    val checks = section?.readings.orEmpty()
+    val checks = state.networkChecks()
     return when {
         section?.previous?.isNotEmpty() == true -> R.string.network_scan_historical
 
         checks.any {
-            it.id == HealthCheckId.VPN_STATE && it.observation == HealthObservation.ENABLED
-        } -> R.string.network_checkup_vpn_scope
+            it.id == HealthCheckId.WIFI_SECURITY && it.observation == HealthObservation.UNKNOWN
+        } -> wifiUnavailableReason(checks)
 
         else -> R.string.network_checkup_missing_readings
+    }
+}
+
+internal fun wifiUnavailableReason(checks: List<HealthCheck>): Int {
+    val wifi = checks.firstOrNull { it.id == HealthCheckId.WIFI_SECURITY }
+    return when {
+        wifi?.observation == HealthObservation.NO_CONNECTION -> R.string.network_scan_offline_body
+        checks.any {
+            it.id == HealthCheckId.VPN_STATE && it.observation == HealthObservation.ENABLED
+        } -> R.string.network_checkup_vpn_scope
+        wifi?.availability == CapabilityAvailability.UNSUPPORTED -> R.string.network_wifi_legacy
+        else -> R.string.network_wifi_unreported
     }
 }

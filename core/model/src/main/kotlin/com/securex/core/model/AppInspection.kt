@@ -9,7 +9,14 @@ enum class PermissionCluster {
     CALENDAR,
     MESSAGES,
     PHONE,
-    MEDIA
+    MEDIA,
+    NOTIFICATIONS,
+    NEARBY,
+    CALL_LOG,
+    ACTIVITY,
+    SENSORS,
+    PHOTOS,
+    AUDIO
 }
 enum class SpecialAccess {
     ACCESSIBILITY,
@@ -33,7 +40,13 @@ data class InspectedApp(
     val displayName: String? = null,
     /** Session-only manifest observations. Only grantedClusters contributes grants. */
     val requestedClusters: Set<PermissionCluster> = emptySet(),
-    val unknownGrantClusters: Set<PermissionCluster> = emptySet()
+    val unknownGrantClusters: Set<PermissionCluster> = emptySet(),
+    /** Positive observation for a non-system package other than SecureX. */
+    val reportedDebuggableBuild: Boolean = false
 )
 
-data class AppInspection(val apps: List<InspectedApp>, val incomplete: Boolean)
+data class AppInspection(
+    val apps: List<InspectedApp>,
+    val incomplete: Boolean,
+    val observedAtMillis: Long? = null
+)

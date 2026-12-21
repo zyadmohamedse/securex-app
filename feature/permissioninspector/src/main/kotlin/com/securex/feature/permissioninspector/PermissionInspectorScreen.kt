@@ -9,6 +9,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
@@ -38,6 +40,9 @@ import kotlinx.serialization.Serializable
 data object PermissionInspectorDestination
 
 @Serializable
+data object AppSecurityDestination
+
+@Serializable
 data object SpecialAccessDestination
 
 /** Only a permission category crosses navigation. Null opens reported enabled access. */
@@ -51,6 +56,9 @@ fun NavGraphBuilder.permissionInspectorScreen(
     onAppSettings: (String) -> Boolean,
     onSpecialSettings: (SpecialAccess) -> Boolean
 ) {
+    composable<AppSecurityDestination> {
+        InspectorRoute(onBack, onAppSettings, onSpecialSettings, securityReview = true)
+    }
     composable<SpecialAccessDestination> {
         var failed by rememberSaveable { mutableStateOf(false) }
         SpecialAccessGallery(failed, onBack) { failed = !onSpecialSettings(it) }
@@ -69,7 +77,8 @@ private fun InspectorRoute(
     onBack: () -> Unit,
     onAppSettings: (String) -> Boolean,
     onSpecialSettings: (SpecialAccess) -> Boolean,
-    review: AccessReviewDestination? = null
+    review: AccessReviewDestination? = null,
+    securityReview: Boolean = false
 ) {
     val initial = PermissionCluster.entries.firstOrNull { it.name == review?.cluster }
     var specialOnly by rememberSaveable {
@@ -78,6 +87,25 @@ private fun InspectorRoute(
     val viewModel: PermissionInspectorViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
     var settingsFailed by rememberSaveable { mutableStateOf(false) }
+    var returningFromSettings by rememberSaveable { mutableStateOf(false) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        if (returningFromSettings) {
+            returningFromSettings = false
+            viewModel.refresh()
+        }
+    }
+    val openApp: (String) -> Unit = {
+        returningFromSettings = onAppSettings(it)
+        settingsFailed = !returningFromSettings
+    }
+    val openAccess: (SpecialAccess) -> Unit = {
+        returningFromSettings = onSpecialSettings(it)
+        settingsFailed = !returningFromSettings
+    }
+    if (securityReview) {
+        AppSecurityPage(state, settingsFailed, onBack, viewModel::refresh, openApp, openAccess)
+        return
+    }
     val back: () -> Unit = {
         settingsFailed = false
         if (state.fromGroup) {
@@ -95,7 +123,8 @@ private fun InspectorRoute(
         state.copy(enabledSpecialAccessOnly = specialOnly || state.enabledSpecialAccessOnly),
         settingsFailed,
         back, viewModel::refresh,
-        { settingsFailed = !onAppSettings(it) }, { settingsFailed = !onSpecialSettings(it) },
+        openApp,
+        openAccess,
         onSearch = viewModel::search,
         onFilter = {
             specialOnly = false
@@ -240,28 +269,31 @@ private fun InspectorAppPage(
         PermissionAppIdentity(selected)
         if (state.busy) SecureXWorkIndicator(stringResource(R.string.inspector_busy))
         if (state.failed) SecureXNote(SecureXIcons.Alert, stringResource(R.string.inspector_failed))
-        val permissions = selected.observedClusters.sortedBy { it.ordinal }
-        SecureXSectionTitle(stringResource(R.string.gallery_review_permission))
-        if (permissions.isEmpty()) {
-            SecureXScopeCaption(Art.drawable.sx_solar_info, stringResource(R.string.access_no_rows))
+        val grants = selected.grantedClusters.sortedBy { it.ordinal }
+        SecureXSectionTitle(stringResource(R.string.grants_only))
+        if (grants.isEmpty()) {
+            SecureXScopeCaption(Art.drawable.sx_solar_info, stringResource(R.string.grants_empty))
         } else {
             SecureXListGroup {
-                permissions.forEachIndexed { index, permission ->
+                grants.forEachIndexed { index, permission ->
                     if (index > 0) SecureXListDivider()
                     SecureXNavRow(
                         permission.galleryIcon,
                         stringResource(permission.titleRes),
-                        supporting = stringResource(selected.status(permission)),
                         onClick = { onCluster(permission) },
-                        tone = when (selected.status(permission)) {
-                            R.string.gallery_permission_granted -> Tone.INFO
-                            R.string.access_requested -> Tone.NEUTRAL
-                            else -> Tone.CAUTION
-                        },
+                        tone = Tone.INFO,
                         compact = true
                     )
                 }
             }
+        }
+        val unknown = selected.unknownGrantClusters - selected.grantedClusters
+        if (unknown.isNotEmpty()) {
+            val names = unknown.sortedBy { it.ordinal }.map { stringResource(it.titleRes) }
+            SecureXScopeCaption(
+                Art.drawable.sx_solar_question,
+                stringResource(R.string.grants_unknown, names.joinToString(" · "))
+            )
         }
         SecureXPrimaryButton(
             stringResource(

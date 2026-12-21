@@ -1,5 +1,15 @@
 # ADR-0014 — Explicit, session-only gateway and HTTPS security tests
 
+## HTTPS response detail · 20 December 2026
+
+The existing opt-in test distinguishes redirect status codes 301, 302, 303,
+307 and 308 from other unexpected HTTP responses. No Location value or
+response body is read. Never follow a redirect or infer a captive portal
+or interception from a response code. Only the expected authenticated 204
+can verify the fixed endpoint. Retain certificate rejection as a distinct
+review, invalidate on a changed network and keep results in memory. No new
+destination, request, permission or consent change.
+
 ## Scoped advertised-device discovery — 14 November 2026
 
 The Phase 9 Network workspace may offer a separate user-initiated discovery session, subject

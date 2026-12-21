@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.progressSemantics
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -16,6 +16,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.component.SecureXCard
+import com.securex.core.designsystem.component.SecureXScanSweep
 import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.component.colors
 import com.securex.core.designsystem.icon.SecureXIcons
@@ -46,7 +47,8 @@ internal fun NetworkScanProgress(state: HealthUiState) {
             val review = completed.any {
                 it.outcome == CheckOutcome.WARNING || it.outcome == CheckOutcome.FAIL
             }
-            val passed = finished && completed.all { it.outcome == CheckOutcome.PASS }
+            val passed = finished && HealthCheckId.WIFI_SECURITY in ids &&
+                completed.all { it.outcome == CheckOutcome.PASS }
             val tone = when {
                 active -> Tone.INFO
                 review -> Tone.CAUTION
@@ -59,7 +61,10 @@ internal fun NetworkScanProgress(state: HealthUiState) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 if (active) {
-                    CircularProgressIndicator(Modifier.size(24.dp), tone.accent, strokeWidth = 2.dp)
+                    SecureXScanSweep(
+                        Modifier.size(24.dp).progressSemantics(),
+                        tone.accent
+                    )
                 } else {
                     Icon(
                         painterResource(

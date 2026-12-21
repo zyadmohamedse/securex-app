@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.progressSemantics
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.securex.core.designsystem.component.SecureXScanSweep
 import com.securex.core.designsystem.component.secureXNumber
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
@@ -100,7 +101,7 @@ internal fun LockInputStatus(
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (verifying) {
-                CircularProgressIndicator(Modifier.size(20.dp), color = ink)
+                SecureXScanSweep(Modifier.size(20.dp).progressSemantics(), ink)
             } else if (invalid) {
                 Icon(painterResource(SecureXIcons.Alert), null, Modifier.size(20.dp), ink)
             }

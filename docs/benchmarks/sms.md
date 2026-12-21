@@ -1,8 +1,31 @@
-# SMS classification · Desktop research
+# SMS · Android graduation build
 
-20 December 2026 · [Benchmark index](README.md) · [Aggregate counts and metrics](sms-results.csv)
+21 December 2026 · [Detector](../../core/ml/src/debug/kotlin/com/securex/core/ml/sms/Detector124.kt) · [Privacy and build scope](../adr/0006-sms-analysis-without-model.md) · [Research evidence](https://github.com/zyadmohamedse/SecureX-ML/tree/main/research)
 
-The app currently uses [message rules](../../core/domain/src/main/kotlin/com/securex/core/domain/sms/SmsEvidenceRules.kt) and link evidence. Its [SMS model binding](../../core/ml/src/main/kotlin/com/securex/core/ml/di/DetectorModule.kt) reports unavailable. The results below describe offline research candidates only.
+Stage 125 integrates the stage 124 text scorer without changing weights or thresholds. The four quantized assets come from experiments 119 and 121. The Android debug implementation loads English or Modern Standard Arabic weights based on script. Mixed-script behavior needs more validation. Release uses the unavailable model binding and retains rules and link checks.
+
+## Text scorer replay
+
+| Decision | Cases | TP | FP | FN | TN | Precision | Recall | F1 | Binary accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Review or high risk | 3,507 | 1,083 | 135 | 195 | 2,094 | 88.92% | 84.74% | 86.78% | 90.59% |
+| High risk alone | 3,507 | 169 | 5 | 1,109 | 2,224 | 97.13% | 13.22% | 23.28% | 68.23% |
+
+The review threshold caught 810/985 English and 273/293 Arabic phishing cases. It produced 120/2,037 English and 15/192 Arabic false warnings. English included ordinary spam as negatives. Arabic had no spam examples. Of 3,507 inputs, 2,287 returned uncertain and two low risk. Both count as no warning in the first row. High risk alone is the notification eligibility threshold. The measured recall means most phishing examples did not qualify for automatic alerts.
+
+These are scorer decisions on a reused development panel, excluding 85 missing texts. They do not measure the complete manual UI, sender authenticity, independent inbox accuracy or probability of notification delivery. The manual path also considers rules and URL evidence. In a separate previously screened English archive, 402/562 phishing cases were caught. Most labels there were weak.
+
+## Android field checks
+
+The SM-A155F Android 14 debug session reported warm p95 over 240 calls per language of 5.127 ms English and 4.387 ms Arabic. Peak sampled process memory including instrumentation was 135,426 KiB. Synthetic multipart warning latency was 77 ms English and 69 ms Arabic. Opt-out, repeated messages during cooldown and individual permission revocations suppressed alerts. The five-minute cooldown is process-local.
+
+A live carrier attempt after reboot was inconclusive. Arrival at the receiver was unconfirmed. A connected workload measured 3.57 ms incremental CPU per scan. No unplugged battery conclusion is available. Earlier integration testing recorded three app tests and 13 scanner tests passing. Those targeted checks predate this publication commit.
+
+For a separate test install build with `gradlew.bat -Psecurex.smsDeviceTest=true :app:assembleDebug :app:assembleDebugAndroidTest`. Permission tests require a dedicated authorized device.
+
+## Historical desktop results
+
+[Cycle 116 and 117 aggregate counts](sms-results.csv) cover earlier research candidates with different inputs and policies. They do not describe the packaged detector.
 
 ## Cycle 116 · Completed review
 

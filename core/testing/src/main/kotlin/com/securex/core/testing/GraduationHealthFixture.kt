@@ -35,14 +35,16 @@ class GraduationHealthFixture {
         wifi: WifiSecurityType = WifiSecurityType.WPA3,
         portal: Boolean = false,
         validated: Boolean = true,
-        apps: List<InspectedApp> = emptyList()
+        apps: List<InspectedApp> = emptyList(),
+        encrypted: Boolean? = true
     ): HealthSnapshot {
         val device = DeviceProtectionFacts(
             secureLock = lock,
             androidApi = 34,
             patchAgeDays = 5,
             developerOptions = developer,
-            usbDebugging = usb
+            usbDebugging = usb,
+            storageEncrypted = encrypted
         )
         val network = NetworkPostureFacts(
             connected = true,

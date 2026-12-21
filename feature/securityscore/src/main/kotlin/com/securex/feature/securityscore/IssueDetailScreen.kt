@@ -34,6 +34,7 @@ import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.domain.health.HealthPresentationCategory
 import com.securex.core.domain.health.ProjectHealthActions
 import com.securex.core.domain.health.scoped
+import com.securex.core.model.Severity
 import com.securex.core.model.health.HealthAction
 import com.securex.core.model.health.HealthActionItem
 import com.securex.core.model.health.HealthCheck
@@ -101,7 +102,9 @@ internal fun IssueDetailScreen(
     val proof = state.verification?.takeIf {
         it.id.name == id && it.matches(state.snapshot) && !state.failed && !state.busy &&
             !state.loading && actions?.let { section ->
-                it.id in section.assessed || it.id in section.decisionGaps
+                it.id in section.assessed || it.id in section.decisionGaps ||
+                    (it.id.isConnectionHelp &&
+                        (it.id in section.informational || it.id in section.unanswered))
             } == true
     }
     if (proof != null && actions != null) {
@@ -210,6 +213,12 @@ private fun SettingsHandoff(
     val id = requireNotNull(issue.checkId)
     val colors = SecureXTheme.colors
     val reason = when (id) {
+        HealthCheckId.STORAGE_ENCRYPTION -> if (item.reconfirmed) {
+            HealthR.string.health_encryption_risk
+        } else {
+            HealthR.string.health_encryption_body
+        }
+
         HealthCheckId.SECURE_LOCK -> if (item.reconfirmed) {
             R.string.result_lock_risk
         } else {
@@ -232,7 +241,8 @@ private fun SettingsHandoff(
     }
     val tone = when {
         !item.reconfirmed -> Tone.CAUTION
-        id == HealthCheckId.SECURE_LOCK || id == HealthCheckId.WIFI_SECURITY -> Tone.REVIEW
+        issue.severity == Severity.HIGH -> Tone.REVIEW
+        id == HealthCheckId.WIFI_SECURITY -> Tone.REVIEW
         else -> Tone.INFO
     }
     Column(

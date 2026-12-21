@@ -1,0 +1,13 @@
+<resources>
+    <string name="security_apps">مراجعة أمان التطبيقات</string>
+    <string name="security_count">تطبيقات ظاهرة تستحق المراجعة في هذه الجلسة · %1$s</string>
+    <string name="security_session_missing">حدّث القائمة لمراجعة الوصول الخاص والتطبيقات التي تسمح بتصحيح الأخطاء.</string>
+    <string name="security_no_matches">لم يرصد أندرويد حالات مطابقة ضمن التطبيقات الظاهرة. نطاق الفحص محدود.</string>
+    <string name="security_checked">التطبيقات الظاهرة التي فُحصت · %1$s</string>
+    <string name="security_scope">راجع حاجة كل تطبيق ظاهر إلى الوصول الخاص أو تصحيح الأخطاء. قد يكون ذلك ضروريًا لعمله.</string>
+    <string name="security_accessibility">قد يقرأ محتوى الشاشة أو ينفّذ إجراءات نيابةً عنك. أبقِ الخدمة مفعّلة فقط إذا كنت تحتاج إليها.</string>
+    <string name="security_listener">يمكنه قراءة الإشعارات بما فيها الرسائل الخاصة. راجع التطبيقات التي تحتاج إلى ذلك.</string>
+    <string name="security_admin">يمكنه فرض سياسات على الجهاز. راجع تطبيقات إدارة الجهاز في إعدادات الأمان قبل تعديل هاتف تديره مؤسستك.</string>
+    <string name="security_debug">يسمح بتصحيح الأخطاء</string>
+    <string name="security_debug_advice">يمكن لأداة تصحيح مصرّح لها فحص التطبيق. إذا لم تكن تتوقع نسخة تجريبية، فاحصل على الإصدار الرسمي من الناشر.</string>
+</resources>

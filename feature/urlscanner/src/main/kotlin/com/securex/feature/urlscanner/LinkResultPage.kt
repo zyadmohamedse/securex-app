@@ -1,11 +1,8 @@
 package com.securex.feature.urlscanner
 
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.securex.core.designsystem.R as Art
 import com.securex.core.designsystem.component.SecureXDevicePanel
@@ -49,16 +46,11 @@ internal fun LinkProgressPage(
         SecureXDevicePanel(
             title = stringResource(stage),
             description = stringResource(R.string.content_link_stays_closed),
-            artwork = Art.drawable.sx_art_link
+            artwork = Art.drawable.sx_art_link,
+            scanning = true,
+            animateScan = animate
         ) {
             state.progress.host?.let { ContentDestination(it) }
-            if (animate) {
-                LinearProgressIndicator(
-                    modifier = Modifier.fillMaxWidth(),
-                    color = illustrationColors.highlight,
-                    trackColor = illustrationColors.outline
-                )
-            }
         }
     }
 }
@@ -173,7 +165,7 @@ internal fun LinkResultPage(
             } else {
                 null
             },
-            topEvidenceShown = lead != null && lead == verdict.evidence.firstOrNull()
+            shownEvidenceCount = if (lead != null && lead == verdict.evidence.firstOrNull()) 1 else 0
         )
     }
 }

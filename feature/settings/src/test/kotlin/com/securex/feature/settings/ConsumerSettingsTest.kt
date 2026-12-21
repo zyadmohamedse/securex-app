@@ -59,6 +59,7 @@ class ConsumerSettingsTest {
                 SettingsScreen(
                     SettingsUiState(loading = false),
                     SettingsActions(
+                        onOpenAssessment = { opened += "report" },
                         onOpenHistory = { opened += "history" },
                         onOpenDataControls = { opened += "data" },
                         onOpenTimeline = { opened += "timeline" }
@@ -66,10 +67,12 @@ class ConsumerSettingsTest {
                 )
             }
         }
+        compose.onNodeWithText("Scan history").assertExists()
+        compose.onNodeWithText("Latest security report").performScrollTo().performClick()
         compose.onNodeWithText("Link history").performScrollTo().performClick()
         compose.onNodeWithText("Data controls").performScrollTo().performClick()
         compose.onNodeWithText("Device state changes").performScrollTo().performClick()
-        compose.runOnIdle { assertEquals(listOf("history", "data", "timeline"), opened) }
+        compose.runOnIdle { assertEquals(listOf("report", "history", "data", "timeline"), opened) }
     }
 
     @Test fun accessSetupLinksToEachOwningControl() {

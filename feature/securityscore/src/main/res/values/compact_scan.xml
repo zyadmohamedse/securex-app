@@ -1,0 +1,9 @@
+<resources>
+    <string name="device_scan_title">أمان الجهاز</string>
+    <string name="report_technical">السجل التقني</string>
+    <string name="report_technical_hint">إصدارات الفحص والأعداد والتخزين</string>
+    <string name="report_rules_brief">لا تُحتسب القراءات الناقصة كفحوص ناجحة. يبقى التقرير على هذا الهاتف.</string>
+    <string name="report_system">إعدادات الهاتف</string>
+    <string name="report_connection">الاتصال</string>
+    <string name="report_apps">وصول التطبيقات</string>
+</resources>

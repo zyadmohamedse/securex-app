@@ -153,18 +153,8 @@ class ConsumerNetworkRenderTest {
                     "Connection facts"
                 }
             )
-                .performScrollTo().performClick()
+                .performScrollTo()
             save(File(output, "$locale-${if (theme) "dark" else "light"}-details.png"))
-            compose.onNodeWithText(
-                if (direction ==
-                    LayoutDirection.Rtl
-                ) {
-                    "معلومات الاتصال"
-                } else {
-                    "Connection facts"
-                }
-            )
-                .performClick()
             compose.onNodeWithText(
                 if (direction ==
                     LayoutDirection.Rtl

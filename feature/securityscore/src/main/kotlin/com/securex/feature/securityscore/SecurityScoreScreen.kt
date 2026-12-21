@@ -44,7 +44,8 @@ fun NavGraphBuilder.securityScoreScreen(
     onBack: () -> Unit,
     onIssue: (String, HealthPresentationCategory?) -> Unit,
     onManualCheck: (ManualCheck) -> Boolean,
-    reviewTools: @Composable () -> Unit
+    reviewTools: @Composable () -> Unit,
+    appReview: @Composable (Long) -> Unit
 ) {
     composable<SecurityScoreDestination> { entry ->
         val viewModel: SecurityHealthViewModel = hiltViewModel()
@@ -57,6 +58,7 @@ fun NavGraphBuilder.securityScoreScreen(
             viewModel::reload,
             { onIssue(it, if (protection) HealthPresentationCategory.DEVICE else null) },
             reviewTools = reviewTools,
+            appReview = appReview,
             onManualCheck = onManualCheck,
             domain = if (protection) {
                 SecurityDomain.DEVICE_PROTECTION
@@ -77,13 +79,16 @@ internal fun SecurityScoreScreen(
     onIssue: (String) -> Unit,
     domain: SecurityDomain? = null,
     onManualCheck: ((ManualCheck) -> Boolean)? = null,
-    reviewTools: @Composable () -> Unit = {}
+    reviewTools: @Composable () -> Unit = {},
+    appReview: @Composable (Long) -> Unit = {}
 ) {
     if (domain == SecurityDomain.DEVICE_PROTECTION) {
         DeviceProtectionGallery(state, onBack, onRefresh, onRetry, onIssue)
         return
     }
-    SavedResults(state, onBack, onRefresh, onRetry, onIssue, domain, reviewTools, onManualCheck)
+    SavedResults(
+        state, onBack, onRefresh, onRetry, onIssue, domain, reviewTools, onManualCheck, appReview
+    )
 }
 
 @Composable
@@ -143,11 +148,7 @@ fun DeviceProtectionContent(state: HealthUiState, onIssue: (String) -> Unit) {
 
 /** Visible even while every Device category is collapsed. */
 @Composable
-fun DeviceRefreshControl(
-    onDetails: () -> Unit,
-    onIssue: (String) -> Unit,
-    onAssessment: () -> Unit
-) {
+fun DeviceRefreshControl(onAssessment: () -> Unit) {
     val viewModel: SecurityHealthViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
     DeviceAssessmentCard(
@@ -157,8 +158,6 @@ fun DeviceRefreshControl(
             onAssessment()
         },
         onRetry = viewModel::reload,
-        onDetails = onDetails,
-        onIssue = onIssue,
         onProgress = onAssessment
     )
 }
@@ -171,9 +170,7 @@ internal fun DeviceAssessmentCard(
     state: HealthUiState,
     onRefresh: () -> Unit,
     onRetry: () -> Unit,
-    onDetails: (() -> Unit)? = null,
-    onProgress: (() -> Unit)? = null,
-    onIssue: ((String) -> Unit)? = null
+    onProgress: (() -> Unit)? = null
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (state.loading || state.busy) {
@@ -190,7 +187,7 @@ internal fun DeviceAssessmentCard(
                 SecureXSecondaryButton(stringResource(R.string.gallery_device_scan), onProgress)
             }
         } else {
-            DeviceReading(state, onDetails, onIssue, onRefresh, onRetry)
+            DeviceReading(state, onRefresh, onRetry)
         }
     }
 }

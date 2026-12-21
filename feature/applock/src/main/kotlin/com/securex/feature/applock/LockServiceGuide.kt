@@ -5,7 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.securex.core.designsystem.R as Art
 import com.securex.core.designsystem.component.SecureXCard
-import com.securex.core.designsystem.component.SecureXDevicePanel
+import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXGuideSteps
 import com.securex.core.designsystem.component.SecureXNote
 import com.securex.core.designsystem.component.SecureXPage
@@ -30,26 +30,23 @@ internal fun LockServiceGuide(
             connected -> R.string.lock_service_on
             else -> R.string.lock_service_reconnecting
         }
-        SecureXDevicePanel(
+        val ready = connected && accessGranted && !launchBlocked
+        SecureXNavRow(
+            Art.drawable.sx_solar_fingerprint,
             stringResource(status),
-            stringResource(R.string.lock_guide_explanation),
-            symbol = Art.drawable.sx_solar_fingerprint
+            supporting = stringResource(R.string.lock_guide_explanation),
+            tone = if (ready) Tone.POSITIVE else Tone.INFO,
+            compact = true
         )
+        if (ready) {
+            SecureXPrimaryButton(stringResource(R.string.lock_choose_apps), onBack)
+            return@SecureXPage
+        }
         if (launchFailed) {
             SecureXNote(
                 Art.drawable.sx_solar_warning,
                 stringResource(R.string.lock_guide_launch_failed),
                 tone = Tone.CAUTION
-            )
-        }
-        SecureXSectionTitle(stringResource(R.string.lock_guide_android))
-        SecureXCard {
-            SecureXGuideSteps(
-                listOf(
-                    R.string.lock_guide_step_1,
-                    R.string.lock_guide_step_2,
-                    R.string.lock_guide_step_3
-                ).map { stringResource(it) }
             )
         }
         SecureXPrimaryButton(
@@ -63,5 +60,15 @@ internal fun LockServiceGuide(
             onOpenSettings,
             icon = R.drawable.lock_ic_external
         )
+        SecureXSectionTitle(stringResource(R.string.lock_guide_android))
+        SecureXCard {
+            SecureXGuideSteps(
+                listOf(
+                    R.string.lock_guide_step_1,
+                    R.string.lock_guide_step_2,
+                    R.string.lock_guide_step_3
+                ).map { stringResource(it) }
+            )
+        }
     }
 }

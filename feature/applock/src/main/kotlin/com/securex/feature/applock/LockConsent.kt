@@ -8,7 +8,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.securex.core.designsystem.R as Art
-import com.securex.core.designsystem.component.SecureXDevicePanel
 import com.securex.core.designsystem.component.SecureXDisclosure
 import com.securex.core.designsystem.component.SecureXListDivider
 import com.securex.core.designsystem.component.SecureXListGroup
@@ -23,10 +22,12 @@ import com.securex.core.designsystem.theme.SecureXTheme
 internal fun LockConsent(busy: Boolean, onAction: (LockAction) -> Unit) {
     val colors = SecureXTheme.colors
     var privacy by remember { mutableStateOf(false) }
-    SecureXDevicePanel(
+    SecureXNavRow(
+        Art.drawable.sx_solar_lock,
         stringResource(R.string.lock_fidelity_privacy),
-        stringResource(R.string.lock_access_steps),
-        artwork = Art.drawable.sx_art_phone
+        supporting = stringResource(R.string.lock_access_steps),
+        tone = Tone.BRAND,
+        compact = true
     )
     SecureXSectionTitle(stringResource(R.string.lock_gallery_before_enabling))
     SecureXListGroup {

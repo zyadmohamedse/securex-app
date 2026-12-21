@@ -1,5 +1,15 @@
 # ADR-0019 — Local traffic totals
 
+## Display precision · 20 December 2026
+
+The owner requested shorter numbers. This supersedes the earlier display of exact
+byte deltas. Keep counter values and rate calculations unchanged. Format only at
+display time. Show B, KB, MB and GB in decimal units, with /s for live rates.
+Speed tests keep their conventional Mbps unit. Show whole bytes and whole values
+from 10 upward, one decimal for smaller scaled values, and up to two below one.
+Remove trailing zeros. Show a positive reading under 0.01 as <0.01. Carry a
+rounded 1000 into the next byte unit. Unavailable data remains distinct from zero.
+
 26 November refinement. On Android 12 and newer, prefer counters for the current
 default interface when it is a direct connection and the counters are available.
 Use labeled device-wide counters otherwise. Never subtract samples from different

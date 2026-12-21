@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -37,6 +38,7 @@ import com.securex.core.designsystem.R as Art
 import com.securex.core.designsystem.component.SecureXPrimaryButton
 import com.securex.core.designsystem.component.SecureXScopeCaption
 import com.securex.core.designsystem.component.SecureXSecondaryButton
+import com.securex.core.designsystem.component.SecureXWorkIndicator
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.galleryHighlight
@@ -120,9 +122,9 @@ internal fun DeviceAssessmentScreen(
                 onBack
             ) {
                 when {
-                    state.loading -> SecureXScopeCaption(
-                        SecureXIcons.Clock,
-                        stringResource(HealthR.string.health_visual_loading)
+                    state.loading -> SecureXWorkIndicator(
+                        stringResource(HealthR.string.health_visual_loading),
+                        SecureXIcons.Clock
                     )
 
                     state.failed -> {
@@ -189,8 +191,7 @@ private fun DeviceScanProgress(state: HealthUiState, onBack: () -> Unit, animate
                 active,
                 finished.map { it.ordinal }.toSet(),
                 glyph,
-                moving =
-                    !saving && animateScan
+                moving = !saving && animateScan
             )
             Text(
                 stringResource(
@@ -200,7 +201,7 @@ private fun DeviceScanProgress(state: HealthUiState, onBack: () -> Unit, animate
                         else -> R.string.gallery_scan_preparing
                     }
                 ),
-                modifier = Modifier.padding(top = 2.dp),
+                modifier = Modifier.padding(top = 2.dp).progressSemantics(),
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontSize = 21.sp,
                     lineHeight = 30.sp
@@ -369,8 +370,7 @@ private fun DeviceScanResult(
     onProtection: () -> Unit
 ) {
     ResultPage(stringResource(R.string.gallery_scan_result), onBack) {
-        DecisionSummary(actions)
-        ResultPriorities(actions, onIssue, scan = true)
+        DecisionOverview(actions, onIssue, scan = true)
         ResultReadings(actions)
         ResultFold(stringResource(R.string.gallery_scan_scope), SecureXIcons.Scan) {
             ScanRead.entries.forEach { read ->

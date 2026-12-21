@@ -1,5 +1,46 @@
 # ADR-0009 — Passive default-network posture and least-permission capability matrix
 
+## Privacy guidance from one assessment · 20 December 2026
+
+Derive optional guidance from the normalized readings for a single default
+network assessment. Where Android explicitly reports no VPN, distinguish
+active and inactive system Private DNS. On open or WEP Wi-Fi with inactive
+Private DNS, prefer switching networks before configuring DNS. Other apps
+can use separate resolvers. If a VPN is reported, refer to the VPN settings
+without assigning the tunnel a DNS status. Missing or conflicting facts
+cannot establish exposure or protection. A configured proxy offers a direct
+settings review. A proxy can be legitimate.
+
+When Android initially returns no default network, wait 250 ms and request the
+default once more before collecting any link facts. Keep the final route identity
+check. Suppress live RSSI alongside an offline snapshot to avoid mixing timeframes.
+
+These are explanations of existing observations. The five saved security
+decisions, timestamps, identifiers excluded from collection, coverage
+version and timeline stay unchanged. No additional read or request.
+
+## Wi-Fi evidence and signal · 20 December 2026
+
+Home and Network share the same explicit assessment. On Android 12+ a direct Wi-Fi
+default can expose capabilities before the security type arrives. Retry incomplete
+capabilities once after 120 ms on the same default, replacing the entire object when
+available. Discard a changed route. A missing or unsupported type stays unassessed.
+PSK and EAP identify authentication families only. Show each family by name and
+explain the remaining cipher uncertainty even when connectivity is validated.
+
+The Network hub and results show current radio signal separately from saved security
+evidence. On API 29+ prefer WifiInfo RSSI, then the same direct Wi-Fi default's
+[signal strength](https://developer.android.com/reference/android/net/NetworkCapabilities#getSignalStrength()).
+Accept only -126 through -1 dBm, excluding invalid and unspecified values. Do not
+read through a VPN or substitute link speed. Signal is transient, can change after
+the check, and contributes nothing to health, history or issue resolution.
+
+The existing normal ACCESS_NETWORK_STATE permission covers these reads. The platform
+WifiInfo copy retains RSSI and security type when location fields are redacted.
+Location or nearby-device access would not establish the negotiated cipher. No new
+permission, identifier, probe, or onboarding step is justified for these observations.
+See the [repair guide](../engineering/phase-9-wifi-readings.md).
+
 ## Graduation Stage 2 · 14 December 2026
 
 The saved assessment separates connection help from priority actions. Personal and enterprise identify the observed Wi-Fi type only. Strength remains unanswered. Changes describe the connection observed at each check without assuming a common router. See the [implementation guide](../engineering/phase-9-graduation-stage-2.md).

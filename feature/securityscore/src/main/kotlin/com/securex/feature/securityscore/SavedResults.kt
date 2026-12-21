@@ -7,11 +7,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -23,16 +26,15 @@ import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.R as Art
 import com.securex.core.designsystem.component.SecureXPrimaryButton
 import com.securex.core.designsystem.component.SecureXSecondaryButton
-import com.securex.core.designsystem.component.Tone
-import com.securex.core.designsystem.component.secureXNumber
+import com.securex.core.designsystem.component.SecureXSectionTitle
+import com.securex.core.designsystem.component.SecureXSegment
+import com.securex.core.designsystem.component.SecureXSegments
 import com.securex.core.designsystem.icon.SecureXIcons
-import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.domain.health.CalculateSecurityHealth
 import com.securex.core.model.health.HealthActions
 import com.securex.core.model.health.HealthSummary
 import com.securex.core.model.health.SecurityDomain
 import com.securex.core.ui.R as HealthR
-import com.securex.core.ui.health.AssessmentCounts
 import com.securex.core.ui.health.HealthCoverageStrip
 import com.securex.core.ui.health.HealthScanScope
 import com.securex.core.ui.health.HealthUiState
@@ -48,7 +50,8 @@ internal fun SavedResults(
     onIssue: (String) -> Unit,
     domain: SecurityDomain?,
     reviewTools: @Composable () -> Unit = {},
-    onManualCheck: ((ManualCheck) -> Boolean)? = null
+    onManualCheck: ((ManualCheck) -> Boolean)? = null,
+    appReview: @Composable (Long) -> Unit = {}
 ) {
     val device = domain == SecurityDomain.DEVICE_PROTECTION
     val title = if (device) R.string.gallery_device_protection else HealthR.string.health_breakdown
@@ -77,15 +80,39 @@ internal fun SavedResults(
                 stringResource(HealthR.string.health_not_assessed)
             )
         } else {
-            DecisionSummary(actions)
-            ResultPriorities(actions, onIssue, dated = device)
-            if (!device && !state.failed) reviewTools()
-            ResultReadings(actions, dated = device)
-            if (onManualCheck != null && !state.failed) ManualChecks(onManualCheck)
-            ScanEvidence(actions, summary, device)
+            val tools = !state.failed && onManualCheck != null
+            var page by rememberSaveable(actions.source.checkedAtMillis, tools) {
+                mutableIntStateOf(0)
+            }
+            val options = buildList {
+                add(SecureXSegment(stringResource(R.string.report_security)))
+                add(SecureXSegment(stringResource(R.string.report_facts)))
+                if (tools) add(SecureXSegment(stringResource(R.string.report_tools)))
+            }
+            SecureXSegments(options, page, { page = it }, galleryStyle = true)
+            when (page) {
+                0 -> {
+                    DecisionOverview(actions, onIssue)
+                    if (!state.failed && !device) appReview(actions.source.checkedAtMillis)
+                    ResultReadings(actions, includeContext = false)
+                    if (!state.failed) HealthScanScope()
+                }
+                1 -> {
+                    ResultDate(actions.source.checkedAtMillis)
+                    ResultContext(actions, dated = device)
+                    ScanEvidence(actions, summary, device)
+                }
+                else -> {
+                    if (!device) {
+                        reviewTools()
+                        WatchStatus()
+                    }
+                    onManualCheck?.let { ManualChecks(it) }
+                }
+            }
         }
         if (!state.failed) {
-            HealthScanScope()
+            if (actions == null) HealthScanScope()
             SecureXSecondaryButton(
                 stringResource(HealthR.string.health_refresh),
                 onRefresh,
@@ -114,14 +141,17 @@ internal fun ResultNotice(art: Int, title: String, supporting: String? = null) {
 
 @Composable
 private fun ScanEvidence(actions: HealthActions, summary: HealthSummary, device: Boolean) {
-    ResultFold(stringResource(R.string.result_evidence), SecureXIcons.Scan) {
-        AssessmentCounts(actions)
-        if (!device) {
-            summary.domains.forEach { coverage ->
-                val section = actions.forDomains(setOf(coverage.domain))
-                EvidenceLine(coverage.domain, section)
-            }
-        }
+    SecureXSectionTitle(stringResource(R.string.result_evidence))
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        ResultCaption(
+            stringResource(
+                HealthR.string.health_section_counts,
+                actions.assessed.size,
+                actions.informational.size,
+                actions.unanswered.size
+            )
+        )
+        ResultCaption(stringResource(R.string.report_rules_brief))
         if (actions.legacy.isNotEmpty()) {
             Text(stringResource(HealthR.string.health_legacy))
             actions.legacy.forEach { item ->
@@ -132,7 +162,10 @@ private fun ScanEvidence(actions: HealthActions, summary: HealthSummary, device:
         if (actions.source.policyVersion != summary.policyVersion) {
             ResultCaption(stringResource(HealthR.string.redesign_policy_changed))
         }
-        ResultFold(stringResource(R.string.result_policy), Art.drawable.sx_solar_tuning) {
+        ResultFold(
+            stringResource(R.string.report_technical),
+            supporting = stringResource(R.string.report_technical_hint)
+        ) {
             if (device) {
                 ResultCaption(
                     stringResource(R.string.timeline_policy, actions.source.policyVersion)
@@ -151,38 +184,7 @@ private fun ScanEvidence(actions: HealthActions, summary: HealthSummary, device:
                 )
                 ResultCaption(stringResource(R.string.result_unrated_note))
             }
-        }
-        ResultCaption(stringResource(HealthR.string.health_storage))
-    }
-}
-
-@Composable
-private fun EvidenceLine(domain: SecurityDomain, section: HealthActions) {
-    val icon = when (domain) {
-        SecurityDomain.DEVICE_PROTECTION -> Art.drawable.sx_solar_device_selected
-        SecurityDomain.NETWORK -> Art.drawable.sx_solar_network_selected
-        SecurityDomain.PRIVACY -> Art.drawable.sx_solar_lock
-        SecurityDomain.APPLICATION_TRUST -> SecureXIcons.Apps
-    }
-    HorizontalDivider(color = SecureXTheme.colors.line)
-    Row(
-        Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        ResultIcon(icon, if (section.unanswered.isEmpty()) Tone.INFO else Tone.CAUTION)
-        Column(Modifier.weight(1f)) {
-            Text(stringResource(domain.titleRes), style = MaterialTheme.typography.titleSmall)
-            val counts = listOf(
-                R.string.result_assessed to section.assessed.size,
-                R.string.result_information to section.informational.size,
-                R.string.result_gap_count to section.unanswered.size
-            )
-            ResultCaption(
-                counts.filter { it.second > 0 }.map { (label, count) ->
-                    stringResource(label, secureXNumber(count))
-                }.joinToString("   ")
-            )
+            ResultCaption(stringResource(HealthR.string.health_storage))
         }
     }
 }

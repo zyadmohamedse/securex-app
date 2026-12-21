@@ -122,26 +122,23 @@ class ResultGalleryTest {
                 }
                 val name = "$prefix-$theme-$case"
                 if (case == "context") {
-                    val text = if (rtl) {
-                        "معلومات الجهاز والشبكة والتطبيقات"
-                    } else {
-                        "Device, network and app information"
-                    }
+                    val text = if (rtl) "التفاصيل" else "Details"
                     compose.onNodeWithText(text).performScrollTo().performClick()
                     compose.onNodeWithTag("reading-APP_SPECIAL_CAPABILITIES").performScrollTo()
                 }
                 capture(name)
                 if (case == "results") {
+                    compose.onNodeWithText(if (rtl) "التفاصيل" else "Details").performClick()
                     val text = if (rtl) "تفاصيل الفحص والتخزين" else "Scan details and storage"
                     compose.onNodeWithText(
                         text
-                    ).performScrollTo().assertIsDisplayed().performClick()
+                    ).performScrollTo().assertIsDisplayed()
                     val refresh = if (rtl) "تحديث التقييم" else "Refresh assessment"
                     compose.onNodeWithText(refresh).performScrollTo().assertIsDisplayed()
                     capture("$name-evidence")
                     if (prefix in listOf("ar", "en")) {
-                        val label = if (rtl) "قواعد الفحص" else "Assessment rules"
-                        compose.onNodeWithText(label).performScrollTo().performClick()
+                        val label = if (rtl) "السجل التقني" else "Technical record"
+                        compose.onNodeWithText(label).performScrollTo().assertIsDisplayed().performClick()
                         compose.onNodeWithText(refresh).performScrollTo().assertIsDisplayed()
                         capture("$name-rules")
                     }
@@ -180,7 +177,7 @@ class ResultGalleryTest {
 
             "unchanged" -> Comparison(lock, sample, sample.dated(time + 120_000))
 
-            "results", "context" -> SecurityScoreScreen(state, {}, {}, {}, {})
+            "results", "context" -> SecurityScoreScreen(state, {}, {}, {}, {}, onManualCheck = { true })
 
             "failed" -> SecurityScoreScreen(state.copy(writeFailed = true), {}, {}, {}, {})
 

@@ -18,7 +18,7 @@
     <string name="network_scan_offline_body">اتصل بشبكة ثم أعد الفحص.</string>
     <string name="network_scan_details">تفاصيل الفحص</string>
     <string name="network_scan_coverage">أمكن تقييم %1$d من %2$d مؤشرات؛ البقية معلومات أو قراءات غير متاحة، وليست اختبارات ناجحة.</string>
-    <string name="network_scan_limits">نقرأ الاتصال الافتراضي فقط. لا نفحص ثغرات الراوتر أو الأجهزة المتصلة أو حركة البيانات. وجود VPN أو DNS خاص ليس دليل أمان. قد يحجب VPN نوع حماية Wi-Fi.</string>
+    <string name="network_scan_limits">الاتصال الافتراضي فقط. قد تخفي الشبكة الافتراضية تفاصيل Wi-Fi. لا تكفي حالة VPN أو DNS الخاص وحدها لإثبات الحماية.</string>
     <string name="network_scan_open">الشبكة بلا تشفير Wi-Fi. استخدم شبكة موثوقة ومشفرة وتجنب إدخال بيانات حساسة.</string>
     <string name="network_scan_wep">تشفير WEP قديم وضعيف. غيّر حماية الراوتر أو استخدم شبكة أخرى.</string>
     <string name="network_scan_wifi_unknown">تعذر التأكد من قوة تشفير Wi-Fi.</string>

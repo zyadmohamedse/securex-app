@@ -60,4 +60,39 @@ class PermissionClassificationTest {
             )
         )
     }
+
+    @Test fun newerGrantsRemainDistinctAndKeepFlagAlignmentAcrossAndroidVersions() {
+        val names = arrayOf(
+            "android.permission.READ_EXTERNAL_STORAGE",
+            "android.permission.POST_NOTIFICATIONS",
+            "android.permission.BLUETOOTH_SCAN",
+            "android.permission.READ_CALL_LOG",
+            "android.permission.READ_MEDIA_AUDIO",
+            "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+            "android.permission.ACTIVITY_RECOGNITION",
+            "android.permission.BODY_SENSORS",
+            "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+        )
+        val flags = IntArray(names.size) { 2 }
+        val current = applicablePermissions(names, sdk = 34, target = 34)
+        assertEquals(
+            setOf(
+                PermissionCluster.NOTIFICATIONS, PermissionCluster.NEARBY,
+                PermissionCluster.CALL_LOG, PermissionCluster.AUDIO, PermissionCluster.PHOTOS,
+                PermissionCluster.ACTIVITY, PermissionCluster.SENSORS
+            ),
+            grantedClusters(current, flags)
+        )
+        val older = applicablePermissions(names, sdk = 32, target = 32)
+        assertEquals(
+            setOf(PermissionCluster.MEDIA, PermissionCluster.NEARBY, PermissionCluster.CALL_LOG,
+                PermissionCluster.ACTIVITY, PermissionCluster.SENSORS),
+            grantedClusters(older, flags)
+        )
+        flags[1] = 0
+        assertTrue(PermissionCluster.NOTIFICATIONS !in grantedClusters(current, flags))
+        assertEquals(setOf(PermissionCluster.NOTIFICATIONS), grantedClusters(
+            arrayOf("android.permission.POST_NOTIFICATIONS"), intArrayOf(2)
+        ))
+    }
 }

@@ -1,0 +1,9 @@
+<resources>
+    <string name="device_scan_title">Device security</string>
+    <string name="report_technical">Technical record</string>
+    <string name="report_technical_hint">Scan versions, counts and storage</string>
+    <string name="report_rules_brief">Missing readings never count as passed. The report stays on this phone.</string>
+    <string name="report_system">Phone settings</string>
+    <string name="report_connection">Connection</string>
+    <string name="report_apps">App access</string>
+</resources>

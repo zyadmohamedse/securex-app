@@ -19,6 +19,7 @@ import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.model.EvidenceType
 import com.securex.core.model.SmsLinkCheck
 import com.securex.core.model.SmsLinkStatus
 import com.securex.core.model.Verdict
@@ -84,8 +85,11 @@ internal fun SmsResultPage(
             },
             senderNotice = stringResource(R.string.content_message_sender)
         )
+        val visibleReasons = verdict.evidence.take(2).takeWhile {
+            it.type != EvidenceType.SMS_URGENCY && it.type != EvidenceType.SMS_IMPERSONATION
+        }.ifEmpty { verdict.evidence.take(1) }
+        visibleReasons.forEach { ContentEvidenceRow(it, Tone.CAUTION) }
         ContentVerdictAdvice(verdict, message = true)
-        verdict.evidence.firstOrNull()?.let { ContentEvidenceRow(it, Tone.CAUTION) }
         if (result.detectorFailed) {
             ContentNote(
                 SecureXIcons.Alert,
@@ -93,7 +97,7 @@ internal fun SmsResultPage(
                 Tone.CAUTION
             )
         }
-        ContentSectionTitle(stringResource(R.string.sms_links))
+        if (result.links.isNotEmpty()) ContentSectionTitle(stringResource(R.string.sms_links))
         if (result.links.isEmpty()) {
             ContentNote(
                 SecureXIcons.Info,
@@ -152,7 +156,7 @@ internal fun SmsResultPage(
         ContentVerdictDetails(
             verdict,
             coverage = stringResource(R.string.sms_coverage),
-            topEvidenceShown = verdict.evidence.isNotEmpty()
+            shownEvidenceCount = visibleReasons.size
         ) {
             ContentDisclosure(stringResource(R.string.redesign_message)) {
                 ContentNote(Art.drawable.sx_solar_chat, result.message)
@@ -218,7 +222,7 @@ private fun SmsLinkPage(
             ContentVerdictDetails(
                 verdict = result.verdict,
                 title = stringResource(R.string.content_message_link_details),
-                topEvidenceShown = result.verdict.evidence.isNotEmpty()
+                shownEvidenceCount = if (result.verdict.evidence.isNotEmpty()) 1 else 0
             ) {
                 if (result.analyticalUrl != link.url) {
                     ContentSectionTitle(stringResource(UiR.string.ui_analytical_link))

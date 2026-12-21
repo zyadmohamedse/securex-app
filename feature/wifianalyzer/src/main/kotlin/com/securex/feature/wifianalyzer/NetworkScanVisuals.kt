@@ -3,8 +3,6 @@ package com.securex.feature.wifianalyzer
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,7 +26,6 @@ import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.ToolTint
-import com.securex.core.designsystem.theme.illustrationColors
 import com.securex.core.designsystem.theme.secureXDateTime
 import com.securex.core.model.health.SecurityDomain
 import com.securex.core.ui.health.HealthUiState
@@ -90,18 +87,11 @@ private fun NetworkWorkPanel(state: HealthUiState, session: NetworkTestSession) 
         session.work == NetworkWork.HTTPS -> R.string.network_checking_https
         else -> R.string.network_scan_working
     }
-    Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
-        SecureXDevicePanel(
-            title = stringResource(title),
-            artwork = Art.drawable.sx_art_router
-        ) {
-            LinearProgressIndicator(
-                modifier = Modifier.fillMaxWidth(),
-                color = illustrationColors.highlight,
-                trackColor = illustrationColors.outline
-            )
-        }
-    }
+    SecureXDevicePanel(
+        title = stringResource(title),
+        artwork = Art.drawable.sx_art_router,
+        scanning = true
+    )
     if (multiple) {
         SecureXCard(contentPadding = 12.dp, itemSpacing = 0.dp) {
             NetworkActionProgress(state, session)
@@ -245,9 +235,6 @@ private fun NetworkOutcome(
     }
     if (state.assessmentFor(SecurityDomain.NETWORK)?.previous?.isNotEmpty() == true) {
         SecureXNote(SecureXIcons.History, stringResource(R.string.network_previous_advice))
-    }
-    if (rows.any { it.detail == R.string.network_action_proxy_present }) {
-        SecureXNote(Art.drawable.sx_solar_info, stringResource(R.string.network_proxy_advice))
     }
 }
 

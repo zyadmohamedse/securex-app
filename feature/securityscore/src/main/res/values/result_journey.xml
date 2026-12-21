@@ -46,10 +46,11 @@
     <string name="result_empty_title">لا تغييرات مسجّلة</string>
     <string name="result_empty_note">نقارن كل فحص بالفحص السابق. يظهر أول تغيير هنا بعد رصده.</string>
     <string name="result_policy">قواعد الفحص</string>
-    <string name="result_unrated_note">تشمل البنود غير المقيّمة معلومات لا نحكم عليها، مثل إصدار أندرويد، وفحوصات لم تُحسم.</string>
+    <string name="result_unrated_note">تشمل الأعداد الأصلية القراءات الإضافية. يعرض الملخّص فحوص الأمان فقط.</string>
     <string name="result_assessed">تم تقييمها · %1$s</string>
     <string name="result_information">للمعلومات · %1$s</string>
     <string name="result_wifi_steps">ابحث عن WPA2 مع AES أو WPA3 في إعدادات الراوتر أو اسأل مالك الشبكة.</string>
+    <string name="summary_actions">إجراءات</string>
     <string name="summary_action">إجراء</string>
     <string name="summary_help">مساعدة الاتصال</string>
     <string name="summary_optional">اختياري</string>
@@ -66,4 +67,7 @@
     <string name="missing_permissions">راجع الأذونات الممنوحة في مدير الأذونات بالإعدادات.</string>
     <string name="missing_special">راجع الوصول الخاص في إعدادات أندرويد. غياب البيانات لا ينفي وجود صلاحيات.</string>
     <string name="missing_source">تحقّق من صفحة التطبيق والناشر في المتجر قبل الوثوق به.</string>
+    <string name="report_security">الأمان</string>
+    <string name="report_facts">التفاصيل</string>
+    <string name="report_tools">الأدوات</string>
 </resources>

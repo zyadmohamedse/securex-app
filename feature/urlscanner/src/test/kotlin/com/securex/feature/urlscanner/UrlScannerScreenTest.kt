@@ -1,6 +1,11 @@
 package com.securex.feature.urlscanner
 
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
@@ -11,6 +16,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.domain.url.UrlAnalysisProgress
+import com.securex.core.domain.url.UrlAnalysisStage
 import com.securex.core.model.Confidence
 import com.securex.core.model.EngineInfo
 import com.securex.core.model.EngineKind
@@ -35,6 +42,29 @@ import org.robolectric.annotation.Config
 @Config(sdk = [28], qualifiers = "en", application = android.app.Application::class)
 class UrlScannerScreenTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test fun reducedMotionPreservesTheActiveStageAndDestinationWithoutInventingProgress() {
+        val loading = mutableStateOf(UrlScannerUiState.Loading())
+        compose.setContent {
+            SecureXTheme {
+                LinkProgressPage(loading.value, onBack = {}, animate = false)
+            }
+        }
+        val indeterminate = SemanticsMatcher.expectValue(
+            SemanticsProperties.ProgressBarRangeInfo,
+            ProgressBarRangeInfo.Indeterminate
+        )
+        compose.onNodeWithText("Reading the destination…").assert(indeterminate)
+        compose.runOnIdle {
+            loading.value = UrlScannerUiState.Loading(
+                progress = UrlAnalysisProgress(UrlAnalysisStage.LOCAL_ANALYSIS, "example.com")
+            )
+        }
+        compose.onNodeWithText("Checking the address on your phone…")
+            .assert(indeterminate)
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
+        compose.onNodeWithText("example.com").assertExists()
+    }
 
     @Test fun sharedInputNeedsAnExplicitButtonPressEvenAfterKeyboardDone() {
         val link = "https://Example.com/orders%2Ftoday?a=1&a=2#receipt"

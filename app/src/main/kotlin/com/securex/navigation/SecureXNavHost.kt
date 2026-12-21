@@ -29,6 +29,8 @@ import com.securex.feature.home.HomeDestination
 import com.securex.feature.home.homeScreen
 import com.securex.feature.onboarding.navigation.OnboardingGraph
 import com.securex.feature.onboarding.navigation.onboardingSection
+import com.securex.feature.permissioninspector.AppSecurityDestination
+import com.securex.feature.permissioninspector.AppSecuritySummary
 import com.securex.feature.permissioninspector.ScanAccessReview
 import com.securex.feature.permissioninspector.navigateToPermissionInspector
 import com.securex.feature.permissioninspector.permissionInspectorScreen
@@ -138,12 +140,12 @@ fun SecureXNavHost(
                 },
                 onSettings = { openWifiSettings(context) },
                 onNetworkSettings = { openPrivateDnsSetup(context) },
-                route = FirstRunNetworkDestination::class
+                route = FirstRunNetworkDestination::class,
+                openBlockingSetup = true
             )
         }
         homeScreen(
             onOpenSecurityScore = navController::navigateToSecurityScore,
-            onOpenFinding = { navController.navigateToIssueDetail(it) },
             onOpenPermissions = {
                 navController.navigateToTopLevel(TopLevelDestination.DEVICE)
                 navController.navigateToPermissionInspector()
@@ -159,18 +161,10 @@ fun SecureXNavHost(
                 navController.navigateToTopLevel(TopLevelDestination.CONTENT)
                 navController.navigate(ApkCheckDestination) { launchSingleTop = true }
             },
-            onOpenTimeline = { navController.navigate(HealthTimelineDestination) }
         )
         deviceScreen(
             refreshContent = {
                 com.securex.feature.securityscore.DeviceRefreshControl(
-                    onDetails = navController::navigateToDeviceProtection,
-                    onIssue = {
-                        navController.navigateToIssueDetail(
-                            it,
-                            HealthPresentationCategory.DEVICE
-                        )
-                    },
                     onAssessment = {
                         navController.navigate(DeviceAssessmentDestination) {
                             launchSingleTop = true
@@ -235,6 +229,7 @@ fun SecureXNavHost(
         settingsSection(
             navController = navController,
             onOpenTimeline = { navController.navigate(HealthTimelineDestination) },
+            onOpenAssessment = navController::navigateToSecurityScore,
             onCamera = navController::navigateToQrScanner,
             onApps = navController::navigateToPermissionInspector,
             onNetwork = { navController.navigateToTopLevel(TopLevelDestination.NETWORK) },
@@ -289,6 +284,11 @@ fun SecureXNavHost(
             onSpecialSettings = { openSpecialAccessSettings(context, it) }
         )
         securityScoreScreen(
+            appReview = { checkedAt ->
+                AppSecuritySummary(checkedAt) {
+                    navController.navigate(AppSecurityDestination) { launchSingleTop = true }
+                }
+            },
             onManualCheck = { openManualCheck(context, it) },
             reviewTools = reviewTools,
             onBack = back,

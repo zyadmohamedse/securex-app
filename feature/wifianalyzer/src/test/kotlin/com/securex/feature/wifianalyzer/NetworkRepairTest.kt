@@ -56,11 +56,27 @@ class NetworkRepairTest {
             val rows = networkTestRows(state, NetworkTestSession())
             val wifi = rows.first { it.title == R.string.network_scan_encryption }
             assertEquals(TestStatus.OBSERVED, wifi.status)
-            assertEquals(R.string.network_repair_encrypted_link, wifi.detail)
+            assertEquals(
+                if (type == WifiSecurityType.PERSONAL) {
+                    R.string.network_observed_psk
+                } else {
+                    R.string.network_observed_eap
+                },
+                wifi.detail
+            )
             val proxy = rows.first { it.title == R.string.network_scan_proxy_step }
             assertEquals(TestStatus.OBSERVED, proxy.status)
             assertFalse(rows.any { it.status == TestStatus.NOT_ENABLED })
             assertTrue(networkReviewRows(state, NetworkTestSession()).isEmpty())
+        }
+    }
+
+    @Test fun signalUsesRssiThenValidDefaultWifiSignalAndRejectsSentinels() {
+        assertEquals(-58, wifiSignalDbm(-58, -64))
+        assertEquals(-64, wifiSignalDbm(-127, -64))
+        assertEquals(-70, wifiSignalDbm(null, -70))
+        for (invalid in listOf(Int.MIN_VALUE, -128, -127, 0, 1, Int.MAX_VALUE)) {
+            assertEquals(null, wifiSignalDbm(invalid, invalid))
         }
     }
 

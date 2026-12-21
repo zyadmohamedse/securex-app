@@ -7,8 +7,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -64,13 +64,6 @@ fun SecureXScanOrb(
                     }
                 }
             }
-            if (busy) {
-                CircularProgressIndicator(
-                    Modifier.size(150.dp),
-                    color = colors.gold,
-                    strokeWidth = 3.dp
-                )
-            }
             Surface(
                 onClick = onClick,
                 enabled = enabled && !busy,
@@ -85,6 +78,9 @@ fun SecureXScanOrb(
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(painterResource(icon), null, Modifier.size(48.dp))
+                    if (busy) {
+                        SecureXScanSweep(Modifier.size(80.dp).progressSemantics(), colors.onGold)
+                    }
                 }
             }
         }

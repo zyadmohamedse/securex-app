@@ -15,8 +15,8 @@
     <string name="health_no_connection">لم تُرصد شبكة افتراضية؛ لم يُقيّم</string>
     <string name="health_wifi_open">مفتوحة، دون تشفير لوصلة Wi-Fi</string>
     <string name="health_wifi_wep">WEP، حماية وصلة قديمة</string>
-    <string name="health_wifi_personal">PSK شخصي؛ لم تُقيّم القوة الدقيقة</string>
-    <string name="health_wifi_enterprise">EAP مؤسسي؛ لم تُقيّم الإعدادات</string>
+    <string name="health_wifi_personal">شخصية (PSK) · كلمة مرور مشتركة. لم يحدّد أندرويد خوارزمية التشفير.</string>
+    <string name="health_wifi_enterprise">مؤسسية (EAP) · حدّد أندرويد طريقة تسجيل الدخول فقط.</string>
     <string name="health_wifi_wpa3">WPA3 مُعلن؛ لم تُتحقق هوية الشبكة</string>
     <string name="health_wifi_owe">تشفير Enhanced Open؛ لم تُتحقق هوية الشبكة</string>
     <string name="health_network_title">حالة الشبكة</string>
@@ -82,4 +82,10 @@
     <string name="health_read_failed">تعذّر تحميل التقييم المحفوظ. أعد المحاولة.</string>
     <string name="health_save_failed">لم تُحفظ نتيجة المحاولة الأخيرة. أي نتيجة معروضة هي التقييم المحفوظ السابق.</string>
     <string name="health_read_and_save_failed">تعذّر تحميل التقييم وحفظ المحاولة الأخيرة. أعد المحاولة.</string>
+    <string name="health_storage_encryption">تشفير وحدة التخزين</string>
+    <string name="health_encryption_body">يوضّح أندرويد ما إذا كانت وحدة التخزين الداخلية مشفّرة. راجع التشفير في إعدادات الأمان. لا يشمل الفحص النسخ الاحتياطية أو بطاقات الذاكرة.</string>
+    <string name="health_encryption_off">تشفير التخزين غير مفعّل</string>
+    <string name="health_encryption_risk">قد تنكشف الملفات عند فقدان الهاتف. راجع التشفير في إعدادات الأمان.</string>
+    <string name="health_encryption_path">افتح الأمان في الإعدادات</string>
+    <string name="health_encryption_step">ابحث عن التشفير أو التشفير وبيانات الاعتماد. إن لم تجد الخيار، راجع إرشادات الشركة المصنّعة.</string>
 </resources>

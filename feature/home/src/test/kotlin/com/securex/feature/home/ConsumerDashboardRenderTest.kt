@@ -102,11 +102,9 @@ class ConsumerDashboardRenderTest {
             resetPageScroll()
             writeCapture("$name-$theme")
             for (id in listOf(
-                R.string.home_review_wifi,
                 UiR.string.health_breakdown,
                 R.string.home_tool_qr,
                 R.string.home_tool_apk,
-                R.string.home_changes,
                 R.string.home_gallery_check_again,
                 R.string.home_guide_title,
                 R.string.home_domain_network
@@ -125,9 +123,9 @@ class ConsumerDashboardRenderTest {
         val lock = fixture(lock = false, wifi = WifiSecurityType.PERSONAL)
         val scenarios = listOf(
             Triple("first", HealthUiState(loading = false), R.string.home_gallery_start),
-            Triple("urgent", lock, R.string.home_review_lock),
-            Triple("network", fixture(wifi = WifiSecurityType.OPEN), R.string.home_review_wifi),
-            Triple("wep", fixture(wifi = WifiSecurityType.WEP), R.string.home_review_wifi),
+            Triple("urgent", lock, UiR.string.health_breakdown),
+            Triple("network", fixture(wifi = WifiSecurityType.OPEN), UiR.string.health_breakdown),
+            Triple("wep", fixture(wifi = WifiSecurityType.WEP), UiR.string.health_breakdown),
             Triple("complete", complete, R.string.home_gallery_check_again),
             Triple("partial", homeTestAssessment(usbDisabled), R.string.home_gallery_check_again),
             Triple("unassessed", homeTestAssessment(), R.string.home_gallery_check_again),
@@ -145,7 +143,7 @@ class ConsumerDashboardRenderTest {
                 ),
                 R.string.home_gallery_check_again
             ),
-            Triple("two", fixture(false, WifiSecurityType.OPEN), R.string.home_review_lock),
+            Triple("two", fixture(false, WifiSecurityType.OPEN), UiR.string.health_breakdown),
             Triple(
                 "running",
                 complete.copy(
@@ -195,19 +193,17 @@ class ConsumerDashboardRenderTest {
         for ((name, sample, actionId) in scenarios) {
             val lead = sample.homeAssessment().content(sample)
             when (name) {
-                "urgent", "two" -> assertEquals(Art.drawable.sx_art_shield, lead.art)
-
-                "network", "wep" -> {
-                    assertEquals(Art.drawable.sx_art_router, lead.art)
-                    val expected = if (name == "wep") R.string.home_wep else R.string.home_open_wifi
-                    assertEquals(expected, lead.headline)
+                "urgent", "two", "network", "wep" -> {
+                    assertEquals(Art.drawable.sx_art_shield, lead.art)
+                    assertEquals(R.string.home_summary_needs_review, lead.headline)
                 }
 
                 "read", "failed" -> assertEquals(Art.drawable.sx_art_error, lead.art)
 
                 "first", "running" -> assertEquals(Art.drawable.sx_art_neutral, lead.art)
 
-                "previous", "unassessed" -> assertEquals(Art.drawable.sx_art_unknown, lead.art)
+                "previous" -> assertEquals(Art.drawable.sx_art_neutral, lead.art)
+                "unassessed" -> assertEquals(Art.drawable.sx_art_unknown, lead.art)
             }
             compose.runOnIdle {
                 state.value = sample
@@ -228,14 +224,8 @@ class ConsumerDashboardRenderTest {
                     action.assertHasClickAction()
                 }
                 if (name == "urgent") {
-                    val gap = RuntimeEnvironment.getApplication().getString(
-                        R.string.home_unknown,
-                        label(UiR.string.health_wifi)
-                    )
-                    compose.onNodeWithText(gap).assertIsDisplayed()
-                    assertRenderedContrast(gap, palette.amberText, palette.amberSoft)
                     assertRenderedContrast(
-                        label(UiR.string.health_breakdown),
+                        label(R.string.home_gallery_check_again),
                         palette.illustration.title,
                         palette.illustration.secondary
                     )

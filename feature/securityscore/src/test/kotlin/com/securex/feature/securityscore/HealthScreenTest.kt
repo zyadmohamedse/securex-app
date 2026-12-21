@@ -63,37 +63,26 @@ class HealthScreenTest {
                 )
             }
         }
-        compose.onNodeWithText("Limited scan result").assertExists()
+        compose.onNodeWithText("Start device scan").assertExists()
         compose.onNodeWithText("No action needed").assertDoesNotExist()
     }
 
-    @Test fun savedDeviceResultOffersDetailsAndExplicitRecheck() {
+    @Test fun deviceTabStartsANewScanWithoutRepeatingSavedFindings() {
         val snapshot = runBlocking { GraduationHealthFixture().scan(lock = false) }
         var refreshes = 0
-        var opened: String? = null
         compose.setContent {
             SecureXTheme {
                 DeviceAssessmentCard(
                     HealthUiState(snapshot, CalculateSecurityHealth()(snapshot), loading = false),
                     onRefresh = { refreshes++ },
-                    onRetry = {},
-                    onDetails = {},
-                    onIssue = { opened = it }
+                    onRetry = {}
                 )
             }
         }
-        compose.onNodeWithText("Review screen lock").performClick()
-        compose.runOnIdle {
-            assertEquals(
-                snapshot.issues.first {
-                    it.checkId == HealthCheckId.SECURE_LOCK
-                }.id,
-                opened
-            )
-        }
-        compose.onNodeWithText("Start device scan").assertDoesNotExist()
+        compose.onNodeWithText("Review screen lock").assertDoesNotExist()
+        compose.onNodeWithText("Check again").assertDoesNotExist()
         compose.runOnIdle { assertEquals(0, refreshes) }
-        compose.onNodeWithText("Check again").performClick()
+        compose.onNodeWithText("Start device scan").performClick()
         compose.runOnIdle { assertEquals(1, refreshes) }
     }
 
@@ -104,7 +93,7 @@ class HealthScreenTest {
                 DeviceAssessmentCard(HealthUiState(loading = false), { refreshes++ }, {})
             }
         }
-        compose.onNodeWithText("Not checked yet").assertExists()
+        compose.onNodeWithText("Device security").assertExists()
         compose.onNodeWithText("default network", substring = true).assertExists()
         compose.runOnIdle { assertEquals(0, refreshes) }
         compose.onNodeWithText("Start device scan").performClick()

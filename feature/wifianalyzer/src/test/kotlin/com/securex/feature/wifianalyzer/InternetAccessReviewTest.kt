@@ -1,6 +1,7 @@
 package com.securex.feature.wifianalyzer
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -43,6 +44,50 @@ class InternetAccessReviewTest {
         compose.onNode(hasText("An empty list blocks", substring = true)).assertExists()
         compose.onNodeWithText("Cancel").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(1, dismissals) }
+    }
+
+    @Test fun reviewClearsSearchAndActivationUsesOverviewWithoutEditingRules() {
+        val saved = FirewallState(
+            mode = FirewallMode.BLOCK_SELECTED,
+            selectedPackages = setOf("a")
+        )
+        val state = mutableStateOf(
+            InternetAccessState(
+                loaded = true,
+                mode = saved.mode,
+                selection = saved.selectedPackages,
+                apps = listOf(FirewallApp("a", "Alpha"), FirewallApp("b", "Beta")),
+                query = "Beta"
+            )
+        )
+        var visits = 0
+        compose.setContent {
+            SecureXTheme {
+                InternetAccessScreen(
+                    ui = state.value,
+                    firewall = saved,
+                    onBack = {},
+                    onSelect = { _, _ -> error("Review cannot edit rules") },
+                    onQuery = { state.value = state.value.copy(query = it) },
+                    onMore = {},
+                    onReload = {},
+                    onSave = { error("Navigation cannot save rules") },
+                    onFilter = { state.value = state.value.copy(filter = it) },
+                    onStop = { visits++ }
+                )
+            }
+        }
+        compose.onNodeWithText("View selected (1)").performClick()
+        compose.runOnIdle {
+            assertEquals("", state.value.query)
+            assertEquals("a", state.value.matching.single().packageName)
+        }
+        compose.onNodeWithText("Show all apps").performClick()
+        compose.onNodeWithText("Open Overview to start blocking").performClick()
+        compose.runOnIdle {
+            assertEquals(2, state.value.matching.size)
+            assertEquals(1, visits)
+        }
     }
 
     @Test fun draftsPreventShortcutEvenWhenTheCallerLeavesTheActionEnabled() {
@@ -98,7 +143,7 @@ class InternetAccessReviewTest {
         }
         compose.onNode(hasText("Some intervals are missing", substring = true)).assertExists()
         compose.onNodeWithText("View history").performClick()
-        compose.onNode(hasText("1.001 KB", substring = true)).assertExists()
+        compose.onNode(hasText("1 KB", substring = true)).assertExists()
         compose.onNode(hasText("Usage unavailable", substring = true)).assertExists()
     }
 }

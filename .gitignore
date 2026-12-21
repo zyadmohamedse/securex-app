@@ -67,3 +67,5 @@ __pycache__/
 Thumbs.db
 # The ML workspace is a separate git repository with its own history
 /SecureX-ML/
+/docs/graduation/*[Dd]efense*
+/docs/graduation/*[Dd]efence*

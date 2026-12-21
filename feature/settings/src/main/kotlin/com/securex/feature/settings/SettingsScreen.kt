@@ -38,6 +38,7 @@ internal data class SettingsActions(
     val onOpenAbout: () -> Unit = {},
     val onOpenPrivacy: () -> Unit = {},
     val onOpenTimeline: () -> Unit = {},
+    val onOpenAssessment: () -> Unit = {},
     val onReplayIntroduction: () -> Unit = {}
 )
 
@@ -111,6 +112,29 @@ private fun DataShortcuts(actions: SettingsActions, history: HistoryPreference) 
         )
         SettingsDivider()
         SettingsRow(
+            Art.drawable.sx_solar_box,
+            stringResource(R.string.data_title),
+            tone = Tone.BRAND,
+            onClick = actions.onOpenDataControls
+        )
+    }
+    SettingsSectionTitle(stringResource(R.string.scan_history))
+    Column {
+        SettingsRow(
+            Art.drawable.sx_solar_checklist,
+            stringResource(R.string.scan_history_latest),
+            supporting = stringResource(R.string.scan_history_scope),
+            onClick = actions.onOpenAssessment
+        )
+        SettingsDivider()
+        SettingsRow(
+            Art.drawable.sx_solar_layers,
+            stringResource(R.string.settings_fidelity_changes),
+            tone = Tone.POSITIVE,
+            onClick = actions.onOpenTimeline
+        )
+        SettingsDivider()
+        SettingsRow(
             Art.drawable.sx_solar_history,
             stringResource(R.string.history_title),
             supporting = if (inline) null else saving,
@@ -125,20 +149,6 @@ private fun DataShortcuts(actions: SettingsActions, history: HistoryPreference) 
                 }
                 SettingsEndIcon(SecureXIcons.ChevronForward)
             }
-        )
-        SettingsDivider()
-        SettingsRow(
-            Art.drawable.sx_solar_box,
-            stringResource(R.string.data_title),
-            tone = Tone.BRAND,
-            onClick = actions.onOpenDataControls
-        )
-        SettingsDivider()
-        SettingsRow(
-            Art.drawable.sx_solar_layers,
-            stringResource(R.string.settings_fidelity_changes),
-            tone = Tone.POSITIVE,
-            onClick = actions.onOpenTimeline
         )
     }
 }

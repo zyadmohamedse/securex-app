@@ -34,7 +34,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.securex.core.designsystem.R as Art
-import com.securex.core.designsystem.component.SecureXSecondaryButton
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
@@ -63,7 +62,10 @@ internal fun HomeQuickChecks(
         val scale = LocalDensity.current.fontScale
         val columns = if (maxWidth < 320.dp || scale > 1.1f) 2 else 4
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
                 Text(
                     stringResource(R.string.home_gallery_quick),
                     Modifier.weight(1f).semantics { heading() },
@@ -122,22 +124,6 @@ private fun ToolTile(tool: Tool, modifier: Modifier) {
             color = colors.ink,
             style = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp),
             textAlign = TextAlign.Center
-        )
-    }
-}
-
-@Composable
-internal fun HomeRecheck(onClick: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            stringResource(R.string.home_scope),
-            color = SecureXTheme.colors.muted,
-            style = MaterialTheme.typography.bodySmall
-        )
-        SecureXSecondaryButton(
-            stringResource(R.string.home_gallery_check_again),
-            onClick,
-            icon = SecureXIcons.Retry
         )
     }
 }

@@ -1,5 +1,5 @@
 <resources>
-    <string name="network_checkup_vpn_scope">A VPN is active, so SecureX can’t read the Wi-Fi encryption. If it’s appropriate to disconnect the VPN, disconnect it and scan again.</string>
+    <string name="network_checkup_vpn_scope">The default connection was a VPN. Check Wi-Fi protection in Android settings without disconnecting the VPN.</string>
     <string name="network_tools_title">Network tools</string>
     <string name="network_tools_devices">Visible network devices</string>
     <string name="network_tools_dns">DNS and network sign-in</string>

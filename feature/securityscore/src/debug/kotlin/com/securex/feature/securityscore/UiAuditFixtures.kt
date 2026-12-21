@@ -78,9 +78,7 @@ fun RenderSecurityscoreAudit(name: String) {
         name.startsWith("device-root") -> DeviceAssessmentCard(
             state = health,
             onRefresh = {},
-            onRetry = {},
-            onIssue = {},
-            onDetails = {}
+            onRetry = {}
         )
 
         name.startsWith("actions") -> ActionCenterScreen(

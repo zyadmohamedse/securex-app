@@ -121,11 +121,6 @@ internal fun ActionCenterScreen(
                 }
             }
         }
-        SecureXSecondaryButton(
-            stringResource(R.string.gallery_view_changes),
-            onTimeline,
-            icon = SecureXIcons.History
-        )
     }
 }
 

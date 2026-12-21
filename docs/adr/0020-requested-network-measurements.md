@@ -1,5 +1,15 @@
 # ADR-0020 — On-demand speed and egress measurements
 
+## Display precision · 20 December 2026
+
+The owner requested shorter numbers. This supersedes the earlier display of exact
+byte deltas. Keep counter values and rate calculations unchanged. Format only at
+display time. Show B, KB, MB and GB in decimal units, with /s for live rates.
+Speed tests keep their conventional Mbps unit. Show whole bytes and whole values
+from 10 upward, one decimal for smaller scaled values, and up to two below one.
+Remove trailing zeros. Show a positive reading under 0.01 as <0.01. Carry a
+rounded 1000 into the next byte unit. Unavailable data remains distinct from zero.
+
 ## 19 December 2026 · Graduation debug exception
 
 The owner approved Cloudflare for the graduation build and one Wi-Fi acceptance run of each tool. When no owner origin is configured, only debug uses the fixed HTTPS host `speed.cloudflare.com`. Release still requires the owner-operated service below. An explicitly supplied owner host takes priority. No automatic fallback to a third party.

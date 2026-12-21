@@ -46,11 +46,13 @@ fun SecureXIllustratedLead(
     title: String,
     artwork: Int,
     prioritizeOutcome: Boolean,
+    scanning: Boolean = false,
+    compactArtwork: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val density = LocalDensity.current
     val windowHeight = with(density) { LocalWindowInfo.current.containerSize.height.toDp() }
-    val compact = windowHeight < 700.dp || density.fontScale > 1.3f
+    val compact = compactArtwork || windowHeight < 700.dp || density.fontScale > 1.3f
     val shape = RoundedCornerShape(bottomStart = 34.dp, bottomEnd = 34.dp)
     BoxWithConstraints(
         Modifier.fillMaxWidth().clip(shape).background(illustrationColors.background)
@@ -74,6 +76,9 @@ fun SecureXIllustratedLead(
                     contentDescription = null,
                     modifier = Modifier.requiredSize(artHeight * 1.12f)
                 )
+                if (scanning) {
+                    SecureXScanSweep(Modifier.size(artHeight), illustrationColors.highlight)
+                }
             }
             Column(
                 Modifier.fillMaxWidth().padding(horizontal = SecureXSpacing.page)

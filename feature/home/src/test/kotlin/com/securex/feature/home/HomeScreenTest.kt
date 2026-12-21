@@ -36,7 +36,7 @@ class HomeScreenTest {
         compose.onNodeWithText("No checks could be assessed").assertExists()
     }
 
-    @Test fun limitedWifiExplainsTheGapAndKeepsResultsSeparateFromRefresh() {
+    @Test fun limitedWifiKeepsDetailsInReportAndRefreshSeparate() {
         val saved = runBlocking {
             GraduationHealthFixture().scan(
                 usb = true,
@@ -55,12 +55,11 @@ class HomeScreenTest {
                 )
             }
         }
-        compose.onNodeWithText("Personal Wi-Fi (PSK)").assertExists()
+        compose.onNodeWithText("Personal Wi-Fi (PSK)").assertDoesNotExist()
         compose.onNodeWithText("All results").performScrollTo().performClick()
-        compose.onNodeWithText("Check the router", substring = true)
-            .performScrollTo().performClick()
+        compose.onNodeWithText("Check the router", substring = true).assertDoesNotExist()
         compose.onNodeWithText("Check again").performScrollTo().performClick()
-        compose.runOnIdle { assertEquals(listOf("results", "results", "refresh"), clicks) }
+        compose.runOnIdle { assertEquals(listOf("results", "refresh"), clicks) }
     }
 
     @Test fun startOnlyAppearsWhenReady() {
@@ -91,7 +90,6 @@ class HomeScreenTest {
                     onOpenSmsScanner = { opened += "message" },
                     onOpenApk = { opened += "apk" },
                     onOpenContent = { opened += "content" },
-                    onOpenTimeline = { opened += "timeline" },
                     onOpenAwareness = { opened += "guide" },
                     onOpenPermissions = { opened += "apps" },
                     onOpenSecurityScore = { opened += "assessment" },
@@ -109,7 +107,6 @@ class HomeScreenTest {
             "Message",
             "App file",
             "All tools",
-            "Changes between checks",
             "Safety guide",
             "App access",
             "All results"
@@ -128,7 +125,6 @@ class HomeScreenTest {
                     "message",
                     "apk",
                     "content",
-                    "timeline",
                     "guide",
                     "apps",
                     "assessment"
@@ -144,50 +140,51 @@ class HomeScreenTest {
         var refreshes = 0
         compose.setContent {
             SecureXTheme {
-                HomeScreen(state = state.value, onOpenFinding = {
-                    opened += it
+                HomeScreen(state = state.value, onOpenSecurityScore = {
+                    opened += "report"
                 }, onRefresh = { refreshes++ })
             }
         }
-        compose.onNodeWithText("Screen lock was off").assertExists()
-        compose.onNodeWithText("Review screen lock").performClick()
+        compose.onNodeWithText("Some findings need review.").assertExists()
+        compose.onNodeWithText("All results").performClick()
         compose.onNodeWithText("Check again").performScrollTo().performClick()
 
         compose.runOnIdle { state.value = homeTestAssessment(usbDisabled, openWifi) }
         compose.onNodeWithText("Screen lock was off").assertDoesNotExist()
-        compose.onNodeWithText("Wi-Fi was open").assertExists()
-        compose.onNodeWithText("Review Wi-Fi").performScrollTo().performClick()
+        compose.onNodeWithText("Some findings need review.").assertExists()
+        compose.onNodeWithText("All results").performScrollTo().performClick()
 
         compose.runOnIdle { state.value = homeTestAssessment(usbDisabled) }
         compose.onNodeWithText("Some checks could not be completed").assertExists()
         compose.onNodeWithText("Review Wi-Fi").assertDoesNotExist()
         compose.runOnIdle {
-            assertEquals(listOf("SECURE_LOCK", "WIFI_SECURITY"), opened)
+            assertEquals(listOf("report", "report"), opened)
             assertEquals(1, refreshes)
         }
     }
 
-    @Test fun eachFindingRowHasOneReviewActionAndShowsTheSavedTime() {
+    @Test fun oneReportEntryReplacesIndividualRowsAndHistory() {
         val opened = mutableListOf<String>()
         compose.setContent {
             SecureXTheme {
                 HomeScreen(
                     state = homeTestAssessment(lockOff, openWifi),
-                    onOpenFinding = { opened += it },
+                    onOpenSecurityScore = { opened += "report" },
                     onOpenDevice = { opened += "device" },
                     onOpenNetwork = { opened += "network" }
                 )
             }
         }
-        compose.onNodeWithText("Screen lock was off").assertExists()
-        compose.onNodeWithText("Last check", substring = true).assertExists()
-        compose.onNodeWithText("Review screen lock").performScrollTo().performClick()
-        compose.onNodeWithText("Wi-Fi was open").performScrollTo().performClick()
+        compose.onNodeWithText("Some findings need review.").assertExists()
+        compose.onNodeWithText("Last check", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("All results").performScrollTo().performClick()
+        compose.onNodeWithText("Wi-Fi was open").assertDoesNotExist()
+        compose.onNodeWithText("Changes between checks").assertDoesNotExist()
         compose.onNode(withActionLabel("Open Device")).performScrollTo().performClick()
         compose.onNode(withActionLabel("Open Network")).performScrollTo().performClick()
         compose.onNodeWithText("View details").assertDoesNotExist()
         compose.runOnIdle {
-            assertEquals(listOf("SECURE_LOCK", "WIFI_SECURITY", "device", "network"), opened)
+            assertEquals(listOf("report", "device", "network"), opened)
         }
     }
 
@@ -217,7 +214,7 @@ class HomeScreenTest {
                 )
             }
         }
-        compose.onNodeWithText("Unanswered checks · 6").performScrollTo().performClick()
+        compose.onNodeWithText("All results").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(1, opens) }
     }
 

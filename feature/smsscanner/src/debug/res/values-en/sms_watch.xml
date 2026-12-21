@@ -1,0 +1,7 @@
+<resources>
+<string name="watch_explain">Analyze new SMS on this phone and notify only for high-risk requests. Requires SMS and notification access. No inbox history is read. No message or sender is saved. Experimental detection can miss threats or make mistakes.</string>
+<string name="watch_on">Enable high-risk SMS alerts</string>
+<string name="watch_off">Disable high-risk SMS alerts</string>
+<string name="watch_denied">Alerts are off. Allow SMS and notifications in system settings to try again.</string>
+<string name="sms_coverage">Local text analysis can miss threats. Sender identity is unverified. Check links separately.</string>
+</resources>

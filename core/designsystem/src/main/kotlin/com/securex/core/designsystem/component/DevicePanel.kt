@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -24,8 +25,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.R as Art
@@ -44,6 +47,8 @@ fun SecureXDevicePanel(
     badgeIcon: Int = Art.drawable.sx_solar_clock,
     tint: ToolTint = ToolTint.LINK,
     onClick: (() -> Unit)? = null,
+    scanning: Boolean = false,
+    animateScan: Boolean = true,
     content: @Composable ColumnScope.() -> Unit = {}
 ) {
     val action = if (onClick == null) {
@@ -62,7 +67,12 @@ fun SecureXDevicePanel(
     ) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val compact = maxWidth < 292.dp || LocalDensity.current.fontScale > 1.3f
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            // Keep a compact viewfinder above long copy when there is no room beside it.
+            if (compact && scanning && artwork != null) {
+                ScanArtwork(artwork, animateScan, Modifier.align(Alignment.TopCenter).size(76.dp))
+            }
+            val top = if (compact && scanning && artwork != null) 86.dp else 0.dp
+            Row(Modifier.padding(top = top), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     if (badge != null) {
                         Row(
@@ -88,7 +98,14 @@ fun SecureXDevicePanel(
                     }
                     Text(
                         title,
-                        modifier = Modifier.semantics { if (onClick == null) heading() },
+                        modifier = if (scanning) {
+                            Modifier.progressSemantics().semantics {
+                                heading()
+                                liveRegion = LiveRegionMode.Polite
+                            }
+                        } else {
+                            Modifier.semantics { if (onClick == null) heading() }
+                        },
                         style = MaterialTheme.typography.titleLarge,
                         color = illustrationColors.title
                     )
@@ -100,7 +117,9 @@ fun SecureXDevicePanel(
                         )
                     }
                 }
-                if (!compact && artwork != null) {
+                if (!compact && scanning && artwork != null) {
+                    ScanArtwork(artwork, animateScan, Modifier.size(108.dp))
+                } else if (!compact && artwork != null) {
                     Box(Modifier.size(108.dp), Alignment.Center) {
                         Image(painterResource(artwork), null, Modifier.requiredSize(132.dp))
                     }
@@ -123,6 +142,14 @@ fun SecureXDevicePanel(
             }
         }
         content()
+    }
+}
+
+@Composable
+private fun ScanArtwork(artwork: Int, animate: Boolean, modifier: Modifier) {
+    Box(modifier, Alignment.Center) {
+        Image(painterResource(artwork), null, Modifier.matchParentSize())
+        SecureXScanSweep(Modifier.matchParentSize(), illustrationColors.highlight, animate)
     }
 }
 

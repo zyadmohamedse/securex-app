@@ -1,14 +1,14 @@
 # Detector benchmarks
 
-Updated 20 December 2026. These are recorded evaluations from the separate research workspace. Only aggregate measurements are included here. The [Android benchmark module](../../benchmark/README.md) covers startup and navigation.
+Updated 21 December 2026. These are recorded evaluations from the separate research workspace. Only aggregate measurements are included here. The [Android benchmark module](../../benchmark/README.md) covers startup and navigation.
 
 | Capability | Android status | Evidence |
 | --- | --- | --- |
 | URL analysis | Cycle 19, `url-local-4`, verified on a debug handset | [App replay and phone performance](url.md) |
 | Online URL reputation | Optional enrolled debug pilot | [Archived responses and live timing](url.md) |
-| SMS text classification | Android uses phrase rules and link evidence. Model work continues on desktop. | [Cycle 116 and provisional Cycle 117](sms.md) |
+| SMS text classification | Debug integrates scorer 124 in stage 125. Release retains the manual fallback. | [Scorer replay and field tests](sms.md) |
 
-The [detector bindings](../../core/ml/src/main/kotlin/com/securex/core/ml/di/DetectorModule.kt) identify the implementation used by the app. Desktop SMS scores cannot be attributed to the Android feature.
+See the [URL binding](../../core/ml/src/main/kotlin/com/securex/core/ml/di/DetectorModule.kt), [debug SMS binding](../../core/ml/src/debug/kotlin/com/securex/core/ml/di/SmsDetectorModule.kt) and [release fallback](../../core/ml/src/release/kotlin/com/securex/core/ml/di/SmsDetectorModule.kt).
 
 ## Reading a result
 

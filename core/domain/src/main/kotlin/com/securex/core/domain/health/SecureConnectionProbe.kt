@@ -4,6 +4,7 @@ package com.securex.core.domain.health
 enum class SecureConnectionResult {
     VERIFIED,
     CERTIFICATE_REJECTED,
+    REDIRECT_RESPONSE,
     UNEXPECTED_RESPONSE,
     UNAVAILABLE,
     NETWORK_CHANGED,

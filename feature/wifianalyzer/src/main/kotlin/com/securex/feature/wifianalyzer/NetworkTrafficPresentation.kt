@@ -33,30 +33,39 @@ import com.securex.core.domain.network.TrafficBytes
 import com.securex.core.domain.network.TrafficRate
 import java.math.BigDecimal
 import java.math.RoundingMode
-import java.util.Locale
 
 internal fun trafficRateLabel(rate: Double): String =
-    "\u2066" + String.format(Locale.ROOT, "%.2f Mbps", rate) + "\u2069"
+    "\u2066${metricNumber(BigDecimal.valueOf(rate))} Mbps\u2069"
 
 internal fun trafficBytesLabel(bytes: Long): String = byteLabel(BigDecimal.valueOf(bytes))
 
 internal fun liveTrafficRateLabel(megabitsPerSecond: Double): String {
-    // One decimal megabit is 125,000 bytes.
-    val bytes = BigDecimal.valueOf(megabitsPerSecond * 125_000)
-    if (bytes.signum() > 0 && bytes < BigDecimal("0.001")) return "<0.001 B/s"
-    return byteLabel(bytes, perSecond = true)
+    val bytes = BigDecimal.valueOf(megabitsPerSecond).multiply(BigDecimal.valueOf(125_000))
+    return "${byteLabel(bytes)}/s"
 }
 
-private val byteUnits = listOf(9 to "GB", 6 to "MB", 3 to "KB", 0 to "B")
+private val byteUnits = listOf("B", "KB", "MB", "GB", "TB", "PB", "EB")
+private val unitBoundary = BigDecimal("999.5")
 
-private fun byteLabel(bytes: BigDecimal, perSecond: Boolean = false): String {
-    val (scale, unit) = byteUnits.first { (scale, _) ->
-        scale == 0 || bytes >= BigDecimal.ONE.scaleByPowerOfTen(scale)
+private fun byteLabel(bytes: BigDecimal): String {
+    var value = bytes
+    var unit = 0
+    // Carry a rounded 1000 into the next decimal unit, including at the KB/MB boundary.
+    while (value >= unitBoundary && unit < byteUnits.lastIndex) {
+        value = value.movePointLeft(3)
+        unit++
     }
-    val scaled = bytes.movePointLeft(scale)
-    val display = if (perSecond) scaled.setScale(3, RoundingMode.HALF_UP) else scaled
-    val suffix = if (perSecond) "$unit/s" else unit
-    return "${display.stripTrailingZeros().toPlainString()} $suffix"
+    return "${metricNumber(value, wholeBytes = unit == 0)} ${byteUnits[unit]}"
+}
+
+private fun metricNumber(value: BigDecimal, wholeBytes: Boolean = false): String {
+    if (value.signum() > 0 && value < BigDecimal("0.01")) return "<0.01"
+    val places = when {
+        value < BigDecimal.ONE -> 2
+        wholeBytes || value >= BigDecimal.TEN -> 0
+        else -> 1
+    }
+    return value.setScale(places, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString()
 }
 
 @Composable

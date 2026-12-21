@@ -69,6 +69,41 @@ class SmsAnalysisTest {
         assertEquals(EngineKind.LOCAL_RULES, result.verdict.engine.kind)
     }
 
+    @Test fun bilingualTakeoverAndTransferRequestsPrioritizeTheAction() = runTest {
+        val scan = useCase()
+        for ((message, expected) in listOf(
+            "Urgent. Install AnyDesk and send your OTP" to EvidenceType.SMS_REMOTE_ACCESS,
+            "نزّل برنامج اني ديسك على الموبايل" to EvidenceType.SMS_REMOTE_ACCESS,
+            "Please allow remote control" to EvidenceType.SMS_REMOTE_ACCESS,
+            "Transfer your savings to a safe account" to EvidenceType.SMS_MONEY_REDIRECTION,
+            "حوّل فلوسك لحساب آمن" to EvidenceType.SMS_MONEY_REDIRECTION,
+            "ابعتلي الكود اللي وصلك" to EvidenceType.SMS_OTP_REQUEST,
+            "Read back your one-time code" to EvidenceType.SMS_OTP_REQUEST,
+            "Share the O\u200BTP" to EvidenceType.SMS_OTP_REQUEST,
+            "ابعت رقم الكارت" to EvidenceType.SMS_CREDENTIAL_REQUEST
+        )) {
+            val result = (scan(message) as SmsAnalysisOutcome.Success).result
+            assertEquals(message, result.message)
+            assertEquals(expected, result.verdict.evidence.first().type)
+            assertEquals(Verdict.SUSPICIOUS, result.verdict.verdict)
+            assertEquals(Confidence.LOW, result.verdict.confidence)
+            assertEquals("sms-2", result.verdict.policyVersion)
+        }
+    }
+
+    @Test fun warningsAndPlainMentionsDoNotEstablishARequest() {
+        val rules = SmsEvidenceRules(SmsTextNormalizer())
+        listOf(
+            "Never share your verification code.", "Do not install AnyDesk",
+            "لا تشارك رمز التحقق", "Your login code is ready", "TeamViewer update available",
+            "Send the report. Your OTP will arrive later.", "Move the meeting to a safe location"
+        ).forEach { assertTrue(rules.evaluate(it).isEmpty()) }
+        assertEquals(
+            EvidenceType.SMS_OTP_REQUEST,
+            rules.evaluate("Never share your OTP. Reply with your login code.").single().type
+        )
+    }
+
     @Test fun `bilingual phrases emit explainable review indicators`() = runTest {
         val english = SmsEvidenceRules(
             SmsTextNormalizer()

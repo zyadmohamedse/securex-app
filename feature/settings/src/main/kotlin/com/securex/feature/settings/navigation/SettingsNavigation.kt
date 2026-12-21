@@ -40,6 +40,7 @@ fun NavGraphBuilder.settingsSection(
     navController: NavController,
     onReplayIntroduction: () -> Unit = {},
     onOpenTimeline: () -> Unit = {},
+    onOpenAssessment: () -> Unit = {},
     onCamera: (() -> Unit)? = null,
     onApps: (() -> Unit)? = null,
     onNetwork: (() -> Unit)? = null,
@@ -58,6 +59,7 @@ fun NavGraphBuilder.settingsSection(
                 onOpenAbout = { navController.navigate(AboutDestination) },
                 onOpenPrivacy = { navController.navigate(PrivacyDestination) },
                 onOpenTimeline = onOpenTimeline,
+                onOpenAssessment = onOpenAssessment,
                 onReplayIntroduction = onReplayIntroduction
             )
         )

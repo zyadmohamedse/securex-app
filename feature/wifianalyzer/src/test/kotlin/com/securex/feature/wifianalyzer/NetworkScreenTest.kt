@@ -286,7 +286,7 @@ class NetworkScreenTest {
     @Test fun encryptionStrengthIsNeverInventedForPskAndMissingEvidence() {
         val rows = networkTestRows(networkFixture(WifiSecurityType.PERSONAL), NetworkTestSession())
         assertEquals(TestStatus.OBSERVED, rows.first().status)
-        assertEquals(R.string.network_repair_encrypted_link, rows.first().detail)
+        assertEquals(R.string.network_observed_psk, rows.first().detail)
         assertEquals(TestStatus.OBSERVED, rows[1].status)
         val missing =
             networkTestRows(networkFixture(WifiSecurityType.UNKNOWN), NetworkTestSession())
@@ -483,6 +483,13 @@ class NetworkScreenTest {
         compose.onNodeWithText("إضافة اختبار HTTPS").performScrollTo().assertIsEnabled()
     }
 
+    @Test fun reportedTypeIsVisibleWithoutExpandingDetails() {
+        show(networkFixture(WifiSecurityType.ENTERPRISE))
+        compose.onNodeWithText("Enterprise (EAP) ·", substring = true).assertExists()
+        compose.onNodeWithText("sign-in method only", substring = true).assertExists()
+        compose.onNodeWithText("No sign-in required").assertDoesNotExist()
+    }
+
     @Test fun noLiveFieldsUseOneMessageAndNeverAssertAConnection() {
         compose.setContent {
             SecureXTheme {
@@ -527,13 +534,35 @@ class NetworkScreenTest {
         compose.onNodeWithText("Scan again").performScrollTo().assertIsEnabled()
     }
 
+    @Test fun privacyActionsAndUnverifiedRedirectAreVisibleWithoutExpandingDetails() {
+        var wifi = 0
+        var dns = 0
+        compose.setContent {
+            SecureXTheme {
+                WifiAnalyzerScreen(
+                    networkFixture(proxyConfigured = true), false, {}, {}, {}, {}, { wifi++ },
+                    NetworkTestSession(result = SecureConnectionResult.REDIRECT_RESPONSE),
+                    onPrivateDnsGuide = { dns++ }
+                )
+            }
+        }
+        compose.onNodeWithText("The test returned a redirect", substring = true).assertExists()
+        compose.onNodeWithText("Proxy configured").performScrollTo().performClick()
+        compose.onNodeWithText("Private DNS inactive").performScrollTo().performClick()
+        compose.runOnIdle {
+            assertEquals(1, wifi)
+            assertEquals(1, dns)
+        }
+        compose.onNodeWithText("Connection facts").assertDoesNotExist()
+    }
+
     @Test fun proxyAdvicePrecedesExpandableFacts() {
         show(networkFixture(proxyConfigured = true))
         compose.onNodeWithText("A proxy alone", substring = true).assertExists()
         compose.onNodeWithText("Proxy configured.", substring = true).assertDoesNotExist()
         compose.onNodeWithText("Scan details").performScrollTo().performClick()
         compose.onNodeWithText("Proxy configured.", substring = true).assertExists()
-        compose.onNodeWithText("Connection facts").performScrollTo().performClick()
+        compose.onNodeWithText("Connection facts").performScrollTo().assertExists()
         compose.onNodeWithText("VPN connection").performScrollTo().assertExists()
     }
 

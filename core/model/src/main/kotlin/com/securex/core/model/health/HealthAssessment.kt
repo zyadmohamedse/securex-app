@@ -15,7 +15,8 @@ enum class HealthCheckId(val domain: SecurityDomain) {
     APP_PERMISSION_GRANTS(SecurityDomain.PRIVACY),
     APP_SPECIAL_CAPABILITIES(SecurityDomain.APPLICATION_TRUST),
     APP_INSTALL_SOURCE(SecurityDomain.APPLICATION_TRUST),
-    NETWORK_PROXY(SecurityDomain.NETWORK)
+    NETWORK_PROXY(SecurityDomain.NETWORK),
+    STORAGE_ENCRYPTION(SecurityDomain.DEVICE_PROTECTION)
 }
 
 enum class HealthObservation {

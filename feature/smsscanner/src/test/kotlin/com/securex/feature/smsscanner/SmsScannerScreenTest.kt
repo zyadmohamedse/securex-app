@@ -9,7 +9,10 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.securex.core.designsystem.theme.SecureXTheme
+import com.securex.core.domain.policy.RiskVerdictPolicy
 import com.securex.core.domain.sms.SmsAnalysisStage
+import com.securex.core.domain.sms.SmsEvidenceRules
+import com.securex.core.domain.sms.SmsTextNormalizer
 import com.securex.core.model.Confidence
 import com.securex.core.model.EngineInfo
 import com.securex.core.model.EngineKind
@@ -22,6 +25,7 @@ import com.securex.core.model.Severity
 import com.securex.core.model.SmsAnalysisResult
 import com.securex.core.model.SmsLinkCheck
 import com.securex.core.model.SmsLinkStatus
+import com.securex.core.model.ThreatSignal
 import com.securex.core.model.UrlAnalysisResult
 import com.securex.core.model.Verdict
 import org.junit.Assert.assertEquals
@@ -35,6 +39,30 @@ import org.robolectric.annotation.Config
 @Config(sdk = [28], qualifiers = "en", application = android.app.Application::class)
 class SmsScannerScreenTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test fun remoteAccessAdviceTakesPriorityOverUrgency() {
+        val message = "Urgent. Install AnyDesk and send the verification code"
+        val verdict = RiskVerdictPolicy().toSmsVerdict(
+            signal = ThreatSignal(
+                Verdict.UNCERTAIN, Confidence.LOW, emptyList(),
+                EngineInfo(EngineKind.UNAVAILABLE, "unavailable")
+            ),
+            rules = SmsEvidenceRules(SmsTextNormalizer()).evaluate(message),
+            incompleteLinks = false
+        )
+        val result = SmsAnalysisResult(
+            message = message, verdict = verdict, links = emptyList(),
+            omittedLinkCount = 0, detectorFailed = false
+        )
+        compose.setContent {
+            SecureXTheme {
+                SmsResultPage(SmsScannerUiState.Success(result), {}, {}, {})
+            }
+        }
+        compose.onNodeWithText("Remote access request").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Do not grant access", substring = true).assertExists()
+        compose.onNodeWithText("Verification-code request").assertExists()
+    }
 
     @Test fun `deceptive link displays actual host and expandable explanation`() {
         val verdict = RiskVerdict(

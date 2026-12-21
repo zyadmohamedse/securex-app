@@ -12,7 +12,8 @@ data class DeviceProtectionFacts(
     val androidApi: Int,
     val patchAgeDays: Long?,
     val developerOptions: Boolean?,
-    val usbDebugging: Boolean?
+    val usbDebugging: Boolean?,
+    val storageEncrypted: Boolean? = null
 )
 
 /** Developer/USB debugging is a review prompt, not evidence of compromise. */
@@ -22,7 +23,8 @@ class DeviceProtectionPolicy @Inject constructor() {
         information(HealthCheckId.ANDROID_VERSION, facts.androidApi.toLong()),
         information(HealthCheckId.PATCH_AGE, facts.patchAgeDays),
         toggle(HealthCheckId.DEVELOPER_OPTIONS, facts.developerOptions, enabledIsGood = false),
-        toggle(HealthCheckId.USB_DEBUGGING, facts.usbDebugging, enabledIsGood = false)
+        toggle(HealthCheckId.USB_DEBUGGING, facts.usbDebugging, enabledIsGood = false),
+        toggle(HealthCheckId.STORAGE_ENCRYPTION, facts.storageEncrypted, enabledIsGood = true)
     )
 
     private fun information(id: HealthCheckId, number: Long?) = policyHealthCheck(

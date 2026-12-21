@@ -1,6 +1,7 @@
 package com.securex.core.data.health
 
 import android.app.KeyguardManager
+import android.app.admin.DevicePolicyManager
 import android.content.Context
 import android.os.Build
 import android.provider.Settings
@@ -42,7 +43,11 @@ class AndroidDeviceProtectionProvider @Inject constructor(
                 androidApi = Build.VERSION.SDK_INT,
                 patchAgeDays = patch,
                 developerOptions = globalFlag(Settings.Global.DEVELOPMENT_SETTINGS_ENABLED),
-                usbDebugging = globalFlag(Settings.Global.ADB_ENABLED)
+                usbDebugging = globalFlag(Settings.Global.ADB_ENABLED),
+                storageEncrypted = read {
+                    val manager = context.getSystemService(DevicePolicyManager::class.java)
+                    encryptionActive(manager?.storageEncryptionStatus)
+                }
             )
         )
     }
@@ -68,6 +73,14 @@ class AndroidDeviceProtectionProvider @Inject constructor(
     } catch (_: UnsupportedOperationException) {
         null
     }
+}
+
+// The device lock is assessed separately. A default key does not establish user protection.
+internal fun encryptionActive(status: Int?): Boolean? = when (status) {
+    DevicePolicyManager.ENCRYPTION_STATUS_ACTIVE,
+    DevicePolicyManager.ENCRYPTION_STATUS_ACTIVE_PER_USER -> true
+    DevicePolicyManager.ENCRYPTION_STATUS_INACTIVE -> false
+    else -> null
 }
 
 internal fun patchAgeDays(patch: String, nowMillis: Long): Long? = try {

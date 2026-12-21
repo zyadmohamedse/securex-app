@@ -15,8 +15,8 @@
     <string name="health_no_connection">No default network observed; not assessed</string>
     <string name="health_wifi_open">Open, without Wi-Fi link encryption</string>
     <string name="health_wifi_wep">WEP, obsolete link protection</string>
-    <string name="health_wifi_personal">PSK/personal; exact strength unassessed</string>
-    <string name="health_wifi_enterprise">EAP/enterprise; configuration unassessed</string>
+    <string name="health_wifi_personal">Personal (PSK) · Shared password. Android did not report the cipher.</string>
+    <string name="health_wifi_enterprise">Enterprise (EAP) · Android identified the sign-in method only.</string>
     <string name="health_wifi_wpa3">WPA3 reported; network identity unverified</string>
     <string name="health_wifi_owe">Enhanced Open encryption; network identity unverified</string>
     <string name="health_network_title">Network posture</string>
@@ -82,4 +82,10 @@
     <string name="health_read_failed">The saved assessment could not load. Try again.</string>
     <string name="health_save_failed">The last attempt was not saved. Any result shown is the previous saved assessment.</string>
     <string name="health_read_and_save_failed">The assessment could not load and the last attempt was not saved. Try again.</string>
+    <string name="health_storage_encryption">Storage encryption</string>
+    <string name="health_encryption_body">Android reports whether internal storage is encrypted. Check Encryption in Security settings. This reading does not cover backups or removable storage.</string>
+    <string name="health_encryption_off">Storage encryption is off</string>
+    <string name="health_encryption_risk">Stored files may be exposed if the phone is lost. Check encryption in Security settings.</string>
+    <string name="health_encryption_path">Open Security in Settings</string>
+    <string name="health_encryption_step">Look for Encryption or Encryption and credentials. If unavailable, check the device maker’s guidance.</string>
 </resources>

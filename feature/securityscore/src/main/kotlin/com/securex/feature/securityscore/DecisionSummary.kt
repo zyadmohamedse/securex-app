@@ -65,7 +65,6 @@ internal val HealthActions.wifiTypeOnly: Boolean
 
 internal fun HealthActions.decisionGroups(): List<DecisionGroup> {
     val active = findings.mapNotNull { it.issue.checkId }
-    val help = connectionHelp.filter { it.reconfirmed }.mapNotNull { it.issue.checkId }
     val optional = reviews.filter { it.reconfirmed }.mapNotNull { it.issue.checkId }
     return listOf(
         DecisionGroup(R.string.result_action_count, Tone.REVIEW, active),
@@ -78,14 +77,22 @@ internal fun HealthActions.decisionGroups(): List<DecisionGroup> {
             Tone.CAUTION,
             decisionGaps
         ),
-        DecisionGroup(R.string.result_help_count, Tone.INFO, help),
         DecisionGroup(R.string.result_optional_count, Tone.INFO, optional),
         DecisionGroup(
             R.string.result_done_count,
             Tone.POSITIVE,
-            assessed - active - help - optional
+            assessed - active - optional
         )
     ).filter { it.ids.isNotEmpty() }
+}
+
+@Composable
+internal fun DecisionOverview(actions: HealthActions, onIssue: (String) -> Unit, scan: Boolean = false) {
+    val prioritiesFirst = LocalDensity.current.fontScale >= 1.4f
+    ResultDate(actions.source.checkedAtMillis)
+    if (!prioritiesFirst) DecisionSummary(actions)
+    ResultPriorities(actions, onIssue, scan)
+    if (prioritiesFirst) DecisionSummary(actions)
 }
 
 @Composable
@@ -93,7 +100,6 @@ internal fun DecisionSummary(actions: HealthActions) {
     val groups = actions.decisionGroups()
     val colors = SecureXTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        ResultDate(actions.source.checkedAtMillis)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
             groups.forEach { group ->
                 val fill = when (group.tone) {
@@ -127,7 +133,8 @@ internal fun DecisionSummary(actions: HealthActions) {
         if (groups.isNotEmpty()) {
             BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val minCell = 88.dp * LocalDensity.current.fontScale
-                val columns = (maxWidth / minCell).toInt().coerceIn(1, groups.size)
+                val capacity = (maxWidth / minCell).toInt().coerceIn(1, groups.size)
+                val columns = if (capacity == 3 && groups.size == 4) 2 else capacity
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     groups.chunked(columns).forEach { line ->
                         Row(
@@ -149,7 +156,8 @@ internal fun DecisionSummary(actions: HealthActions) {
 private fun DecisionCell(group: DecisionGroup, modifier: Modifier) {
     val pair = group.tone.colors()
     val (symbol, label) = when (group.label) {
-        R.string.result_action_count -> Art.drawable.sx_solar_warning to R.string.summary_action
+        R.string.result_action_count -> Art.drawable.sx_solar_warning to
+            if (group.ids.size == 1) R.string.summary_action else R.string.summary_actions
         R.string.result_partial_count -> Art.drawable.sx_solar_network to R.string.summary_partial
         R.string.result_gap_count -> Art.drawable.sx_solar_question to R.string.summary_gap
         R.string.result_help_count -> Art.drawable.sx_solar_network to R.string.summary_help
@@ -190,7 +198,8 @@ internal fun FindingLine(
     item: HealthActionItem,
     onIssue: (String) -> Unit,
     label: Int,
-    detailed: Boolean = false
+    detailed: Boolean = false,
+    observation: String? = null
 ) {
     val colors = SecureXTheme.colors
     val issue = item.issue
@@ -214,7 +223,7 @@ internal fun FindingLine(
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(stringResource(id.titleRes), style = MaterialTheme.typography.titleSmall)
                 ResultCaption(
-                    stringResource(if (previous) R.string.actions_previous else label),
+                    if (previous) stringResource(R.string.actions_previous) else observation ?: stringResource(label),
                     tone.colors().accent
                 )
                 ResultCaption(deviceReviewWhen(issue.observedAtMillis))
@@ -258,7 +267,12 @@ internal fun ResultPriorities(
     actions.lead?.let { FindingLead(it, onIssue, scan) }
     Column {
         actions.findings.drop(1).forEach {
-            FindingLine(it, onIssue, R.string.gallery_review_finding)
+            val observation = if (it.issue.checkId == HealthCheckId.WIFI_SECURITY && it.reconfirmed) {
+                readingLabel(actions.readings.firstOrNull { check -> check.id == HealthCheckId.WIFI_SECURITY })
+            } else {
+                null
+            }
+            FindingLine(it, onIssue, R.string.gallery_review_finding, observation = observation)
         }
         actions.visible.filterNot { it.reconfirmed }.forEach {
             FindingLine(it, onIssue, HealthR.string.health_previous)
@@ -281,7 +295,11 @@ internal fun ResultPriorities(
 }
 
 @Composable
-internal fun ResultReadings(actions: HealthActions, dated: Boolean = false) {
+internal fun ResultReadings(
+    actions: HealthActions,
+    dated: Boolean = false,
+    includeContext: Boolean = true
+) {
     val done = actions.decisionGroups().firstOrNull { it.tone == Tone.POSITIVE }?.ids.orEmpty()
     if (done.isNotEmpty()) {
         SecureXSectionTitle(stringResource(R.string.result_completed))
@@ -289,6 +307,11 @@ internal fun ResultReadings(actions: HealthActions, dated: Boolean = false) {
             done.forEach { id -> key(id) { ObservationLine(actions, id, dated) } }
         }
     }
+    if (includeContext) ResultContext(actions, dated)
+}
+
+@Composable
+internal fun ResultContext(actions: HealthActions, dated: Boolean) {
     val gaps = actions.unanswered - actions.decisionGaps.toSet()
     if (gaps.isNotEmpty()) {
         SecureXSectionTitle(stringResource(R.string.result_other_gaps))
@@ -296,10 +319,17 @@ internal fun ResultReadings(actions: HealthActions, dated: Boolean = false) {
             gaps.forEach { id -> key(id) { ObservationLine(actions, id, dated) } }
         }
     }
-    if (actions.informational.isNotEmpty()) {
-        val title = if (dated) R.string.gallery_system_information else R.string.result_context
-        ResultFold(stringResource(title)) {
-            actions.informational.forEach { id -> key(id) { ObservationLine(actions, id, dated) } }
+    val sections = actions.informational.groupBy { id ->
+        when (id.domain) {
+            SecurityDomain.DEVICE_PROTECTION -> R.string.report_system
+            SecurityDomain.NETWORK -> R.string.report_connection
+            SecurityDomain.APPLICATION_TRUST, SecurityDomain.PRIVACY -> R.string.report_apps
+        }
+    }
+    sections.forEach { (title, ids) ->
+        SecureXSectionTitle(stringResource(title))
+        Column {
+            ids.forEach { id -> key(id) { ObservationLine(actions, id, dated) } }
         }
     }
 }

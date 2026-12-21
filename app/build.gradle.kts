@@ -12,6 +12,9 @@ tasks.withType<Test>().configureEach {
 
 android {
     namespace = "com.securex"
+    if (providers.gradleProperty("securex.smsDeviceTest").orNull == "true") {
+        buildTypes.getByName("debug").applicationIdSuffix = ".sms124"
+    }
 
     defaultConfig {
         // Permanent once published on Google Play. Finalize before the first upload (ROADMAP D6).

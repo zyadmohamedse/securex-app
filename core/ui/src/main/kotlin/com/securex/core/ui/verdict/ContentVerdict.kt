@@ -128,7 +128,7 @@ fun ContentVerdictDetails(
     title: String = stringResource(R.string.content_check_details),
     link: UrlAnalysisResult? = null,
     coverage: String? = null,
-    topEvidenceShown: Boolean = false,
+    shownEvidenceCount: Int = 0,
     supporting: String? = null,
     icon: Int = SecureXIcons.List,
     extraDetails: @Composable (() -> Unit)? = null
@@ -141,7 +141,7 @@ fun ContentVerdictDetails(
             else -> null
         }
         scope?.let { ContentNote(SecureXIcons.Info, it) }
-        val evidence = if (topEvidenceShown) verdict.evidence.drop(1) else verdict.evidence
+        val evidence = verdict.evidence.drop(shownEvidenceCount)
         evidence.forEach { ContentEvidenceRow(it, Tone.NEUTRAL) }
         Text(
             stringResource(

@@ -9,7 +9,6 @@
     <string name="network_repair_change_failed">تعذّر حفظ أو تطبيق آخر تعديل. الحالة المعروضة تخص القواعد المطبّقة؛ أعد المحاولة قبل إعادة التشغيل.</string>
     <string name="network_repair_live_hint">غيّر صلاحية أي تطبيق هنا؛ تُطبّق القاعدة أثناء تشغيل الحماية.</string>
     <string name="network_repair_no_allowed">لا تطبيقات مسموح لها بالإنترنت</string>
-    <string name="network_repair_encrypted_link">Android يؤكد وجود تشفير للاتصال؛ لا يؤكد قوته الدقيقة.</string>
     <string name="network_repair_port_refused">الراوتر رفض الاتصال بهذا المنفذ وقت الفحص.</string>
     <string name="network_repair_not_completed">لم يكتمل فحص أمني</string>
 </resources>

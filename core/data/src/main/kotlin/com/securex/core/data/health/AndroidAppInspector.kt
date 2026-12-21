@@ -2,6 +2,7 @@ package com.securex.core.data.health
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.Build
 import com.securex.core.domain.health.AppInspector
@@ -103,15 +104,24 @@ class AndroidAppInspector @Inject constructor(
                             incomplete = true
                         }
                     }
+                    if (info.applicationInfo == null) incomplete = true
+                    val supported = applicablePermissions(
+                        info.requestedPermissions,
+                        Build.VERSION.SDK_INT,
+                        info.applicationInfo?.targetSdkVersion ?: 0
+                    )
                     InspectedApp(
                         packageName = name,
+                        reportedDebuggableBuild = reportedDebuggableBuild(
+                            name, context.packageName, info.applicationInfo?.flags
+                        ),
                         grantedClusters = grantedClusters(
-                            info.requestedPermissions,
+                            supported,
                             info.requestedPermissionsFlags
                         ),
-                        requestedClusters = requestedClusters(info.requestedPermissions),
+                        requestedClusters = requestedClusters(supported),
                         unknownGrantClusters = unknownGrantClusters(
-                            info.requestedPermissions,
+                            supported,
                             info.requestedPermissionsFlags
                         ),
                         declaredSpecialAccess = special,
@@ -136,11 +146,21 @@ class AndroidAppInspector @Inject constructor(
             ensureActive()
             // Failed reads must not replace the last report with three apparent zero counts.
             check(candidates.isEmpty() || apps.isNotEmpty()) { "No listed app could be read" }
-            AppInspection(apps = apps, incomplete = incomplete).also { session.value = it }
+            AppInspection(
+                apps = apps,
+                incomplete = incomplete,
+                observedAtMillis = System.currentTimeMillis()
+            ).also { session.value = it }
         }
     }
 
     companion object {
         const val MAX_APPS = 200
     }
+}
+
+internal fun reportedDebuggableBuild(name: String, self: String, flags: Int?): Boolean {
+    if (name == self || flags == null) return false
+    val system = ApplicationInfo.FLAG_SYSTEM or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP
+    return flags and system == 0 && flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
 }

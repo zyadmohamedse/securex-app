@@ -1,8 +1,6 @@
 package com.securex.core.ml.di
 
-import com.securex.core.domain.detector.SmsThreatDetector
 import com.securex.core.domain.detector.UrlThreatDetector
-import com.securex.core.ml.UnavailableSmsThreatDetector
 import com.securex.core.ml.e8.E8UrlThreatDetector
 import dagger.Binds
 import dagger.Module
@@ -21,7 +19,4 @@ abstract class DetectorModule {
 
     @Binds
     abstract fun bindUrlThreatDetector(impl: E8UrlThreatDetector): UrlThreatDetector
-
-    @Binds
-    abstract fun bindSmsThreatDetector(impl: UnavailableSmsThreatDetector): SmsThreatDetector
 }

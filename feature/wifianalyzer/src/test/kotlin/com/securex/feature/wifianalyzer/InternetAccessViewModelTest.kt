@@ -98,12 +98,47 @@ class InternetAccessViewModelTest {
                 loaded = true
             )
             val allowList = mode == FirewallMode.ALLOW_SELECTED
+            val selected = state.copy(filter = state.selectedFilter)
+            assertEquals("a", selected.matching.single().packageName)
             val allowed = state.copy(filter = InternetAppFilter.ALLOWED)
             val blocked = state.copy(filter = InternetAppFilter.BLOCKED)
             assertEquals(if (allowList) "a" else "b", allowed.matching.single().packageName)
             assertEquals(if (allowList) "b" else "a", blocked.matching.single().packageName)
             assertTrue(blocked.copy(query = allowed.matching.single().label).matching.isEmpty())
         }
+    }
+
+    @Test fun lastActiveBlockNeedsStopAndFailedSavesPreserveTheDraft() = runTest {
+        val fake = FakeInternetFirewall().apply {
+            apps = listOf(FirewallApp("a", "Alpha"))
+            state.value = state.value.copy(
+                selectedPackages = setOf("a"),
+                mode = FirewallMode.BLOCK_SELECTED,
+                status = FirewallStatus.ACTIVE
+            )
+        }
+        val model = InternetAccessViewModel(fake)
+        model.load()
+        advanceUntilIdle()
+        model.select("a", false)
+        model.save()
+        advanceUntilIdle()
+        assertEquals(setOf("a"), fake.state.value.selectedPackages)
+        assertEquals(0, fake.stops)
+        fake.state.value = fake.state.value.copy(status = FirewallStatus.OFF)
+        fake.failure = IllegalStateException()
+        model.save()
+        advanceUntilIdle()
+        assertTrue(model.ui.value.saveFailed)
+        assertTrue(model.ui.value.canSave(fake.state.value))
+        assertEquals(setOf("a"), fake.state.value.selectedPackages)
+        fake.failure = null
+        model.save()
+        advanceUntilIdle()
+        assertTrue(fake.state.value.selectedPackages.isEmpty())
+        assertFalse(model.ui.value.saveFailed)
+        assertFalse(model.canActivate)
+        assertEquals(0, fake.starts)
     }
 
     @Test fun delayedActivationCannotStartTwice() = runTest {

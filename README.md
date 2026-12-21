@@ -1,5 +1,15 @@
 # SecureX
 
+**Graduation review · 21 December 2026** · [Model research and Web Risk service](https://github.com/zyadmohamedse/SecureX-ML) · [URL results](docs/benchmarks/url.md) · [SMS results](docs/benchmarks/sms.md)
+
+Use the **debug** variant for the bilingual SMS demonstration. The manual scanner works without SMS delivery permissions. The optional incoming-message experiment requires explicit opt-in and permissions. The release variant omits that receiver and uses local rules and extracted links for SMS.
+
+The Network report explains Android Private DNS and proxy observations and distinguishes unexpected replies in the optional HTTPS test. [Message review](docs/adr/0006-sms-analysis-without-model.md) flags requests for remote control, transfers to a supposed safe account, and verification codes in Arabic and English.
+
+Open **All results → Security → App security review** for a local review of enabled special access and debuggable third-party builds. [Scope and limitations](docs/adr/0010-scoped-application-inspection.md) apply to every app inspection.
+
+The [Phase 9 field repair](docs/engineering/phase-9-field-repair.md) adds an internal storage encryption check, separates security results from connection details and brings optional access setup into one list.
+
 SecureX is an Android graduation project that helps people review phone security, understand their connection and check suspicious content. It shows what Android observed, which findings need attention and how to verify a change. The interface supports Arabic and English, right-to-left layouts, and light and dark themes.
 
 **Start here** · [Build the app](#build-and-run) · [Architecture](docs/adr/0001-architecture-and-modules.md) · [Inspect scan results](docs/testing/2026-12-19-scan-output-review.md) · [Review release criteria](docs/release/phase-9-gates.md)
@@ -10,11 +20,11 @@ SecureX is an Android graduation project that helps people review phone security
 
 ## A five-minute walkthrough
 
-1. Open **Home** and run a phone check. Open **All results** to see six security questions and eight supporting observations. A partial reading stays visible when Android exposes only part of the evidence.
+1. Open **Home** and run a phone check. Open **All results** to see five security checks and ten supporting observations. A partial reading stays visible when Android exposes only part of the evidence.
 2. Open a finding, review the suggested response and use **Check again**. SecureX requires new evidence before clearing a previous finding. You can follow this flow without weakening a device setting.
 3. Open **Network** and review the default connection. Device discovery covers advertised services and cannot enumerate every client on a router. External measurements require a separate confirmation.
 4. Open **Content** and enter `https://example.org/` for a local link check. A shared link or decoded QR destination stays available for review until the user submits it.
-5. Open **Settings** to inspect privacy controls, history and deletion options.
+5. Open **Settings → Scan history** for the latest shared report, device changes and opt-in link history. Use **Data controls** for deletion.
 
 The [decision rules](docs/graduation/decision-rules.md) explain each assessment. The [two-phone report](docs/testing/2026-12-19-stage-4b-phones.md) and [scan review](docs/testing/2026-12-19-scan-output-review.md) distinguish handset observations from automated tests. The current build is a graduation demonstration. Release signing, accessibility and broader device validation have separate gates.
 
@@ -22,7 +32,7 @@ The [decision rules](docs/graduation/decision-rules.md) explain each assessment.
 
 | Workspace | What you can do |
 | --- | --- |
-| **Home** | Review the latest saved assessment, its coverage, and the findings that need attention. Open content checks directly. |
+| **Home** | Start a scan or open its full report with one tap. Open content checks directly. |
 | **Device** | Review security settings and visible app permissions. Configure opt-in App Lock with a PIN or pattern and supported Android biometrics. |
 | **Network** | Review the default connection, view local traffic totals, and manage app internet access through a local VPN firewall. The [graduation debug build](docs/adr/0020-requested-network-measurements.md) can measure speed and public IP through Cloudflare after confirmation on Wi-Fi. Release measurements require a configured owner service. |
 | **Content** | Check a link or QR destination, review suspicious SMS text with local rules, and inspect a selected APK against the bundled fingerprint catalog and supported publisher reference. |
@@ -33,7 +43,7 @@ The [decision rules](docs/graduation/decision-rules.md) explain each assessment.
 - Link analysis runs on the phone using [E8 Cycle 19](docs/engineering/phase-url-e8-integration.md) (`url-local-4`). The [model assets](core/ml/src/main/assets/e8/) ship in this repository. Local checks need no training data or API keys. An enrolled debug pilot can request
   an online reputation check after the user sees the disclosure and chooses **Check link**.
   [URL pilot guide](docs/engineering/phase-url-combined-scan.md) · [ADR-0016](docs/adr/0016-server-backed-url-phishing-detection.md)
-- SMS review uses local rules and link extraction. The SMS model is still under development. APK inspection reports catalog matches and publisher evidence within the supported scope.
+- Debug SMS review combines on-device inference with local rules and link extraction. APK inspection reports catalog matches and publisher evidence within the supported scope.
 - URL history starts disabled. Opting in saves a redacted record. SMS text is processed for the
   current check. Data Controls manages history and saved device assessments.
   [Content history](docs/adr/0005-url-qr-and-history.md) · [Health storage](docs/adr/0008-health-coverage-and-storage.md)

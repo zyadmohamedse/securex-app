@@ -1,5 +1,28 @@
 # ADR-0008: Health coverage, device observations and bounded storage
 
+## Phase 9 field repair · 20 December 2026
+
+Use health-coverage-6 for new explicit refreshes. Add STORAGE_ENCRYPTION at the end
+of the stored ID list, in DEVICE_PROTECTION. Read DevicePolicyManager storage status
+without requesting administrator access. ACTIVE and ACTIVE_PER_USER establish that
+internal storage encryption is active. INACTIVE is a high-priority finding with a
+Security settings handoff. Unsupported, activating, default-key, denied, missing and
+unknown reports stay unanswered. An active reading says nothing about removable
+media, backups, the strength of the unlock secret or access while unlocked.
+
+The security summary covers screen lock, internal storage encryption, Wi-Fi security,
+USB debugging and developer options. Keep connection sign-in and internet validation
+as context and provide separate connection help when needed. Preserve the underlying
+connection outcomes to reconfirm and clear existing help items and for historical
+compatibility. Raw counts in technical details include these connection outcomes.
+They are not the security summary. A first scan can have up to ten informational
+readings, five security decisions, and any missing items in their own category.
+
+Existing snapshots keep their policy and time. Missing encryption is unanswered
+until an explicit refresh. No schema change or new permission. A prior build may
+reject the new enum name, so do not downgrade a database written by this version.
+Snapshot and event writes, retention, deletion and URL consent are unchanged.
+
 ## Graduation Stage 2 · 14 December 2026
 
 New explicit refreshes record health-coverage-5. Keep the original policy and raw coverage of older assessments. The shared interpretation assigns each ID to assessed, informational or unanswered. Room stays at schema v2. See the [implementation guide](../engineering/phase-9-graduation-stage-2.md).

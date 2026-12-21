@@ -52,6 +52,7 @@ import com.securex.core.model.health.HealthActions
 import com.securex.core.model.health.HealthCheck
 import com.securex.core.model.health.HealthCheckId
 import com.securex.core.model.health.HealthObservation
+import com.securex.core.model.health.SecurityDomain
 import com.securex.core.ui.R as HealthR
 import com.securex.core.ui.health.bodyRes
 import com.securex.core.ui.health.checkStatus
@@ -114,7 +115,7 @@ internal fun ResultIcon(icon: Int, tone: Tone) {
 }
 
 internal val HealthCheckId.resultIcon: Int get() = when (this) {
-    HealthCheckId.SECURE_LOCK -> Art.drawable.sx_solar_lock
+    HealthCheckId.SECURE_LOCK, HealthCheckId.STORAGE_ENCRYPTION -> Art.drawable.sx_solar_lock
 
     HealthCheckId.WIFI_SECURITY, HealthCheckId.CAPTIVE_PORTAL ->
         Art.drawable.sx_solar_network_selected
@@ -167,28 +168,12 @@ internal fun readingLabel(check: HealthCheck?): String {
     ) {
         return stringResource(R.string.result_unavailable_reading)
     }
-    val enabled = when (check.observation) {
-        HealthObservation.ENABLED -> true
-        HealthObservation.DISABLED -> false
-        else -> return checkStatus(check)
+    if (check.id.domain == SecurityDomain.NETWORK) return checkStatus(check)
+    return when (check.observation) {
+        HealthObservation.ENABLED -> stringResource(HealthR.string.health_enabled)
+        HealthObservation.DISABLED -> stringResource(HealthR.string.health_disabled)
+        else -> checkStatus(check)
     }
-    return stringResource(
-        when (check.id) {
-            HealthCheckId.CAPTIVE_PORTAL -> if (enabled) {
-                R.string.result_signin
-            } else {
-                R.string.result_no_signin
-            }
-
-            HealthCheckId.VALIDATED_CONNECTIVITY -> if (enabled) {
-                R.string.result_online
-            } else {
-                R.string.result_offline
-            }
-
-            else -> if (enabled) HealthR.string.health_enabled else HealthR.string.health_disabled
-        }
-    )
 }
 
 /** Expand this exact saved observation. The row never initiates another read. */
@@ -287,6 +272,7 @@ internal fun ObservationLine(actions: HealthActions, id: HealthCheckId, dated: B
 @Composable
 internal fun FindingLead(item: HealthActionItem, onIssue: (String) -> Unit, scan: Boolean = false) {
     val lock = item.issue.checkId == HealthCheckId.SECURE_LOCK
+    val storage = item.issue.checkId == HealthCheckId.STORAGE_ENCRYPTION
     val colors = SecureXTheme.colors
     Column(
         Modifier.fillMaxWidth().background(
@@ -307,7 +293,7 @@ internal fun FindingLead(item: HealthActionItem, onIssue: (String) -> Unit, scan
             ) {
                 Icon(
                     painterResource(
-                        if (lock) SecureXIcons.Unlock else Art.drawable.sx_solar_network_selected
+                        if (lock || storage) SecureXIcons.Unlock else Art.drawable.sx_solar_network_selected
                     ),
                     null,
                     Modifier.size(32.dp),
@@ -317,23 +303,31 @@ internal fun FindingLead(item: HealthActionItem, onIssue: (String) -> Unit, scan
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(
                     stringResource(
-                        if (lock) R.string.result_lock_off else R.string.result_wifi_weak
+                        when {
+                            storage -> HealthR.string.health_encryption_off
+                            lock -> R.string.result_lock_off
+                            else -> R.string.result_wifi_weak
+                        }
                     ),
                     style = MaterialTheme.typography.titleMedium
                 )
                 Text(
                     stringResource(
-                        if (lock) R.string.result_lock_risk else R.string.result_wifi_risk
+                        when {
+                            storage -> HealthR.string.health_encryption_risk
+                            lock -> R.string.result_lock_risk
+                            else -> R.string.result_wifi_risk
+                        }
                     ),
                     style = MaterialTheme.typography.bodySmall
                 )
-                if (!lock) ResultCaption(stringResource(R.string.result_wifi_saved), colors.ink)
+                if (!lock && !storage) ResultCaption(stringResource(R.string.result_wifi_saved), colors.ink)
             }
         }
         SecureXPrimaryButton(
             stringResource(
                 when {
-                    scan -> R.string.gallery_review_finding
+                    scan || storage -> R.string.gallery_review_finding
                     lock -> R.string.result_review_lock
                     else -> R.string.result_review_wifi
                 }

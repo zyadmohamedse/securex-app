@@ -1,5 +1,5 @@
 <resources>
-    <string name="network_checkup_vpn_scope">اتصال VPN نشط. لا يمكن قراءة تشفير Wi-Fi من خلاله. إذا كان إيقافه مناسبًا، افصله وأعد الفحص.</string>
+    <string name="network_checkup_vpn_scope">كان الاتصال الافتراضي عبر VPN. راجع حماية Wi-Fi في إعدادات أندرويد دون فصل VPN.</string>
     <string name="network_tools_title">أدوات الشبكة</string>
     <string name="network_tools_devices">الأجهزة الظاهرة على الشبكة</string>
     <string name="network_tools_dns">تشخيص DNS وتسجيل الدخول</string>

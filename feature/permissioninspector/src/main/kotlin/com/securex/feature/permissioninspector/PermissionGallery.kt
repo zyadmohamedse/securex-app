@@ -34,7 +34,6 @@ import com.securex.core.designsystem.component.SecureXPrimaryButton
 import com.securex.core.designsystem.component.SecureXScopeCaption
 import com.securex.core.designsystem.component.SecureXSegment
 import com.securex.core.designsystem.component.SecureXSegments
-import com.securex.core.designsystem.component.SecureXTextField
 import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXShapes
@@ -72,30 +71,34 @@ internal fun PermissionAppOverview(
         itemSpacing = 8.dp,
         listState = list
     ) {
-        item {
-            SecureXDevicePanel(
-                stringResource(R.string.access_by_app),
-                if (report == null) {
-                    stringResource(R.string.gallery_visible_scope)
-                } else {
-                    stringResource(R.string.inspector_count, report.apps.size)
-                },
-                symbol = Art.drawable.sx_solar_apps
-            ) {
-                SecureXPrimaryButton(
-                    stringResource(
-                        if (report == null) {
-                            R.string.inspector_refresh
-                        } else {
-                            R.string.device_permissions_refresh
-                        }
-                    ),
-                    onRefresh,
-                    enabled = refreshEnabled,
-                    icon = Art.drawable.sx_solar_refresh,
-                    containerColor = SecureXTheme.colors.gold,
-                    contentColor = SecureXTheme.colors.onGold
-                )
+        if (report == null) {
+            item {
+                SecureXDevicePanel(
+                    stringResource(R.string.access_by_app),
+                    stringResource(R.string.gallery_visible_scope),
+                    symbol = Art.drawable.sx_solar_apps
+                ) {
+                    SecureXPrimaryButton(
+                        stringResource(R.string.inspector_refresh),
+                        onRefresh,
+                        enabled = refreshEnabled,
+                        icon = Art.drawable.sx_solar_refresh,
+                        containerColor = SecureXTheme.colors.gold,
+                        contentColor = SecureXTheme.colors.onGold
+                    )
+                }
+            }
+        } else {
+            item {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        stringResource(R.string.inspector_count, report.apps.size),
+                        Modifier.weight(1f),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = SecureXTheme.colors.ink
+                    )
+                    RefreshAppList(refreshEnabled, onRefresh)
+                }
             }
         }
         item {
@@ -138,19 +141,8 @@ internal fun PermissionAppOverview(
         }
         if (report != null) {
             item {
-                val search = stringResource(R.string.inspector_search)
-                Column(
-                    Modifier.padding(vertical = 11.dp),
-                    verticalArrangement = Arrangement.spacedBy(9.dp)
-                ) {
-                    SecureXTextField(
-                        state.query,
-                        onSearch,
-                        search,
-                        placeholder = search,
-                        showLabel = false,
-                        leadingIcon = SecureXIcons.Search
-                    )
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AppSearchField(state.query, onSearch)
                     SecureXSegments(
                         listOf(
                             SecureXSegment(stringResource(R.string.gallery_apps_all)),
@@ -180,7 +172,6 @@ internal fun PermissionAppOverview(
                             }
                         )
                     )
-                    if (state.query.isNotEmpty()) ClearAppSearch(onSearch)
                 }
             }
             items(apps) { app ->
@@ -196,7 +187,11 @@ internal fun PermissionAppOverview(
 }
 
 @Composable
-internal fun PermissionAppListRow(app: InspectedApp, onClick: () -> Unit) {
+internal fun PermissionAppListRow(
+    app: InspectedApp,
+    group: PermissionCluster? = null,
+    onClick: () -> Unit
+) {
     val colors = SecureXTheme.colors
     Row(
         Modifier.fillMaxWidth().heightIn(min = 54.dp)
@@ -219,15 +214,25 @@ internal fun PermissionAppListRow(app: InspectedApp, onClick: () -> Unit) {
                     color = colors.ink
                 )
             }
-            if (app.grantedClusters.isNotEmpty()) {
+            if (group != null) {
                 Text(
-                    app.grantedClusters.sortedBy {
-                        it.ordinal
-                    }.take(2).map { stringResource(it.titleRes) }
-                        .joinToString(" · "),
+                    stringResource(R.string.gallery_permission_title, stringResource(group.titleRes)),
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.muted
                 )
+            } else {
+                val grants = app.grantedClusters.sortedBy { it.ordinal }
+                val summary = grants.take(2).map { stringResource(it.titleRes) }.joinToString(" · ")
+                val label = when {
+                    grants.isEmpty() -> stringResource(R.string.grants_empty)
+                    grants.size <= 2 -> stringResource(R.string.grants_summary, summary)
+                    else -> stringResource(
+                        R.string.grants_more,
+                        stringResource(R.string.grants_summary, summary),
+                        com.securex.core.designsystem.component.secureXNumber(grants.size - 2)
+                    )
+                }
+                Text(label, style = MaterialTheme.typography.bodySmall, color = colors.muted)
             }
         }
         Icon(
@@ -349,4 +354,11 @@ internal val PermissionCluster.galleryIcon: Int
         PermissionCluster.MESSAGES -> Art.drawable.sx_solar_chat
         PermissionCluster.PHONE -> Art.drawable.sx_solar_phone
         PermissionCluster.MEDIA -> Art.drawable.sx_solar_media
+        PermissionCluster.NOTIFICATIONS -> Art.drawable.sx_solar_bell
+        PermissionCluster.NEARBY -> Art.drawable.sx_solar_network
+        PermissionCluster.CALL_LOG -> Art.drawable.sx_solar_phone
+        PermissionCluster.ACTIVITY -> Art.drawable.sx_solar_profile
+        PermissionCluster.SENSORS -> Art.drawable.sx_solar_tuning
+        PermissionCluster.PHOTOS -> Art.drawable.sx_solar_media
+        PermissionCluster.AUDIO -> Art.drawable.sx_solar_mic
     }

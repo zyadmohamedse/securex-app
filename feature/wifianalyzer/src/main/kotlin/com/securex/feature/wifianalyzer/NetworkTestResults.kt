@@ -44,11 +44,12 @@ import com.securex.core.domain.health.RouterService
 import com.securex.core.domain.health.RouterServiceResult
 import com.securex.core.domain.health.SecureConnectionResult
 import com.securex.core.model.health.CapabilityAvailability
-import com.securex.core.model.health.CheckOutcome
 import com.securex.core.model.health.HealthCheckId
 import com.securex.core.model.health.HealthObservation
+import com.securex.core.model.health.SecurityDomain
 import com.securex.core.ui.R as HealthR
 import com.securex.core.ui.health.HealthUiState
+import com.securex.core.ui.health.assessmentFor
 
 internal enum class TestStatus(val tone: Tone, val label: Int, val icon: Int) {
     CONFIRMED(Tone.POSITIVE, R.string.network_action_confirmed, SecureXIcons.Check),
@@ -97,11 +98,11 @@ internal fun networkTestRows(
 
                 HealthObservation.WIFI_ENHANCED_OPEN -> R.string.network_action_owe
 
-                HealthObservation.WIFI_PERSONAL, HealthObservation.WIFI_ENTERPRISE -> {
-                    R.string.network_repair_encrypted_link
-                }
+                HealthObservation.WIFI_PERSONAL -> R.string.network_observed_psk
 
-                else -> R.string.network_action_wifi_unknown
+                HealthObservation.WIFI_ENTERPRISE -> R.string.network_observed_eap
+
+                else -> wifiUnavailableReason(checks)
             }
         ),
         NetworkTestRow(
@@ -127,6 +128,8 @@ internal fun networkTestRows(
             when (session.result) {
                 SecureConnectionResult.VERIFIED -> R.string.network_action_tls_verified
                 SecureConnectionResult.CERTIFICATE_REJECTED -> R.string.network_action_tls_rejected
+                SecureConnectionResult.REDIRECT_RESPONSE -> R.string.privacy_tls_redirect
+                SecureConnectionResult.UNEXPECTED_RESPONSE -> R.string.privacy_tls_unexpected
                 SecureConnectionResult.NETWORK_CHANGED -> R.string.network_action_changed
                 SecureConnectionResult.NOT_REQUESTED -> R.string.network_action_not_requested
                 else -> R.string.network_action_tls_unavailable
@@ -248,34 +251,45 @@ internal val NetworkTestRow.isRouterReview: Boolean get() =
     title != R.string.network_scan_encryption && title != R.string.network_action_https
 
 @Composable
-internal fun NetworkTestDetails(state: HealthUiState, session: NetworkTestSession) {
+internal fun NetworkTestDetails(
+    state: HealthUiState,
+    session: NetworkTestSession,
+    onSettings: (() -> Unit)? = null,
+    onPrivateDnsGuide: (() -> Unit)? = null
+) {
     val rows = networkTestRows(state, session)
-    val confirmed = rows.filter {
-        it.status == TestStatus.CONFIRMED &&
-            (
-                it.title == R.string.network_scan_encryption ||
-                    it.title == R.string.network_action_https
-                )
+    // Keep the evidence in Details when the headline and the action already cover it.
+    val headline = rows.firstOrNull { it.status == TestStatus.REVIEW }
+    val wifiActionVisible = state.assessmentFor(SecurityDomain.NETWORK)?.visible?.any {
+        it.reconfirmed && it.issue.checkId == HealthCheckId.WIFI_SECURITY
+    } == true
+    val primary = rows.filter { row ->
+        when (row.title) {
+            R.string.network_scan_encryption ->
+                row.status != TestStatus.UNKNOWN && !(row == headline && wifiActionVisible)
+            R.string.network_action_https -> row.status != TestStatus.REVIEW
+            else -> false
+        }
     }
-    val portalRead = state.networkChecks().any {
-        it.id == HealthCheckId.CAPTIVE_PORTAL && it.observation == HealthObservation.DISABLED &&
-            it.outcome == CheckOutcome.PASS
-    }
-    if (confirmed.isNotEmpty() || portalRead) {
+    if (primary.isNotEmpty()) {
         SecureXCard(contentPadding = 12.dp, itemSpacing = 2.dp) {
-            confirmed.forEachIndexed { index, row ->
+            primary.forEachIndexed { index, row ->
                 if (index > 0) SecureXListDivider()
-                NetworkTestStatus(row, compact = true)
-            }
-            if (portalRead) {
-                if (confirmed.isNotEmpty()) SecureXListDivider()
-                NetworkTestStatus(
-                    NetworkTestRow(R.string.network_scan_no_signin, TestStatus.CONFIRMED, 0),
-                    compact = true
-                )
+                NetworkTestStatus(row, compact = row.status == TestStatus.CONFIRMED)
             }
         }
     }
+    // Radio strength may already describe a different network than the saved assessment.
+    val offline = state.networkChecks().any { it.observation == HealthObservation.NO_CONNECTION }
+    val signal = if (offline) null else rememberNetworkLinkDetails(signalOnly = true).value.signalDbm
+    signal?.let {
+        Text(
+            stringResource(R.string.network_signal_now, it.toString()),
+            style = MaterialTheme.typography.bodyMedium,
+            color = SecureXTheme.colors.muted
+        )
+    }
+    NetworkPrivacyPanel(state, onSettings, onPrivateDnsGuide)
     var expanded by rememberSaveable(state.snapshot?.checkedAtMillis) { mutableStateOf(false) }
     SecureXDisclosure(
         title = stringResource(R.string.network_scan_details),
@@ -297,7 +311,7 @@ internal fun NetworkTestDetails(state: HealthUiState, session: NetworkTestSessio
         }
         rows.filterNot {
             it.detail == R.string.network_action_router_unavailable ||
-                it in confirmed
+                it in primary
         }
             .forEach { NetworkTestStatus(it) }
         session.checkedAtMillis?.let {

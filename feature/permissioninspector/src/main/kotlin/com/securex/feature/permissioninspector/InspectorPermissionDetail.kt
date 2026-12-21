@@ -78,7 +78,11 @@ internal fun InspectorPermissionDetail(
             SecureXGuideSteps(
                 listOf(
                     stringResource(R.string.gallery_permission_open_app),
-                    stringResource(R.string.gallery_permission_choose, permission),
+                    if (cluster == PermissionCluster.NOTIFICATIONS) {
+                        stringResource(R.string.post_settings)
+                    } else {
+                        stringResource(R.string.gallery_permission_choose, permission)
+                    },
                     stringResource(R.string.gallery_permission_choice)
                 )
             )
@@ -102,4 +106,11 @@ private val PermissionCluster.purposeRes: Int get() = when (this) {
     PermissionCluster.MESSAGES -> R.string.inspector_purpose_messages
     PermissionCluster.PHONE -> R.string.inspector_purpose_phone
     PermissionCluster.MEDIA -> R.string.inspector_purpose_media
+    PermissionCluster.NOTIFICATIONS -> R.string.inspector_purpose_notifications
+    PermissionCluster.NEARBY -> R.string.inspector_purpose_nearby
+    PermissionCluster.CALL_LOG -> R.string.inspector_purpose_call_log
+    PermissionCluster.ACTIVITY -> R.string.inspector_purpose_activity
+    PermissionCluster.SENSORS -> R.string.inspector_purpose_sensors
+    PermissionCluster.PHOTOS -> R.string.inspector_purpose_photos
+    PermissionCluster.AUDIO -> R.string.inspector_purpose_audio
 }

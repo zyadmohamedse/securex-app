@@ -21,16 +21,37 @@ class HealthSectionsTest {
     @Test fun contextIsNeitherAnOutcomeNorMissingEvidence() = runTest {
         val saved = fixture.scan(apps = listOf(fixture.camera))
         val all = project(saved)
-        assertEquals(6, all.assessed.size)
-        assertEquals(8, all.informational.size)
+        assertEquals(5, all.assessed.size)
+        assertEquals(10, all.informational.size)
         assertTrue(all.unanswered.isEmpty())
-        assertEquals(14, (all.assessed + all.informational).distinct().size)
+        assertEquals(15, (all.assessed + all.informational).distinct().size)
         assertTrue(all.visible.isEmpty())
         val partial = project(fixture.scan(wifi = WifiSecurityType.ENTERPRISE))
-        assertEquals(5, partial.assessed.size)
-        assertEquals(8, partial.informational.size)
+        assertEquals(4, partial.assessed.size)
+        assertEquals(10, partial.informational.size)
         assertEquals(listOf(wifi), partial.unanswered)
         assertEquals(partial.unanswered, partial.decisionGaps)
+    }
+
+    @Test fun encryptionRequiresPositiveEvidenceAndConnectionFactsAreContext() = runTest {
+        val id = HealthCheckId.STORAGE_ENCRYPTION
+        val first = fixture.scan(encrypted = false)
+        assertEquals(id, project(first).lead?.issue?.checkId)
+        val missing = fixture.scan(encrypted = null)
+        assertEquals(id, project(missing).previous.single().issue.checkId)
+        assertTrue(id in project(missing).decisionGaps)
+        val latest = fixture.scan(portal = true, validated = false)
+        assertTrue(id in project(latest).assessed)
+        assertTrue(project(latest).previous.isEmpty())
+        assertEquals(2, project(latest).connectionHelp.size)
+        assertTrue(HealthCheckId.VALIDATED_CONNECTIVITY in project(latest).informational)
+        assertTrue(HealthCheckId.CAPTIVE_PORTAL in project(latest).informational)
+        val legacy = latest.copy(
+            policyVersion = "health-coverage-5",
+            checks = latest.checks.filterNot { it.id == id }
+        )
+        assertTrue(id in project(legacy).decisionGaps)
+        assertFalse(id in project(legacy).assessed)
     }
 
     @Test fun scopePrecedesLeadAndNextEvenWithDuplicatesAndReorderedInputs() = runTest {

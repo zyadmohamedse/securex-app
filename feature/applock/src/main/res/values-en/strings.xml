@@ -53,7 +53,9 @@
     <string name="lock_search">Search apps</string>
     <string name="lock_more_apps">Show 20 more apps</string>
     <string name="lock_theme_error">Appearance could not be loaded. Using the device theme temporarily; retry without changing data.</string>
-    <string name="lock_service_steps">App Lock starts protecting your selections once you enable SecureX in Android Accessibility and the service connects.</string>
+    <string name="lock_service_steps">Enable SecureX in Accessibility. Locking starts when the service connects.</string>
+    <string name="lock_clear_filters">Clear search and filters</string>
+    <string name="lock_choose_apps">Choose apps</string>
     <string name="lock_verifying">Verifying your code…</string>
     <string name="lock_expanded">Expanded</string>
     <string name="lock_collapsed">Collapsed</string>

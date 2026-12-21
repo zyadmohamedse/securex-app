@@ -86,7 +86,7 @@ class ResultJourneyTest {
         }
         val actions = ProjectHealthActions()(saved)
         compose.setContent { SecureXTheme { DecisionSummary(actions) } }
-        val cells = listOf("Partial · 1", "Optional · 2", "No findings · 3").map {
+        val cells = listOf("Partial · 1", "Optional · 2", "No findings · 2").map {
             compose.onNodeWithContentDescription(it).getUnclippedBoundsInRoot()
         }
         assertEquals(1, cells.map { it.top }.distinct().size)
@@ -106,10 +106,10 @@ class ResultJourneyTest {
         snapshots.forEachIndexed { index, saved ->
             val actions = ProjectHealthActions()(saved)
             val ids = actions.decisionGroups().flatMap { it.ids }
-            assertEquals(6, ids.size)
-            assertEquals(8, actions.informational.size)
+            assertEquals(5, ids.size)
+            assertEquals(10, actions.informational.size)
             assertEquals(HealthCheckId.entries.toSet(), (ids + actions.informational).toSet())
-            assertEquals(listOf(6, 6, 4, 5, 6)[index], actions.assessed.size)
+            assertEquals(listOf(5, 5, 3, 4, 5)[index], actions.assessed.size)
             assertEquals(listOf(0, 0, 2, 1, 0)[index], actions.unanswered.size)
             if (index == 2) assertEquals(2, actions.previous.size)
             if (index == 4) assertEquals(0, actions.findings.size)
@@ -129,22 +129,22 @@ class ResultJourneyTest {
         compose.onNodeWithText("Review screen lock").assertHeightIsAtLeast(48.dp).performClick()
         compose.runOnIdle { assertEquals(lock.name, opened) }
         compose.onNodeWithText(
-            "PSK/personal",
+            "Personal (PSK)",
             substring = true
         ).assertHasClickAction().performClick()
-        compose.onNodeWithText("PSK/personal", substring = true).assertExists()
+        compose.onNodeWithText("Personal (PSK)", substring = true).assertExists()
         compose.onNodeWithText("Look for WPA2", substring = true).assertExists()
-        compose.onNodeWithText(
-            "Device, network and app information"
-        ).performScrollTo().performClick()
+        compose.onNodeWithTag("segment-VALIDATED_CONNECTIVITY").assertDoesNotExist()
+        compose.onNodeWithTag("segment-CAPTIVE_PORTAL").assertDoesNotExist()
+        compose.onNodeWithText("Details").performScrollTo().performClick()
         compose.onNodeWithTag("reading-APP_PERMISSION_GRANTS").performScrollTo().assertExists()
         compose.onNodeWithTag("segment-APP_PERMISSION_GRANTS").assertDoesNotExist()
-        compose.onNodeWithText("Scan details and storage").performScrollTo().performClick()
-        compose.onNodeWithText("Assessed 5 · Informational 8 · Unanswered 1").assertExists()
+        compose.onNodeWithText("Scan details and storage").performScrollTo().assertExists()
+        compose.onNodeWithText("Assessed 4 · Informational 10 · Unanswered 1").assertExists()
         compose.onNodeWithText("Unassessed 9", substring = true).assertDoesNotExist()
-        compose.onNodeWithText("Assessment rules").performScrollTo().performClick()
+        compose.onNodeWithText("Technical record").performScrollTo().performClick()
         compose.onNodeWithText("Unassessed 9", substring = true).assertExists()
-        compose.onNodeWithText("Unassessed includes", substring = true).assertExists()
+        compose.onNodeWithText("Raw totals include", substring = true).assertExists()
         compose.onNodeWithText(
             "aggregate counts",
             substring = true
@@ -236,7 +236,7 @@ class ResultJourneyTest {
         }
         compose.onNodeWithText("Could not verify this finding").assertExists()
         compose.onNodeWithText("Open, without Wi-Fi link encryption").assertExists()
-        compose.onNodeWithText("PSK/personal", substring = true).assertExists()
+        compose.onNodeWithText("Personal (PSK)", substring = true).assertExists()
         compose.runOnIdle {
             state.value = final.ui().copy(
                 verification = HealthVerification(
@@ -251,6 +251,25 @@ class ResultJourneyTest {
         compose.onNodeWithText("Earlier finding").assertExists()
         compose.onNodeWithText("Next · Secure screen lock").assertDoesNotExist()
         compose.onNodeWithText("Historical network observation", substring = true).assertExists()
+    }
+
+    @Test fun appReviewIsSeparateFromTheSavedDecisionCountAndOnlyOnSecurity() {
+        val saved = runBlocking { fixture.scan() }
+        compose.setContent {
+            SecureXTheme {
+                SecurityScoreScreen(
+                    saved.ui(), {}, {}, {}, {},
+                    onManualCheck = { true },
+                    appReview = { at -> androidx.compose.material3.Text("Session $at") }
+                )
+            }
+        }
+        val label = "Session ${saved.checkedAtMillis}"
+        compose.onNodeWithText(label).performScrollTo().assertExists()
+        compose.onNodeWithText("Details").performScrollTo().performClick()
+        compose.onNodeWithText(label).assertDoesNotExist()
+        compose.onNodeWithText("Tools").performScrollTo().performClick()
+        compose.onNodeWithText(label).assertDoesNotExist()
     }
 
     @Test fun manualChecksRequireAnExplicitTapAndRecoverFromMissingSettings() {
@@ -271,7 +290,7 @@ class ResultJourneyTest {
                 )
             }
         }
-        compose.onNodeWithText("More phone settings").performScrollTo().performClick()
+        compose.onNodeWithText("Tools").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(emptyList<ManualCheck>(), opened) }
         compose.onNodeWithText("Screen timeout").performScrollTo().performClick()
         compose.onNodeWithText("Could not open settings", substring = true).assertExists()

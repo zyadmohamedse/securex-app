@@ -77,6 +77,8 @@ internal val EvidenceType.titleRes: Int
         EvidenceType.SMS_PAYMENT_PRESSURE -> R.string.ui_evidence_payment_title
         EvidenceType.SMS_IMPERSONATION -> R.string.ui_evidence_impersonation_title
         EvidenceType.SMS_SUSPICIOUS_LINK -> R.string.ui_evidence_sms_link_title
+        EvidenceType.SMS_REMOTE_ACCESS -> R.string.ui_evidence_remote_title
+        EvidenceType.SMS_MONEY_REDIRECTION -> R.string.ui_evidence_redirect_title
     }
 
 @get:StringRes
@@ -99,6 +101,8 @@ internal val EvidenceType.bodyRes: Int
         EvidenceType.SMS_PAYMENT_PRESSURE -> R.string.ui_evidence_payment_body
         EvidenceType.SMS_IMPERSONATION -> R.string.ui_evidence_impersonation_body
         EvidenceType.SMS_SUSPICIOUS_LINK -> R.string.ui_evidence_sms_link_body
+        EvidenceType.SMS_REMOTE_ACCESS -> R.string.ui_evidence_remote_body
+        EvidenceType.SMS_MONEY_REDIRECTION -> R.string.ui_evidence_redirect_body
     }
 
 @get:StringRes

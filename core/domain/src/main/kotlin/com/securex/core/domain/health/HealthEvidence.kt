@@ -37,7 +37,7 @@ internal fun HealthCheck.hasSupportedEvidence(): Boolean {
     }
     if (number != null) return false
     return when (id) {
-        HealthCheckId.SECURE_LOCK ->
+        HealthCheckId.SECURE_LOCK, HealthCheckId.STORAGE_ENCRYPTION ->
             toggle && outcome == if (enabled) CheckOutcome.PASS else CheckOutcome.FAIL
 
         HealthCheckId.VALIDATED_CONNECTIVITY ->

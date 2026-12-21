@@ -165,7 +165,8 @@ class RunSecurityHealthRefresh @Inject constructor(
                     checkId = check.id,
                     observedAtMillis = now,
                     action = when (check.id) {
-                        HealthCheckId.SECURE_LOCK -> HealthAction.SECURITY_SETTINGS
+                        HealthCheckId.SECURE_LOCK, HealthCheckId.STORAGE_ENCRYPTION ->
+                            HealthAction.SECURITY_SETTINGS
 
                         HealthCheckId.DEVELOPER_OPTIONS, HealthCheckId.USB_DEBUGGING -> {
                             HealthAction.DEVELOPER_SETTINGS
@@ -195,6 +196,6 @@ class RunSecurityHealthRefresh @Inject constructor(
     }
 
     companion object {
-        const val POLICY_VERSION = "health-coverage-5"
+        const val POLICY_VERSION = "health-coverage-6"
     }
 }

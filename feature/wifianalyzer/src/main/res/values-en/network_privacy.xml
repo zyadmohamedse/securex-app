@@ -1,0 +1,12 @@
+<resources>
+    <string name="privacy_proxy">Proxy configured</string>
+    <string name="privacy_vpn">VPN detected</string>
+    <string name="privacy_vpn_help">The VPN may handle lookups. Check DNS protection in your VPN app.</string>
+    <string name="privacy_dns_active">Private DNS active</string>
+    <string name="privacy_dns_scope">Android reported encrypted system lookups. Individual apps can use other resolvers.</string>
+    <string name="privacy_dns_inactive">Private DNS inactive</string>
+    <string name="privacy_dns_help">System lookups may reveal site names. See how to enable Private DNS.</string>
+    <string name="privacy_weak_wifi">On open or WEP Wi-Fi, site names may be visible. Switch networks first, then review Private DNS.</string>
+    <string name="privacy_tls_redirect">The test returned a redirect. SecureX did not follow it. Check for network sign-in and retry.</string>
+    <string name="privacy_tls_unexpected">The test server gave an unexpected reply. Verification is incomplete. Retry on another connection.</string>
+</resources>

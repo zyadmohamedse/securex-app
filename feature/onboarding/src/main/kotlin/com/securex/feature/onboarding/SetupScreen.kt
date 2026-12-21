@@ -13,12 +13,10 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.securex.core.designsystem.R as Art
-import com.securex.core.designsystem.component.SecureXDevicePanel
 import com.securex.core.designsystem.component.SecureXListDivider
 import com.securex.core.designsystem.component.SecureXListGroup
 import com.securex.core.designsystem.component.SecureXNavRow
 import com.securex.core.designsystem.component.SecureXNote
-import com.securex.core.designsystem.component.SecureXPrimaryButton
 import com.securex.core.designsystem.component.SecureXSectionTitle
 import com.securex.core.designsystem.component.SecureXStepPair
 import com.securex.core.designsystem.component.Tone
@@ -61,11 +59,26 @@ internal fun SetupScreen(
                 color = SecureXTheme.colors.muted
             )
         }
-        CameraAccess(cameraGranted, cameraDenied, enabled, onAllowCamera)
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             SecureXSectionTitle(stringResource(R.string.intro_other_access))
             SecureXListGroup {
+                SecureXNavRow(
+                    icon = if (cameraGranted) Art.drawable.sx_solar_done else SecureXIcons.Camera,
+                    title = stringResource(R.string.intro_camera),
+                    supporting = stringResource(
+                        when {
+                            cameraGranted -> R.string.intro_access_granted
+                            cameraDenied -> R.string.intro_camera_denied
+                            else -> R.string.intro_allow_camera
+                        }
+                    ),
+                    tone = if (cameraGranted) Tone.POSITIVE else Tone.NEUTRAL,
+                    enabled = enabled,
+                    onClick = onAllowCamera.takeUnless { cameraGranted },
+                    compact = true
+                )
+                SecureXListDivider()
                 SecureXNavRow(
                     icon = if (usageGranted) {
                         Art.drawable.sx_solar_done
@@ -107,37 +120,6 @@ internal fun SetupScreen(
             if (usageSettingsFailed) {
                 SecureXNote(SecureXIcons.Alert, stringResource(R.string.intro_settings_failed))
             }
-        }
-    }
-}
-
-@Composable
-private fun CameraAccess(
-    granted: Boolean,
-    denied: Boolean,
-    enabled: Boolean,
-    onRequest: () -> Unit
-) {
-    SecureXDevicePanel(
-        title = stringResource(R.string.intro_camera),
-        description = stringResource(
-            when {
-                granted -> R.string.intro_access_granted
-                denied -> R.string.intro_camera_denied
-                else -> R.string.intro_camera_detail
-            }
-        ),
-        artwork = Art.drawable.sx_art_qr
-    ) {
-        if (!granted) {
-            val colors = SecureXTheme.colors
-            SecureXPrimaryButton(
-                stringResource(R.string.intro_allow_camera),
-                onRequest,
-                enabled = enabled,
-                containerColor = colors.canvas,
-                contentColor = colors.ink
-            )
         }
     }
 }

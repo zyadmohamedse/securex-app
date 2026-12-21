@@ -7,12 +7,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -44,8 +43,10 @@ import com.securex.core.designsystem.component.SecureXListGroup
 import com.securex.core.designsystem.component.SecureXNote
 import com.securex.core.designsystem.component.SecureXPage
 import com.securex.core.designsystem.component.SecureXPrimaryButton
+import com.securex.core.designsystem.component.SecureXScanSweep
 import com.securex.core.designsystem.component.SecureXSecondaryButton
 import com.securex.core.designsystem.component.SecureXSymbol
+import com.securex.core.designsystem.component.SecureXWorkIndicator
 import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.theme.SecureXShapes
 import com.securex.core.designsystem.theme.SecureXTheme
@@ -175,7 +176,10 @@ internal fun DnsDiagnosticsContent(
                 DiagnosticBanner(stringResource(R.string.resolver_disclosure))
             }
 
-            state.loading -> Text(stringResource(R.string.resolver_loading))
+            state.loading -> SecureXWorkIndicator(
+                stringResource(R.string.resolver_loading),
+                Art.drawable.sx_solar_globe
+            )
 
             state.running -> {
                 ResolverRequest()
@@ -364,11 +368,12 @@ private fun ResolverRequest() {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 ResolverEndpoint(Art.drawable.sx_solar_device)
-                LinearProgressIndicator(
-                    modifier = Modifier.weight(1f).height(5.dp),
-                    color = illustrationColors.highlight,
-                    trackColor = illustrationColors.outline
-                )
+                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                    SecureXScanSweep(
+                        Modifier.size(42.dp).progressSemantics(),
+                        illustrationColors.highlight
+                    )
+                }
                 ResolverEndpoint(Art.drawable.sx_solar_server)
             }
         }

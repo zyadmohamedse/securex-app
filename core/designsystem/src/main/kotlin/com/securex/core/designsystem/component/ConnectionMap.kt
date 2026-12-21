@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -39,14 +40,13 @@ fun SecureXConnectionMap(
                     Modifier.padding(horizontal = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    repeat(3) {
-                        if (busy) {
-                            androidx.compose.material3.CircularProgressIndicator(
-                                Modifier.size(8.dp),
-                                color = SecureXTheme.colors.blueText,
-                                strokeWidth = 1.dp
-                            )
-                        } else {
+                    if (busy) {
+                        SecureXScanSweep(
+                            Modifier.size(24.dp).progressSemantics(),
+                            SecureXTheme.colors.blueText
+                        )
+                    } else {
+                        repeat(3) {
                             Box(
                                 Modifier.size(
                                     4.dp

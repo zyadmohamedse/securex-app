@@ -43,7 +43,6 @@
     <string name="network_scan_short_https">Test endpoint</string>
     <string name="network_scan_short_router">Router services</string>
     <string name="network_scan_wpa3">WPA3</string>
-    <string name="network_scan_no_signin">No sign-in required</string>
     <string name="firewall_mode_allow">Allow selected only</string>
     <string name="firewall_mode_block">Block selected</string>
     <string name="firewall_rule_counts">%1$s allowed · %2$s blocked</string>

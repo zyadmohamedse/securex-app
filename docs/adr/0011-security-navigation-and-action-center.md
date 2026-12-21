@@ -1,5 +1,38 @@
 # ADR-0011 — Security categories and a shared Action Center
 
+## App review from Security · 20 December 2026
+
+Place a single App security review row after the decision summary and its
+priorities on the full Security report. Show a session count only for an app
+inspection completed at or after the start of the saved assessment. The review
+page shows its own observation time. It may have been refreshed independently.
+Use a route without arguments and the existing Settings handoffs. On return
+refresh visible apps only. Keep permission categories in Tools. The device-only
+report, durable history and the five security decisions remain unchanged.
+
+## Compact tabs and scan history · December 2026
+
+Home keeps the scan control and one report action. Signal urgent or unresolved
+findings there and show their details in the report. Device and Network open
+their results after a requested assessment. Keep saved readings off their hubs.
+Settings groups the latest shared phone and network assessment, the existing
+change timeline and optional link history under Scan history. The timeline is
+a change record, not a copy of each assessment. No new storage or consent.
+Technical versions and raw counts stay available in the report on request.
+
+## Phase 9 field repair · 20 December 2026
+
+All results opens Security first. Details presents observations and the technical
+record. Tools provides app reviews and manual settings shortcuts. These are local
+views of the same report. Changing views does not rescan. A new saved assessment
+returns to Security. Preserve direct issue, manual recovery and verification routes.
+
+First-use setup offers camera, Usage Access, firewall and App Lock in one list.
+Phone and passive network checks can start without these grants. Internet blocking
+opens the rule editor directly. Its Overview link still owns activation and explicit
+VPN consent under ADR-0015. Skipping access remains possible and an Android denial
+cannot count as consent. No new global destinations or new stored app selections.
+
 ## Stage 4B · 18 December 2026
 
 The owner requested a scan that makes existing reviews easier to act on. Home can open connection help and optional reviews by the existing issue ID, preserving original times for unconfirmed observations. Explicit Back to results opens the complete report, reusing its entry when immediately below detail. System Back still returns to the opener.

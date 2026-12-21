@@ -170,13 +170,7 @@ internal fun NetworkHubScreen(
                 )
             }
         }
-        if (state.snapshot != null || state.failed) {
-            NetworkSavedReading(state, onLatest)
-        }
-        NetworkActionFindings(state, state.busy || session.busy, onIssue)
-        if (state.snapshot != null && !state.failed && !state.busy && !session.busy) {
-            NetworkDirectActions(state, session, onSettings, onAdditional)
-        }
+        if (state.failed) NetworkFailure(state, onLatest)
         SecureXListGroup {
             Row(
                 Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onActivity)

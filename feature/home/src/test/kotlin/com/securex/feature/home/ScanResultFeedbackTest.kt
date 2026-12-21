@@ -24,21 +24,22 @@ import org.robolectric.annotation.Config
 class ScanResultFeedbackTest {
     @get:Rule val compose = createComposeRule()
 
-    @Test fun optionalAndConnectionRowsOpenTheRightFinding() {
+    @Test fun optionalAndConnectionRowsStayInReport() {
         val portal = usbWarning.copy(id = HealthCheckId.CAPTIVE_PORTAL)
         val opened = mutableListOf<String>()
         compose.setContent {
             SecureXTheme {
                 HomeScreen(
                     state = homeTestAssessment(usbWarning, portal),
-                    onOpenFinding = { opened += it },
+                    onOpenSecurityScore = { opened += "report" },
                     onRefresh = { error("Unexpected refresh") }
                 )
             }
         }
-        compose.onNodeWithText("Network sign-in").performScrollTo().performClick()
-        compose.onNodeWithText("USB debugging").performScrollTo().performClick()
-        compose.runOnIdle { assertEquals(listOf("CAPTIVE_PORTAL", "USB_DEBUGGING"), opened) }
+        compose.onNodeWithText("Network sign-in").assertDoesNotExist()
+        compose.onNodeWithText("USB debugging").assertDoesNotExist()
+        compose.onNodeWithText("All results").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(listOf("report"), opened) }
     }
 
     @Test fun retainedFindingAndSaveFailureStayVisibleDuringRecovery() {
@@ -58,24 +59,18 @@ class ScanResultFeedbackTest {
         var retries = 0
         compose.setContent {
             SecureXTheme {
-                HomeScreen(state = state.value, onOpenFinding = {
-                    opened += it
+                HomeScreen(state = state.value, onOpenSecurityScore = {
+                    opened += "report"
                 }, onRetry = { retries++ })
             }
         }
-        compose.onNodeWithText("Observed earlier on", substring = true).assertExists()
-        compose.onNodeWithText(
-            "The latest check did not confirm this finding.",
-            substring = true
-        ).assertExists()
-        compose.onNodeWithText(
-            "Couldn’t save this check"
-        ).assertExists()
-        compose.onNodeWithText("Secure screen lock").assertExists()
-        compose.onNodeWithText("Secure screen lock").performScrollTo().performClick()
+        compose.onNodeWithText("Previous check", substring = true).assertExists()
+        compose.onNodeWithText("Couldn’t save this check").assertExists()
+        compose.onNodeWithText("Secure screen lock").assertDoesNotExist()
+        compose.onNodeWithText("View previous check").performScrollTo().performClick()
         compose.onNodeWithText("Retry").performScrollTo().performClick()
         compose.runOnIdle {
-            assertEquals(listOf("SECURE_LOCK"), opened)
+            assertEquals(listOf("report"), opened)
             assertEquals(1, retries)
         }
         compose.runOnIdle {

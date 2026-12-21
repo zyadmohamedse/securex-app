@@ -21,7 +21,8 @@ class StoredCodeCompatibilityTest {
             "APP_PERMISSION_GRANTS" to "PRIVACY",
             "APP_SPECIAL_CAPABILITIES" to "APPLICATION_TRUST",
             "APP_INSTALL_SOURCE" to "APPLICATION_TRUST",
-            "NETWORK_PROXY" to "NETWORK"
+            "NETWORK_PROXY" to "NETWORK",
+            "STORAGE_ENCRYPTION" to "DEVICE_PROTECTION"
         )
         assertEquals(expected, HealthCheckId.entries.associate { it.name to it.domain.name })
     }
@@ -42,7 +43,8 @@ class StoredCodeCompatibilityTest {
                 "APP_PERMISSION_GRANTS",
                 "APP_SPECIAL_CAPABILITIES",
                 "APP_INSTALL_SOURCE",
-                "NETWORK_PROXY"
+                "NETWORK_PROXY",
+                "STORAGE_ENCRYPTION"
             ),
             com.securex.core.model.health.HealthCheckId.entries.map {
                 it.name

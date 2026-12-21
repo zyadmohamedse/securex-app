@@ -21,7 +21,10 @@ internal data class NetworkLinkDetails(
     val encryption: Int? = null,
     val localAddresses: List<String> = emptyList(),
     val wifiReceiveMbps: Int? = null,
-    val wifiTransmitMbps: Int? = null
+    val wifiTransmitMbps: Int? = null,
+    val signalDbm: Int? = null,
+    val directWifi: Boolean = false,
+    val vpn: Boolean = false
 )
 
 /** Ignore the initial notification, duplicate availability and loss of an older link. */
@@ -45,11 +48,12 @@ internal class DefaultLinkSession<T : Any>(private val invalidate: () -> Unit) {
 @Composable
 internal fun rememberNetworkLinkDetails(
     includeAddresses: Boolean = false,
+    signalOnly: Boolean = false,
     onConnectionChanged: () -> Unit = {}
 ): State<NetworkLinkDetails> {
     val context = LocalContext.current
     val invalidate by rememberUpdatedState(onConnectionChanged)
-    return produceState(NetworkLinkDetails(), context, includeAddresses) {
+    return produceState(NetworkLinkDetails(), context, includeAddresses, signalOnly) {
         val manager =
             context.getSystemService(ConnectivityManager::class.java) ?: return@produceState
         val callback = object : ConnectivityManager.NetworkCallback() {
@@ -69,8 +73,8 @@ internal fun rememberNetworkLinkDetails(
                 capabilities: NetworkCapabilities
             ) {
                 if (network == session.current) {
-                    value =
-                        capabilities.linkDetails().copy(localAddresses = value.localAddresses)
+                    value = capabilities.linkDetails(signalOnly)
+                        .copy(localAddresses = value.localAddresses)
                 }
             }
 
@@ -103,30 +107,48 @@ internal fun rememberNetworkLinkDetails(
     }
 }
 
-private fun NetworkCapabilities.linkDetails(): NetworkLinkDetails {
-    if (Build.VERSION.SDK_INT < 29 ||
-        !hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ||
-        hasTransport(NetworkCapabilities.TRANSPORT_VPN)
-    ) {
-        return NetworkLinkDetails()
+// Android uses -127 for invalid Wi-Fi RSSI and Int.MIN_VALUE for unspecified signal.
+internal fun wifiSignalDbm(rssi: Int?, fallback: Int?): Int? =
+    rssi?.takeIf { it in -126..-1 } ?: fallback?.takeIf { it in -126..-1 }
+
+private inline fun <T> optionalWifiField(read: () -> T?): T? = try {
+    read()
+} catch (_: SecurityException) {
+    null
+} catch (_: UnsupportedOperationException) {
+    null
+}
+
+internal fun NetworkCapabilities.linkDetails(signalOnly: Boolean = false): NetworkLinkDetails {
+    if (hasTransport(NetworkCapabilities.TRANSPORT_VPN)) return NetworkLinkDetails(vpn = true)
+    if (!hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) return NetworkLinkDetails()
+    if (Build.VERSION.SDK_INT < 29) return NetworkLinkDetails(directWifi = true)
+    val wifi = optionalWifiField { transportInfo as? WifiInfo }
+    val signal = wifiSignalDbm(
+        optionalWifiField { wifi?.rssi },
+        optionalWifiField { signalStrength }
+    )
+    if (wifi == null || signalOnly) {
+        return NetworkLinkDetails(directWifi = true, signalDbm = signal)
     }
-    val wifi = transportInfo as? WifiInfo ?: return NetworkLinkDetails()
-    val name = wifi.ssid?.removeSurrounding("\"")
+    val name = optionalWifiField { wifi.ssid }?.removeSurrounding("\"")
         ?.takeUnless { it.isBlank() || it == WifiManager.UNKNOWN_SSID }
         ?.filterNot { it.isISOControl() || Character.getType(it) == Character.FORMAT.toInt() }
         ?.takeIf { it.isNotBlank() }
     return NetworkLinkDetails(
         name = name,
-        wifiReceiveMbps = wifi.rxLinkSpeedMbps.takeIf { it > 0 },
-        wifiTransmitMbps = wifi.txLinkSpeedMbps.takeIf { it > 0 },
-        band = when (wifi.frequency) {
+        directWifi = true,
+        signalDbm = signal,
+        wifiReceiveMbps = optionalWifiField { wifi.rxLinkSpeedMbps }?.takeIf { it > 0 },
+        wifiTransmitMbps = optionalWifiField { wifi.txLinkSpeedMbps }?.takeIf { it > 0 },
+        band = when (optionalWifiField { wifi.frequency } ?: 0) {
             in 2400..2500 -> "2.4 GHz"
             in 4900..5924 -> "5 GHz"
             in 5925..7125 -> "6 GHz"
             else -> null
         },
         encryption = if (Build.VERSION.SDK_INT >= 31) {
-            when (wifi.currentSecurityType) {
+            when (optionalWifiField { wifi.currentSecurityType }) {
                 WifiInfo.SECURITY_TYPE_OPEN -> R.string.network_link_open
 
                 WifiInfo.SECURITY_TYPE_OWE -> R.string.network_link_owe

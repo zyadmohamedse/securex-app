@@ -23,7 +23,7 @@ import org.robolectric.annotation.Config
 class WorkspaceTest {
     @get:Rule val compose = createComposeRule()
 
-    @Test fun firstActionUsesTheSavedPriorityAndShowsCoverage() {
+    @Test fun oneReportOpensForMultipleFindings() {
         val saved =
             runBlocking {
                 GraduationHealthFixture().scan(lock = false, wifi = WifiSecurityType.OPEN)
@@ -33,13 +33,13 @@ class WorkspaceTest {
             SecureXTheme {
                 HomeScreen(
                     state = HealthUiState(saved, CalculateSecurityHealth()(saved), loading = false),
-                    onOpenFinding = { opened = it }
+                    onOpenSecurityScore = { opened = "report" }
                 )
             }
         }
         compose.onNodeWithText("All results").assertExists()
-        compose.onNodeWithText("Wi-Fi was open").assertExists()
-        compose.onNodeWithText("Review screen lock").performScrollTo().performClick()
-        compose.runOnIdle { assertEquals(HealthCheckId.SECURE_LOCK.name, opened) }
+        compose.onNodeWithText("Wi-Fi was open").assertDoesNotExist()
+        compose.onNodeWithText("All results").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals("report", opened) }
     }
 }

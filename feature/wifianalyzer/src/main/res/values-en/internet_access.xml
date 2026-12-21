@@ -11,7 +11,7 @@
     <string name="network_link_open">Open</string>
     <string name="network_link_owe">Enhanced Open (OWE)</string>
     <string name="network_link_wep">WEP</string>
-    <string name="network_link_personal">Personal (PSK)</string>
+    <string name="network_link_personal">Shared password (PSK)</string>
     <string name="network_link_enterprise">Enterprise (EAP)</string>
     <string name="network_link_wpa3">WPA3</string>
     <string name="firewall_blocked_now">Blocked now</string>

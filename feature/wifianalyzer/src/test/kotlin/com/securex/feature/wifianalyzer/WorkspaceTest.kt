@@ -1,5 +1,7 @@
 package com.securex.feature.wifianalyzer
 
+import android.net.NetworkCapabilities
+import android.net.wifi.WifiInfo
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import com.securex.core.designsystem.theme.SecureXTheme
@@ -11,16 +13,39 @@ import com.securex.core.model.health.WifiSecurityType
 import com.securex.core.testing.GraduationHealthFixture
 import com.securex.core.ui.health.HealthUiState
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadow.api.Shadow
+import org.robolectric.shadows.ShadowNetworkCapabilities
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28], qualifiers = "en", application = android.app.Application::class)
 class WorkspaceTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test
+    @Config(sdk = [31])
+    fun wifiRadioNeverLeaksThroughVpnOrMobileTransport() {
+        val caps = ShadowNetworkCapabilities.newInstance()
+        val wifi = Shadow.newInstanceOf(WifiInfo::class.java)
+        shadowOf(wifi).setRssi(-56)
+        shadowOf(caps).setTransportInfo(wifi)
+        assertNull(caps.linkDetails().signalDbm)
+        shadowOf(caps).addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+        assertEquals(-56, caps.linkDetails().signalDbm)
+        assertEquals(
+            NetworkLinkDetails(directWifi = true, signalDbm = -56),
+            caps.linkDetails(signalOnly = true)
+        )
+        shadowOf(caps).addTransportType(NetworkCapabilities.TRANSPORT_VPN)
+        assertEquals(NetworkLinkDetails(vpn = true), caps.linkDetails())
+    }
 
     @Test fun toolsLabelBothMeasurementsWhenTheServiceIsAbsent() {
         compose.setContent {
@@ -47,7 +72,7 @@ class WorkspaceTest {
             }
         }
         compose.onNodeWithText("speed.cloudflare.com", substring = true).assertExists()
-        compose.onNodeWithText("20.00 Mbps", substring = true).assertExists()
+        compose.onNodeWithText("20 Mbps", substring = true).assertExists()
         compose.onNodeWithText("Unavailable").assertDoesNotExist()
     }
 
@@ -69,12 +94,17 @@ class WorkspaceTest {
                     onAdditional = {},
                     onSettings = {},
                     onIssue = {},
-                    link = NetworkLinkDetails(encryption = R.string.network_link_wpa3)
+                    link = NetworkLinkDetails(
+                        encryption = R.string.network_link_wpa3,
+                        signalDbm = -57
+                    )
                 )
             }
         }
-        compose.onNodeWithText("Last saved check").assertExists()
+        compose.onNodeWithText("Last saved check").assertDoesNotExist()
         compose.onNodeWithText("Connected now").assertExists()
+        compose.onNodeWithText("-57 dBm", substring = true).assertExists()
+        compose.onNodeWithText("WPA3", substring = true).assertExists()
         compose.onNodeWithText("Selected in saved rules · 1").assertExists()
         compose.onNodeWithText("1 blocked").assertDoesNotExist()
     }

@@ -1,7 +1,6 @@
 <resources>
     <string name="network_connected_now">متصل الآن</string>
     <string name="network_no_live_details">تعذّر عرض تفاصيل Wi-Fi</string>
-    <string name="network_missing_band">النطاق غير متاح</string>
     <string name="network_missing_encryption">التشفير غير متاح</string>
     <string name="network_selected_both">الفحص الأساسي والراوتر وHTTPS</string>
     <string name="network_selected_https">الفحص الأساسي وHTTPS</string>
@@ -14,7 +13,15 @@
     <string name="network_consent_timing">لن يُرسل أي طلب حتى تبدأ الفحص.</string>
     <string name="network_keep_disabled">إبقاء الاختبار معطّلًا</string>
     <string name="network_help_title">مساعدة الاتصال</string>
-    <string name="network_strength_advice">الإصدار غير مؤكد. تحقّق من وجود WPA2 مع AES أو WPA3 في الراوتر.</string>
+    <string name="network_strength_advice">تحقّق من إعداد WPA2 مع AES أو WPA3 في الراوتر.</string>
+    <string name="network_live_wifi">شبكة Wi-Fi</string>
+    <string name="network_live_vpn">الاتصال الافتراضي عبر VPN</string>
+    <string name="network_live_signal">الإشارة · \u2066%1$s dBm\u2069</string>
+    <string name="network_signal_now">إشارة Wi-Fi الآن · \u2066%1$s dBm\u2069 · كلما اقتربت القيمة من الصفر كانت الإشارة أقوى.</string>
+    <string name="network_observed_psk">تعني PSK استخدام كلمة مرور مشتركة. لم يحدّد أندرويد خوارزمية التشفير.</string>
+    <string name="network_observed_eap">مؤسسية (EAP) · حدّد أندرويد طريقة تسجيل الدخول فقط.</string>
+    <string name="network_wifi_legacy">تتطلب قراءة نوع حماية Wi-Fi إصدار أندرويد 12 أو أحدث.</string>
+    <string name="network_wifi_unreported">لم يعرض أندرويد نوع حماية Wi-Fi مدعومًا. راجع تفاصيل الاتصال في إعدادات Wi-Fi.</string>
     <string name="network_checking_router">جارٍ فحص خدمات الراوتر…</string>
     <string name="network_checking_https">جارٍ فحص اتصال HTTPS…</string>
     <string name="network_basic_complete">لم يظهر ما يستدعي المراجعة في الفحوص الأساسية للاتصال المُستخدم حينها.</string>

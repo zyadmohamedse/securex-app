@@ -8,8 +8,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -20,6 +20,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.securex.core.designsystem.component.SecureXScanSweep
 import com.securex.core.designsystem.component.SecureXWorkIndicator
 import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.component.colors
@@ -87,10 +88,9 @@ internal fun HealthScanStages(progress: HealthRefreshProgress?) {
                             )
                         }
                         if (active) {
-                            CircularProgressIndicator(
-                                Modifier.size(56.dp),
-                                tone.accent,
-                                strokeWidth = 2.dp
+                            SecureXScanSweep(
+                                Modifier.size(56.dp).progressSemantics(),
+                                tone.accent
                             )
                         }
                         if (finished && !active) {

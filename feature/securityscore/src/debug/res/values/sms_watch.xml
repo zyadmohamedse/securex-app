@@ -1,0 +1,4 @@
+<resources>
+<string name="watch_active">تنبيهات الرسائل عالية الخطورة مفعلة. لا يؤثر تلقي الرسائل في تقييمك.</string>
+<string name="watch_inactive">تنبيهات الرسائل متوقفة. يمكنك تفعيلها من فحص الرسائل.</string>
+</resources>

@@ -13,3 +13,4 @@ core/ml/src/main/assets/e8/* -text whitespace=cr-at-eol
 "new designs/**" linguist-documentation
 "old designs/**" linguist-documentation
 docs/** linguist-documentation
+core/ml/src/debug/assets/sms124/* binary

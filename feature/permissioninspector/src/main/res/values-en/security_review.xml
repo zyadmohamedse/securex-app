@@ -1,0 +1,13 @@
+<resources>
+    <string name="security_apps">App security review</string>
+    <string name="security_count">Visible apps to review this session · %1$s</string>
+    <string name="security_session_missing">Refresh the app list to check special access and debug builds.</string>
+    <string name="security_no_matches">No matches reported among visible apps. Coverage is limited.</string>
+    <string name="security_checked">Visible apps checked · %1$s</string>
+    <string name="security_scope">Check whether you expect special access or debugging for each visible app. Both can be legitimate.</string>
+    <string name="security_accessibility">May read the screen or act for you. Keep enabled only for features you use.</string>
+    <string name="security_listener">Can read notifications, including private messages. Check which apps need this.</string>
+    <string name="security_admin">Can enforce device policies. Check Device admin apps in Security before making changes to a managed phone.</string>
+    <string name="security_debug">Debugging allowed</string>
+    <string name="security_debug_advice">An authorized debugger can inspect this app. If you did not expect a test build, get the official release from its publisher.</string>
+</resources>

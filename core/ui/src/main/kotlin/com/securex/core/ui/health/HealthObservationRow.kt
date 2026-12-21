@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.progressSemantics
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
+import com.securex.core.designsystem.component.SecureXScanSweep
 import com.securex.core.designsystem.component.SecureXSecondaryButton
 import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.component.colors
@@ -39,7 +40,7 @@ import com.securex.core.model.health.HealthCheckId
 import com.securex.core.ui.R
 
 val HealthCheckId.icon: Int get() = when (this) {
-    HealthCheckId.SECURE_LOCK -> SecureXIcons.Lock
+    HealthCheckId.SECURE_LOCK, HealthCheckId.STORAGE_ENCRYPTION -> SecureXIcons.Lock
     HealthCheckId.WIFI_SECURITY -> SecureXIcons.Wifi
     HealthCheckId.VPN_STATE -> SecureXIcons.Shield
     HealthCheckId.PRIVATE_DNS -> SecureXIcons.Eye
@@ -64,7 +65,11 @@ fun HealthObservationRow(
 ) {
     var expanded by remember(check.id) { mutableStateOf(false) }
     val tone = (
-        if (compact && check.id == HealthCheckId.DEVELOPER_OPTIONS &&
+        if (check.id == HealthCheckId.CAPTIVE_PORTAL ||
+            check.id == HealthCheckId.VALIDATED_CONNECTIVITY
+        ) {
+            Tone.INFO
+        } else if (compact && check.id == HealthCheckId.DEVELOPER_OPTIONS &&
             check.outcome == CheckOutcome.PASS
         ) {
             Tone.NEUTRAL
@@ -94,10 +99,9 @@ fun HealthObservationRow(
                 Alignment.Center
             ) {
                 if (busy) {
-                    CircularProgressIndicator(
-                        Modifier.size(22.dp),
-                        color = tone.accent,
-                        strokeWidth = 2.dp
+                    SecureXScanSweep(
+                        Modifier.size(24.dp).progressSemantics(),
+                        tone.accent
                     )
                 } else {
                     Icon(

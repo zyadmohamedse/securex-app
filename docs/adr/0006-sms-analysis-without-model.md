@@ -1,4 +1,29 @@
-# ADR-0006: SMS analysis before model integration
+# ADR-0006 · SMS analysis by build variant
+
+## Graduation debug exception · 21 December 2026
+
+The [debug manifest](../../app/src/debug/AndroidManifest.xml) extends the previous manual-only design for a controlled demonstration. It declares RECEIVE_SMS and POST_NOTIFICATIONS. The exported [SmsWatch](../../app/src/debug/kotlin/com/securex/SmsWatch.kt) receiver requires the system BROADCAST_SMS permission. This is a debug exception to the launcher-only rule. It checks opt-in and permission state, bounds incoming messages, performs local inference and limits generic notifications to high-risk decisions. It does not read the inbox, send text to the reputation service or block messages.
+
+Manual review also considers local evidence and extracted links. See [evaluation scope](../benchmarks/sms.md). Release keeps the manual fallback and omits the receiver. Distribution requires separate permissions, privacy and release review. Earlier records follow.
+
+## Message review rules, version 2 · 20 December 2026
+
+Use local engine sms-rules-2 and SMS policy sms-2. Leave URL policy and
+history unchanged. A request to install a named remote support tool or
+enable remote control, or to move funds to a purported safe or temporary
+account, is a review indicator. Mere tool names, ordinary code delivery
+and urgency alone do not qualify. Give specific protective advice before
+generic urgency. Rules alone can produce SUSPICIOUS at LOW confidence or
+UNCERTAIN. There is no sender authentication or new model.
+
+Rule matching includes common Egyptian phrasing, English login-code and
+card verification requests. Remove three invisible separators (U+200B,
+U+2060 and U+FEFF) only from the rule-search copy. Match a request verb
+and target within 40 characters without crossing common sentence boundaries.
+Suppress some direct negations and keep looking for subsequent requests.
+Quoted text, legitimate support, unusual punctuation, other languages and
+indirect negation can still be misread. Never transform the original or
+link extraction input, read the inbox, store messages or transmit them.
 
 Date: 2026-10-05
 Status: Accepted for the owner-requested Phase 4 implementation.

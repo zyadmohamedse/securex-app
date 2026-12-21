@@ -1,0 +1,4 @@
+<resources>
+<string name="watch_active">High-risk SMS alerts enabled. Incoming messages do not affect your score.</string>
+<string name="watch_inactive">SMS alerts off. Manage them in Check message.</string>
+</resources>

@@ -44,8 +44,22 @@ class NetworkPostureProviderTest {
         ControlledConnectivityShadow.linkCalls = 0
         ControlledConnectivityShadow.capsCalls = 0
         ControlledConnectivityShadow.notReady = 0
+        ControlledConnectivityShadow.firstRouteMissing = false
     }
     private fun provider() = AndroidNetworkPostureProvider(context, NetworkPosturePolicy())
+
+    @Test fun transientlyMissingDefaultIsRetriedBeforeReadingTheLink() = runBlocking {
+        ControlledConnectivityShadow.firstRouteMissing = true
+        val caps = ShadowNetworkCapabilities.newInstance()
+        shadowOf(caps).addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+        shadowOf(manager).setNetworkCapabilities(ControlledConnectivityShadow.network, caps)
+        val checks = provider().assess()
+        assertEquals(
+            CheckOutcome.PASS,
+            checks.single { it.id == HealthCheckId.VALIDATED_CONNECTIVITY }.outcome
+        )
+        assertTrue(checks.none { it.observation == HealthObservation.NO_CONNECTION })
+    }
 
     @Test fun api28SupportsConnectivityButCannotInventWifiSecurity() = runBlocking {
         val caps = ShadowNetworkCapabilities.newInstance()
@@ -214,10 +228,12 @@ class ControlledConnectivityShadow : ShadowConnectivityManager() {
     override fun getActiveNetwork(): Network? {
         if (denied) throw SecurityException()
         calls++
+        if (firstRouteMissing && calls == 1) return null
         return if (changed && calls > 1) ShadowNetwork.newInstance(101) else network
     }
     companion object {
         var network: Network? = null
+        var firstRouteMissing = false
         var changed = false
         var denied = false
         var calls = 0

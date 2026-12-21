@@ -106,7 +106,9 @@ class RiskVerdictPolicy @Inject constructor() {
                 EvidenceType.SMS_OTP_REQUEST,
                 EvidenceType.SMS_CREDENTIAL_REQUEST,
                 EvidenceType.SMS_PAYMENT_PRESSURE,
-                EvidenceType.SMS_SUSPICIOUS_LINK
+                EvidenceType.SMS_SUSPICIOUS_LINK,
+                EvidenceType.SMS_REMOTE_ACCESS,
+                EvidenceType.SMS_MONEY_REDIRECTION
             )
         }
         val verdict = when {
@@ -124,9 +126,9 @@ class RiskVerdictPolicy @Inject constructor() {
                 verdict,
                 if (available && verdict == signal.verdict) signal.confidence else Confidence.LOW,
                 (rules + if (available) signal.evidence else emptyList()).distinct(),
-                if (available) signal.engine else EngineInfo(EngineKind.LOCAL_RULES, "sms-rules-1")
+                if (available) signal.engine else EngineInfo(EngineKind.LOCAL_RULES, "sms-rules-2")
             )
-        )
+        ).copy(policyVersion = "sms-2")
     }
 
     private fun severityFor(verdict: Verdict): Severity = when (verdict) {

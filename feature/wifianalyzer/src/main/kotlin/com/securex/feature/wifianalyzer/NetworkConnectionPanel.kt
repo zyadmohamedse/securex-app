@@ -1,7 +1,6 @@
 package com.securex.feature.wifianalyzer
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -23,7 +22,6 @@ import com.securex.core.designsystem.component.Tone
 import com.securex.core.designsystem.icon.SecureXIcons
 import com.securex.core.designsystem.theme.SecureXTheme
 import com.securex.core.designsystem.theme.illustrationColors
-import com.securex.core.designsystem.theme.secureXDateTime
 import com.securex.core.ui.R as HealthR
 import com.securex.core.ui.health.HealthUiState
 import com.securex.core.ui.health.failureMessageRes
@@ -38,30 +36,33 @@ internal fun NetworkConnectionPanel(
 ) {
     val colors = SecureXTheme.colors
     val busy = state.busy || session.busy
-    val hasWifi = link.name != null || link.band != null || link.encryption != null
-    val missing = stringResource(R.string.network_link_unavailable)
+    val hasWifi = link.directWifi || link.name != null || link.band != null ||
+        link.encryption != null || link.signalDbm != null
     val details = if (hasWifi) {
-        listOf(
-            link.band ?: stringResource(R.string.network_missing_band),
+        val security = listOfNotNull(
+            link.band,
             link.encryption?.let { stringResource(it) }
                 ?: stringResource(R.string.network_missing_encryption)
         ).joinToString("  ·  ") { "\u2068$it\u2069" }
+        val signal = link.signalDbm?.let { stringResource(R.string.network_live_signal, it.toString()) }
+        listOfNotNull(security, signal).joinToString("\n")
     } else {
         null
     }
     SecureXDevicePanel(
-        title = if (hasWifi) {
-            link.name?.let { "\u2068$it\u2069" }
-                ?: stringResource(R.string.network_link_name) + " · " + missing
-        } else {
-            stringResource(R.string.network_no_live_details)
+        title = when {
+            link.vpn -> stringResource(R.string.network_live_vpn)
+            hasWifi -> link.name?.let { "\u2068$it\u2069" }
+                ?: stringResource(R.string.network_live_wifi)
+            else -> stringResource(R.string.network_no_live_details)
         },
         badge = stringResource(
             if (hasWifi) R.string.network_connected_now else R.string.network_live_heading
         ),
         badgeIcon = Art.drawable.sx_solar_network_selected,
         description = details,
-        artwork = Art.drawable.sx_art_router
+        artwork = Art.drawable.sx_art_router,
+        scanning = busy || state.loading
     ) {
         Text(
             stringResource(HealthR.string.verify_scope),
@@ -118,28 +119,12 @@ internal val NetworkTestSession.optionsLabel: Int
     }
 
 @Composable
-internal fun NetworkSavedReading(state: HealthUiState, onLatest: () -> Unit) {
-    val result = state.networkMessage()
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        if (state.failed) {
-            SecureXNavRow(
-                icon = SecureXIcons.Alert,
-                title = stringResource(R.string.network_scan_failed),
-                supporting = stringResource(state.failureMessageRes),
-                tone = Tone.CAUTION,
-                onClick = onLatest
-            )
-        }
-        state.snapshot?.checkedAtMillis?.let { time ->
-            SecureXNavRow(
-                icon = SecureXIcons.History,
-                title = stringResource(R.string.network_saved_heading),
-                supporting = "\u2066${secureXDateTime(time, short = true)}\u2069 · " +
-                    stringResource(result.title),
-                tone = if (state.failed || state.busy) Tone.NEUTRAL else result.tone,
-                onClick = onLatest,
-                compact = true
-            )
-        }
-    }
+internal fun NetworkFailure(state: HealthUiState, onRetry: () -> Unit) {
+    SecureXNavRow(
+        icon = SecureXIcons.Alert,
+        title = stringResource(R.string.network_scan_failed),
+        supporting = stringResource(state.failureMessageRes),
+        tone = Tone.CAUTION,
+        onClick = onRetry
+    )
 }

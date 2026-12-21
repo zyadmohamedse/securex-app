@@ -1,0 +1,13 @@
+<resources>
+    <string name="access_start_link">افتح «نظرة عامة» لتشغيل الحظر</string>
+    <string name="access_apply_now">تُطبّق التغييرات فور الحفظ.</string>
+    <string name="access_save_off">يبقى الحظر متوقفًا بعد الحفظ.</string>
+    <string name="access_saved_off">تم الحفظ · الحظر متوقف</string>
+    <string name="access_stop_first">أوقف الحظر قبل حفظ هذا التغيير.</string>
+    <string name="access_review">عرض المحدد (%1$s)</string>
+    <string name="access_show_all">عرض كل التطبيقات</string>
+    <string name="access_clear">مسح</string>
+    <string name="access_reset_search">مسح البحث والفلاتر</string>
+    <string name="access_matches">نتائج البحث والتصفية · %1$s</string>
+    <string name="access_unlisted">تطبيقات محددة خارج القائمة · %1$s</string>
+</resources>

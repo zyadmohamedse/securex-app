@@ -99,13 +99,10 @@ class NetworkActiveProbeTest {
 
     @Test fun onlyExpectedHttpsResponseCanVerifyTheTest() {
         assertEquals(SecureConnectionResult.VERIFIED, classifySecureResponse(204))
-        for (status in listOf(
-            200,
-            301,
-            302,
-            403,
-            500
-        )) {
+        for (status in listOf(301, 302, 303, 307, 308)) {
+            assertEquals(SecureConnectionResult.REDIRECT_RESPONSE, classifySecureResponse(status))
+        }
+        for (status in listOf(200, 300, 304, 403, 500)) {
             assertEquals(
                 SecureConnectionResult.UNEXPECTED_RESPONSE,
                 classifySecureResponse(status)

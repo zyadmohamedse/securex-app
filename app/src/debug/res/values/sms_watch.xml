@@ -1,0 +1,4 @@
+<resources>
+<string name="watch_title">تحذير أمني للرسائل</string>
+<string name="watch_body">قد تكون إحدى الرسائل الأخيرة محاولة تصيد. تحقق من الطلب من مصدر مستقل قبل التصرف.</string>
+</resources>

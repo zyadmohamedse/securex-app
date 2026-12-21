@@ -41,7 +41,7 @@ class GraduationStorageTest {
             val repository = RoomHealthRepository(database)
             val old = requireNotNull(repository.snapshot.first())
             val summary = requireNotNull(CalculateSecurityHealth()(old))
-            assertEquals(13, summary.unassessed)
+            assertEquals(14, summary.unassessed)
             assertEquals(0, summary.passed)
             assertEquals(1, summary.review)
             val before = ProjectHealthActions()(old)

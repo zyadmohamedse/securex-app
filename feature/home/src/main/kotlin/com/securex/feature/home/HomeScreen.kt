@@ -28,7 +28,6 @@ data object HomeDestination
 
 fun NavGraphBuilder.homeScreen(
     onOpenSecurityScore: () -> Unit,
-    onOpenFinding: (String) -> Unit,
     onOpenPermissions: () -> Unit,
     onOpenNetwork: () -> Unit,
     onOpenUrlScanner: () -> Unit,
@@ -38,7 +37,6 @@ fun NavGraphBuilder.homeScreen(
     onOpenDevice: () -> Unit,
     onOpenContent: () -> Unit,
     onOpenApk: () -> Unit,
-    onOpenTimeline: () -> Unit
 ) {
     composable<HomeDestination> {
         val viewModel: HomeViewModel = hiltViewModel()
@@ -48,7 +46,6 @@ fun NavGraphBuilder.homeScreen(
             onRetry = viewModel::retry,
             onRefresh = viewModel::refresh,
             onOpenSecurityScore = onOpenSecurityScore,
-            onOpenFinding = onOpenFinding,
             onOpenPermissions = onOpenPermissions,
             onOpenNetwork = onOpenNetwork,
             onOpenUrlScanner = onOpenUrlScanner,
@@ -58,7 +55,6 @@ fun NavGraphBuilder.homeScreen(
             onOpenDevice = onOpenDevice,
             onOpenContent = onOpenContent,
             onOpenApk = onOpenApk,
-            onOpenTimeline = onOpenTimeline
         )
     }
 }
@@ -70,7 +66,6 @@ internal fun HomeScreen(
     onRetry: () -> Unit = {},
     onRefresh: () -> Unit = {},
     onOpenSecurityScore: () -> Unit = {},
-    onOpenFinding: (String) -> Unit = {},
     onOpenPermissions: () -> Unit = {},
     onOpenNetwork: () -> Unit = {},
     onOpenUrlScanner: () -> Unit = {},
@@ -80,7 +75,6 @@ internal fun HomeScreen(
     onOpenDevice: () -> Unit = {},
     onOpenContent: () -> Unit = {},
     onOpenApk: () -> Unit = {},
-    onOpenTimeline: () -> Unit = {}
 ) {
     val assessment = state.homeAssessment()
     val scroll = rememberScrollState()
@@ -93,12 +87,11 @@ internal fun HomeScreen(
             SecureXTheme.colors.canvas
         ).statusBarsPadding().verticalScroll(scroll)
     ) {
-        HomeLead(state, assessment, onRefresh, onRetry, onOpenFinding, onOpenSecurityScore)
+        HomeLead(state, assessment, onRefresh, onRetry, onOpenSecurityScore)
         Column(
             Modifier.padding(SecureXSpacing.page),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            HomeEvidence(state, assessment, onOpenFinding, onOpenSecurityScore)
             HomeQuickChecks(
                 onOpenContent,
                 onOpenUrlScanner,
@@ -106,10 +99,6 @@ internal fun HomeScreen(
                 onOpenSmsScanner,
                 onOpenApk
             )
-            if (state.snapshot != null) HomeChanges(onOpenTimeline)
-            if (assessment.finding != null) {
-                HomeRecheck(onRefresh)
-            }
             HomeSupportingLinks(onOpenAwareness, onOpenPermissions, onOpenDevice, onOpenNetwork)
         }
     }

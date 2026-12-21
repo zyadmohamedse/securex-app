@@ -26,7 +26,9 @@ enum class EvidenceType {
     SMS_CREDENTIAL_REQUEST,
     SMS_PAYMENT_PRESSURE,
     SMS_IMPERSONATION,
-    SMS_SUSPICIOUS_LINK
+    SMS_SUSPICIOUS_LINK,
+    SMS_REMOTE_ACCESS,
+    SMS_MONEY_REDIRECTION
 }
 
 /** Where a piece of evidence came from (provenance). */

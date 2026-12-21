@@ -1,0 +1,24 @@
+<resources>
+    <string name="grants_only">Granted permissions</string>
+    <string name="grants_empty">No supported grants reported</string>
+    <string name="grants_unknown">Could not verify · %1$s</string>
+    <string name="grants_more">%1$s · +%2$s</string>
+    <string name="post_scope">Android 13 and later. This covers posting notifications, not reading them.</string>
+    <string name="grants_summary">Granted · %1$s</string>
+    <string name="inspector_notifications">Notifications</string>
+    <string name="inspector_purpose_notifications">Can post notifications. Android can still mute individual channels.</string>
+    <string name="inspector_nearby">Nearby devices</string>
+    <string name="inspector_purpose_nearby">Bluetooth or nearby Wi-Fi features may need this access.</string>
+    <string name="inspector_call_log">Call logs</string>
+    <string name="inspector_purpose_call_log">A dialer may need this to show recent calls.</string>
+    <string name="inspector_activity">Physical activity</string>
+    <string name="inspector_purpose_activity">A fitness app may use this to count steps.</string>
+    <string name="inspector_sensors">Body sensors</string>
+    <string name="inspector_purpose_sensors">A health app may use this to measure heart rate.</string>
+    <string name="inspector_photos">Photos and videos</string>
+    <string name="inspector_purpose_photos">Access may be limited to selected photos and videos.</string>
+    <string name="inspector_audio">Music and audio</string>
+    <string name="inspector_purpose_audio">A player may need this to read audio files. This does not grant microphone access.</string>
+    <string name="post_settings">Choose Notifications and review the app and channel switches.</string>
+    <string name="post_unsupported">Available from Android 13</string>
+</resources>

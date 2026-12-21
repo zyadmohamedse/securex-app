@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -84,11 +85,7 @@ fun SecureXScanButton(
                 Alignment.Center
             ) {
                 if (busy) {
-                    androidx.compose.material3.CircularProgressIndicator(
-                        modifier = Modifier.size(25.dp),
-                        color = c.onGold,
-                        strokeWidth = 2.dp
-                    )
+                    SecureXScanSweep(Modifier.size(25.dp).progressSemantics(), c.onGold)
                 } else {
                     Icon(painterResource(icon), null, Modifier.size(25.dp))
                 }

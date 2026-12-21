@@ -7,6 +7,8 @@ import com.securex.core.model.health.HealthObservation
 internal fun missingReadingAdvice(id: HealthCheckId, observation: HealthObservation?): Int {
     if (observation == HealthObservation.NO_CONNECTION) return R.string.missing_connection
     return when (id) {
+        HealthCheckId.STORAGE_ENCRYPTION -> com.securex.core.ui.R.string.health_encryption_step
+
         HealthCheckId.SECURE_LOCK -> R.string.missing_lock
 
         HealthCheckId.ANDROID_VERSION, HealthCheckId.PATCH_AGE -> R.string.missing_software

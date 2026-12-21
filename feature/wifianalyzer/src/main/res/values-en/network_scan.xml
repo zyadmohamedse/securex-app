@@ -18,7 +18,7 @@
     <string name="network_scan_offline_body">Connect to a network, then scan again.</string>
     <string name="network_scan_details">Scan details</string>
     <string name="network_scan_coverage">%1$d of %2$d indicators assessed; the rest are information or unavailable readings, not successful checks.</string>
-    <string name="network_scan_limits">Default connection only. We do not test router vulnerabilities, connected devices or traffic. VPN or private DNS is not proof of security. A VPN may hide the Wi-Fi protection type.</string>
+    <string name="network_scan_limits">Default connection only. A VPN can hide Wi-Fi details. VPN or private DNS status alone cannot verify protection.</string>
     <string name="network_scan_open">Wi-Fi is unencrypted. Use a trusted, encrypted network and avoid entering sensitive information.</string>
     <string name="network_scan_wep">WEP encryption is outdated and weak. Change router protection or use another network.</string>
     <string name="network_scan_wifi_unknown">Wi-Fi encryption strength could not be confirmed.</string>

@@ -20,7 +20,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -29,10 +28,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -264,25 +260,25 @@ private fun ApkProgress(state: ApkUiState, animate: Boolean) {
         ApkInspectionStage.DECLARATIONS ->
             R.string.content_apk_declarations to R.string.content_apk_declarations_body
     }
-    Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
-        SecureXDevicePanel(
-            title = stringResource(title),
-            description = stringResource(body),
-            artwork = Art.drawable.sx_art_inspection,
-            tint = ToolTint.PACKAGE,
-            badge = stringResource(
-                UiR.string.content_stage_number,
-                (state.stage.ordinal + 1).toString(),
-                ApkInspectionStage.entries.size.toString()
-            ),
-            badgeIcon = when (state.stage) {
-                ApkInspectionStage.READING -> Art.drawable.sx_solar_box
-                ApkInspectionStage.FINGERPRINT -> Art.drawable.sx_solar_fingerprint
-                ApkInspectionStage.DECLARATIONS -> Art.drawable.sx_solar_checklist
-            }
-        ) {
-            ApkProgressRail(state.stage, animate)
+    SecureXDevicePanel(
+        title = stringResource(title),
+        description = stringResource(body),
+        artwork = Art.drawable.sx_art_inspection,
+        tint = ToolTint.PACKAGE,
+        scanning = true,
+        animateScan = animate,
+        badge = stringResource(
+            UiR.string.content_stage_number,
+            (state.stage.ordinal + 1).toString(),
+            ApkInspectionStage.entries.size.toString()
+        ),
+        badgeIcon = when (state.stage) {
+            ApkInspectionStage.READING -> Art.drawable.sx_solar_box
+            ApkInspectionStage.FINGERPRINT -> Art.drawable.sx_solar_fingerprint
+            ApkInspectionStage.DECLARATIONS -> Art.drawable.sx_solar_checklist
         }
+    ) {
+        ApkProgressRail(state.stage)
     }
     ContentSubject(
         state.displayName ?: stringResource(R.string.content_apk_selected),
@@ -298,20 +294,12 @@ private fun ApkProgress(state: ApkUiState, animate: Boolean) {
 
 /** Segment position follows the inspector callback. File size gives no completion percentage. */
 @Composable
-private fun ApkProgressRail(stage: ApkInspectionStage, animate: Boolean) {
+private fun ApkProgressRail(stage: ApkInspectionStage) {
     val ink = illustrationColors
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         for (part in ApkInspectionStage.entries) {
             val rail = Modifier.weight(1f).height(5.dp).clip(SecureXShapes.control)
-            if (part == stage && animate) {
-                LinearProgressIndicator(
-                    modifier = rail,
-                    color = ink.highlight,
-                    trackColor = ink.outline
-                )
-            } else {
-                Box(rail.background(if (part <= stage) ink.highlight else ink.outline))
-            }
+            Box(rail.background(if (part <= stage) ink.highlight else ink.outline))
         }
     }
 }
