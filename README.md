@@ -59,7 +59,9 @@ assessed. See the [project privacy policy](docs/release/privacy-policy.html) for
 The app supports **Android 8.0 (API 26) and later**. The project uses **compile SDK 37** and
 **target SDK 36**. It is built with Kotlin, Jetpack Compose, Material 3, Hilt, and coroutines.
 
-Clone the repository, open its root in Android Studio and install Android SDK Platform 37. Select JDK 25 to match GitHub CI. The Gradle wrapper is included. Use an Android device or emulator running API 26 or later.
+Open the folder containing `settings.gradle.kts` in Android Studio. Use Gradle JDK 25 and install Android SDK Platform 37. Allow the first sync to download dependencies. Select **app** and the **debug** build variant, choose an API 26 or newer phone or emulator, then click **Run**. The project uses the included Gradle wrapper and a 1,536 MiB Gradle heap by default, matching CI. Local URL and bilingual SMS checks use bundled assets.
+
+The following terminal commands are optional.
 
 ```bash
 ./gradlew :app:assembleDebug
